@@ -1,5 +1,5 @@
 import * as React from "react"
-import { UploadCloudIcon } from "lucide-react"
+import { CloudUpload as CloudUploadIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Button } from "@/components/ui/button"
 import { CardSurface } from "@/components/ui/card"
@@ -336,7 +336,7 @@ return (
     code: `<div className="w-full max-w-md">
   <Progress
     label="Backup"
-    statusIcon={<UploadCloudIcon aria-hidden="true" />}
+    statusIcon={<CloudUploadIcon aria-hidden="true" />}
     value={55}
   />
 </div>`,
@@ -344,7 +344,7 @@ return (
       <div className="w-full max-w-md">
         <Progress
           label="Backup"
-          statusIcon={<UploadCloudIcon aria-hidden="true" />}
+          statusIcon={<CloudUploadIcon aria-hidden="true" />}
           value={55}
         />
       </div>

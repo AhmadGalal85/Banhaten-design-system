@@ -1,6 +1,10 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import { Building2Icon, CreditCardIcon, UserIcon } from "lucide-react"
+import {
+  Apartment as ApartmentIcon,
+  CreditCard as CreditCardIcon,
+  Person as PersonIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { useResolvedDirection, type Direction } from "@/hooks/use-direction"
 import { cn } from "@/lib/utils"
@@ -17,34 +21,47 @@ type RadioCardType =
 type RadioCardState = "default" | "active" | "disabled"
 type RadioCardDirection = Direction
 
+/*
+ * Selection, focus and disabled styles read the card's own native input
+ * (`>input:checked`, `>input:disabled`), so an uncontrolled card, or one that
+ * a sibling in the same `name` group unchecks, always shows its real state.
+ * `state="active"` / `data-state="active"` only forces the selected look for
+ * static previews.
+ */
+const radioCardSelectedStyles =
+  "[--bh-radio-card-border:var(--bh-border-brand-strong)] [--bh-radio-card-border-width:var(--bh-radio-card-border-width-active)]"
+
 const radioCardVariants = cva(
   [
-    "group/radio-card relative inline-block w-[var(--bh-radio-card-width)] max-w-full shrink-0",
+    "group/radio-card relative inline-block w-[var(--bh-radio-card-width)] max-w-full shrink-0 cursor-pointer",
     "rounded-[var(--bh-radius-xl-10)] p-[var(--bh-space-3xl-16)]",
-    "bg-[var(--bh-radio-card-bg)] text-start shadow-[var(--elevation-radio-card-current)] outline-none",
-    "transition-[background-color,box-shadow]",
+    "bg-[var(--bh-radio-card-bg)] text-start shadow-[var(--elevation-radio-card-current)]",
+    "transition-[background-color,box-shadow,outline-color]",
+    // The card line is an inset outline, not an inset box-shadow: browsers snap outlines to whole device pixels,
+    // so the line is even all round at 125–175% screen scaling. The shadow keeps the surface and the focus halo.
+    "outline-solid outline-[length:var(--bh-radio-card-border-width,var(--bh-border-width-default))] outline-offset-[calc(var(--bh-radio-card-border-width,var(--bh-border-width-default))*-1)] outline-[color:var(--bh-radio-card-border,var(--bh-border-default))]",
     "[--bh-radio-card-bg:var(--bh-bg-raised)]",
     "[--bh-radio-card-border:var(--bh-border-default)]",
     // Re-declared here: the :root copy resolves the border hooks at :root, so the
     // selected, focus and disabled borders set on the card would never apply.
-    "[--elevation-radio-card:inset_0px_0px_0px_var(--bh-radio-card-border-width,var(--bh-border-width-default))_var(--bh-radio-card-border,var(--bh-border-default)),var(--elevation-radio-card-surface)]",
+    "[--elevation-radio-card:var(--elevation-radio-card-surface)]",
     "[--elevation-radio-card-current:var(--elevation-radio-card)]",
-    "has-[:focus-visible]:[--bh-radio-card-border:var(--bh-border-brand-strong)]",
-    "has-[:focus-visible]:[--elevation-radio-card-current:var(--elevation-radio-card),var(--elevation-component-focus-ring)]",
-    "has-[:disabled]:pointer-events-none",
-    "has-[:disabled]:[--bh-radio-card-border:var(--bh-border-disabled)]",
-    "has-[:disabled]:[--elevation-radio-card-current:var(--elevation-radio-card-disabled)]",
-    "has-[:disabled]:[--bh-radio-card-bg:var(--bh-bg-raised)]",
+    "not-has-[>input:disabled]:hover:[--bh-radio-card-bg:var(--bh-bg-raised-hover)]",
+    "has-[>input:checked]:[--bh-radio-card-border:var(--bh-border-brand-strong)]",
+    "has-[>input:checked]:[--bh-radio-card-border-width:var(--bh-radio-card-border-width-active)]",
+    "has-[>input:focus-visible]:[--bh-radio-card-border:var(--bh-border-brand-strong)]",
+    "has-[>input:focus-visible]:[--elevation-radio-card-current:var(--elevation-radio-card),var(--elevation-component-focus-ring)]",
+    "has-[>input:disabled]:cursor-not-allowed",
+    "has-[>input:disabled]:[--bh-radio-card-border:var(--bh-border-disabled)]",
+    "has-[>input:disabled]:[--elevation-radio-card-current:none] has-[>input:disabled]:outline-[length:var(--bh-border-width-default)] has-[>input:disabled]:outline-offset-[calc(var(--bh-border-width-default)*-1)]",
   ],
   {
     variants: {
       state: {
-        default:
-          "hover:[--bh-radio-card-bg:var(--bh-bg-raised-hover)]",
-        active:
-          "[--bh-radio-card-border:var(--bh-border-brand-strong)] [--bh-radio-card-border-width:var(--bh-radio-card-border-width-active)]",
+        default: "",
+        active: radioCardSelectedStyles,
         disabled:
-          "pointer-events-none [--bh-radio-card-bg:var(--bh-bg-raised)] [--bh-radio-card-border:var(--bh-border-disabled)] [--elevation-radio-card-current:var(--elevation-radio-card-disabled)]",
+          "cursor-not-allowed [--bh-radio-card-border:var(--bh-border-disabled)] [--elevation-radio-card-current:none] outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)]",
       },
     },
     defaultVariants: {
@@ -120,22 +137,20 @@ const RadioCard = React.forwardRef<HTMLLabelElement, RadioCardProps>(
     const hasControlledChecked =
       checked !== undefined || inputProps?.checked !== undefined
     const controlledChecked = checked ?? inputProps?.checked
-    const inputChecked =
-      controlledChecked ?? Boolean(inputProps?.defaultChecked)
     const inputReadOnly =
       inputProps?.readOnly ??
       (hasControlledChecked && inputProps?.onChange === undefined
         ? true
         : undefined)
     const isDisabled = disabled ?? inputProps?.disabled ?? state === "disabled"
+    // Only known-for-sure states go on data-state. An uncontrolled card's
+    // selection lives in the DOM (defaultChecked can be unchecked by a sibling
+    // in the same group), so CSS reads `:checked` for it instead.
     const visualState: RadioCardState = isDisabled
       ? "disabled"
-      : inputChecked || state === "active"
+      : controlledChecked || state === "active"
         ? "active"
-        : state ?? "default"
-    const isRtl = resolvedDirection === "rtl"
-    const textLabel = label
-    const textDescription = description
+        : "default"
 
     return (
       <label
@@ -149,10 +164,11 @@ const RadioCard = React.forwardRef<HTMLLabelElement, RadioCardProps>(
         className={cn(radioCardVariants({ state: visualState }), className)}
       >
         <input
-          aria-label={typeof textLabel === "string" ? textLabel : undefined}
+          aria-label={typeof label === "string" ? label : undefined}
           {...inputProps}
           checked={hasControlledChecked ? controlledChecked : undefined}
           className={cn("sr-only", inputProps?.className)}
+          data-slot="radio-card-input"
           defaultChecked={
             hasControlledChecked ? undefined : inputProps?.defaultChecked
           }
@@ -163,17 +179,15 @@ const RadioCard = React.forwardRef<HTMLLabelElement, RadioCardProps>(
         <span
           data-slot="radio-card-layout"
           className={cn(
-            "flex min-w-0 items-start [direction:ltr]",
-            type === "radio-label" && "items-center",
-            getCardGapClass(type, isRtl)
+            "flex min-w-0 gap-[var(--bh-space-lg-10)]",
+            type === "radio-label" ? "items-center" : "items-start"
           )}
         >
           {renderRadioCardContent({
             type,
-            direction: resolvedDirection,
-            state: visualState,
-            label: textLabel,
-            description: textDescription,
+            disabled: isDisabled,
+            label,
+            description,
             supportLabel,
             supportDescription,
             showDescription,
@@ -188,10 +202,13 @@ const RadioCard = React.forwardRef<HTMLLabelElement, RadioCardProps>(
   }
 )
 
+/*
+ * Children are always written in reading order. The card carries `dir`, so
+ * flexbox mirrors every type for RTL on its own; no per-direction reordering.
+ */
 function renderRadioCardContent({
   type,
-  direction,
-  state,
+  disabled,
   label,
   description,
   supportLabel,
@@ -203,8 +220,7 @@ function renderRadioCardContent({
   media,
 }: {
   type: RadioCardType
-  direction: RadioCardDirection
-  state: RadioCardState
+  disabled: boolean
   label?: React.ReactNode
   description?: React.ReactNode
   supportLabel?: React.ReactNode
@@ -215,63 +231,29 @@ function renderRadioCardContent({
   icon?: React.ReactNode
   media?: React.ReactNode
 }) {
-  const isRtl = direction === "rtl"
-  const checked = state === "active"
-  const disabled = state === "disabled"
-  const radio = <RadioCardIndicator checked={checked} disabled={disabled} />
+  const radio = <RadioCardIndicator />
 
   if (type === "radio-label") {
-    return isRtl ? (
-      <>
-        <RadioCardLabelText label={label} rtl={isRtl} disabled={disabled} />
-        {radio}
-      </>
-    ) : (
+    return (
       <>
         {radio}
-        <RadioCardLabelText label={label} rtl={isRtl} disabled={disabled} />
+        <RadioCardLabelText label={label} disabled={disabled} />
       </>
     )
   }
 
-  if (type === "icon-radio-right") {
+  if (type === "icon-radio-right" || type === "icon-radio-left") {
     const text = (
       <RadioCardText
         description={description}
         disabled={disabled}
         gap="xxs"
         label={label}
-        rtl={isRtl}
         showDescription={showDescription}
       />
     )
 
-    return isRtl ? (
-      <>
-        {radio}
-        {text}
-      </>
-    ) : (
-      <>
-        {text}
-        {radio}
-      </>
-    )
-  }
-
-  if (type === "icon-radio-left") {
-    const text = (
-      <RadioCardText
-        description={description}
-        disabled={disabled}
-        gap="xxs"
-        label={label}
-        rtl={isRtl}
-        showDescription={showDescription}
-      />
-    )
-
-    if (isRtl) {
+    if (type === "icon-radio-right") {
       return (
         <>
           {text}
@@ -298,96 +280,33 @@ function renderRadioCardContent({
     )
   }
 
-  const content = (
-    <RadioCardMediaContent
-      type={type}
-      direction={direction}
-      state={state}
-      icon={icon}
-      media={media}
-      label={label}
-      description={description}
-      showDescription={showDescription}
-    />
-  )
-
-  return isRtl ? (
-    <>
-      {radio}
-      {content}
-    </>
-  ) : (
-    <>
-      {content}
-      {radio}
-    </>
-  )
-}
-
-function RadioCardMediaContent({
-  type,
-  direction,
-  state,
-  icon,
-  media,
-  label,
-  description,
-  showDescription,
-}: {
-  type: RadioCardType
-  direction: RadioCardDirection
-  state: RadioCardState
-  icon?: React.ReactNode
-  media?: React.ReactNode
-  label?: React.ReactNode
-  description?: React.ReactNode
-  showDescription: boolean
-}) {
-  const isRtl = direction === "rtl"
-  const disabled = state === "disabled"
-  const text = (
-    <RadioCardText
-      description={description}
-      disabled={disabled}
-      gap={getTextGap(type, state, isRtl)}
-      label={label}
-      rtl={isRtl}
-      showDescription={showDescription}
-    />
-  )
-  const visual = (
-    <RadioCardMedia type={type} disabled={disabled} icon={icon} media={media} />
-  )
-
   return (
-    <span
-      data-slot="radio-card-content"
-      className={cn(
-        "flex min-w-0 flex-1 items-start gap-[var(--bh-space-lg-10)]",
-        isRtl && "justify-end",
-        (type === "with-avatar" || type === "company-icon") &&
-          "group-hover/radio-card:items-center",
-        (type === "with-avatar" || type === "company-icon") &&
-          state !== "default" &&
-          "items-center",
-        type === "with-avatar" &&
-          isRtl &&
-          state === "active" &&
-          "gap-[var(--bh-space-xl-12)]"
-      )}
-    >
-      {isRtl ? (
-        <>
-          {text}
-          {visual}
-        </>
-      ) : (
-        <>
-          {visual}
-          {text}
-        </>
-      )}
-    </span>
+    <>
+      <span
+        data-slot="radio-card-content"
+        className={cn(
+          "flex min-w-0 flex-1 gap-[var(--bh-space-lg-10)]",
+          type === "with-avatar" || type === "company-icon"
+            ? "items-center"
+            : "items-start"
+        )}
+      >
+        <RadioCardMedia
+          type={type}
+          disabled={disabled}
+          icon={icon}
+          media={media}
+        />
+        <RadioCardText
+          description={description}
+          disabled={disabled}
+          gap="xs"
+          label={label}
+          showDescription={showDescription}
+        />
+      </span>
+      {radio}
+    </>
   )
 }
 
@@ -395,14 +314,12 @@ function RadioCardText({
   label,
   description,
   showDescription,
-  rtl,
   disabled,
   gap,
 }: {
   label?: React.ReactNode
   description?: React.ReactNode
   showDescription: boolean
-  rtl: boolean
   disabled: boolean
   gap: "xxs" | "xs"
 }) {
@@ -412,26 +329,21 @@ function RadioCardText({
     <span
       data-slot="radio-card-text"
       className={cn(
-        "flex min-w-0 flex-1 flex-col",
+        "flex min-w-0 flex-1 flex-col items-start text-start",
         gap === "xxs"
           ? "gap-[var(--bh-space-xxs-2)]"
-          : "gap-[var(--bh-space-xs-4)]",
-        rtl ? "items-end text-right" : "items-start text-left"
+          : "gap-[var(--bh-space-xs-4)]"
       )}
     >
-      {hasRenderableContent(label) ? (
-        <span
-          data-slot="radio-card-label"
-          dir={rtl ? "rtl" : "auto"}
-          className={cn(radioCardLabelClass, disabled && radioCardDisabledClass)}
-        >
-          {label}
-        </span>
-      ) : null}
+      <span
+        data-slot="radio-card-label"
+        className={cn(radioCardLabelClass, disabled && radioCardDisabledClass)}
+      >
+        {label}
+      </span>
       {showDescription && hasRenderableContent(description) ? (
         <span
           data-slot="radio-card-description"
-          dir={rtl ? "rtl" : "auto"}
           className={cn(
             radioCardDescriptionClass,
             disabled && radioCardDisabledClass
@@ -467,7 +379,9 @@ function RadioCardSupportText({
   return (
     <span
       data-slot="radio-card-support"
-      className="flex shrink-0 flex-col items-end gap-[var(--bh-space-xxs-2)] whitespace-nowrap text-right"
+      // Capped at half the row so a long support line wraps instead of
+      // squeezing the main label into a narrow column.
+      className="flex min-w-0 max-w-[50%] shrink-0 flex-col items-end gap-[var(--bh-space-xxs-2)] text-end"
     >
       {hasRenderableContent(label) ? (
         <span
@@ -494,21 +408,17 @@ function RadioCardSupportText({
 
 function RadioCardLabelText({
   label,
-  rtl,
   disabled,
 }: {
   label?: React.ReactNode
-  rtl: boolean
   disabled: boolean
 }) {
   return (
     <span
       data-slot="radio-card-label"
-      dir={rtl ? "rtl" : "auto"}
       className={cn(
         radioCardLabelClass,
-        "min-w-0 flex-1",
-        rtl ? "text-right" : "text-left",
+        "min-w-0 flex-1 text-start",
         disabled && radioCardDisabledClass
       )}
     >
@@ -517,13 +427,14 @@ function RadioCardLabelText({
   )
 }
 
-function RadioCardIndicator({
-  checked,
-  disabled,
-}: {
-  checked: boolean
-  disabled: boolean
-}) {
+/*
+ * The dot reads the card's input through the card group, matching the
+ * standalone Radio: brand ring around a white dot when checked, disabled fill
+ * and dot when the input is disabled. Like Radio, the dot is the control's own
+ * background inside an inset ring, not a separate centred element, so it stays
+ * concentric at fractional zoom levels (125%, 150%, 175%).
+ */
+function RadioCardIndicator() {
   return (
     <span
       aria-hidden="true"
@@ -531,19 +442,19 @@ function RadioCardIndicator({
       className="flex size-[var(--bh-space-4xl-20)] shrink-0 items-center justify-center"
     >
       <span
+        data-slot="radio-card-control"
         className={cn(
-          "flex size-[var(--bh-space-3xl-16)] items-center justify-center rounded-[var(--bh-radius-full)] [--elevation-radio-control:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-radio-control-border,var(--bh-border-input)),var(--elevation-component-default)]",
-          checked
-            ? "bg-[var(--bh-interactive-radiobutton-default)] shadow-[var(--elevation-radio-control)] [--bh-radio-control-border:transparent]"
-            : disabled
-              ? "bg-[var(--bh-bg-raised)] shadow-[inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-disabled)]"
-              : "bg-[var(--bh-bg-raised)] shadow-[var(--elevation-radio-control)] [--bh-radio-control-border:var(--bh-border-input)]"
+          "flex size-[var(--bh-space-3xl-16)] items-center justify-center rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-raised)] shadow-[var(--elevation-radio-control)] transition-[background-color,box-shadow,outline-color]",
+          // 1px circle as an inset outline (snapped to whole device pixels); the dot stays a box-shadow ring.
+          "outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-radio-control-border,var(--bh-border-input))]",
+          "[--bh-radio-control-border:var(--bh-border-input)] [--bh-radio-control-fill:transparent] [--bh-radio-control-fill-width:0px]",
+          "[--elevation-radio-control:var(--elevation-component-default),inset_0px_0px_0px_var(--bh-radio-control-fill-width)_var(--bh-radio-control-fill)]",
+          "group-has-[>input:checked]/radio-card:bg-[var(--bh-bg-default)] group-has-[>input:checked]/radio-card:[--bh-radio-control-border:transparent] group-has-[>input:checked]/radio-card:[--bh-radio-control-fill:var(--bh-interactive-radiobutton-default)] group-has-[>input:checked]/radio-card:[--bh-radio-control-fill-width:calc((var(--bh-space-3xl-16)_-_var(--bh-space-sm-6))/2)]",
+          "group-data-[state=active]/radio-card:bg-[var(--bh-bg-default)] group-data-[state=active]/radio-card:[--bh-radio-control-border:transparent] group-data-[state=active]/radio-card:[--bh-radio-control-fill:var(--bh-interactive-radiobutton-default)] group-data-[state=active]/radio-card:[--bh-radio-control-fill-width:calc((var(--bh-space-3xl-16)_-_var(--bh-space-sm-6))/2)]",
+          "group-has-[>input:disabled]/radio-card:outline-[color:var(--bh-border-disabled)] group-has-[>input:disabled]/radio-card:shadow-[inset_0px_0px_0px_var(--bh-radio-control-fill-width)_var(--bh-bg-disabled)]",
+          "group-has-[>input:checked:disabled]/radio-card:bg-[var(--bh-content-disabled)]"
         )}
-      >
-        {checked ? (
-          <span className="size-[var(--bh-space-sm-6)] rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-default)]" />
-        ) : null}
-      </span>
+      />
     </span>
   )
 }
@@ -594,9 +505,8 @@ function RadioCardMedia({
 
 function RadioCardUserIcon() {
   return (
-    <UserIcon
+    <PersonIcon
       aria-hidden="true"
-      strokeWidth="var(--bh-icon-stroke-200)"
     />
   )
 }
@@ -605,12 +515,11 @@ function RadioCardPaymentIcon() {
   return (
     <span
       data-slot="radio-card-payment-icon"
-      className="flex h-[var(--bh-radio-card-payment-height)] w-[var(--bh-radio-card-payment-width)] shrink-0 items-center justify-center rounded-[var(--bh-radius-md-6)] bg-[var(--bh-bg-always-white)] text-[var(--bh-radio-card-payment-logo-color)] shadow-[inset_0_0_0_var(--bh-border-width-default)_var(--bh-border-subtle)]"
+      className="flex h-[var(--bh-radio-card-payment-height)] w-[var(--bh-radio-card-payment-width)] shrink-0 items-center justify-center rounded-[var(--bh-radius-md-6)] bg-[var(--bh-bg-always-white)] text-[var(--bh-radio-card-payment-logo-color)] outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-border-subtle)]"
     >
       <CreditCardIcon
         aria-hidden="true"
         className="h-[var(--bh-radio-card-payment-logo-height)] w-[var(--bh-radio-card-payment-logo-width)]"
-        strokeWidth="var(--bh-icon-stroke-200)"
       />
     </span>
   )
@@ -621,7 +530,7 @@ function RadioCardAvatarPlaceholder({ disabled }: { disabled: boolean }) {
     <span
       data-slot="radio-card-avatar"
       className={cn(
-        "flex size-[var(--bh-space-7xl-40)] shrink-0 items-center justify-center overflow-hidden rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-neutral-subtle)] shadow-[inset_0_0_0_var(--bh-border-width-default)_var(--bh-border-subtle)]",
+        "flex size-[var(--bh-space-7xl-40)] shrink-0 items-center justify-center overflow-hidden rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-neutral-subtle)] outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-border-subtle)]",
         disabled && "opacity-[var(--bh-opacity-disabled-media)]"
       )}
     >
@@ -639,27 +548,12 @@ function RadioCardCompanyIcon({ disabled }: { disabled: boolean }) {
         disabled && "opacity-[var(--bh-opacity-disabled-media)]"
       )}
     >
-      <Building2Icon
+      <ApartmentIcon
         aria-hidden="true"
         className="size-[var(--bh-space-5xl-24)] text-[var(--bh-radio-card-company-mark-color)]"
-        strokeWidth="var(--bh-icon-stroke-180)"
       />
     </span>
   )
-}
-
-function getCardGapClass(type: RadioCardType, rtl: boolean) {
-  if (rtl && (type === "company-icon" || type === "icon-radio-left")) {
-    return "gap-[var(--bh-space-xl-12)]"
-  }
-
-  return "gap-[var(--bh-space-lg-10)]"
-}
-
-function getTextGap(type: RadioCardType, state: RadioCardState, rtl: boolean) {
-  if (type === "with-icon" && state === "default" && !rtl) return "xxs"
-  if (type === "icon-radio-right" || type === "icon-radio-left") return "xxs"
-  return "xs"
 }
 
 const radioCardLabelClass =

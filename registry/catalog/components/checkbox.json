@@ -20,9 +20,9 @@
     ]
   },
   "dependencies": {
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
     "@radix-ui/react-checkbox": "^1.3.3",
-    "class-variance-authority": "^0.7.1",
-    "lucide-react": "^1.17.0"
+    "class-variance-authority": "^0.7.1"
   },
   "parts": [
     "Checkbox",
@@ -101,6 +101,7 @@
     "--bh-bg-raised-hover",
     "--bh-border-brand-strong",
     "--bh-border-disabled",
+    "--bh-border-focus",
     "--bh-border-input",
     "--bh-border-subtle",
     "--bh-border-width-default",
@@ -126,7 +127,6 @@
     "--bh-content-default",
     "--bh-content-disabled",
     "--bh-content-subtle",
-    "--bh-icon-stroke-300",
     "--bh-interactive-checkbox-content",
     "--bh-interactive-checkbox-default",
     "--bh-interactive-checkbox-hover",
@@ -143,11 +143,11 @@
     "--bh-text-body-xs-regular-font-weight",
     "--bh-text-body-xs-regular-letter-spacing",
     "--bh-text-body-xs-regular-line-height",
+    "--elevation-button-focus",
     "--elevation-checkbox-card",
-    "--elevation-checkbox-card-focus",
     "--elevation-checkbox-control",
-    "--elevation-checkbox-focus",
-    "--elevation-component-default"
+    "--elevation-component-default",
+    "--elevation-component-focus-ring-sm"
   ],
   "controlPositions": [
     "start",

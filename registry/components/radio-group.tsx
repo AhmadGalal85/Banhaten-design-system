@@ -13,18 +13,33 @@ const radioRoot = cva(
   "group/radio relative inline-grid size-[var(--bh-space-4xl-20)] shrink-0 place-items-center rounded-[var(--bh-radius-full)]"
 )
 
+/*
+ * The checked dot is not a separate element. The control's background is the
+ * dot colour and an inset ring (--bh-radio-control-fill, 5px = (16 - 6) / 2)
+ * paints the brand colour around it. A separately laid-out 6px dot centred in
+ * 16px sits on a half device pixel at 125%, 150% and 175% zoom, and Chrome
+ * snaps it 1px off centre; a ring drawn from the control's own box stays
+ * concentric at every scale. The disabled dot works the same way in reverse.
+ */
 const radioControl = cva([
   "pointer-events-none flex size-[var(--bh-space-3xl-16)] items-center justify-center rounded-[var(--bh-radius-full)]",
-  "bg-[var(--bh-bg-default)] shadow-[var(--elevation-radio-control)] transition-[background-color,box-shadow]",
-  "[--bh-radio-control-border:var(--bh-border-input)]",
-  // Re-declared here: the :root copy resolves the border hook at :root, so the
-  // checked (no ring) and invalid borders set on the control would never apply.
-  "[--elevation-radio-control:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-radio-control-border,var(--bh-border-input)),var(--elevation-component-default)]",
+  "bg-[var(--bh-bg-default)] shadow-[var(--elevation-radio-control)] transition-[background-color,box-shadow,outline-color]",
+  // The 1px line is an inset outline, not an inset box-shadow: browsers snap outlines to whole device pixels,
+  // so the circle is one even pixel all round at 125–175% screen scaling. The dot stays a box-shadow ring.
+  "outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-radio-control-border,var(--bh-border-input))]",
+  "[--bh-radio-control-border:var(--bh-border-input)] [--bh-radio-control-fill:transparent] [--bh-radio-control-fill-width:0px]",
+  // Re-declared here: the :root copies resolve the hooks at :root, so the
+  // checked, invalid and fill values set on the control would never apply.
+  // The fill ring is listed last so the component edge shadows paint over it,
+  // as they painted over the old solid brand background.
+  "[--elevation-radio-control:var(--elevation-component-default),inset_0px_0px_0px_var(--bh-radio-control-fill-width)_var(--bh-radio-control-fill)]",
+  "[--elevation-radio-focus:0px_0px_0px_var(--bh-focus-ring-width)_color-mix(in_srgb,var(--bh-border-focus)_40%,transparent),var(--elevation-component-default),inset_0px_0px_0px_var(--bh-radio-control-fill-width)_var(--bh-radio-control-fill)]",
   "group-data-[invalid=true]/radio:[--bh-radio-control-border:var(--bh-border-danger-strong)]",
-  "peer-checked:bg-[var(--bh-interactive-radiobutton-default)] peer-checked:[--bh-radio-control-border:transparent]",
-  "peer-checked:peer-enabled:peer-hover:bg-[var(--bh-interactive-radiobutton-hover)] group-hover/radio-field:peer-checked:peer-enabled:bg-[var(--bh-interactive-radiobutton-hover)]",
-  "peer-focus-visible:shadow-[var(--elevation-radio-focus)]",
-  "peer-disabled:bg-[var(--bh-bg-disabled)] peer-disabled:shadow-[inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-disabled)]",
+  "peer-checked:[--bh-radio-control-border:transparent] peer-checked:[--bh-radio-control-fill:var(--bh-interactive-radiobutton-default)] peer-checked:[--bh-radio-control-fill-width:calc((var(--bh-space-3xl-16)_-_var(--bh-space-sm-6))/2)]",
+  "peer-checked:peer-enabled:peer-hover:[--bh-radio-control-fill:var(--bh-interactive-radiobutton-hover)] group-hover/radio-field:peer-checked:peer-enabled:[--bh-radio-control-fill:var(--bh-interactive-radiobutton-hover)]",
+  "peer-focus-visible:outline-[color:var(--bh-border-brand-strong)] peer-focus-visible:shadow-[var(--elevation-radio-focus)]",
+  "peer-disabled:bg-[var(--bh-bg-disabled)] peer-disabled:outline-[color:var(--bh-border-disabled)] peer-disabled:shadow-[inset_0px_0px_0px_var(--bh-radio-control-fill-width)_var(--bh-bg-disabled)]",
+  "peer-checked:peer-disabled:bg-[var(--bh-content-disabled)]",
 ])
 
 const radioGroupRoot = cva(
@@ -113,10 +128,13 @@ const Radio = React.forwardRef<HTMLInputElement, RadioProps>(function Radio({
         data-slot="radio-control"
         className={cn(radioControl(), controlClassName)}
       >
+        {/* The dot is painted by the control (see radioControl). This slot
+            stays as an empty layer the size of the control, so
+            indicatorClassName can still add something on top. */}
         <span
           data-slot="radio-indicator"
           className={cn(
-            "size-[var(--bh-space-sm-6)] rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-default)] opacity-[var(--bh-opacity-0)] transition-opacity [.peer:checked~*_&]:opacity-[var(--bh-opacity-100)] [.peer:disabled~*_&]:bg-[var(--bh-content-disabled)]",
+            "size-full rounded-[var(--bh-radius-full)]",
             indicatorClassName
           )}
         />
@@ -449,14 +467,10 @@ const RadioFieldBase = React.forwardRef<HTMLLabelElement, RadioFieldBaseProps>(
       hasDescription ? descriptionId : undefined
     )
 
+    // The 20px radio box matches the 20px label line, so the stacked layout
+    // needs no top offset to centre the circle on the title.
     const control = (
-      <span
-        data-slot="radio-field-control"
-        className={cn(
-          "inline-flex shrink-0",
-          hasDescription && "pt-[var(--bh-space-xxs-2)]"
-        )}
-      >
+      <span data-slot="radio-field-control" className="inline-flex shrink-0">
         <Radio
           {...inputProps}
           aria-describedby={ariaDescribedBy}

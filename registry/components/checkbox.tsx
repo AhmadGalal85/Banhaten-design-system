@@ -3,7 +3,10 @@
 import * as React from "react"
 import * as CheckboxPrimitive from "@radix-ui/react-checkbox"
 import { cva, type VariantProps } from "class-variance-authority"
-import { CheckIcon, MinusIcon } from "lucide-react"
+import {
+  Check as CheckIcon,
+  Remove as RemoveIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { cn } from "@/lib/utils"
 
@@ -12,12 +15,14 @@ type CheckboxCheckedState = NonNullable<
 >
 type CheckboxCardControlPosition = "start" | "end"
 
+// 1px lines are inset outlines, not inset box-shadows: browsers snap outlines to whole device pixels,
+// so each line is one even pixel all round at 125–175% screen scaling.
 const checkboxVariants = cva(
-  "peer group/checkbox relative size-[var(--bh-checkbox-root-size)] shrink-0 rounded-[var(--bh-checkbox-control-radius)] outline-none transition-[box-shadow] focus-visible:[&>[data-slot=checkbox-control]]:shadow-[var(--elevation-checkbox-focus)] disabled:pointer-events-none data-[disabled]:pointer-events-none data-[state=checked]:hover:[&>[data-slot=checkbox-control]]:bg-[var(--bh-interactive-checkbox-hover)] data-[state=indeterminate]:hover:[&>[data-slot=checkbox-control]]:bg-[var(--bh-interactive-checkbox-hover)]"
+  "peer group/checkbox relative size-[var(--bh-checkbox-root-size)] shrink-0 rounded-[var(--bh-checkbox-control-radius)] outline-none transition-[box-shadow] focus-visible:[&>[data-slot=checkbox-control]]:outline-[color:var(--bh-border-focus)] focus-visible:[&>[data-slot=checkbox-control]]:shadow-[var(--elevation-component-default),var(--elevation-component-focus-ring-sm)] disabled:pointer-events-none data-[disabled]:pointer-events-none data-[state=checked]:hover:[&>[data-slot=checkbox-control]]:bg-[var(--bh-interactive-checkbox-hover)] data-[state=indeterminate]:hover:[&>[data-slot=checkbox-control]]:bg-[var(--bh-interactive-checkbox-hover)]"
 )
 
 const checkboxCardVariants = cva(
-  "group/checkbox-card relative flex w-[var(--bh-checkbox-card-width)] max-w-full overflow-hidden rounded-[var(--bh-checkbox-card-radius)] bg-[var(--bh-bg-raised)] p-[var(--bh-checkbox-card-padding)] text-start shadow-[var(--elevation-checkbox-card)] outline-none transition-[background-color,box-shadow] [--bh-checkbox-card-border:var(--bh-border-subtle)] [--bh-checkbox-card-border-width-current:var(--bh-checkbox-card-border-width)] [--elevation-checkbox-card:inset_0px_0px_0px_var(--bh-checkbox-card-border-width-current,var(--bh-border-width-default))_var(--bh-checkbox-card-border,var(--bh-border-subtle)),var(--elevation-component-default)] hover:bg-[var(--bh-bg-raised-hover)] focus-visible:shadow-[var(--elevation-checkbox-card-focus)] data-[checked=true]:bg-[var(--bh-bg-raised)] data-[checked=true]:[--bh-checkbox-card-border:var(--bh-border-brand-strong)] data-[checked=true]:[--bh-checkbox-card-border-width-current:var(--bh-checkbox-card-border-width-active)] disabled:pointer-events-none disabled:bg-[var(--bh-bg-disabled)] disabled:shadow-[inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-disabled)] data-[disabled=true]:pointer-events-none data-[disabled=true]:bg-[var(--bh-bg-disabled)] data-[disabled=true]:shadow-[inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-disabled)]",
+  "group/checkbox-card relative flex w-[var(--bh-checkbox-card-width)] max-w-full overflow-hidden rounded-[var(--bh-checkbox-card-radius)] bg-[var(--bh-bg-raised)] p-[var(--bh-checkbox-card-padding)] text-start shadow-[var(--elevation-checkbox-card)] outline-solid outline-[length:var(--bh-checkbox-card-border-width-current,var(--bh-border-width-default))] outline-offset-[calc(var(--bh-checkbox-card-border-width-current,var(--bh-border-width-default))*-1)] outline-[color:var(--bh-checkbox-card-border,var(--bh-border-subtle))] transition-[background-color,box-shadow,outline-color] [--bh-checkbox-card-border:var(--bh-border-subtle)] [--bh-checkbox-card-border-width-current:var(--bh-checkbox-card-border-width)] [--elevation-checkbox-card:var(--elevation-component-default)] hover:bg-[var(--bh-bg-raised-hover)] focus-visible:shadow-[var(--elevation-component-default),var(--elevation-button-focus)] data-[checked=true]:bg-[var(--bh-bg-raised)] data-[checked=true]:[--bh-checkbox-card-border:var(--bh-border-brand-strong)] data-[checked=true]:[--bh-checkbox-card-border-width-current:var(--bh-checkbox-card-border-width-active)] disabled:pointer-events-none disabled:bg-[var(--bh-bg-disabled)] disabled:shadow-none disabled:outline-[length:var(--bh-border-width-default)] disabled:outline-offset-[calc(var(--bh-border-width-default)*-1)] disabled:outline-[color:var(--bh-border-disabled)] data-[disabled=true]:pointer-events-none data-[disabled=true]:bg-[var(--bh-bg-disabled)] data-[disabled=true]:shadow-none data-[disabled=true]:outline-[length:var(--bh-border-width-default)] data-[disabled=true]:outline-offset-[calc(var(--bh-border-width-default)*-1)] data-[disabled=true]:outline-[color:var(--bh-border-disabled)]",
   {
     variants: {
       controlPosition: {
@@ -53,7 +58,7 @@ const Checkbox = React.forwardRef<
       <span
         aria-hidden="true"
         data-slot="checkbox-control"
-        className="pointer-events-none absolute top-1/2 left-1/2 size-[var(--bh-checkbox-control-size)] -translate-x-1/2 -translate-y-1/2 rounded-[var(--bh-checkbox-control-radius)] bg-[var(--bh-bg-default)] shadow-[var(--elevation-checkbox-control)] transition-[background-color,box-shadow] [--bh-checkbox-control-border:var(--bh-border-input)] [--elevation-checkbox-control:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-checkbox-control-border,var(--bh-border-input)),var(--elevation-component-default)] group-data-[state=checked]/checkbox:[--bh-checkbox-control-border:transparent] group-data-[state=checked]/checkbox:bg-[var(--bh-interactive-checkbox-default)] group-data-[state=indeterminate]/checkbox:[--bh-checkbox-control-border:transparent] group-data-[state=indeterminate]/checkbox:bg-[var(--bh-interactive-checkbox-default)] group-data-[disabled]/checkbox:bg-[var(--bh-bg-disabled)] group-data-[disabled]/checkbox:shadow-[inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-disabled)]"
+        className="pointer-events-none absolute top-1/2 left-1/2 size-[var(--bh-checkbox-control-size)] -translate-x-1/2 -translate-y-1/2 rounded-[var(--bh-checkbox-control-radius)] bg-[var(--bh-bg-default)] shadow-[var(--elevation-checkbox-control)] outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-checkbox-control-border,var(--bh-border-input))] transition-[background-color,box-shadow,outline-color] [--bh-checkbox-control-border:var(--bh-border-input)] [--elevation-checkbox-control:var(--elevation-component-default)] group-data-[state=checked]/checkbox:[--bh-checkbox-control-border:transparent] group-data-[state=checked]/checkbox:bg-[var(--bh-interactive-checkbox-default)] group-data-[state=indeterminate]/checkbox:[--bh-checkbox-control-border:transparent] group-data-[state=indeterminate]/checkbox:bg-[var(--bh-interactive-checkbox-default)] group-data-[disabled]/checkbox:bg-[var(--bh-bg-disabled)] group-data-[disabled]/checkbox:shadow-none group-data-[disabled]/checkbox:outline-[color:var(--bh-border-disabled)]"
       />
       <CheckboxPrimitive.Indicator
         data-slot="checkbox-indicator"
@@ -63,13 +68,11 @@ const Checkbox = React.forwardRef<
           aria-hidden="true"
           className="size-[var(--bh-checkbox-icon-size)] group-data-[state=indeterminate]/checkbox:hidden"
           focusable="false"
-          strokeWidth="var(--bh-icon-stroke-300)"
         />
-        <MinusIcon
+        <RemoveIcon
           aria-hidden="true"
           className="hidden size-[var(--bh-checkbox-icon-size)] group-data-[state=indeterminate]/checkbox:block"
           focusable="false"
-          strokeWidth="var(--bh-icon-stroke-300)"
         />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
@@ -224,14 +227,13 @@ function CheckboxCardIndicator({
         data-disabled={disabled ? "true" : undefined}
         data-slot="checkbox-control"
         data-state={checked ? "checked" : "unchecked"}
-        className="pointer-events-none absolute top-1/2 left-1/2 size-[var(--bh-checkbox-control-size)] -translate-x-1/2 -translate-y-1/2 rounded-[var(--bh-checkbox-control-radius)] bg-[var(--bh-bg-default)] shadow-[var(--elevation-checkbox-control)] [--bh-checkbox-control-border:var(--bh-border-input)] [--elevation-checkbox-control:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-checkbox-control-border,var(--bh-border-input)),var(--elevation-component-default)] data-[state=checked]:[--bh-checkbox-control-border:transparent] data-[state=checked]:bg-[var(--bh-interactive-checkbox-default)] data-[disabled=true]:bg-[var(--bh-bg-disabled)] data-[disabled=true]:shadow-[inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-disabled)]"
+        className="pointer-events-none absolute top-1/2 left-1/2 size-[var(--bh-checkbox-control-size)] -translate-x-1/2 -translate-y-1/2 rounded-[var(--bh-checkbox-control-radius)] bg-[var(--bh-bg-default)] shadow-[var(--elevation-checkbox-control)] outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-checkbox-control-border,var(--bh-border-input))] [--bh-checkbox-control-border:var(--bh-border-input)] [--elevation-checkbox-control:var(--elevation-component-default)] data-[state=checked]:[--bh-checkbox-control-border:transparent] data-[state=checked]:bg-[var(--bh-interactive-checkbox-default)] data-[disabled=true]:bg-[var(--bh-bg-disabled)] data-[disabled=true]:shadow-none data-[disabled=true]:outline-[color:var(--bh-border-disabled)]"
       />
       {checked ? (
         <CheckIcon
           aria-hidden="true"
           className="absolute top-1/2 left-1/2 size-[var(--bh-checkbox-icon-size)] -translate-x-1/2 -translate-y-1/2 text-[var(--bh-interactive-checkbox-content)]"
           focusable="false"
-          strokeWidth="var(--bh-icon-stroke-300)"
         />
       ) : null}
     </span>

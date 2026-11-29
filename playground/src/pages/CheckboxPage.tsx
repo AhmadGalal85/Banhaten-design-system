@@ -1,5 +1,5 @@
 import * as React from "react"
-import { UserIcon } from "lucide-react"
+import { Person as PersonIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import { Button } from "@/components/ui/button"
@@ -30,7 +30,7 @@ export function CheckboxPage({ tokens }: { tokens: Record<string, string> }) {
 }
 
 function UserLineIcon() {
-  return <UserIcon aria-hidden="true" focusable="false" strokeWidth={2.1} />
+  return <PersonIcon aria-hidden="true" focusable="false" />
 }
 
 /* ------------------------------------------------------------------ */
@@ -293,13 +293,13 @@ return (
   <CheckboxCard
     label="Mango box"
     description="5 kg box, EGP 180"
-    media={<UserIcon aria-hidden="true" />}
+    media={<PersonIcon aria-hidden="true" />}
   />
   <CheckboxCard
     defaultChecked
     label="Herb bundle"
     description="Free on orders over EGP 300"
-    media={<UserIcon aria-hidden="true" />}
+    media={<PersonIcon aria-hidden="true" />}
   />
 </div>`,
     children: (
@@ -368,7 +368,7 @@ return (
     defaultChecked
     label="صندوق مانجو"
     description="صندوق 5 كجم، 180 ج.م"
-    media={<UserIcon aria-hidden="true" />}
+    media={<PersonIcon aria-hidden="true" />}
   />
 </div>`,
     children: (

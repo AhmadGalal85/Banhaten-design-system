@@ -16,34 +16,48 @@ const radioCardRtlDemoProps = {
   supportLabel: "طالب",
 }
 
+// Cards that share an input `name` form one radio group: picking one
+// unchecks the others, with no state of your own to keep.
 export function RadioCardDemo() {
   return (
     <div className="grid gap-[var(--bh-space-5xl-24)]">
-      <div className="flex flex-wrap items-start gap-[var(--bh-space-3xl-16)]">
-        <RadioCard {...radioCardDemoProps} type="with-icon" />
-        <RadioCard {...radioCardDemoProps} type="icon-radio-right" />
-        <RadioCard {...radioCardDemoProps} type="icon-radio-left" />
-        <RadioCard {...radioCardDemoProps} type="radio-label" />
+      {/* One column on the 512 width step (Figma draws 480): narrower, the support text on
+          icon-radio-left squeezes both columns into three-line wraps. */}
+      <div className="grid w-full max-w-[var(--bh-width-lg-512)] gap-[var(--bh-space-3xl-16)]">
+        <RadioCard {...radioCardDemoProps} className="w-full" inputProps={{ name: "seat-layout" }} type="with-icon" />
+        <RadioCard {...radioCardDemoProps} className="w-full" inputProps={{ name: "seat-layout" }} type="icon-radio-right" />
+        <RadioCard {...radioCardDemoProps} className="w-full" inputProps={{ name: "seat-layout" }} type="icon-radio-left" />
+        <RadioCard {...radioCardDemoProps} className="w-full" inputProps={{ name: "seat-layout" }} type="radio-label" />
       </div>
 
       <div className="flex flex-wrap items-start gap-[var(--bh-space-3xl-16)]">
-        <RadioCard {...radioCardDemoProps} checked type="with-avatar" />
-        <RadioCard {...radioCardDemoProps} checked type="payment" />
-        <RadioCard {...radioCardDemoProps} checked type="company-icon" />
+        <RadioCard
+          {...radioCardDemoProps}
+          inputProps={{ name: "seat-media", defaultChecked: true }}
+          type="with-avatar"
+        />
+        <RadioCard {...radioCardDemoProps} inputProps={{ name: "seat-media" }} type="payment" />
+        <RadioCard {...radioCardDemoProps} inputProps={{ name: "seat-media" }} type="company-icon" />
       </div>
 
       <div className="flex flex-wrap items-start gap-[var(--bh-space-3xl-16)]" dir="rtl">
-        <RadioCard {...radioCardRtlDemoProps} direction="rtl" type="with-icon" />
         <RadioCard
           {...radioCardRtlDemoProps}
-          checked
           direction="rtl"
+          inputProps={{ name: "seat-rtl" }}
+          type="with-icon"
+        />
+        <RadioCard
+          {...radioCardRtlDemoProps}
+          direction="rtl"
+          inputProps={{ name: "seat-rtl", defaultChecked: true }}
           type="payment"
         />
         <RadioCard
           {...radioCardRtlDemoProps}
           disabled
           direction="rtl"
+          inputProps={{ name: "seat-rtl" }}
           type="company-icon"
         />
       </div>

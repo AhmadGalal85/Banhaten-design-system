@@ -513,6 +513,24 @@ return (
     ),
   },
   {
+    id: "scrubber-steps",
+    title: "Scrubber steps",
+    code: `<Scrubber
+  defaultValue={3}
+  formatValue={(value) => \`\${value} of 5\`}
+  label="Rating"
+  max={5}
+/>`,
+    children: (
+      <Scrubber
+        defaultValue={3}
+        formatValue={(value) => `${value} of 5`}
+        label="Rating"
+        max={5}
+      />
+    ),
+  },
+  {
     id: "scrubber-format",
     title: "Scrubber value format",
     code: `<Scrubber

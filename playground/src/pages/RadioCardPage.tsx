@@ -1,5 +1,8 @@
 import * as React from "react"
-import { LandmarkIcon, WalletIcon } from "lucide-react"
+import {
+  AccountBalance as AccountBalanceIcon,
+  AccountBalanceWallet as AccountBalanceWalletIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { castPortrait } from "../lib/portraits"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
@@ -285,12 +288,16 @@ const radioCardAlternatives: DocAlternative[] = [
   "radio-label",
 ] as const
 
+// One column, every card at the column's width, so the support text on
+// icon-radio-left has room to sit on one line.
 return (
-  <div className="flex flex-wrap items-start gap-4">
+  <div className="grid w-full max-w-[480px] gap-4">
     {types.map((type) => (
       <RadioCard
         key={type}
+        className="w-full"
         description="AC, reserved seat, EGP 75"
+        inputProps={{ name: "radio-card-types" }}
         label="First class"
         supportDescription="Half price with student ID"
         supportLabel="Student"
@@ -300,12 +307,14 @@ return (
   </div>
 )`,
     children: (
-      <div className="flex flex-wrap items-start gap-4">
+      <div className="grid w-full max-w-[480px] gap-4">
         {cardTypes.map((type) => (
           <RadioCard
             data-audit-radio-card
             key={type}
+            className="w-full"
             description="AC, reserved seat, EGP 75"
+            inputProps={{ name: "radio-card-types" }}
             label="First class"
             supportDescription="Half price with student ID"
             supportLabel="Student"
@@ -422,12 +431,14 @@ return (
     code: `<div className="flex flex-wrap items-start gap-4">
   <RadioCard
     description="Pay from your phone number"
-    icon={<WalletIcon aria-hidden="true" />}
+    icon={<AccountBalanceWalletIcon aria-hidden="true" />}
+    inputProps={{ name: "payout-method", defaultChecked: true }}
     label="Mobile wallet"
   />
   <RadioCard
     description="Settles in one working day"
-    icon={<LandmarkIcon aria-hidden="true" />}
+    icon={<AccountBalanceIcon aria-hidden="true" />}
+    inputProps={{ name: "payout-method" }}
     label="Bank transfer"
   />
 </div>`,
@@ -436,13 +447,15 @@ return (
         <RadioCard
           data-audit-radio-card
           description="Pay from your phone number"
-          icon={<WalletIcon aria-hidden="true" />}
+          icon={<AccountBalanceWalletIcon aria-hidden="true" />}
+          inputProps={{ name: "payout-method", defaultChecked: true }}
           label="Mobile wallet"
         />
         <RadioCard
           data-audit-radio-card
           description="Settles in one working day"
-          icon={<LandmarkIcon aria-hidden="true" />}
+          icon={<AccountBalanceIcon aria-hidden="true" />}
+          inputProps={{ name: "payout-method" }}
           label="Bank transfer"
         />
       </div>
@@ -513,9 +526,9 @@ return (
     title: "Right to left",
     code: `<div dir="rtl" className="flex flex-wrap items-start gap-4">
   <RadioCard
-    checked
     description="مكيفة بمقعد محجوز، 75 ج.م"
     direction="rtl"
+    inputProps={{ name: "seat-class-rtl", defaultChecked: true }}
     label="الدرجة الأولى"
     supportDescription="نصف السعر ببطاقة الطالب"
     supportLabel="طالب"
@@ -524,6 +537,7 @@ return (
   <RadioCard
     description="مكيفة بمقاعد غير محجوزة، 45 ج.م"
     direction="rtl"
+    inputProps={{ name: "seat-class-rtl" }}
     label="الدرجة الثانية"
     supportDescription="نصف السعر ببطاقة الطالب"
     supportLabel="طالب"
@@ -534,9 +548,9 @@ return (
       <div dir="rtl" className="flex flex-wrap items-start gap-4">
         <RadioCard
           data-audit-radio-card
-          checked
           description="مكيفة بمقعد محجوز، 75 ج.م"
           direction="rtl"
+          inputProps={{ name: "seat-class-rtl", defaultChecked: true }}
           label="الدرجة الأولى"
           supportDescription="نصف السعر ببطاقة الطالب"
           supportLabel="طالب"
@@ -546,6 +560,7 @@ return (
           data-audit-radio-card
           description="مكيفة بمقاعد غير محجوزة، 45 ج.م"
           direction="rtl"
+          inputProps={{ name: "seat-class-rtl" }}
           label="الدرجة الثانية"
           supportDescription="نصف السعر ببطاقة الطالب"
           supportLabel="طالب"

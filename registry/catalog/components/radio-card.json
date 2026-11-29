@@ -12,8 +12,8 @@
     ]
   },
   "dependencies": {
-    "class-variance-authority": "^0.7.1",
-    "lucide-react": "^1.17.0"
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
+    "class-variance-authority": "^0.7.1"
   },
   "parts": [
     "RadioCard"
@@ -68,6 +68,7 @@
     "--bh-bg-accent-purple-soft",
     "--bh-bg-always-white",
     "--bh-bg-default",
+    "--bh-bg-disabled",
     "--bh-bg-neutral-subtle",
     "--bh-bg-raised",
     "--bh-bg-raised-hover",
@@ -82,8 +83,6 @@
     "--bh-content-subtle",
     "--bh-icon-size-default",
     "--bh-icon-slot-size-default",
-    "--bh-icon-stroke-180",
-    "--bh-icon-stroke-200",
     "--bh-interactive-radiobutton-default",
     "--bh-opacity-disabled-media",
     "--bh-radio-card-bg",
@@ -98,6 +97,8 @@
     "--bh-radio-card-payment-width",
     "--bh-radio-card-width",
     "--bh-radio-control-border",
+    "--bh-radio-control-fill",
+    "--bh-radio-control-fill-width",
     "--bh-radius-full",
     "--bh-radius-md-6",
     "--bh-radius-xl-10",
@@ -107,7 +108,6 @@
     "--bh-space-7xl-40",
     "--bh-space-lg-10",
     "--bh-space-sm-6",
-    "--bh-space-xl-12",
     "--bh-space-xs-4",
     "--bh-space-xxs-2",
     "--bh-text-body-sm-medium-font-size",
@@ -122,7 +122,6 @@
     "--elevation-component-focus-ring",
     "--elevation-radio-card",
     "--elevation-radio-card-current",
-    "--elevation-radio-card-disabled",
     "--elevation-radio-card-surface",
     "--elevation-radio-control"
   ]

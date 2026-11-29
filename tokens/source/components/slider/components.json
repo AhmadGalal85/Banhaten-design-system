@@ -33,6 +33,14 @@
       "type": "alias",
       "value": "var(--bh-opacity-50)"
     },
+    "--bh-scrubber-glide-duration": {
+      "type": "alias",
+      "value": "var(--bh-duration-moderate)"
+    },
+    "--bh-scrubber-glide-easing": {
+      "type": "string",
+      "value": "cubic-bezier(0.22, 1.2, 0.36, 1)"
+    },
     "--bh-scrubber-handle-bg": {
       "type": "alias",
       "value": "var(--bh-content-muted)"
@@ -44,6 +52,10 @@
     "--bh-scrubber-handle-bg-hover": {
       "type": "alias",
       "value": "var(--bh-content-subtle)"
+    },
+    "--bh-scrubber-handle-dodge-opacity": {
+      "type": "alias",
+      "value": "var(--bh-opacity-10)"
     },
     "--bh-scrubber-handle-height": {
       "type": "alias",
@@ -92,6 +104,18 @@
     "--bh-scrubber-radius-sm": {
       "type": "alias",
       "value": "var(--bh-radius-lg-8)"
+    },
+    "--bh-scrubber-tick-bg": {
+      "type": "alias",
+      "value": "var(--bh-border-default)"
+    },
+    "--bh-scrubber-tick-height": {
+      "type": "alias",
+      "value": "var(--bh-space-md-8)"
+    },
+    "--bh-scrubber-tick-width": {
+      "type": "alias",
+      "value": "var(--bh-border-width-default)"
     },
     "--bh-scrubber-width": {
       "type": "alias",

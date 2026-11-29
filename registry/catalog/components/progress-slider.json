@@ -1,6 +1,6 @@
 {
-  "description": "Start-anchored progress slider built on Radix Slider where the filled surface grows from the start edge and the grip handle stays on the trailing edge.",
-  "lifecycle": "stable",
+  "description": "Deprecated: use Scrubber from Slider instead. Removal is planned for 0.15.0. Start-anchored slider built on Radix Slider with a filled surface and a grip handle.",
+  "lifecycle": "deprecated",
   "since": "0.1.1",
   "dependencies": {
     "@radix-ui/react-slider": "^1.4.0",
@@ -34,12 +34,12 @@
     "disabled"
   ],
   "recommendedFor": [
-    "Media or playback positions that users can also drag, with the fill growing from the start edge",
-    "Progress values that need a draggable handle"
+    "Existing code only, until it moves to Scrubber before 0.15.0"
   ],
   "avoidWhen": [
+    "Any new adjustable value with a fill; use Scrubber from Slider",
     "Read-only progress; use Progress",
-    "Choosing a setting value; use Slider"
+    "Choosing a setting value with a round thumb; use Slider"
   ],
   "features": [
     "start-anchored fill",

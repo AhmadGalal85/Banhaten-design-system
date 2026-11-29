@@ -209,7 +209,7 @@ function Slider({
             data-has-indicator={showIndicator ? "true" : undefined}
             data-slot="slider-thumb"
             key={index}
-            className="relative z-[var(--bh-z-popover)] flex size-[var(--bh-slider-thumb-size-current)] shrink-0 items-center justify-center rounded-[var(--bh-slider-thumb-radius)] border-[length:var(--bh-slider-thumb-ring-width-current)] border-[var(--bh-slider-thumb-ring-bg)] bg-[var(--bh-slider-thumb-bg)] text-[var(--bh-content-default)] shadow-[var(--elevation-slider-thumb)] outline-none transition-[background-color,border-color,box-shadow] focus-visible:shadow-[var(--elevation-slider-thumb-focus)] group-data-[disabled]/slider:border-[var(--bh-bg-default)] group-data-[disabled]/slider:bg-[var(--bh-content-disabled)] group-data-[disabled]/slider:text-[var(--bh-content-disabled)]"
+            className="relative z-[var(--bh-z-popover)] flex size-[var(--bh-slider-thumb-size-current)] shrink-0 items-center justify-center rounded-[var(--bh-slider-thumb-radius)] border-[length:var(--bh-slider-thumb-ring-width-current)] border-[var(--bh-slider-thumb-ring-bg)] bg-[var(--bh-slider-thumb-bg)] text-[var(--bh-content-default)] shadow-[var(--elevation-slider-thumb-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-slider-thumb-ring)] transition-[background-color,border-color,box-shadow] focus-visible:[--bh-surface-ring:transparent] focus-visible:shadow-[var(--elevation-component-focus-ring),var(--elevation-slider-thumb-shadow)] group-data-[disabled]/slider:border-[var(--bh-bg-default)] group-data-[disabled]/slider:bg-[var(--bh-content-disabled)] group-data-[disabled]/slider:text-[var(--bh-content-disabled)]"
           >
             {showIndicator ? (
               <SliderThumbIndicator
@@ -246,7 +246,7 @@ function SliderThumbIndicator({
           ? "bottom-[calc(100%+var(--bh-slider-indicator-gap))]"
           : "top-[calc(100%+var(--bh-slider-indicator-gap))]",
         isTooltip
-          ? "rounded-[var(--bh-radius-md-6)] outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-transparent bg-[var(--bh-bg-raised)] px-[var(--bh-space-md-8)] py-[var(--bh-space-sm-6)] text-[length:var(--bh-text-body-2xs-medium-font-size)] leading-[var(--bh-text-body-2xs-medium-line-height)] font-[var(--bh-text-body-2xs-medium-font-weight)] tracking-[var(--bh-text-body-2xs-medium-letter-spacing)] text-[var(--bh-content-default)] shadow-[var(--elevation-slider-tooltip)]"
+          ? "rounded-[var(--bh-radius-md-6)] bh-surface-ring [--bh-surface-ring:var(--elevation-slider-tooltip-ring)] bg-[var(--bh-bg-raised)] px-[var(--bh-space-md-8)] py-[var(--bh-space-sm-6)] text-[length:var(--bh-text-body-2xs-medium-font-size)] leading-[var(--bh-text-body-2xs-medium-line-height)] font-[var(--bh-text-body-2xs-medium-font-weight)] tracking-[var(--bh-text-body-2xs-medium-letter-spacing)] text-[var(--bh-content-default)] shadow-[var(--elevation-slider-tooltip-shadow)]"
           : "text-[length:var(--bh-text-body-2xs-regular-font-size)] leading-[var(--bh-text-body-2xs-regular-line-height)] font-[var(--bh-text-body-2xs-regular-font-weight)] tracking-[var(--bh-text-body-2xs-regular-letter-spacing)] text-[var(--bh-content-subtle)]"
       )}
     >
@@ -463,7 +463,7 @@ function SteppedSlider({
           aria-labelledby={ariaLabelledBy}
           aria-valuetext={valueText}
           data-slot="stepped-slider-thumb"
-          className="flex h-[var(--bh-stepped-slider-track-height)] w-[var(--bh-stepped-slider-thumb-width)] items-center justify-center overflow-hidden rounded-[var(--bh-stepped-slider-radius)] bg-[var(--bh-stepped-slider-thumb-bg)] shadow-[var(--elevation-stepped-slider-thumb)] outline-none transition-[box-shadow] focus-visible:shadow-[var(--elevation-stepped-slider-thumb-focus)] data-[disabled]:shadow-none"
+          className="flex h-[var(--bh-stepped-slider-track-height)] w-[var(--bh-stepped-slider-thumb-width)] items-center justify-center overflow-hidden rounded-[var(--bh-stepped-slider-radius)] bg-[var(--bh-stepped-slider-thumb-bg)] shadow-[var(--elevation-stepped-slider-thumb-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-stepped-slider-thumb-ring)] transition-[box-shadow] focus-visible:shadow-[inset_0_0_0_var(--bh-border-width-strong)_var(--bh-border-focus),var(--elevation-stepped-slider-thumb-shadow)] data-[disabled]:shadow-none data-[disabled]:[--bh-surface-ring:transparent]"
         >
           {showGrip ? (
             <span
@@ -484,10 +484,12 @@ function clampStep(step: number, steps: number) {
 
 const scrubberVariants = cva(
   [
-    "group/scrubber relative flex w-[var(--bh-scrubber-width)] max-w-full touch-none select-none items-center overflow-hidden bg-[var(--bh-scrubber-bg)] text-[var(--bh-scrubber-content)] outline-none",
-    "hover:text-[var(--bh-scrubber-content-hover)] active:text-[var(--bh-scrubber-content-hover)]",
-    "has-[[data-slot=scrubber-thumb]:focus-visible]:shadow-[var(--elevation-component-focus-ring)]",
+    "group/scrubber relative flex w-[var(--bh-scrubber-width)] max-w-full touch-none select-none items-center text-[var(--bh-scrubber-content)] outline-none",
+    "hover:text-[var(--bh-scrubber-content-hover)] data-[pressed]:text-[var(--bh-scrubber-content-hover)]",
+    "has-[[data-slot=scrubber-thumb]:focus-visible]:shadow-[var(--elevation-component-focus-ring)] has-[[data-slot=scrubber-thumb]:focus-visible]:text-[var(--bh-scrubber-content-hover)]",
     "data-[disabled]:pointer-events-none data-[disabled]:opacity-[var(--bh-scrubber-disabled-opacity)]",
+    // Clicks and keyboard steps glide the fill and handle; dragging follows the pointer exactly.
+    "data-[animate]:[&>span:has(>[data-slot=scrubber-thumb])]:transition-[left,right] data-[animate]:[&>span:has(>[data-slot=scrubber-thumb])]:duration-[var(--bh-scrubber-glide-duration)] data-[animate]:[&>span:has(>[data-slot=scrubber-thumb])]:ease-[var(--bh-scrubber-glide-easing)] motion-reduce:[&>span:has(>[data-slot=scrubber-thumb])]:transition-none",
   ],
   {
     variants: {
@@ -519,6 +521,17 @@ const scrubberVariants = cva(
   }
 )
 
+/** Pointer travel (px) before a press counts as a drag rather than a click. */
+const SCRUBBER_CLICK_THRESHOLD = 3
+/** How far past an end the pointer goes before the bar starts to stretch. */
+const SCRUBBER_STRETCH_DEAD_ZONE = 32
+const SCRUBBER_STRETCH_RANGE = 200
+const SCRUBBER_STRETCH_MAX = 8
+/** Gap kept between the handle and the label or value before the handle fades. */
+const SCRUBBER_TEXT_BUFFER = 8
+/** Hover time on the value before it can be clicked to type. */
+const SCRUBBER_EDIT_DELAY = 800
+
 type ScrubberProps = Omit<
   React.ComponentPropsWithoutRef<typeof SliderPrimitive.Root>,
   | "children"
@@ -535,15 +548,32 @@ type ScrubberProps = Omit<
     ariaValueText?: string | ((value: number) => string)
     defaultValue?: number
     dir?: Direction
+    /**
+     * Lets people type an exact value: hover the value until it underlines and
+     * click it, or press Enter on the focused bar. Defaults to true.
+     */
+    editableValue?: boolean
     /** Formats the value shown at the end. Defaults to a whole percentage. */
     formatValue?: (value: number, min: number, max: number) => React.ReactNode
     /** Text at the start of the bar, such as "Brightness". */
     label?: React.ReactNode
     onValueChange?: (value: number) => void
     onValueCommit?: (value: number) => void
+    /**
+     * Shows the handle while the bar is hovered, focused, or dragged. It stays
+     * hidden at rest and fades when it runs into the label or value.
+     */
     showHandle?: boolean
+    /**
+     * Shows tick marks while the bar is hovered, focused, or dragged: one per
+     * step when there are 10 steps or fewer, otherwise one every 10%. A click
+     * snaps to the nearest one. Defaults to true.
+     */
+    showTicks?: boolean
     showValue?: boolean
     value?: number
+    /** Accessible name of the value field. Defaults to the bar's name plus " value". */
+    valueInputLabel?: string
   }
 
 function Scrubber({
@@ -554,37 +584,153 @@ function Scrubber({
   defaultValue,
   dir,
   disabled,
+  editableValue = true,
   formatValue = formatScrubberPercent,
   label,
   max = 100,
   min = 0,
+  onPointerDown,
+  onPointerMove,
+  onPointerUp,
+  onPointerCancel,
   onValueChange,
   onValueCommit,
   showHandle = true,
+  showTicks = true,
   showValue = true,
   size,
   step = 1,
   tone,
   value,
+  valueInputLabel,
   ...props
 }: ScrubberProps) {
   const rootRef = React.useRef<HTMLSpanElement>(null)
+  const labelRef = React.useRef<HTMLSpanElement>(null)
+  const valueRef = React.useRef<HTMLSpanElement>(null)
+  const thumbRef = React.useRef<HTMLSpanElement>(null)
+  const inputRef = React.useRef<HTMLInputElement>(null)
+  const gestureRef = React.useRef<{ x: number; y: number; dragged: boolean } | null>(null)
   const direction = useResolvedDirection(dir, rootRef)
   const [currentValue, setCurrentValue] = useControllableState({
     defaultValue: defaultValue ?? min,
     onChange: onValueChange,
     value,
   })
+  const [pressed, setPressed] = React.useState(false)
+  const [dragging, setDragging] = React.useState(false)
+  const [stretch, setStretch] = React.useState(0)
+  const [dodge, setDodge] = React.useState(false)
+  const [valueHovered, setValueHovered] = React.useState(false)
+  const [valueEditable, setValueEditable] = React.useState(false)
+  const [editing, setEditing] = React.useState(false)
+  const [draft, setDraft] = React.useState("")
+
+  const span = max - min
+  const fraction = span > 0 ? (currentValue - min) / span : 0
+  const stepCount = step > 0 && span > 0 ? Math.round(span / step) : 0
+  const ticks = React.useMemo(() => {
+    if (!showTicks || stepCount < 2) return []
+    if (stepCount <= 10) {
+      return Array.from({ length: stepCount - 1 }, (_, index) => ((index + 1) * step) / span)
+    }
+    return Array.from({ length: 9 }, (_, index) => (index + 1) / 10)
+  }, [showTicks, span, step, stepCount])
+  const decimals = decimalsForStep(step)
+  const canEdit = editableValue && showValue && !disabled
+
   const valueText =
     typeof ariaValueText === "function"
       ? ariaValueText(currentValue)
       : ariaValueText
   const accessibleName =
     ariaLabel ?? (ariaLabelledBy || typeof label !== "string" ? undefined : label)
+  const inputName =
+    valueInputLabel ?? (accessibleName ? `${accessibleName} value` : undefined)
+
+  // The handle fades when it would sit under the label or the value.
+  React.useLayoutEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    const measure = () => {
+      const width = root.offsetWidth
+      if (!width) return
+      const content = root.querySelector<HTMLElement>("[data-slot=scrubber-content]")
+      const padding = content ? parseFloat(getComputedStyle(content).paddingInlineStart) || 0 : 0
+      const labelWidth = labelRef.current?.offsetWidth ?? 0
+      const valueWidth = valueRef.current?.offsetWidth ?? 0
+      const start = labelWidth ? (padding + labelWidth + SCRUBBER_TEXT_BUFFER) / width : 0
+      const end = valueWidth ? (width - padding - valueWidth - SCRUBBER_TEXT_BUFFER) / width : 1
+      setDodge(fraction < start || fraction > end)
+    }
+    measure()
+    if (typeof ResizeObserver === "undefined") return
+    const observer = new ResizeObserver(measure)
+    observer.observe(root)
+    return () => observer.disconnect()
+  }, [fraction, label, showValue])
+
+  React.useEffect(() => {
+    if (!valueHovered || editing || !canEdit) {
+      if (!editing) setValueEditable(false)
+      return
+    }
+    const timer = window.setTimeout(() => setValueEditable(true), SCRUBBER_EDIT_DELAY)
+    return () => window.clearTimeout(timer)
+  }, [canEdit, editing, valueHovered])
+
+  React.useEffect(() => {
+    if (!editing) return
+    inputRef.current?.focus()
+    inputRef.current?.select()
+  }, [editing])
+
+  const startEditing = () => {
+    if (!canEdit) return
+    setDraft(currentValue.toFixed(decimals))
+    setEditing(true)
+  }
+
+  const finishEditing = (commit: boolean) => {
+    if (!editing) return
+    setEditing(false)
+    setValueHovered(false)
+    setValueEditable(false)
+    if (commit) {
+      const parsed = Number.parseFloat(draft)
+      if (!Number.isNaN(parsed)) {
+        const next = roundToStep(Math.min(max, Math.max(min, parsed)), step, min, max)
+        setCurrentValue(next)
+        onValueCommit?.(next)
+      }
+    }
+    requestAnimationFrame(() => thumbRef.current?.focus({ preventScroll: true }))
+  }
+
+  const stretchFor = (clientX: number) => {
+    const rect = rootRef.current?.getBoundingClientRect()
+    if (!rect) return 0
+    const past = clientX < rect.left ? rect.left - clientX : clientX > rect.right ? clientX - rect.right : 0
+    if (!past) return 0
+    const overflow = Math.max(0, past - SCRUBBER_STRETCH_DEAD_ZONE)
+    const amount = SCRUBBER_STRETCH_MAX * Math.sqrt(Math.min(overflow / SCRUBBER_STRETCH_RANGE, 1))
+    return clientX < rect.left ? -amount : amount
+  }
+
+  const endGesture = () => {
+    gestureRef.current = null
+    setPressed(false)
+    setDragging(false)
+    setStretch(0)
+  }
 
   return (
     <SliderPrimitive.Root
       ref={rootRef}
+      data-animate={dragging ? undefined : ""}
+      data-dodge={dodge ? "" : undefined}
+      data-dragging={dragging ? "" : undefined}
+      data-pressed={pressed ? "" : undefined}
       data-size={size ?? "md"}
       data-slot="scrubber"
       data-tone={tone ?? "neutral"}
@@ -592,8 +738,46 @@ function Scrubber({
       disabled={disabled}
       max={max}
       min={min}
+      onPointerDown={(event) => {
+        onPointerDown?.(event)
+        if (event.defaultPrevented || event.button !== 0) return
+        gestureRef.current = { x: event.clientX, y: event.clientY, dragged: false }
+        setPressed(true)
+      }}
+      onPointerMove={(event) => {
+        onPointerMove?.(event)
+        const gesture = gestureRef.current
+        if (!gesture) return
+        if (
+          !gesture.dragged &&
+          Math.hypot(event.clientX - gesture.x, event.clientY - gesture.y) > SCRUBBER_CLICK_THRESHOLD
+        ) {
+          gesture.dragged = true
+          setDragging(true)
+        }
+        if (gesture.dragged) setStretch(stretchFor(event.clientX))
+      }}
+      onPointerUp={(event) => {
+        onPointerUp?.(event)
+        // Radix commits after this handler, so the gesture is read there first.
+        requestAnimationFrame(endGesture)
+      }}
+      onPointerCancel={(event) => {
+        onPointerCancel?.(event)
+        endGesture()
+      }}
       onValueChange={([next]) => setCurrentValue(next)}
-      onValueCommit={([next]) => onValueCommit?.(next)}
+      onValueCommit={([next]) => {
+        const gesture = gestureRef.current
+        // A click (not a drag) on a fine-grained bar snaps to the nearest 10%.
+        if (gesture && !gesture.dragged && stepCount > 10 && span > 0) {
+          const snapped = roundToStep(min + Math.round(((next - min) / span) * 10) * (span / 10), step, min, max)
+          setCurrentValue(snapped)
+          onValueCommit?.(snapped)
+          return
+        }
+        onValueCommit?.(next)
+      }}
       step={step}
       value={[currentValue]}
       className={cn(scrubberVariants({ size, tone }), className)}
@@ -601,40 +785,131 @@ function Scrubber({
     >
       <SliderPrimitive.Track
         data-slot="scrubber-track"
-        className="absolute inset-0 bg-transparent"
+        className="absolute inset-y-0 overflow-hidden rounded-[inherit] bg-[var(--bh-scrubber-bg)] transition-[left,right] duration-[var(--bh-scrubber-glide-duration)] ease-[var(--bh-scrubber-glide-easing)] group-data-[dragging]/scrubber:transition-none motion-reduce:transition-none"
+        style={{
+          left: stretch < 0 ? stretch : 0,
+          right: stretch > 0 ? -stretch : 0,
+        }}
       >
         <SliderPrimitive.Range
           data-slot="scrubber-indicator"
-          className="absolute inset-y-0 bg-[var(--bh-scrubber-indicator-current)] group-hover/scrubber:bg-[var(--bh-scrubber-indicator-hover-current)] group-active/scrubber:bg-[var(--bh-scrubber-indicator-hover-current)]"
+          className="absolute inset-y-0 bg-[var(--bh-scrubber-indicator-current)] group-hover/scrubber:bg-[var(--bh-scrubber-indicator-hover-current)] group-data-[pressed]/scrubber:bg-[var(--bh-scrubber-indicator-hover-current)] group-has-[[data-slot=scrubber-thumb]:focus-visible]/scrubber:bg-[var(--bh-scrubber-indicator-hover-current)] group-data-[animate]/scrubber:transition-[left,right,background-color] group-data-[animate]/scrubber:duration-[var(--bh-scrubber-glide-duration)] group-data-[animate]/scrubber:ease-[var(--bh-scrubber-glide-easing)] motion-reduce:transition-none"
         />
       </SliderPrimitive.Track>
+      {ticks.length ? (
+        <span
+          aria-hidden="true"
+          data-slot="scrubber-ticks"
+          className="pointer-events-none absolute inset-0 opacity-[var(--bh-opacity-0)] transition-opacity duration-[var(--bh-duration-default)] group-hover/scrubber:opacity-[var(--bh-opacity-100)] group-data-[pressed]/scrubber:opacity-[var(--bh-opacity-100)] group-has-[[data-slot=scrubber-thumb]:focus-visible]/scrubber:opacity-[var(--bh-opacity-100)] motion-reduce:transition-none"
+        >
+          {ticks.map((position) => (
+            <span
+              data-slot="scrubber-tick"
+              key={position}
+              className="absolute top-1/2 h-[var(--bh-scrubber-tick-height)] w-[var(--bh-scrubber-tick-width)] -translate-x-1/2 -translate-y-1/2 rounded-[var(--bh-radius-full)] bg-[var(--bh-scrubber-tick-bg)] rtl:translate-x-1/2"
+              style={{ insetInlineStart: `${position * 100}%` }}
+            />
+          ))}
+        </span>
+      ) : null}
       <span
         aria-hidden="true"
         data-slot="scrubber-content"
         className="pointer-events-none absolute inset-0 flex items-center justify-between gap-[var(--bh-space-md-8)] px-[var(--bh-scrubber-padding-x)] text-[length:var(--bh-text-body-sm-regular-font-size)] leading-[var(--bh-text-body-sm-regular-line-height)] font-[var(--bh-text-body-sm-regular-font-weight)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)]"
       >
-        <span data-slot="scrubber-label" className="min-w-0 truncate">
+        <span ref={labelRef} data-slot="scrubber-label" className="min-w-0 truncate">
           {label}
         </span>
         {showValue ? (
           <span
+            ref={valueRef}
+            data-editable={valueEditable ? "" : undefined}
             data-slot="scrubber-value"
-            className="shrink-0 tabular-nums"
+            className="pointer-events-auto shrink-0 border-b border-transparent tabular-nums transition-[border-color] duration-[var(--bh-duration-fast)] data-[editable]:cursor-text data-[editable]:border-current motion-reduce:transition-none"
+            style={editing ? { visibility: "hidden" } : undefined}
+            onClick={(event) => {
+              if (!valueEditable) return
+              event.preventDefault()
+              event.stopPropagation()
+              startEditing()
+            }}
+            onPointerDown={(event) => {
+              if (valueEditable) event.stopPropagation()
+            }}
+            onPointerEnter={() => setValueHovered(true)}
+            onPointerLeave={() => setValueHovered(false)}
           >
             {formatValue(currentValue, min, max)}
           </span>
         ) : null}
       </span>
+      {editing ? (
+        <input
+          ref={inputRef}
+          aria-label={inputName}
+          data-slot="scrubber-input"
+          inputMode="decimal"
+          type="text"
+          value={draft}
+          className="absolute inset-y-0 end-[var(--bh-scrubber-padding-x)] my-auto h-fit w-[6ch] border-0 border-b border-current bg-transparent p-0 text-end text-[length:var(--bh-text-body-sm-regular-font-size)] leading-[var(--bh-text-body-sm-regular-line-height)] text-[var(--bh-scrubber-content-hover)] tabular-nums outline-none"
+          onBlur={() => finishEditing(true)}
+          onChange={(event) => setDraft(event.target.value)}
+          onKeyDown={(event) => {
+            event.stopPropagation()
+            if (event.key === "Enter") {
+              event.preventDefault()
+              finishEditing(true)
+            } else if (event.key === "Escape") {
+              event.preventDefault()
+              finishEditing(false)
+            }
+          }}
+          onPointerDown={(event) => event.stopPropagation()}
+        />
+      ) : null}
       <SliderPrimitive.Thumb
+        ref={thumbRef}
         aria-label={accessibleName}
         aria-labelledby={ariaLabelledBy}
         aria-valuetext={valueText}
+        aria-keyshortcuts={canEdit ? "Enter" : undefined}
         data-handle={showHandle ? "visible" : "hidden"}
         data-slot="scrubber-thumb"
-        className="block h-[var(--bh-scrubber-handle-height)] w-[var(--bh-scrubber-handle-width)] rounded-[var(--bh-radius-full)] bg-[var(--bh-scrubber-handle-current)] outline-none transition-[height,width,background-color] group-hover/scrubber:h-[var(--bh-scrubber-handle-height-hover)] group-hover/scrubber:bg-[var(--bh-scrubber-handle-hover-current)] group-active/scrubber:h-[var(--bh-scrubber-handle-height-active)] group-active/scrubber:w-[var(--bh-scrubber-handle-width-active)] group-active/scrubber:bg-[var(--bh-scrubber-handle-active-current)] data-[handle=hidden]:opacity-[var(--bh-opacity-0)] data-[disabled]:opacity-[var(--bh-opacity-0)] motion-reduce:transition-none"
+        onKeyDown={(event) => {
+          if (event.key === "Enter" && canEdit) {
+            event.preventDefault()
+            startEditing()
+          }
+        }}
+        className={cn(
+          "block h-[var(--bh-scrubber-handle-height)] w-[var(--bh-scrubber-handle-width)] rounded-[var(--bh-radius-full)] bg-[var(--bh-scrubber-handle-current)] outline-none",
+          // Hidden at rest; shows on hover, focus, and press; solid while dragging.
+          "scale-x-25 opacity-[var(--bh-opacity-0)] transition-[height,width,background-color,opacity,scale] duration-[var(--bh-duration-default)] motion-reduce:transition-none",
+          "group-hover/scrubber:scale-x-100 group-hover/scrubber:opacity-[var(--bh-opacity-100)] group-hover/scrubber:h-[var(--bh-scrubber-handle-height-hover)] group-hover/scrubber:bg-[var(--bh-scrubber-handle-hover-current)]",
+          "focus-visible:scale-x-100 focus-visible:opacity-[var(--bh-opacity-100)] focus-visible:h-[var(--bh-scrubber-handle-height-hover)] focus-visible:bg-[var(--bh-scrubber-handle-hover-current)]",
+          "group-data-[pressed]/scrubber:scale-x-100 group-data-[pressed]/scrubber:opacity-[var(--bh-opacity-100)] group-data-[pressed]/scrubber:h-[var(--bh-scrubber-handle-height-active)] group-data-[pressed]/scrubber:w-[var(--bh-scrubber-handle-width-active)] group-data-[pressed]/scrubber:bg-[var(--bh-scrubber-handle-active-current)]",
+          // Touch screens have no hover, so the handle stays visible there.
+          "pointer-coarse:scale-x-100 pointer-coarse:opacity-[var(--bh-opacity-100)]",
+          // Near the label or value the handle steps back so the text stays readable.
+          "group-data-[dodge]/scrubber:scale-y-75 group-data-[dodge]/scrubber:group-hover/scrubber:opacity-[var(--bh-scrubber-handle-dodge-opacity)] group-data-[dodge]/scrubber:focus-visible:opacity-[var(--bh-scrubber-handle-dodge-opacity)] group-data-[dodge]/scrubber:group-data-[pressed]/scrubber:opacity-[var(--bh-scrubber-handle-dodge-opacity)]",
+          "data-[handle=hidden]:opacity-[var(--bh-opacity-0)] data-[handle=hidden]:group-hover/scrubber:opacity-[var(--bh-opacity-0)] data-[handle=hidden]:focus-visible:opacity-[var(--bh-opacity-0)] data-[handle=hidden]:group-data-[pressed]/scrubber:opacity-[var(--bh-opacity-0)] data-[handle=hidden]:pointer-coarse:opacity-[var(--bh-opacity-0)] data-[disabled]:opacity-[var(--bh-opacity-0)]"
+        )}
       />
     </SliderPrimitive.Root>
   )
+}
+
+function decimalsForStep(step: number) {
+  if (!Number.isFinite(step) || step <= 0) return 0
+  const text = String(step)
+  if (text.includes("e-")) return Number(text.split("e-")[1]) || 0
+  return text.includes(".") ? text.split(".")[1].length : 0
+}
+
+function roundToStep(value: number, step: number, min: number, max: number) {
+  const stepped = step > 0 ? min + Math.round((value - min) / step) * step : value
+  const clamped = Math.min(max, Math.max(min, stepped))
+  return Number(clamped.toFixed(decimalsForStep(step)))
 }
 
 function formatScrubberPercent(value: number, min: number, max: number) {

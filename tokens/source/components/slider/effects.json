@@ -4,13 +4,23 @@
     "darkEffects": [
       "--elevation-slider-thumb-focus",
       "--elevation-slider-tooltip",
-      "--elevation-stepped-slider-thumb-focus"
+      "--elevation-stepped-slider-thumb-focus",
+      "--elevation-slider-tooltip-ring",
+      "--elevation-slider-tooltip-shadow"
     ]
   },
   "values": {
     "--elevation-slider-thumb": {
       "type": "alias",
       "value": "var(--elevation-03)"
+    },
+    "--elevation-slider-thumb-ring": {
+      "type": "alias",
+      "value": "var(--elevation-03-ring)"
+    },
+    "--elevation-slider-thumb-shadow": {
+      "type": "alias",
+      "value": "var(--elevation-03-shadow)"
     },
     "--elevation-slider-thumb-focus": {
       "type": "shadow",
@@ -20,9 +30,25 @@
       "type": "alias",
       "value": "var(--elevation-04)"
     },
+    "--elevation-slider-tooltip-ring": {
+      "type": "alias",
+      "value": "var(--elevation-04-ring)"
+    },
+    "--elevation-slider-tooltip-shadow": {
+      "type": "alias",
+      "value": "var(--elevation-04-shadow)"
+    },
     "--elevation-stepped-slider-thumb": {
       "type": "alias",
       "value": "var(--elevation-03)"
+    },
+    "--elevation-stepped-slider-thumb-ring": {
+      "type": "alias",
+      "value": "var(--elevation-03-ring)"
+    },
+    "--elevation-stepped-slider-thumb-shadow": {
+      "type": "alias",
+      "value": "var(--elevation-03-shadow)"
     },
     "--elevation-stepped-slider-thumb-focus": {
       "type": "string",

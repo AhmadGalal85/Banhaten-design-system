@@ -178,6 +178,74 @@ describe("Scrubber", () => {
     )
   })
 
+  it("draws one tick per step up to 10 steps, otherwise one every 10%", () => {
+    const { container, rerender } = render(
+      <Scrubber defaultValue={2} label="Rating" max={4} />
+    )
+    const positions = () =>
+      [...container.querySelectorAll<HTMLElement>('[data-slot="scrubber-tick"]')].map(
+        (tick) => tick.style.insetInlineStart
+      )
+
+    expect(positions()).toEqual(["25%", "50%", "75%"])
+
+    rerender(<Scrubber defaultValue={2} label="Rating" max={100} />)
+    expect(positions()).toHaveLength(9)
+    expect(positions()[0]).toBe("10%")
+
+    rerender(<Scrubber defaultValue={2} label="Rating" max={100} showTicks={false} />)
+    expect(container.querySelector('[data-slot="scrubber-ticks"]')).toBeNull()
+  })
+
+  it("opens a value field on Enter and commits the typed value to the step", () => {
+    const onValueCommit = vi.fn()
+    render(
+      <Scrubber
+        defaultValue={40}
+        label="Brightness"
+        onValueCommit={onValueCommit}
+        step={5}
+      />
+    )
+
+    fireEvent.keyDown(screen.getByRole("slider", { name: "Brightness" }), { key: "Enter" })
+    const input = screen.getByRole("textbox", { name: "Brightness value" })
+    expect(input).toHaveValue("40")
+
+    fireEvent.change(input, { target: { value: "63" } })
+    fireEvent.keyDown(input, { key: "Enter" })
+
+    expect(onValueCommit).toHaveBeenCalledWith(65)
+    expect(screen.queryByRole("textbox")).toBeNull()
+    expect(screen.getByRole("slider", { name: "Brightness" })).toHaveAttribute(
+      "aria-valuenow",
+      "65"
+    )
+  })
+
+  it("clamps a typed value and drops it on Escape", () => {
+    render(<Scrubber defaultValue={40} label="Brightness" />)
+    const slider = screen.getByRole("slider", { name: "Brightness" })
+
+    fireEvent.keyDown(slider, { key: "Enter" })
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "250" } })
+    fireEvent.keyDown(screen.getByRole("textbox"), { key: "Escape" })
+    expect(slider).toHaveAttribute("aria-valuenow", "40")
+
+    fireEvent.keyDown(slider, { key: "Enter" })
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "250" } })
+    fireEvent.keyDown(screen.getByRole("textbox"), { key: "Enter" })
+    expect(slider).toHaveAttribute("aria-valuenow", "100")
+  })
+
+  it("keeps the value read-only when editableValue is false", () => {
+    render(<Scrubber defaultValue={40} editableValue={false} label="Brightness" />)
+
+    fireEvent.keyDown(screen.getByRole("slider", { name: "Brightness" }), { key: "Enter" })
+
+    expect(screen.queryByRole("textbox")).toBeNull()
+  })
+
   it("reports its size and tone", () => {
     const { container } = render(
       <Scrubber label="Brightness" size="sm" tone="brand" />

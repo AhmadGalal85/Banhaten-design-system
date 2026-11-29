@@ -1,10 +1,28 @@
 # Progress Slider
 
 <!-- component-status:start -->
-> **Stable** component, available since 0.1.1. See the [release policy](../release-policy.md) for what each lifecycle promises.
+> **Deprecated** component, available since 0.1.1. See the [release policy](../release-policy.md) for what each lifecycle promises.
 <!-- component-status:end -->
 
 Progress Slider is an adjustable, start-anchored progress control. It is built on Radix Slider and keeps the filled surface growing from the logical start edge while the grip handle remains at the active value edge.
+
+## Deprecation
+
+Progress Slider is deprecated and will be removed in 0.15.0, along with its `--bh-progress-slider-*` and `--elevation-progress-slider-thumb-focus` tokens. It never had a Figma design, and its fill was lighter than its track, its grip hid under the fill above 50%, and its fill grew from the left in right-to-left pages. It still works until then.
+
+Use `Scrubber` from Slider instead. It does the same job with the label and value inside the bar, ticks while you interact, and a value you can type:
+
+```tsx
+// Before
+<ProgressSlider aria-label="Volume" defaultValue={40} showTicks />
+
+// After
+import { Scrubber } from "@/components/ui/slider"
+
+<Scrubber defaultValue={40} label="Volume" />
+```
+
+`value`, `defaultValue`, `min`, `max`, `step`, `onValueChange` and `onValueCommit` keep the same number API. `tone="brand"` stays `brand`; every other tone becomes `neutral`, because status colors don't belong on an input. `size="default"` and `size="lg"` both become Scrubber's `md`. Ticks no longer need `showTicks` or `tickCount`: Scrubber draws them from `step` while you interact.
 
 <!-- usage-guidance:start -->
 ## When to use
@@ -13,13 +31,13 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 ### Use it for
 
-- Media or playback positions that users can also drag, with the fill growing from the start edge
-- Progress values that need a draggable handle
+- Existing code only, until it moves to Scrubber before 0.15.0
 
 ### Avoid
 
+- Any new adjustable value with a fill; use Scrubber from Slider
 - Read-only progress; use Progress
-- Choosing a setting value; use Slider
+- Choosing a setting value with a round thumb; use Slider
 <!-- usage-guidance:end -->
 
 ## API
@@ -84,7 +102,11 @@ Open the live component page or run `npx banhaten docs progress-slider` to inspe
 <!-- recent-changes:start -->
 ## Recent changes
 
-Generated from CHANGELOG.md by `npm run changes:build`. No changelog entry is about this component yet; see the [changelog](../../../CHANGELOG.md) for changes across the system.
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Deprecated:** `ProgressSlider` (`ProgressSlider`, `progressSliderVariants`) is deprecated and will be removed in 0.15.0, with its `--bh-progress-slider-*` and `--elevation-progress-slider-thumb-focus` tokens. It never had a Figma design and was built wrong: its fill was lighter than its track, its grip hid under the fill above 50%, its ticks didn't sit on values, and its fill grew from the left in right-to-left pages. It keeps working until then; its docs page has moved out of the Components list to the Internal group. Migration: use `Scrubber` from Slider with the same number API, `<Scrubber defaultValue={40} label="Volume" />`; `tone="brand"` stays brand, other tones become neutral, and both sizes become `md`. The research is on the Figma page Progress Slider Testing.
 <!-- recent-changes:end -->
 
 <!-- registry-contract:start -->
@@ -95,7 +117,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
-| `lifecycle` | `stable` |
+| `lifecycle` | `deprecated` |
 | `since` | `0.1.1` |
 | `supportedExports` | `components/progress-slider.tsx: ProgressSlider, progressSliderVariants` |
 | `parts` | `ProgressSlider` |
