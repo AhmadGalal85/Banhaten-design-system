@@ -2,11 +2,11 @@ import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
 import {
-  ChevronDownIcon,
-  FilterIcon,
-  MoreVerticalIcon,
-  SearchIcon,
-} from "lucide-react"
+  FilterAlt as FilterAltIcon,
+  KeyboardArrowDown as KeyboardArrowDownIcon,
+  MoreVert as MoreVertIcon,
+  Search as SearchIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { cn } from "@/lib/utils"
 import {
@@ -102,8 +102,10 @@ const toolbarButtonVariants = cva(
   }
 )
 
+// The 1px lines are inset outlines, not inset box-shadows: browsers snap outlines to whole device pixels,
+// so each line is one even pixel all round at 125–175% screen scaling.
 const toolbarSearchVariants = cva(
-  "flex max-w-full min-w-0 items-center gap-[var(--bh-input-content-gap)] rounded-[var(--bh-input-radius)] bg-[var(--bh-interactive-input-default)] text-[var(--bh-content-default)] shadow-[var(--elevation-input)] transition-[background-color,box-shadow] focus-within:shadow-[var(--elevation-input-focus-ring)] data-[disabled=true]:pointer-events-none data-[disabled=true]:bg-[var(--bh-interactive-input-disabled)] data-[disabled=true]:text-[var(--bh-content-disabled)]",
+  "flex max-w-full min-w-0 items-center gap-[var(--bh-input-content-gap)] rounded-[var(--bh-input-radius)] bg-[var(--bh-interactive-input-default)] text-[var(--bh-content-default)] shadow-[var(--elevation-component-default)] outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-border-input)] transition-[background-color,box-shadow,outline-color] focus-within:outline-[color:var(--bh-border-focus)] focus-within:shadow-[var(--elevation-component-focus-ring)] data-[disabled=true]:pointer-events-none data-[disabled=true]:shadow-none data-[disabled=true]:outline-[color:var(--bh-border-disabled)] data-[disabled=true]:bg-[var(--bh-interactive-input-disabled)] data-[disabled=true]:text-[var(--bh-content-disabled)]",
   {
     variants: {
       density: {
@@ -126,7 +128,7 @@ const toolbarSearchVariants = cva(
 )
 
 const toolbarSelectVariants = cva(
-  "inline-flex max-w-full min-w-0 items-center justify-between gap-[var(--bh-space-md-8)] rounded-[var(--bh-input-radius)] bg-[var(--bh-interactive-input-default)] px-[var(--bh-select-trigger-padding-x)] text-start text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-default)] shadow-[var(--elevation-select-trigger)] outline-none transition-[background-color,box-shadow] hover:bg-[var(--bh-bg-default-hover)] focus-visible:shadow-[var(--elevation-input-focus-ring)] disabled:pointer-events-none disabled:bg-[var(--bh-interactive-input-disabled)] disabled:text-[var(--bh-content-disabled)]",
+  "inline-flex max-w-full min-w-0 items-center justify-between gap-[var(--bh-space-md-8)] rounded-[var(--bh-input-radius)] bg-[var(--bh-interactive-input-default)] px-[var(--bh-select-trigger-padding-x)] text-start text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-default)] shadow-[var(--elevation-component-default)] outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-select-trigger-border)] transition-[background-color,box-shadow,outline-color] hover:bg-[var(--bh-bg-default-hover)] focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring)] disabled:pointer-events-none disabled:shadow-none disabled:outline-[color:var(--bh-border-disabled)] disabled:bg-[var(--bh-interactive-input-disabled)] disabled:text-[var(--bh-content-disabled)]",
   {
     variants: {
       density: {
@@ -299,7 +301,7 @@ const ToolbarFilterButton = React.forwardRef<
 >(function ToolbarFilterButton({ label = "Filters", ...props }, ref) {
   return (
     <ToolbarIconButton aria-label={label} ref={ref} {...props}>
-      <FilterIcon />
+      <FilterAltIcon />
     </ToolbarIconButton>
   )
 })
@@ -317,7 +319,7 @@ const ToolbarMoreButton = React.forwardRef<
 ) {
   return (
     <ToolbarIconButton aria-label={label} ref={ref} size={size} {...props}>
-      <MoreVerticalIcon />
+      <MoreVertIcon />
     </ToolbarIconButton>
   )
 })
@@ -432,7 +434,7 @@ const ToolbarSelect = React.forwardRef<HTMLButtonElement, ToolbarSelectProps>(
             data-slot="toolbar-select-icon"
             className="flex size-[var(--bh-select-icon-slot-size)] shrink-0 items-center justify-center text-[var(--bh-content-muted)] [&_svg]:size-[var(--bh-select-icon-size)]"
           >
-            {icon || <ChevronDownIcon />}
+            {icon || <KeyboardArrowDownIcon />}
           </span>
         )}
       </button>

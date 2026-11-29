@@ -16,9 +16,9 @@
     ]
   },
   "dependencies": {
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
     "@radix-ui/react-switch": "^1.3.0",
-    "class-variance-authority": "^0.7.1",
-    "lucide-react": "^1.17.0"
+    "class-variance-authority": "^0.7.1"
   },
   "parts": [
     "Toggle",
@@ -116,6 +116,7 @@
     "--bh-space-sm-6",
     "--bh-space-xl-12",
     "--bh-space-xxs-2",
+    "--bh-surface-ring",
     "--bh-text-body-sm-medium-font-weight",
     "--bh-text-body-sm-regular-font-size",
     "--bh-text-body-sm-regular-font-weight",
@@ -127,7 +128,8 @@
     "--bh-text-body-xs-regular-line-height",
     "--bh-toggle-handle-size",
     "--bh-toggle-offset",
-    "--elevation-03",
+    "--elevation-03-ring",
+    "--elevation-03-shadow",
     "--elevation-component-focus-ring-md"
   ]
 }

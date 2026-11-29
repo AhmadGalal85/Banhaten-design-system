@@ -12,9 +12,9 @@
     ]
   },
   "dependencies": {
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
     "@radix-ui/react-slot": "^1.2.3",
-    "class-variance-authority": "^0.7.1",
-    "lucide-react": "^1.17.0"
+    "class-variance-authority": "^0.7.1"
   },
   "registryDependencies": [
     "kbd"
@@ -144,6 +144,8 @@
     "--bh-border-danger-strong",
     "--bh-border-default",
     "--bh-border-disabled",
+    "--bh-border-focus",
+    "--bh-border-input",
     "--bh-border-width-default",
     "--bh-button-gap",
     "--bh-button-gap-sm",
@@ -195,6 +197,7 @@
     "--bh-radius-full",
     "--bh-select-icon-size",
     "--bh-select-icon-slot-size",
+    "--bh-select-trigger-border",
     "--bh-select-trigger-padding-x",
     "--bh-select-width",
     "--bh-space-19xl-384",
@@ -220,8 +223,7 @@
     "--elevation-button-focus",
     "--elevation-button-raised",
     "--elevation-button-soft",
-    "--elevation-input",
-    "--elevation-input-focus-ring",
-    "--elevation-select-trigger"
+    "--elevation-component-default",
+    "--elevation-component-focus-ring"
   ]
 }

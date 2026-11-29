@@ -1,9 +1,9 @@
 import * as React from "react"
 import {
-  ActivityIcon,
-  FileTextIcon,
-  LayoutDashboardIcon,
-} from "lucide-react"
+  Dashboard as DashboardIcon,
+  Description as DescriptionIcon,
+  VitalSigns as VitalSignsIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import {
@@ -158,7 +158,11 @@ return (
   </div>
 )`
 
-const iconsCode = `import { ActivityIcon, FileTextIcon, LayoutDashboardIcon } from "lucide-react"
+const iconsCode = `import {
+  Dashboard as DashboardIcon,
+  Description as DescriptionIcon,
+  VitalSigns as VitalSignsIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { TabsContent, TabsList, TabsRoot, TabsTrigger } from "@/components/ui/tabs"
 
@@ -166,19 +170,19 @@ import { TabsContent, TabsList, TabsRoot, TabsTrigger } from "@/components/ui/ta
   <TabsList aria-label="Workspace" variant="rounded">
     <TabsTrigger value="overview">
       <span className="inline-flex items-center gap-2">
-        <LayoutDashboardIcon className="size-4" />
+        <DashboardIcon className="size-4" />
         Overview
       </span>
     </TabsTrigger>
     <TabsTrigger value="activity">
       <span className="inline-flex items-center gap-2">
-        <ActivityIcon className="size-4" />
+        <VitalSignsIcon className="size-4" />
         Activity
       </span>
     </TabsTrigger>
     <TabsTrigger value="files">
       <span className="inline-flex items-center gap-2">
-        <FileTextIcon className="size-4" />
+        <DescriptionIcon className="size-4" />
         Files
       </span>
     </TabsTrigger>
@@ -418,19 +422,19 @@ const tabsAlternatives: DocAlternative[] = [
         <TabsList aria-label="Workspace" variant="rounded">
           <TabsTrigger value="overview">
             <span className="inline-flex items-center gap-2">
-              <LayoutDashboardIcon className="size-4" />
+              <DashboardIcon className="size-4" />
               Overview
             </span>
           </TabsTrigger>
           <TabsTrigger value="activity">
             <span className="inline-flex items-center gap-2">
-              <ActivityIcon className="size-4" />
+              <VitalSignsIcon className="size-4" />
               Activity
             </span>
           </TabsTrigger>
           <TabsTrigger value="files">
             <span className="inline-flex items-center gap-2">
-              <FileTextIcon className="size-4" />
+              <DescriptionIcon className="size-4" />
               Files
             </span>
           </TabsTrigger>

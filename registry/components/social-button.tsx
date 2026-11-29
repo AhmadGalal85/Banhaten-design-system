@@ -2,9 +2,9 @@ import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
 import {
-  AppleIcon,
-  MessageCircleIcon,
-} from "lucide-react"
+  ChatBubble as ChatBubbleIcon,
+  Nutrition as NutritionIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { cn } from "@/lib/utils"
 import { useResolvedDirection } from "@/hooks/use-direction"
@@ -289,11 +289,6 @@ function SocialButtonIcon({
       className="size-[var(--bh-social-button-icon-size)]"
       data-slot="social-button-icon"
       focusable="false"
-      strokeWidth={
-        platform === "apple"
-          ? "var(--bh-icon-stroke-200)"
-          : "var(--bh-icon-stroke-225)"
-      }
       style={{ color: "var(--bh-social-button-icon)" }}
     />
   )
@@ -364,12 +359,12 @@ function TwitterBrandIcon({
 }
 
 const socialButtonIcons: Record<SocialPlatform, SocialButtonIconComponent> = {
-  apple: AppleIcon,
+  apple: NutritionIcon,
   facebook: FacebookBrandIcon,
   google: GoogleBrandIcon,
   linkedin: LinkedinBrandIcon,
   twitter: TwitterBrandIcon,
-  whatsapp: MessageCircleIcon,
+  whatsapp: ChatBubbleIcon,
 }
 
 export {

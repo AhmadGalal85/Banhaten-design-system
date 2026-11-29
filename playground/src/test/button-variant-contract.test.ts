@@ -125,6 +125,17 @@ describe("Button variant contract", () => {
       runtimeButtonVariants({ variant: "link", inline: true, size: "xl" })
     ).toContain("--bh-text-body-lg-medium-font-size")
 
+    // Link Button xs: 16px tall, 12/16 text and a 16px icon, for sm Item rows.
+    const xsLink = runtimeButtonVariants({ variant: "link", inline: true, size: "xs" })
+    expect(xsLink).toContain("h-[var(--bh-button-link-xs-height)]")
+    expect(xsLink).toContain("--bh-text-body-2xs-medium-font-size")
+    expect(xsLink).toContain("[--bh-button-icon-size:var(--bh-button-link-xs-height)]")
+    // Outside the inline link, xs is the sm button.
+    expect(runtimeButtonVariants({ variant: "outline", size: "xs" })).toBe(
+      runtimeButtonVariants({ variant: "outline", size: "sm" })
+    )
+    expect(buttonSource).toContain('requestedSize === "xs" && !(isLink && inline) ? "sm" : requestedSize')
+
     expect(
       runtimeButtonVariants({ variant: "link", linkStyle: "neutral" })
     ).toContain("text-[var(--bh-content-default)]")

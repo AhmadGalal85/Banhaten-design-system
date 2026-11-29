@@ -3,9 +3,9 @@
   "lifecycle": "deprecated",
   "since": "0.1.1",
   "dependencies": {
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
     "@radix-ui/react-slot": "^1.2.3",
-    "class-variance-authority": "^0.7.1",
-    "lucide-react": "^1.17.0"
+    "class-variance-authority": "^0.7.1"
   },
   "parts": [
     "SocialButton"
@@ -66,8 +66,6 @@
     "--bh-border-focus",
     "--bh-border-width-default",
     "--bh-content-default",
-    "--bh-icon-stroke-200",
-    "--bh-icon-stroke-225",
     "--bh-opacity-50",
     "--bh-social-apple-bg",
     "--bh-social-apple-border",

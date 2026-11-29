@@ -1,11 +1,11 @@
 import * as React from "react"
 import {
-  ArrowRightIcon,
-  ChevronRightIcon,
-  ExternalLinkIcon,
-  PlusIcon,
-  Trash2Icon,
-} from "lucide-react"
+  Add as AddIcon,
+  ArrowForward as ArrowForwardIcon,
+  ChevronRight as ChevronRightIcon,
+  Delete as DeleteIcon,
+  OpenInNew as OpenInNewIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import { type ForcedState, useForcedStates } from "./shared/forced-states"
@@ -53,40 +53,40 @@ const sizesCode = `<div className="flex flex-wrap items-center gap-3">
 
 const withIconCode = `<div className="flex flex-wrap items-center gap-3">
   <Button>
-    <PlusIcon data-icon="inline-start" />
+    <AddIcon data-icon="inline-start" />
     New request
   </Button>
   <Button variant="outline">
     Continue
-    <ArrowRightIcon data-icon="inline-end" data-rtl-flip="true" />
+    <ArrowForwardIcon data-icon="inline-end" data-rtl-flip="true" />
   </Button>
 </div>`
 
 const iconOnlyCode = `<div className="flex flex-wrap items-center gap-3">
   <Button size="icon-xs" aria-label="Add item">
-    <PlusIcon />
+    <AddIcon />
   </Button>
   <Button size="icon-sm" aria-label="Add item">
-    <PlusIcon />
+    <AddIcon />
   </Button>
   <Button size="icon-md" aria-label="Add item">
-    <PlusIcon />
+    <AddIcon />
   </Button>
   <Button size="icon" aria-label="Add item">
-    <PlusIcon />
+    <AddIcon />
   </Button>
   <Button size="icon-xl" aria-label="Add item">
-    <PlusIcon />
+    <AddIcon />
   </Button>
   <Button size="icon-2xl" aria-label="Add item">
-    <PlusIcon />
+    <AddIcon />
   </Button>
 </div>`
 
 const pillCode = `<div className="flex flex-wrap items-center gap-3">
   <Button shape="pill">Follow</Button>
   <Button shape="pill" size="icon" aria-label="Add item">
-    <PlusIcon />
+    <AddIcon />
   </Button>
 </div>`
 
@@ -120,6 +120,7 @@ const linkStylesCode = `<div className="flex flex-wrap items-center gap-4">
 </div>`
 
 const linkSizesCode = `<div className="flex flex-wrap items-center gap-4">
+  <Button inline size="xs" variant="link">Extra small</Button>
   <Button inline size="md" variant="link">Small</Button>
   <Button inline variant="link">Medium</Button>
   <Button inline size="xl" variant="link">Large</Button>
@@ -149,7 +150,7 @@ const closeButtonSizesCode = `<div className="flex flex-wrap items-center gap-4"
 const asChildCode = `<Button asChild>
   <a href="#button-api">
     Open API
-    <ExternalLinkIcon data-icon="inline-end" />
+    <OpenInNewIcon data-icon="inline-end" />
   </a>
 </Button>`
 
@@ -181,11 +182,11 @@ const rtlCode = `<div dir="rtl" className="flex flex-wrap items-center gap-3">
   <Button variant="secondary">حفظ</Button>
   <Button variant="outline">
     متابعة
-    <ArrowRightIcon data-icon="inline-end" data-rtl-flip="true" />
+    <ArrowForwardIcon data-icon="inline-end" data-rtl-flip="true" />
   </Button>
   <Button variant="ghost-primary">رابط</Button>
   <Button variant="danger">
-    <Trash2Icon data-icon="inline-start" />
+    <DeleteIcon data-icon="inline-start" />
     حذف
   </Button>
   <Button variant="soft-danger">حذف هادئ</Button>
@@ -258,11 +259,11 @@ export function ButtonPage({
             variant={selection.variant as ButtonVariant["id"]}
           >
             {selection.icon === "leading" ? (
-              <PlusIcon data-anatomy-label="icon" data-icon="inline-start" />
+              <AddIcon data-anatomy-label="icon" data-icon="inline-start" />
             ) : null}
             Button
             {selection.icon === "trailing" ? (
-              <ArrowRightIcon
+              <ArrowForwardIcon
                 data-anatomy-label="icon"
                 data-icon="inline-end"
                 data-rtl-flip="true"
@@ -337,7 +338,7 @@ const buttonAlternatives: DocAlternative[] = [
     children: (
       <div className="flex flex-wrap items-center gap-3">
         <Button data-audit-button data-variant="default" data-size="md">
-          <PlusIcon data-icon="inline-start" />
+          <AddIcon data-icon="inline-start" />
           New request
         </Button>
         <Button
@@ -347,7 +348,7 @@ const buttonAlternatives: DocAlternative[] = [
           variant="outline"
         >
           Continue
-          <ArrowRightIcon data-icon="inline-end" data-rtl-flip="true" />
+          <ArrowForwardIcon data-icon="inline-end" data-rtl-flip="true" />
         </Button>
       </div>
     ),
@@ -367,7 +368,7 @@ const buttonAlternatives: DocAlternative[] = [
             data-size={size}
             size={size}
           >
-            <PlusIcon />
+            <AddIcon />
           </Button>
         ))}
       </div>
@@ -390,7 +391,7 @@ const buttonAlternatives: DocAlternative[] = [
           shape="pill"
           size="icon"
         >
-          <PlusIcon />
+          <AddIcon />
         </Button>
       </div>
     ),
@@ -492,6 +493,9 @@ const buttonAlternatives: DocAlternative[] = [
     code: linkSizesCode,
     children: (
       <div className="flex flex-wrap items-center gap-4">
+        <Button data-audit-link-button inline size="xs" variant="link">
+          Extra small
+        </Button>
         <Button data-audit-link-button inline size="md" variant="link">
           Small
         </Button>
@@ -555,7 +559,7 @@ const buttonAlternatives: DocAlternative[] = [
       <Button asChild>
         <a href="#button-api">
           Open API
-          <ExternalLinkIcon data-icon="inline-end" />
+          <OpenInNewIcon data-icon="inline-end" />
         </a>
       </Button>
     ),
@@ -584,7 +588,7 @@ const buttonAlternatives: DocAlternative[] = [
           variant="outline"
         >
           متابعة
-          <ArrowRightIcon data-icon="inline-end" data-rtl-flip="true" />
+          <ArrowForwardIcon data-icon="inline-end" data-rtl-flip="true" />
         </Button>
         <Button
           data-audit-button
@@ -600,7 +604,7 @@ const buttonAlternatives: DocAlternative[] = [
           data-size="md"
           variant="danger"
         >
-          <Trash2Icon data-icon="inline-start" />
+          <DeleteIcon data-icon="inline-start" />
           حذف
         </Button>
         <Button

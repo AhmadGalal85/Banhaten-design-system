@@ -1,4 +1,9 @@
-import { ArrowRightIcon, ChevronRightIcon, PlusIcon, Trash2Icon } from "lucide-react"
+import {
+  Add as AddIcon,
+  ArrowForward as ArrowForwardIcon,
+  ChevronRight as ChevronRightIcon,
+  Delete as DeleteIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Button, CloseButton } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
@@ -48,39 +53,39 @@ export function ButtonDemo() {
 
       <div className="flex flex-wrap items-center gap-[var(--bh-space-xl-12)]">
         <Button size="icon-xs" aria-label="Add item">
-          <PlusIcon />
+          <AddIcon />
         </Button>
         <Button size="icon-sm" aria-label="Add item">
-          <PlusIcon />
+          <AddIcon />
         </Button>
         <Button size="icon-md" aria-label="Add item">
-          <PlusIcon />
+          <AddIcon />
         </Button>
         <Button size="icon" aria-label="Add item">
-          <PlusIcon />
+          <AddIcon />
         </Button>
         <Button size="icon-xl" aria-label="Add item">
-          <PlusIcon />
+          <AddIcon />
         </Button>
         <Button size="icon-2xl" aria-label="Add item">
-          <PlusIcon />
+          <AddIcon />
         </Button>
         <Button shape="pill" size="icon" aria-label="Add item">
-          <PlusIcon />
+          <AddIcon />
         </Button>
       </div>
 
       <div className="flex flex-wrap items-center gap-[var(--bh-space-xl-12)]">
         <Button>
-          <PlusIcon data-icon="inline-start" />
+          <AddIcon data-icon="inline-start" />
           New request
         </Button>
         <Button variant="outline">
           Continue
-          <ArrowRightIcon data-icon="inline-end" data-rtl-flip="true" />
+          <ArrowForwardIcon data-icon="inline-end" data-rtl-flip="true" />
         </Button>
         <Button variant="danger">
-          <Trash2Icon data-icon="inline-start" />
+          <DeleteIcon data-icon="inline-start" />
           Delete
         </Button>
         <Button disabled aria-busy="true">
@@ -93,10 +98,10 @@ export function ButtonDemo() {
         <Button>إرسال</Button>
         <Button variant="outline">
           متابعة
-          <ArrowRightIcon data-icon="inline-end" data-rtl-flip="true" />
+          <ArrowForwardIcon data-icon="inline-end" data-rtl-flip="true" />
         </Button>
         <Button variant="danger">
-          <Trash2Icon data-icon="inline-start" />
+          <DeleteIcon data-icon="inline-start" />
           حذف
         </Button>
         <Button disabled aria-busy="true">

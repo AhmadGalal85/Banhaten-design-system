@@ -115,9 +115,11 @@
     "--bh-bg-neutral-subtle",
     "--bh-border-default",
     "--bh-border-focus",
+    "--bh-border-strong",
     "--bh-border-width-default",
     "--bh-content-brand-default",
     "--bh-content-default",
+    "--bh-content-muted",
     "--bh-content-subtle",
     "--bh-duration-fast",
     "--bh-easing-standard",
@@ -147,7 +149,7 @@
     "--bh-text-body-sm-regular-letter-spacing",
     "--bh-text-body-sm-regular-line-height",
     "--elevation-button-soft",
-    "--elevation-component-focus-outline",
+    "--elevation-component-focus-outline-halo",
     "--elevation-component-focus-ring-inset"
   ]
 }

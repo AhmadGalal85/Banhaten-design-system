@@ -1,15 +1,15 @@
 import * as React from "react"
 import {
-  AlignCenterIcon,
-  AlignLeftIcon,
-  AlignRightIcon,
-  CalendarDaysIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  LayoutGridIcon,
-  ListIcon,
-  PlusIcon,
-} from "lucide-react"
+  Add as AddIcon,
+  CalendarMonth as CalendarMonthIcon,
+  ChevronLeft as ChevronLeftIcon,
+  ChevronRight as ChevronRightIcon,
+  FormatAlignCenter as FormatAlignCenterIcon,
+  FormatAlignLeft as FormatAlignLeftIcon,
+  FormatAlignRight as FormatAlignRightIcon,
+  GridView as GridViewIcon,
+  List as ListIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import type { Direction } from "./shared/inspector"
@@ -34,16 +34,16 @@ const buttonGroupLabels: Record<ButtonGroupDirection, string[]> = {
 }
 
 const baseCode = `import { ButtonGroup, ButtonGroupItem } from "@/components/ui/button-group"
-import { PlusIcon } from "lucide-react"
+import { Add as AddIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 export function ButtonGroupBase() {
   return (
     <ButtonGroup aria-label="Button group">
       {["Day", "Week", "Month"].map((label) => (
         <ButtonGroupItem key={label}>
-          <PlusIcon data-icon="inline-start" />
+          <AddIcon data-icon="inline-start" />
           {label}
-          <PlusIcon data-icon="inline-end" />
+          <AddIcon data-icon="inline-end" />
         </ButtonGroupItem>
       ))}
     </ButtonGroup>
@@ -74,24 +74,24 @@ const withIconCode = `<ButtonGroup aria-label="Project view">
     List
   </ButtonGroupItem>
   <ButtonGroupItem>
-    <LayoutGridIcon data-icon="inline-start" />
+    <GridViewIcon data-icon="inline-start" />
     Board
   </ButtonGroupItem>
   <ButtonGroupItem>
-    <CalendarDaysIcon data-icon="inline-start" />
+    <CalendarMonthIcon data-icon="inline-start" />
     Calendar
   </ButtonGroupItem>
 </ButtonGroup>`
 
 const iconOnlyCode = `<ButtonGroup aria-label="Text alignment" mode="iconOnly">
   <ButtonGroupItem aria-label="Align left">
-    <AlignLeftIcon />
+    <FormatAlignLeftIcon />
   </ButtonGroupItem>
   <ButtonGroupItem aria-label="Align center">
-    <AlignCenterIcon />
+    <FormatAlignCenterIcon />
   </ButtonGroupItem>
   <ButtonGroupItem aria-label="Align right">
-    <AlignRightIcon />
+    <FormatAlignRightIcon />
   </ButtonGroupItem>
 </ButtonGroup>`
 
@@ -162,13 +162,13 @@ const rtlCode = `<div dir="rtl" className="flex flex-col items-start gap-4">
   </ButtonGroup>
   <ButtonGroup aria-label="محاذاة النص" mode="iconOnly">
     <ButtonGroupItem aria-label="محاذاة لليمين">
-      <AlignRightIcon />
+      <FormatAlignRightIcon />
     </ButtonGroupItem>
     <ButtonGroupItem aria-label="توسيط">
-      <AlignCenterIcon />
+      <FormatAlignCenterIcon />
     </ButtonGroupItem>
     <ButtonGroupItem aria-label="محاذاة لليسار">
-      <AlignLeftIcon />
+      <FormatAlignLeftIcon />
     </ButtonGroupItem>
   </ButtonGroup>
 </div>`
@@ -191,9 +191,9 @@ export function ButtonGroupPage({
           <ButtonGroup aria-label="Button group">
             {buttonGroupLabels.ltr.map((label) => (
               <ButtonGroupItem key={`base-${label}`}>
-                <PlusIcon data-icon="inline-start" />
+                <AddIcon data-icon="inline-start" />
                 {label}
-                <PlusIcon data-icon="inline-end" />
+                <AddIcon data-icon="inline-end" />
               </ButtonGroupItem>
             ))}
           </ButtonGroup>
@@ -231,10 +231,10 @@ export function ButtonGroupPage({
             size={selection.size as ButtonGroupSize}
           >
             <ButtonGroupItem aria-label="Add">
-              <PlusIcon data-anatomy-label="icon" data-icon="inline-start" />
+              <AddIcon data-anatomy-label="icon" data-icon="inline-start" />
               {selection.mode === "iconOnly" ? null : "Day"}
               {selection.mode === "iconOnly" ? null : (
-                <PlusIcon data-anatomy-label="icon" data-icon="inline-end" />
+                <AddIcon data-anatomy-label="icon" data-icon="inline-end" />
               )}
             </ButtonGroupItem>
           </ButtonGroup>
@@ -307,11 +307,11 @@ const buttonGroupAlternatives: DocAlternative[] = [
           List
         </ButtonGroupItem>
         <ButtonGroupItem>
-          <LayoutGridIcon data-icon="inline-start" />
+          <GridViewIcon data-icon="inline-start" />
           Board
         </ButtonGroupItem>
         <ButtonGroupItem>
-          <CalendarDaysIcon data-icon="inline-start" />
+          <CalendarMonthIcon data-icon="inline-start" />
           Calendar
         </ButtonGroupItem>
       </ButtonGroup>
@@ -324,13 +324,13 @@ const buttonGroupAlternatives: DocAlternative[] = [
     children: (
       <ButtonGroup aria-label="Text alignment" data-audit-button-group mode="iconOnly">
         <ButtonGroupItem aria-label="Align left">
-          <AlignLeftIcon />
+          <FormatAlignLeftIcon />
         </ButtonGroupItem>
         <ButtonGroupItem aria-label="Align center">
-          <AlignCenterIcon />
+          <FormatAlignCenterIcon />
         </ButtonGroupItem>
         <ButtonGroupItem aria-label="Align right">
-          <AlignRightIcon />
+          <FormatAlignRightIcon />
         </ButtonGroupItem>
       </ButtonGroup>
     ),
@@ -430,13 +430,13 @@ const buttonGroupAlternatives: DocAlternative[] = [
         </ButtonGroup>
         <ButtonGroup aria-label="محاذاة النص" data-audit-button-group mode="iconOnly">
           <ButtonGroupItem aria-label="محاذاة لليمين">
-            <AlignRightIcon />
+            <FormatAlignRightIcon />
           </ButtonGroupItem>
           <ButtonGroupItem aria-label="توسيط">
-            <AlignCenterIcon />
+            <FormatAlignCenterIcon />
           </ButtonGroupItem>
           <ButtonGroupItem aria-label="محاذاة لليسار">
-            <AlignLeftIcon />
+            <FormatAlignLeftIcon />
           </ButtonGroupItem>
         </ButtonGroup>
       </div>

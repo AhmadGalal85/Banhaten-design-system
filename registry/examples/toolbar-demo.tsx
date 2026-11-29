@@ -1,4 +1,7 @@
-import { DownloadIcon, PlusIcon } from "lucide-react"
+import {
+  Add as AddIcon,
+  Download as DownloadIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import {
   Toolbar,
@@ -29,7 +32,7 @@ export function ToolbarDemo() {
             Export
           </ToolbarButton>
           <ToolbarButton>
-            <PlusIcon data-icon="inline-start" />
+            <AddIcon data-icon="inline-start" />
             Add book
           </ToolbarButton>
         </ToolbarSection>

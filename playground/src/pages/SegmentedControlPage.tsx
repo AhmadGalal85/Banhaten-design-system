@@ -1,5 +1,9 @@
 import * as React from "react"
-import { KanbanIcon, LayoutGridIcon, ListIcon } from "lucide-react"
+import {
+  GridView as GridViewIcon,
+  List as ListIcon,
+  ViewKanban as ViewKanbanIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import {
   SegmentedControl,
@@ -51,11 +55,11 @@ const iconsCode = `<SegmentedControl aria-label="View" defaultValue="grid">
     List
   </SegmentedControlItem>
   <SegmentedControlItem value="grid">
-    <LayoutGridIcon aria-hidden="true" />
+    <GridViewIcon aria-hidden="true" />
     Grid
   </SegmentedControlItem>
   <SegmentedControlItem value="board">
-    <KanbanIcon aria-hidden="true" />
+    <ViewKanbanIcon aria-hidden="true" />
     Board
   </SegmentedControlItem>
 </SegmentedControl>`
@@ -232,11 +236,11 @@ const alternatives: DocAlternative[] = [
           List
         </SegmentedControlItem>
         <SegmentedControlItem value="grid">
-          <LayoutGridIcon aria-hidden="true" />
+          <GridViewIcon aria-hidden="true" />
           Grid
         </SegmentedControlItem>
         <SegmentedControlItem value="board">
-          <KanbanIcon aria-hidden="true" />
+          <ViewKanbanIcon aria-hidden="true" />
           Board
         </SegmentedControlItem>
       </SegmentedControl>

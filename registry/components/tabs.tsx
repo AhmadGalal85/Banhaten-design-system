@@ -102,9 +102,17 @@ const TabsTrigger = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.Trigger>,
   TabsTriggerProps
 >(function TabsTrigger({ children, className, dir = "auto", ...props }, ref) {
+  // An icon next to text sits one content step lighter than it (tabs.css); an icon-only tab keeps the label color.
+  const childList = React.Children.toArray(children)
+  const hasText = childList.some(
+    (child) => typeof child === "string" || typeof child === "number"
+  )
+  const hasElement = childList.some((child) => React.isValidElement(child))
+
   return (
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
+      data-icon-label={hasText && hasElement ? "true" : undefined}
       ref={ref}
       className={cn("ds-tabs__tab", className)}
       {...props}

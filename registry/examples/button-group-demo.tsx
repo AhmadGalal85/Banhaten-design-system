@@ -1,4 +1,4 @@
-import { PlusIcon } from "lucide-react"
+import { Add as AddIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 import {
   ButtonGroup,
@@ -16,9 +16,9 @@ export function ButtonGroupDemo() {
             key={label}
             aria-pressed={index === 1 || undefined}
           >
-            <PlusIcon data-icon="inline-start" />
+            <AddIcon data-icon="inline-start" />
             {label}
-            <PlusIcon data-icon="inline-end" />
+            <AddIcon data-icon="inline-end" />
           </ButtonGroupItem>
         ))}
       </ButtonGroup>
@@ -26,7 +26,7 @@ export function ButtonGroupDemo() {
       <ButtonGroup aria-label="Small icon button group" size="md" mode="iconOnly">
         {Array.from({ length: 3 }).map((_, index) => (
           <ButtonGroupItem key={index} aria-label={`Action ${index + 1}`}>
-            <PlusIcon />
+            <AddIcon />
           </ButtonGroupItem>
         ))}
       </ButtonGroup>
@@ -35,9 +35,9 @@ export function ButtonGroupDemo() {
         <ButtonGroup aria-label="Arabic button group" size="sm">
           {["يوم", "أسبوع", "شهر"].map((label, index) => (
             <ButtonGroupItem key={label} disabled={index === 2}>
-              <PlusIcon data-icon="inline-start" />
+              <AddIcon data-icon="inline-start" />
               {label}
-              <PlusIcon data-icon="inline-end" />
+              <AddIcon data-icon="inline-end" />
             </ButtonGroupItem>
           ))}
         </ButtonGroup>

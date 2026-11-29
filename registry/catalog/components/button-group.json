@@ -143,6 +143,8 @@
     "--bh-button-group-sm-item-rtl-width",
     "--bh-button-group-sm-item-width",
     "--bh-button-group-sm-padding-x",
+    "--bh-content-muted",
+    "--bh-content-subtle",
     "--bh-text-button-font-size",
     "--bh-text-button-font-weight",
     "--bh-text-button-letter-spacing",
@@ -153,6 +155,7 @@
     "--bh-z-raised",
     "--elevation-button-group",
     "--elevation-button-group-focus",
-    "--elevation-component-default"
+    "--elevation-component-default",
+    "--elevation-component-focus-ring"
   ]
 }

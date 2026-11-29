@@ -2,11 +2,11 @@
 
 import * as React from "react"
 import {
-  DownloadIcon,
-  FilterIcon,
-  MoreVerticalIcon,
-  PlusIcon,
-} from "lucide-react"
+  Add as AddIcon,
+  Download as DownloadIcon,
+  FilterAlt as FilterAltIcon,
+  MoreVert as MoreVertIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import {
   Toolbar,
@@ -39,7 +39,10 @@ import {
   type ToolbarStyleId,
 } from "./shared/specs"
 
-const baseCode = `import { DownloadIcon, PlusIcon } from "lucide-react"
+const baseCode = `import {
+  Add as AddIcon,
+  Download as DownloadIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import {
   Toolbar,
@@ -69,7 +72,7 @@ export function ToolbarBase() {
           Export
         </ToolbarButton>
         <ToolbarButton>
-          <PlusIcon data-icon="inline-start" />
+          <AddIcon data-icon="inline-start" />
           Add book
         </ToolbarButton>
       </ToolbarSection>
@@ -151,7 +154,7 @@ const filterChipsCode = `<Toolbar aria-label="Style 07 toolbar" layout="wrap" wr
     <ToolbarButton variant="soft">Open now</ToolbarButton>
     <ToolbarButton variant="soft">Free delivery</ToolbarButton>
     <ToolbarButton variant="soft">
-      <FilterIcon data-icon="inline-start" />
+      <FilterAltIcon data-icon="inline-start" />
       Filters - 1
     </ToolbarButton>
     <ToolbarButton variant="link">Clear</ToolbarButton>
@@ -212,13 +215,13 @@ const buttonSizesCode = `<Toolbar aria-label="Toolbar button sizes" wrap>
 const iconButtonsCode = `<Toolbar aria-label="Toolbar icon buttons" wrap>
   <ToolbarSection wrap>
     <ToolbarIconButton aria-label="Filters" size="icon-sm">
-      <FilterIcon />
+      <FilterAltIcon />
     </ToolbarIconButton>
     <ToolbarIconButton aria-label="Filters" size="icon-md">
-      <FilterIcon />
+      <FilterAltIcon />
     </ToolbarIconButton>
     <ToolbarIconButton aria-label="More actions" size="icon-lg">
-      <MoreVerticalIcon />
+      <MoreVertIcon />
     </ToolbarIconButton>
   </ToolbarSection>
 </Toolbar>`
@@ -302,7 +305,7 @@ const mobileCode = `<Toolbar
       Export
     </ToolbarButton>
     <ToolbarButton>
-      <PlusIcon data-icon="inline-start" />
+      <AddIcon data-icon="inline-start" />
       Add book
     </ToolbarButton>
   </ToolbarSection>
@@ -323,7 +326,7 @@ const rtlCode = `<div dir="rtl" className="grid w-full gap-4">
         تصدير
       </ToolbarButton>
       <ToolbarButton>
-        <PlusIcon data-icon="inline-start" />
+        <AddIcon data-icon="inline-start" />
         طلب جديد
       </ToolbarButton>
     </ToolbarSection>
@@ -431,7 +434,7 @@ export function ToolbarPage({
                   | "link"
               }
             >
-              <PlusIcon data-anatomy-label="icon" data-icon="inline-start" />
+              <AddIcon data-anatomy-label="icon" data-icon="inline-start" />
               Add book
             </ToolbarButton>
           )
@@ -653,13 +656,13 @@ function getToolbarAlternatives(direction: Direction): DocAlternative[] {
         <Toolbar aria-label="Toolbar icon buttons" wrap>
           <ToolbarSection wrap>
             <ToolbarIconButton aria-label="Filters" size="icon-sm">
-              <FilterIcon />
+              <FilterAltIcon />
             </ToolbarIconButton>
             <ToolbarIconButton aria-label="Filters" size="icon-md">
-              <FilterIcon />
+              <FilterAltIcon />
             </ToolbarIconButton>
             <ToolbarIconButton aria-label="More actions" size="icon-lg">
-              <MoreVerticalIcon />
+              <MoreVertIcon />
             </ToolbarIconButton>
           </ToolbarSection>
         </Toolbar>
@@ -809,7 +812,7 @@ function getToolbarAlternatives(direction: Direction): DocAlternative[] {
                 تصدير
               </ToolbarButton>
               <ToolbarButton>
-                <PlusIcon data-icon="inline-start" />
+                <AddIcon data-icon="inline-start" />
                 طلب جديد
               </ToolbarButton>
             </ToolbarSection>
@@ -898,7 +901,7 @@ function ToolbarPattern({
             Export
           </ToolbarButton>
           <ToolbarButton>
-            <PlusIcon data-icon="inline-start" />
+            <AddIcon data-icon="inline-start" />
             Add book
           </ToolbarButton>
         </ToolbarSection>
@@ -1018,7 +1021,7 @@ function ToolbarPattern({
           <ToolbarButton variant="soft">Open now</ToolbarButton>
           <ToolbarButton variant="soft">Free delivery</ToolbarButton>
           <ToolbarButton variant="soft">
-            <FilterIcon data-icon="inline-start" />
+            <FilterAltIcon data-icon="inline-start" />
             Filters - 1
           </ToolbarButton>
           <ToolbarButton variant="link">Clear</ToolbarButton>

@@ -7,6 +7,7 @@
   --tabs-content-brand: var(--bh-content-brand-default);
   --tabs-content-default: var(--bh-content-default);
   --tabs-content-subtle: var(--bh-content-subtle);
+  --tabs-content-muted: var(--bh-content-muted);
   --tabs-radius-md: var(--bh-radius-md-6);
   --tabs-radius-lg: var(--bh-radius-lg-8);
   --tabs-radius-full: var(--bh-radius-full);
@@ -131,7 +132,9 @@
   position: absolute;
   inset: var(--tabs-focus-ring);
   border-radius: inherit;
-  box-shadow: var(--elevation-component-focus-outline);
+  box-shadow: var(--elevation-component-focus-outline-halo);
+  outline: var(--bh-border-width-default) solid var(--bh-border-focus);
+  outline-offset: 0;
   pointer-events: none;
 }
 
@@ -151,7 +154,9 @@
   inset-block: 0;
   inset-inline: calc(var(--tabs-space-xxs) * -1);
   border-radius: var(--tabs-radius-md);
-  box-shadow: var(--elevation-component-focus-outline);
+  box-shadow: var(--elevation-component-focus-outline-halo);
+  outline: var(--bh-border-width-default) solid var(--bh-border-focus);
+  outline-offset: 0;
   pointer-events: none;
 }
 
@@ -177,6 +182,21 @@
 .ds-tabs__tab[data-state="active"] {
   color: var(--tabs-content-default);
   font-weight: var(--bh-font-weight-medium);
+}
+
+/* An icon next to the label sits one content step lighter than it: muted beside the subtle resting label, subtle
+   beside the default selected or hovered label. Icon-only tabs (no data-icon-label) keep the label color. */
+.ds-tabs__tab[data-icon-label="true"] .ds-tabs__label > svg {
+  color: var(--tabs-content-muted);
+}
+
+.ds-tabs__tab[data-icon-label="true"]:is([aria-selected="true"], [data-state="active"]) .ds-tabs__label > svg,
+.ds-tabs__tab[data-icon-label="true"]:hover:not(:disabled):not([data-disabled]) .ds-tabs__label > svg {
+  color: var(--tabs-content-subtle);
+}
+
+.ds-tabs__tab[data-icon-label="true"]:is(:disabled, [data-disabled]) .ds-tabs__label > svg {
+  color: currentColor;
 }
 
 .ds-tabs--segment .ds-tabs__tab,
@@ -269,7 +289,9 @@
 
 .ds-tabs--pill .ds-tabs__tab[aria-selected="true"],
 .ds-tabs--pill .ds-tabs__tab[data-state="active"] {
-  box-shadow: inset 0 0 0 var(--bh-border-width-default) var(--tabs-border-default);
+  /* Inset outline, not an inset box-shadow: outlines snap to whole device pixels (even line at 150%). */
+  outline: var(--bh-border-width-default) solid var(--tabs-border-default);
+  outline-offset: calc(var(--bh-border-width-default) * -1);
 }
 
 .ds-tabs--underline .ds-tabs__tab {
