@@ -40,6 +40,8 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 | `ScrollArea` | root and viewport; `orientation` accepts `vertical`, `horizontal`, or `both` |
 | `ScrollBar` | vertical or horizontal scrollbar |
 
+Give the root a fixed height (`h-48`) to scroll inside a set box, or only a maximum height (`max-h-48`) to let it grow with its content and scroll once it reaches the maximum.
+
 ## Token Contract
 
 Scroll Area uses Banhaten radius, border, and neutral thumb tokens.
@@ -90,6 +92,7 @@ Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../..
 
 ### Next release
 
+- **Fixed:** `ScrollArea` scrolls when you give it only a maximum height. With `max-h-*` and no height, the box stopped at the maximum but the viewport kept the full height of its content, so the rest was cut off and couldn't be scrolled to. The root is now a flex column and the viewport shrinks to fit it, so the box grows with its content up to the maximum and scrolls from there. Boxes with a fixed height behave as before. The Scroll Area docs page has a new "Max height" example. Its "Short content" example no longer shows a scrollbar; its list was 1px taller than the box. The docs examples and the registry demo use more compact rows: 32px tall with 8px side padding, radius 8 and body-sm medium text whose lines sit 2px apart when a row wraps (54px for two lines), in a list with 14px / 12px padding and a 4px gap, inside a box with a 12px radius.
 - **Fixed:** Scroll Area's viewport and underline Tabs paint `--bh-surface-bg`, attached locally so the fill scrolls with the content. The new `bh-scroll-surface` utility does this for any transparent scroller. Set `--bh-surface-bg` to the solid color behind the scroller, usually on the page or card. Unset, it is transparent and nothing changes. In an underline Tabs row that overflows, the baseline now runs to the end of the scrolled content instead of stopping 6px short of the visible edge.
 <!-- recent-changes:end -->
 
@@ -107,5 +110,5 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `parts` | `ScrollArea`, `ScrollBar` |
 | `registryDependencies` | None |
 | `features` | `vertical scrollbar`, `horizontal scrollbar`, `two-axis scrollbar composition`, `viewport clipping`, `keyboard-focusable viewport`, `viewportProps escape hatch` |
-| `tokens` | `--bh-border-default`, `--bh-radius-full`, `--bh-space-lg-10`, `--bh-space-xxs-2`, `--elevation-component-focus-stroke` |
+| `tokens` | `--bh-border-default`, `--bh-border-focus`, `--bh-border-width-default`, `--bh-radius-full`, `--bh-space-lg-10`, `--bh-space-xxs-2`, `--elevation-component-focus-ring` |
 <!-- registry-contract:end -->

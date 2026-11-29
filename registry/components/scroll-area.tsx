@@ -41,14 +41,16 @@ const ScrollArea = React.forwardRef<
       data-orientation={orientation}
       data-slot="scroll-area"
       ref={ref}
-      className={cn("relative overflow-hidden", className)}
+      // A flex column lets the viewport shrink to the root, so a root with
+      // only a max height (no height) still scrolls instead of clipping.
+      className={cn("relative flex flex-col overflow-hidden", className)}
       {...props}
     >
       <ScrollAreaPrimitive.Viewport
         data-slot="scroll-area-viewport"
         {...viewportProps}
         tabIndex={viewportProps?.tabIndex ?? 0}
-        className={cn("bh-scroll-surface size-full rounded-[inherit] outline-none focus-visible:shadow-[var(--elevation-component-focus-stroke)]", viewportProps?.className)}
+        className={cn("bh-scroll-surface size-full min-h-0 flex-1 rounded-[inherit] outline-none focus-visible:outline-solid focus-visible:outline-[length:var(--bh-border-width-default)] focus-visible:outline-offset-[calc(var(--bh-border-width-default)*-1)] focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring)]", viewportProps?.className)}
       >
         {children}
       </ScrollAreaPrimitive.Viewport>

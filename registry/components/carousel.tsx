@@ -4,7 +4,10 @@ import * as React from "react"
 import useEmblaCarousel, {
   type UseEmblaCarouselType,
 } from "embla-carousel-react"
-import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
+import {
+  ArrowBack as ArrowBackIcon,
+  ArrowForward as ArrowForwardIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -340,7 +343,7 @@ const CarouselPrevious = React.forwardRef<HTMLButtonElement, CarouselButtonProps
         variant={variant}
         {...props}
       >
-        <ArrowLeftIcon className="size-[var(--bh-space-3xl-16)] rtl:-scale-x-100" />
+        <ArrowBackIcon className="size-[var(--bh-space-3xl-16)] rtl:-scale-x-100" />
       </Button>
     )
   }
@@ -370,7 +373,7 @@ const CarouselNext = React.forwardRef<HTMLButtonElement, CarouselButtonProps>(
         variant={variant}
         {...props}
       >
-        <ArrowRightIcon className="size-[var(--bh-space-3xl-16)] rtl:-scale-x-100" />
+        <ArrowForwardIcon className="size-[var(--bh-space-3xl-16)] rtl:-scale-x-100" />
       </Button>
     )
   }

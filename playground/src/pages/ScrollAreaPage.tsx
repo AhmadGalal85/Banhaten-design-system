@@ -74,12 +74,12 @@ ${activityItemsCode}
 
 export function ScrollAreaBase() {
   return (
-    <ScrollArea className="h-48 w-72 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
-      <div className="grid gap-2 p-4">
+    <ScrollArea className="h-48 w-72 rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
+      <div className="grid gap-[var(--bh-space-xs-4)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-2xl-14)] [--bh-item-min-height-sm:var(--bh-space-6xl-32)] [--bh-item-padding-x:var(--bh-space-md-8)] [--bh-item-padding-y:calc(var(--bh-space-sm-6)_-_var(--bh-space-xxs-2)_/_2)] [--bh-item-radius:var(--bh-radius-lg-8)]">
         {activityItems.map((item) => (
           <Item key={item} size="sm" variant="muted">
             <ItemContent>
-              <ItemTitle>{item}</ItemTitle>
+              <ItemTitle className="text-[length:var(--bh-text-body-sm-medium-font-size)] leading-[calc(var(--bh-text-body-sm-medium-line-height)_+_var(--bh-space-xxs-2))] tracking-[var(--bh-text-body-sm-medium-letter-spacing)]">{item}</ItemTitle>
             </ItemContent>
           </Item>
         ))}
@@ -95,13 +95,13 @@ return (
     {["h-32", "h-48", "h-72"].map((height) => (
       <ScrollArea
         key={height}
-        className={\`w-56 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] \${height}\`}
+        className={\`w-56 rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] \${height}\`}
       >
-        <div className="grid gap-2 p-4">
+        <div className="grid gap-[var(--bh-space-xs-4)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-2xl-14)] [--bh-item-min-height-sm:var(--bh-space-6xl-32)] [--bh-item-padding-x:var(--bh-space-md-8)] [--bh-item-padding-y:calc(var(--bh-space-sm-6)_-_var(--bh-space-xxs-2)_/_2)] [--bh-item-radius:var(--bh-radius-lg-8)]">
           {activityItems.map((item) => (
             <Item key={item} size="sm" variant="muted">
               <ItemContent>
-                <ItemTitle>{item}</ItemTitle>
+                <ItemTitle className="text-[length:var(--bh-text-body-sm-medium-font-size)] leading-[calc(var(--bh-text-body-sm-medium-line-height)_+_var(--bh-space-xxs-2))] tracking-[var(--bh-text-body-sm-medium-letter-spacing)]">{item}</ItemTitle>
               </ItemContent>
             </Item>
           ))}
@@ -111,46 +111,62 @@ return (
   </div>
 )`
 
-const clippingCode = `<ScrollArea className="h-48 w-72 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
-  <div className="grid gap-2 p-4">
+const clippingCode = `<ScrollArea className="h-48 w-72 rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
+  <div className="grid gap-[var(--bh-space-xs-4)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-2xl-14)] [--bh-item-min-height-sm:var(--bh-space-6xl-32)] [--bh-item-padding-x:var(--bh-space-md-8)] [--bh-item-padding-y:calc(var(--bh-space-sm-6)_-_var(--bh-space-xxs-2)_/_2)] [--bh-item-radius:var(--bh-radius-lg-8)]">
     {["Payslip ready", "Leave approved", "Train booked"].map((item) => (
       <Item key={item} size="sm" variant="muted">
         <ItemContent>
-          <ItemTitle>{item}</ItemTitle>
+          <ItemTitle className="text-[length:var(--bh-text-body-sm-medium-font-size)] leading-[calc(var(--bh-text-body-sm-medium-line-height)_+_var(--bh-space-xxs-2))] tracking-[var(--bh-text-body-sm-medium-letter-spacing)]">{item}</ItemTitle>
         </ItemContent>
       </Item>
     ))}
   </div>
 </ScrollArea>`
 
+const maxHeightCode = `${activityItemsCode}
+
+return (
+  <ScrollArea className="max-h-48 w-72 rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
+    <div className="grid gap-[var(--bh-space-xs-4)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-2xl-14)] [--bh-item-min-height-sm:var(--bh-space-6xl-32)] [--bh-item-padding-x:var(--bh-space-md-8)] [--bh-item-padding-y:calc(var(--bh-space-sm-6)_-_var(--bh-space-xxs-2)_/_2)] [--bh-item-radius:var(--bh-radius-lg-8)]">
+      {activityItems.map((item) => (
+        <Item key={item} size="sm" variant="muted">
+          <ItemContent>
+            <ItemTitle className="text-[length:var(--bh-text-body-sm-medium-font-size)] leading-[calc(var(--bh-text-body-sm-medium-line-height)_+_var(--bh-space-xxs-2))] tracking-[var(--bh-text-body-sm-medium-letter-spacing)]">{item}</ItemTitle>
+          </ItemContent>
+        </Item>
+      ))}
+    </div>
+  </ScrollArea>
+)`
+
 const visibilityCode = `${activityItemsCode}
 
 return (
   <div className="flex flex-wrap items-start gap-4">
     <ScrollArea
-      className="h-48 w-64 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
+      className="h-48 w-64 rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
       type="always"
     >
-      <div className="grid gap-2 p-4">
+      <div className="grid gap-[var(--bh-space-xs-4)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-2xl-14)] [--bh-item-min-height-sm:var(--bh-space-6xl-32)] [--bh-item-padding-x:var(--bh-space-md-8)] [--bh-item-padding-y:calc(var(--bh-space-sm-6)_-_var(--bh-space-xxs-2)_/_2)] [--bh-item-radius:var(--bh-radius-lg-8)]">
         {activityItems.map((item) => (
           <Item key={item} size="sm" variant="muted">
             <ItemContent>
-              <ItemTitle>{item}</ItemTitle>
+              <ItemTitle className="text-[length:var(--bh-text-body-sm-medium-font-size)] leading-[calc(var(--bh-text-body-sm-medium-line-height)_+_var(--bh-space-xxs-2))] tracking-[var(--bh-text-body-sm-medium-letter-spacing)]">{item}</ItemTitle>
             </ItemContent>
           </Item>
         ))}
       </div>
     </ScrollArea>
     <ScrollArea
-      className="h-48 w-64 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
+      className="h-48 w-64 rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
       scrollHideDelay={1200}
       type="scroll"
     >
-      <div className="grid gap-2 p-4">
+      <div className="grid gap-[var(--bh-space-xs-4)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-2xl-14)] [--bh-item-min-height-sm:var(--bh-space-6xl-32)] [--bh-item-padding-x:var(--bh-space-md-8)] [--bh-item-padding-y:calc(var(--bh-space-sm-6)_-_var(--bh-space-xxs-2)_/_2)] [--bh-item-radius:var(--bh-radius-lg-8)]">
         {activityItems.map((item) => (
           <Item key={item} size="sm" variant="muted">
             <ItemContent>
-              <ItemTitle>{item}</ItemTitle>
+              <ItemTitle className="text-[length:var(--bh-text-body-sm-medium-font-size)] leading-[calc(var(--bh-text-body-sm-medium-line-height)_+_var(--bh-space-xxs-2))] tracking-[var(--bh-text-body-sm-medium-letter-spacing)]">{item}</ItemTitle>
             </ItemContent>
           </Item>
         ))}
@@ -170,7 +186,7 @@ const horizontalCode = `const photos = [
 
 return (
   <ScrollArea
-    className="relative w-full max-w-md overflow-hidden rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
+    className="relative w-full max-w-md overflow-hidden rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
     orientation="horizontal"
   >
     <div className="flex w-max gap-3 p-4">
@@ -197,7 +213,7 @@ function addMinutes(time: string, minutes: number) {
 
 return (
   <ScrollArea
-    className="relative h-56 w-full max-w-md overflow-hidden rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
+    className="relative h-56 w-full max-w-md overflow-hidden rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
     orientation="both"
   >
     <div className="grid w-max gap-2 p-4 text-sm">
@@ -227,7 +243,7 @@ return (
 const panelCode = `${activityItemsCode}
 
 return (
-  <div className="w-80 overflow-hidden rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
+  <div className="w-80 overflow-hidden rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
     <header className="border-b border-[var(--bh-border-subtle)] px-4 py-3 text-sm font-semibold">
       Notifications
     </header>
@@ -263,14 +279,14 @@ const rtlCode = `const activityItems = [
 return (
   <div dir="rtl">
     <ScrollArea
-      className="h-48 w-72 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
+      className="h-48 w-72 rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
       dir="rtl"
     >
-      <div className="grid gap-2 p-4">
+      <div className="grid gap-[var(--bh-space-xs-4)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-2xl-14)] [--bh-item-min-height-sm:var(--bh-space-6xl-32)] [--bh-item-padding-x:var(--bh-space-md-8)] [--bh-item-padding-y:calc(var(--bh-space-sm-6)_-_var(--bh-space-xxs-2)_/_2)] [--bh-item-radius:var(--bh-radius-lg-8)]">
         {activityItems.map((item) => (
           <Item key={item} size="sm" variant="muted">
             <ItemContent>
-              <ItemTitle>{item}</ItemTitle>
+              <ItemTitle className="text-[length:var(--bh-text-body-sm-medium-font-size)] leading-[calc(var(--bh-text-body-sm-medium-line-height)_+_var(--bh-space-xxs-2))] tracking-[var(--bh-text-body-sm-medium-letter-spacing)]">{item}</ItemTitle>
             </ItemContent>
           </Item>
         ))}
@@ -287,12 +303,12 @@ export function ScrollAreaPage() {
       description="A scrolling region with slim scrollbars that match the system."
       base={{
         children: (
-          <ScrollArea className="h-48 w-72 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
-            <div className="grid gap-2 p-4">
+          <ScrollArea className="h-48 w-72 rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
+            <div className="grid gap-[var(--bh-space-xs-4)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-2xl-14)] [--bh-item-min-height-sm:var(--bh-space-6xl-32)] [--bh-item-padding-x:var(--bh-space-md-8)] [--bh-item-padding-y:calc(var(--bh-space-sm-6)_-_var(--bh-space-xxs-2)_/_2)] [--bh-item-radius:var(--bh-radius-lg-8)]">
               {activityItems.map((item) => (
                 <Item key={item} size="sm" variant="muted">
                   <ItemContent>
-                    <ItemTitle>{item}</ItemTitle>
+                    <ItemTitle className="text-[length:var(--bh-text-body-sm-medium-font-size)] leading-[calc(var(--bh-text-body-sm-medium-line-height)_+_var(--bh-space-xxs-2))] tracking-[var(--bh-text-body-sm-medium-letter-spacing)]">{item}</ItemTitle>
                   </ItemContent>
                 </Item>
               ))}
@@ -310,11 +326,11 @@ export function ScrollAreaPage() {
 
 function ActivityList() {
   return (
-    <div className="grid gap-2 p-4">
+    <div className="grid gap-[var(--bh-space-xs-4)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-2xl-14)] [--bh-item-min-height-sm:var(--bh-space-6xl-32)] [--bh-item-padding-x:var(--bh-space-md-8)] [--bh-item-padding-y:calc(var(--bh-space-sm-6)_-_var(--bh-space-xxs-2)_/_2)] [--bh-item-radius:var(--bh-radius-lg-8)]">
       {activityItems.map((item) => (
         <Item key={item} size="sm" variant="muted">
           <ItemContent>
-            <ItemTitle>{item}</ItemTitle>
+            <ItemTitle className="text-[length:var(--bh-text-body-sm-medium-font-size)] leading-[calc(var(--bh-text-body-sm-medium-line-height)_+_var(--bh-space-xxs-2))] tracking-[var(--bh-text-body-sm-medium-letter-spacing)]">{item}</ItemTitle>
           </ItemContent>
         </Item>
       ))}
@@ -332,7 +348,7 @@ const scrollAreaAlternatives: DocAlternative[] = [
         {["h-32", "h-48", "h-72"].map((height) => (
           <ScrollArea
             key={height}
-            className={`w-56 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] ${height}`}
+            className={`w-56 rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] ${height}`}
           >
             <ActivityList />
           </ScrollArea>
@@ -345,16 +361,26 @@ const scrollAreaAlternatives: DocAlternative[] = [
     title: "Short content",
     code: clippingCode,
     children: (
-      <ScrollArea className="h-48 w-72 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
-        <div className="grid gap-2 p-4">
+      <ScrollArea className="h-48 w-72 rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
+        <div className="grid gap-[var(--bh-space-xs-4)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-2xl-14)] [--bh-item-min-height-sm:var(--bh-space-6xl-32)] [--bh-item-padding-x:var(--bh-space-md-8)] [--bh-item-padding-y:calc(var(--bh-space-sm-6)_-_var(--bh-space-xxs-2)_/_2)] [--bh-item-radius:var(--bh-radius-lg-8)]">
           {["Payslip ready", "Leave approved", "Train booked"].map((item) => (
             <Item key={item} size="sm" variant="muted">
               <ItemContent>
-                <ItemTitle>{item}</ItemTitle>
+                <ItemTitle className="text-[length:var(--bh-text-body-sm-medium-font-size)] leading-[calc(var(--bh-text-body-sm-medium-line-height)_+_var(--bh-space-xxs-2))] tracking-[var(--bh-text-body-sm-medium-letter-spacing)]">{item}</ItemTitle>
               </ItemContent>
             </Item>
           ))}
         </div>
+      </ScrollArea>
+    ),
+  },
+  {
+    id: "max-height",
+    title: "Max height",
+    code: maxHeightCode,
+    children: (
+      <ScrollArea className="max-h-48 w-72 rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
+        <ActivityList />
       </ScrollArea>
     ),
   },
@@ -365,13 +391,13 @@ const scrollAreaAlternatives: DocAlternative[] = [
     children: (
       <div className="flex flex-wrap items-start gap-4">
         <ScrollArea
-          className="h-48 w-64 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
+          className="h-48 w-64 rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
           type="always"
         >
           <ActivityList />
         </ScrollArea>
         <ScrollArea
-          className="h-48 w-64 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
+          className="h-48 w-64 rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
           scrollHideDelay={1200}
           type="scroll"
         >
@@ -386,7 +412,7 @@ const scrollAreaAlternatives: DocAlternative[] = [
     code: horizontalCode,
     children: (
       <ScrollArea
-        className="relative w-full max-w-md overflow-hidden rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
+        className="relative w-full max-w-md overflow-hidden rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
         orientation="horizontal"
       >
         <div className="flex w-max gap-3 p-4">
@@ -408,7 +434,7 @@ const scrollAreaAlternatives: DocAlternative[] = [
     code: bothAxesCode,
     children: (
       <ScrollArea
-        className="relative h-56 w-full max-w-md overflow-hidden rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
+        className="relative h-56 w-full max-w-md overflow-hidden rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
         orientation="both"
       >
         <div className="grid w-max gap-2 p-4 text-sm">
@@ -440,7 +466,7 @@ const scrollAreaAlternatives: DocAlternative[] = [
     title: "Inside a panel",
     code: panelCode,
     children: (
-      <div className="w-80 overflow-hidden rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
+      <div className="w-80 overflow-hidden rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
         <header className="border-b border-[var(--bh-border-subtle)] px-4 py-3 text-sm font-semibold">
           Notifications
         </header>
@@ -467,14 +493,14 @@ const scrollAreaAlternatives: DocAlternative[] = [
     children: (
       <div dir="rtl">
         <ScrollArea
-          className="h-48 w-72 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
+          className="h-48 w-72 rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
           dir="rtl"
         >
-          <div className="grid gap-2 p-4">
+          <div className="grid gap-[var(--bh-space-xs-4)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-2xl-14)] [--bh-item-min-height-sm:var(--bh-space-6xl-32)] [--bh-item-padding-x:var(--bh-space-md-8)] [--bh-item-padding-y:calc(var(--bh-space-sm-6)_-_var(--bh-space-xxs-2)_/_2)] [--bh-item-radius:var(--bh-radius-lg-8)]">
             {arabicActivityItems.map((item) => (
               <Item key={item} size="sm" variant="muted">
                 <ItemContent>
-                  <ItemTitle>{item}</ItemTitle>
+                  <ItemTitle className="text-[length:var(--bh-text-body-sm-medium-font-size)] leading-[calc(var(--bh-text-body-sm-medium-line-height)_+_var(--bh-space-xxs-2))] tracking-[var(--bh-text-body-sm-medium-letter-spacing)]">{item}</ItemTitle>
                 </ItemContent>
               </Item>
             ))}

@@ -3,8 +3,8 @@
   "lifecycle": "stable",
   "since": "0.1.3",
   "dependencies": {
-    "embla-carousel-react": "^8.6.0",
-    "lucide-react": "^1.17.0"
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
+    "embla-carousel-react": "^8.6.0"
   },
   "registryDependencies": [
     "button"

@@ -18,10 +18,10 @@ const activityItems = [
 
 export function ScrollAreaDemo() {
   return (
-    <ScrollArea className="h-[var(--bh-space-14xl-192)] w-[var(--bh-space-17xl-288)] rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
-      <div className="grid gap-[var(--bh-space-md-8)] p-[var(--bh-space-3xl-16)]">
+    <ScrollArea className="h-[var(--bh-space-14xl-192)] w-[var(--bh-space-17xl-288)] rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
+      <div className="grid gap-[var(--bh-space-xs-4)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-2xl-14)]">
         {activityItems.map((item) => (
-          <div key={item} className="rounded-lg bg-[var(--bh-bg-neutral-subtle)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-md-8)] text-sm">
+          <div key={item} className="rounded-[var(--bh-radius-lg-8)] bg-[var(--bh-bg-neutral-subtle)] px-[var(--bh-space-md-8)] py-[calc(var(--bh-space-sm-6)_-_var(--bh-space-xxs-2)_/_2)] text-[length:var(--bh-text-body-sm-medium-font-size)] font-[var(--bh-text-body-sm-medium-font-weight)] leading-[calc(var(--bh-text-body-sm-medium-line-height)_+_var(--bh-space-xxs-2))]">
             {item}
           </div>
         ))}

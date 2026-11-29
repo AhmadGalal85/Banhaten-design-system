@@ -50,9 +50,11 @@
   ],
   "tokens": [
     "--bh-border-default",
+    "--bh-border-focus",
+    "--bh-border-width-default",
     "--bh-radius-full",
     "--bh-space-lg-10",
     "--bh-space-xxs-2",
-    "--elevation-component-focus-stroke"
+    "--elevation-component-focus-ring"
   ]
 }
