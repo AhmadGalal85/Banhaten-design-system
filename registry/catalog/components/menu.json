@@ -16,10 +16,10 @@
     ]
   },
   "dependencies": {
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
     "@radix-ui/react-dropdown-menu": "^2.1.17",
     "@radix-ui/react-slot": "^1.2.3",
-    "class-variance-authority": "^0.7.1",
-    "lucide-react": "^1.17.0"
+    "class-variance-authority": "^0.7.1"
   },
   "parts": [
     "Menu",
@@ -214,17 +214,30 @@
     "examples/menu-demo.tsx"
   ],
   "tokens": [
+    "--bh-bg-accent-amber-subtle",
+    "--bh-bg-accent-blue-subtle",
+    "--bh-bg-accent-golden-subtle",
+    "--bh-bg-accent-green-subtle",
+    "--bh-bg-accent-purple-subtle",
+    "--bh-bg-accent-red-subtle",
+    "--bh-bg-accent-sky-subtle",
     "--bh-bg-neutral-soft",
     "--bh-bg-neutral-subtle",
     "--bh-border-brand-strong",
     "--bh-border-default",
     "--bh-border-subtle",
+    "--bh-content-accent-amber-strong",
+    "--bh-content-accent-blue-strong",
+    "--bh-content-accent-golden-strong",
+    "--bh-content-accent-green-strong",
+    "--bh-content-accent-purple-strong",
+    "--bh-content-accent-red-strong",
+    "--bh-content-accent-sky-strong",
     "--bh-content-default",
     "--bh-content-disabled",
     "--bh-content-muted",
     "--bh-content-subtle",
     "--bh-control-default",
-    "--bh-icon-stroke-200",
     "--bh-icon-stroke-300",
     "--bh-interactive-indicator-default",
     "--bh-interactive-outlined-default",
@@ -283,6 +296,7 @@
     "--bh-space-md-8",
     "--bh-space-xs-4",
     "--bh-space-xxs-2",
+    "--bh-surface-ring",
     "--bh-text-body-2xs-regular-font-size",
     "--bh-text-body-2xs-regular-font-weight",
     "--bh-text-body-2xs-regular-letter-spacing",
@@ -307,6 +321,7 @@
     "--bh-text-body-xs-regular-font-weight",
     "--bh-text-body-xs-regular-letter-spacing",
     "--bh-text-body-xs-regular-line-height",
-    "--elevation-menu"
+    "--elevation-menu-ring",
+    "--elevation-menu-shadow"
   ]
 }

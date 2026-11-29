@@ -29,17 +29,15 @@ export function NavigationMenuBase() {
         <NavigationMenuItem>
           <NavigationMenuTrigger>Products</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <div className="grid gap-2">
-              <NavigationMenuLink href="#navigation-menu">
-                Invoices
-              </NavigationMenuLink>
-              <NavigationMenuLink href="#navigation-menu">
-                Payroll
-              </NavigationMenuLink>
-              <NavigationMenuLink href="#navigation-menu">
-                Reports
-              </NavigationMenuLink>
-            </div>
+            <NavigationMenuLink href="#navigation-menu">
+              Invoices
+            </NavigationMenuLink>
+            <NavigationMenuLink href="#navigation-menu">
+              Payroll
+            </NavigationMenuLink>
+            <NavigationMenuLink href="#navigation-menu">
+              Reports
+            </NavigationMenuLink>
           </NavigationMenuContent>
         </NavigationMenuItem>
       </NavigationMenuList>
@@ -81,19 +79,15 @@ const multiMenuCode = `<NavigationMenu>
     <NavigationMenuItem>
       <NavigationMenuTrigger>Products</NavigationMenuTrigger>
       <NavigationMenuContent>
-        <div className="grid gap-2">
-          <NavigationMenuLink href="#navigation-menu">Invoices</NavigationMenuLink>
-          <NavigationMenuLink href="#navigation-menu">Payroll</NavigationMenuLink>
-        </div>
+        <NavigationMenuLink href="#navigation-menu">Invoices</NavigationMenuLink>
+        <NavigationMenuLink href="#navigation-menu">Payroll</NavigationMenuLink>
       </NavigationMenuContent>
     </NavigationMenuItem>
     <NavigationMenuItem>
       <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
       <NavigationMenuContent>
-        <div className="grid gap-2">
-          <NavigationMenuLink href="#navigation-menu">Guides</NavigationMenuLink>
-          <NavigationMenuLink href="#navigation-menu">Blog</NavigationMenuLink>
-        </div>
+        <NavigationMenuLink href="#navigation-menu">Guides</NavigationMenuLink>
+        <NavigationMenuLink href="#navigation-menu">Blog</NavigationMenuLink>
       </NavigationMenuContent>
     </NavigationMenuItem>
     <NavigationMenuItem>
@@ -108,20 +102,18 @@ const richContentCode = `<NavigationMenu>
     <NavigationMenuItem>
       <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
       <NavigationMenuContent>
-        <div className="grid gap-1">
-          <NavigationMenuLink href="#navigation-menu">
-            <span className="block font-medium">Guides</span>
-            <span className="block text-[var(--bh-content-subtle)]">
-              Step-by-step help for common tasks.
-            </span>
-          </NavigationMenuLink>
-          <NavigationMenuLink href="#navigation-menu">
-            <span className="block font-medium">Events</span>
-            <span className="block text-[var(--bh-content-subtle)]">
-              Monthly meetups in Banha and Cairo.
-            </span>
-          </NavigationMenuLink>
-        </div>
+        <NavigationMenuLink href="#navigation-menu">
+          <span className="block">Guides</span>
+          <span className="block text-[length:var(--bh-text-body-2xs-regular-font-size)] leading-[var(--bh-text-body-2xs-regular-line-height)] text-[var(--bh-content-subtle)]">
+            Step-by-step help for common tasks.
+          </span>
+        </NavigationMenuLink>
+        <NavigationMenuLink href="#navigation-menu">
+          <span className="block">Events</span>
+          <span className="block text-[length:var(--bh-text-body-2xs-regular-font-size)] leading-[var(--bh-text-body-2xs-regular-line-height)] text-[var(--bh-content-subtle)]">
+            Monthly meetups in Banha and Cairo.
+          </span>
+        </NavigationMenuLink>
       </NavigationMenuContent>
     </NavigationMenuItem>
   </NavigationMenuList>
@@ -133,19 +125,15 @@ const indicatorCode = `<NavigationMenu>
     <NavigationMenuItem>
       <NavigationMenuTrigger>Products</NavigationMenuTrigger>
       <NavigationMenuContent>
-        <div className="grid gap-2">
-          <NavigationMenuLink href="#navigation-menu">Invoices</NavigationMenuLink>
-          <NavigationMenuLink href="#navigation-menu">Payroll</NavigationMenuLink>
-        </div>
+        <NavigationMenuLink href="#navigation-menu">Invoices</NavigationMenuLink>
+        <NavigationMenuLink href="#navigation-menu">Payroll</NavigationMenuLink>
       </NavigationMenuContent>
     </NavigationMenuItem>
     <NavigationMenuItem>
       <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
       <NavigationMenuContent>
-        <div className="grid gap-2">
-          <NavigationMenuLink href="#navigation-menu">Guides</NavigationMenuLink>
-          <NavigationMenuLink href="#navigation-menu">Blog</NavigationMenuLink>
-        </div>
+        <NavigationMenuLink href="#navigation-menu">Guides</NavigationMenuLink>
+        <NavigationMenuLink href="#navigation-menu">Blog</NavigationMenuLink>
       </NavigationMenuContent>
     </NavigationMenuItem>
     <NavigationMenuIndicator />
@@ -158,10 +146,8 @@ const disabledCode = `<NavigationMenu>
     <NavigationMenuItem>
       <NavigationMenuTrigger>Products</NavigationMenuTrigger>
       <NavigationMenuContent>
-        <div className="grid gap-2">
-          <NavigationMenuLink href="#navigation-menu">Invoices</NavigationMenuLink>
-          <NavigationMenuLink href="#navigation-menu">Payroll</NavigationMenuLink>
-        </div>
+        <NavigationMenuLink href="#navigation-menu">Invoices</NavigationMenuLink>
+        <NavigationMenuLink href="#navigation-menu">Payroll</NavigationMenuLink>
       </NavigationMenuContent>
     </NavigationMenuItem>
     <NavigationMenuItem>
@@ -180,19 +166,15 @@ return (
         <NavigationMenuItem value="products">
           <NavigationMenuTrigger>Products</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <div className="grid gap-2">
-              <NavigationMenuLink href="#navigation-menu">Invoices</NavigationMenuLink>
-              <NavigationMenuLink href="#navigation-menu">Payroll</NavigationMenuLink>
-            </div>
+            <NavigationMenuLink href="#navigation-menu">Invoices</NavigationMenuLink>
+            <NavigationMenuLink href="#navigation-menu">Payroll</NavigationMenuLink>
           </NavigationMenuContent>
         </NavigationMenuItem>
         <NavigationMenuItem value="resources">
           <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <div className="grid gap-2">
-              <NavigationMenuLink href="#navigation-menu">Guides</NavigationMenuLink>
-              <NavigationMenuLink href="#navigation-menu">Blog</NavigationMenuLink>
-            </div>
+            <NavigationMenuLink href="#navigation-menu">Guides</NavigationMenuLink>
+            <NavigationMenuLink href="#navigation-menu">Blog</NavigationMenuLink>
           </NavigationMenuContent>
         </NavigationMenuItem>
       </NavigationMenuList>
@@ -210,11 +192,9 @@ const rtlCode = `<div dir="rtl" className="flex justify-end">
       <NavigationMenuItem>
         <NavigationMenuTrigger>المنتجات</NavigationMenuTrigger>
         <NavigationMenuContent dir="rtl">
-          <div className="grid gap-2">
-            <NavigationMenuLink href="#navigation-menu">الفواتير</NavigationMenuLink>
-            <NavigationMenuLink href="#navigation-menu">الرواتب</NavigationMenuLink>
-            <NavigationMenuLink href="#navigation-menu">التقارير</NavigationMenuLink>
-          </div>
+          <NavigationMenuLink href="#navigation-menu">الفواتير</NavigationMenuLink>
+          <NavigationMenuLink href="#navigation-menu">الرواتب</NavigationMenuLink>
+          <NavigationMenuLink href="#navigation-menu">التقارير</NavigationMenuLink>
         </NavigationMenuContent>
       </NavigationMenuItem>
       <NavigationMenuItem>
@@ -238,17 +218,15 @@ export function NavigationMenuPage() {
               <NavigationMenuItem>
                 <NavigationMenuTrigger>Products</NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <div className="grid gap-2">
-                    <NavigationMenuLink href="#navigation-menu">
-                      Invoices
-                    </NavigationMenuLink>
-                    <NavigationMenuLink href="#navigation-menu">
-                      Payroll
-                    </NavigationMenuLink>
-                    <NavigationMenuLink href="#navigation-menu">
-                      Reports
-                    </NavigationMenuLink>
-                  </div>
+                  <NavigationMenuLink href="#navigation-menu">
+                    Invoices
+                  </NavigationMenuLink>
+                  <NavigationMenuLink href="#navigation-menu">
+                    Payroll
+                  </NavigationMenuLink>
+                  <NavigationMenuLink href="#navigation-menu">
+                    Reports
+                  </NavigationMenuLink>
                 </NavigationMenuContent>
               </NavigationMenuItem>
             </NavigationMenuList>
@@ -257,7 +235,7 @@ export function NavigationMenuPage() {
         ),
         code: baseCode,
         description:
-          "One trigger, its dropdown content, and the viewport that animates between menus. Hover or focus the trigger to open it.",
+          "One trigger, its dropdown content, and the viewport that animates between menus. Hover or click the trigger to open it.",
       }}
       alternatives={navigationMenuAlternatives}
     />
@@ -278,19 +256,15 @@ function ControlledExample() {
           <NavigationMenuItem value="products">
             <NavigationMenuTrigger>Products</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <div className="grid gap-2">
-                <NavigationMenuLink href="#navigation-menu">Invoices</NavigationMenuLink>
-                <NavigationMenuLink href="#navigation-menu">Payroll</NavigationMenuLink>
-              </div>
+              <NavigationMenuLink href="#navigation-menu">Invoices</NavigationMenuLink>
+              <NavigationMenuLink href="#navigation-menu">Payroll</NavigationMenuLink>
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem value="resources">
             <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <div className="grid gap-2">
-                <NavigationMenuLink href="#navigation-menu">Guides</NavigationMenuLink>
-                <NavigationMenuLink href="#navigation-menu">Blog</NavigationMenuLink>
-              </div>
+              <NavigationMenuLink href="#navigation-menu">Guides</NavigationMenuLink>
+              <NavigationMenuLink href="#navigation-menu">Blog</NavigationMenuLink>
             </NavigationMenuContent>
           </NavigationMenuItem>
         </NavigationMenuList>
@@ -358,19 +332,15 @@ const navigationMenuAlternatives: DocAlternative[] = [
           <NavigationMenuItem>
             <NavigationMenuTrigger>Products</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <div className="grid gap-2">
-                <NavigationMenuLink href="#navigation-menu">Invoices</NavigationMenuLink>
-                <NavigationMenuLink href="#navigation-menu">Payroll</NavigationMenuLink>
-              </div>
+              <NavigationMenuLink href="#navigation-menu">Invoices</NavigationMenuLink>
+              <NavigationMenuLink href="#navigation-menu">Payroll</NavigationMenuLink>
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
             <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <div className="grid gap-2">
-                <NavigationMenuLink href="#navigation-menu">Guides</NavigationMenuLink>
-                <NavigationMenuLink href="#navigation-menu">Blog</NavigationMenuLink>
-              </div>
+              <NavigationMenuLink href="#navigation-menu">Guides</NavigationMenuLink>
+              <NavigationMenuLink href="#navigation-menu">Blog</NavigationMenuLink>
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
@@ -391,20 +361,18 @@ const navigationMenuAlternatives: DocAlternative[] = [
           <NavigationMenuItem>
             <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <div className="grid gap-1">
-                <NavigationMenuLink href="#navigation-menu">
-                  <span className="block font-medium">Guides</span>
-                  <span className="block text-[var(--bh-content-subtle)]">
-                    Step-by-step help for common tasks.
-                  </span>
-                </NavigationMenuLink>
-                <NavigationMenuLink href="#navigation-menu">
-                  <span className="block font-medium">Events</span>
-                  <span className="block text-[var(--bh-content-subtle)]">
-                    Monthly meetups in Banha and Cairo.
-                  </span>
-                </NavigationMenuLink>
-              </div>
+              <NavigationMenuLink href="#navigation-menu">
+                <span className="block">Guides</span>
+                <span className="block text-[length:var(--bh-text-body-2xs-regular-font-size)] leading-[var(--bh-text-body-2xs-regular-line-height)] text-[var(--bh-content-subtle)]">
+                  Step-by-step help for common tasks.
+                </span>
+              </NavigationMenuLink>
+              <NavigationMenuLink href="#navigation-menu">
+                <span className="block">Events</span>
+                <span className="block text-[length:var(--bh-text-body-2xs-regular-font-size)] leading-[var(--bh-text-body-2xs-regular-line-height)] text-[var(--bh-content-subtle)]">
+                  Monthly meetups in Banha and Cairo.
+                </span>
+              </NavigationMenuLink>
             </NavigationMenuContent>
           </NavigationMenuItem>
         </NavigationMenuList>
@@ -422,19 +390,15 @@ const navigationMenuAlternatives: DocAlternative[] = [
           <NavigationMenuItem>
             <NavigationMenuTrigger>Products</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <div className="grid gap-2">
-                <NavigationMenuLink href="#navigation-menu">Invoices</NavigationMenuLink>
-                <NavigationMenuLink href="#navigation-menu">Payroll</NavigationMenuLink>
-              </div>
+              <NavigationMenuLink href="#navigation-menu">Invoices</NavigationMenuLink>
+              <NavigationMenuLink href="#navigation-menu">Payroll</NavigationMenuLink>
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
             <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <div className="grid gap-2">
-                <NavigationMenuLink href="#navigation-menu">Guides</NavigationMenuLink>
-                <NavigationMenuLink href="#navigation-menu">Blog</NavigationMenuLink>
-              </div>
+              <NavigationMenuLink href="#navigation-menu">Guides</NavigationMenuLink>
+              <NavigationMenuLink href="#navigation-menu">Blog</NavigationMenuLink>
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuIndicator />
@@ -453,10 +417,8 @@ const navigationMenuAlternatives: DocAlternative[] = [
           <NavigationMenuItem>
             <NavigationMenuTrigger>Products</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <div className="grid gap-2">
-                <NavigationMenuLink href="#navigation-menu">Invoices</NavigationMenuLink>
-                <NavigationMenuLink href="#navigation-menu">Payroll</NavigationMenuLink>
-              </div>
+              <NavigationMenuLink href="#navigation-menu">Invoices</NavigationMenuLink>
+              <NavigationMenuLink href="#navigation-menu">Payroll</NavigationMenuLink>
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
@@ -484,11 +446,9 @@ const navigationMenuAlternatives: DocAlternative[] = [
             <NavigationMenuItem>
               <NavigationMenuTrigger>المنتجات</NavigationMenuTrigger>
               <NavigationMenuContent dir="rtl">
-                <div className="grid gap-2">
-                  <NavigationMenuLink href="#navigation-menu">الفواتير</NavigationMenuLink>
-                  <NavigationMenuLink href="#navigation-menu">الرواتب</NavigationMenuLink>
-                  <NavigationMenuLink href="#navigation-menu">التقارير</NavigationMenuLink>
-                </div>
+                <NavigationMenuLink href="#navigation-menu">الفواتير</NavigationMenuLink>
+                <NavigationMenuLink href="#navigation-menu">الرواتب</NavigationMenuLink>
+                <NavigationMenuLink href="#navigation-menu">التقارير</NavigationMenuLink>
               </NavigationMenuContent>
             </NavigationMenuItem>
             <NavigationMenuItem>

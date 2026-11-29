@@ -1,14 +1,32 @@
 {
-  "description": "Radix HoverCard-backed preview surface for rich hover and focus context with tokenized raised content.",
+  "description": "Radix HoverCard-backed preview card on Popover's surface, with header, title, subtitle, description, meta and footer parts, three sizes and an optional arrow.",
   "lifecycle": "stable",
   "since": "0.1.3",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7771-12431",
+    "components": [
+      {
+        "name": "Hover Card",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7771-13390"
+      }
+    ]
+  },
   "dependencies": {
-    "@radix-ui/react-hover-card": "^1.1.18"
+    "@radix-ui/react-hover-card": "^1.1.18",
+    "class-variance-authority": "^0.7.1"
   },
   "parts": [
     "HoverCard",
     "HoverCardTrigger",
     "HoverCardContent",
+    "HoverCardHeader",
+    "HoverCardHeading",
+    "HoverCardTitle",
+    "HoverCardSubtitle",
+    "HoverCardDescription",
+    "HoverCardMeta",
+    "HoverCardMetaItem",
+    "HoverCardFooter",
     "HoverCardPortal"
   ],
   "supportedExports": [
@@ -17,8 +35,17 @@
       "values": [
         "HoverCard",
         "HoverCardContent",
+        "HoverCardDescription",
+        "HoverCardFooter",
+        "HoverCardHeader",
+        "HoverCardHeading",
+        "HoverCardMeta",
+        "HoverCardMetaItem",
         "HoverCardPortal",
-        "HoverCardTrigger"
+        "HoverCardSubtitle",
+        "HoverCardTitle",
+        "HoverCardTrigger",
+        "hoverCardContentVariants"
       ]
     }
   ],
@@ -35,7 +62,10 @@
     "hover preview",
     "focus preview",
     "open delay",
-    "close delay"
+    "close delay",
+    "sizes",
+    "optional arrow",
+    "structured parts"
   ],
   "rtl": {
     "inheritsDirection": true,
@@ -51,14 +81,40 @@
     "examples/hover-card-demo.tsx"
   ],
   "tokens": [
-    "--bh-bg-raised",
     "--bh-content-default",
-    "--bh-radius-2xl-12",
+    "--bh-content-muted",
+    "--bh-content-subtle",
+    "--bh-font-family",
+    "--bh-popover-arrow-depth",
+    "--bh-popover-arrow-width",
+    "--bh-popover-bg",
+    "--bh-popover-border",
+    "--bh-popover-lg-width",
+    "--bh-popover-max-width",
+    "--bh-popover-md-width",
+    "--bh-popover-offset-default",
+    "--bh-popover-padding",
+    "--bh-popover-radius",
+    "--bh-popover-sm-width",
+    "--bh-radius-sm-4",
     "--bh-shadow-behind",
-    "--bh-space-18xl-320",
     "--bh-space-3xl-16",
-    "--bh-space-md-8",
+    "--bh-space-sm-6",
+    "--bh-space-xl-12",
+    "--bh-space-xs-4",
+    "--bh-surface-ring",
+    "--bh-text-base-letter-spacing",
+    "--bh-text-body-sm-medium-font-size",
+    "--bh-text-body-sm-medium-font-weight",
+    "--bh-text-body-sm-medium-letter-spacing",
+    "--bh-text-body-sm-medium-line-height",
+    "--bh-text-body-xs-regular-font-size",
+    "--bh-text-body-xs-regular-font-weight",
+    "--bh-text-body-xs-regular-letter-spacing",
+    "--bh-text-body-xs-regular-line-height",
     "--bh-z-popover",
-    "--elevation-popover"
+    "--elevation-component-focus-ring-sm",
+    "--elevation-popover-ring",
+    "--elevation-popover-shadow"
   ]
 }

@@ -2,10 +2,19 @@
   "description": "Token-built popover primitive with click, focus, and hover-capable triggers, positioned content, optional arrow, alignment and offset controls, close affordance, small to large surfaces, and RTL-safe composition.",
   "lifecycle": "stable",
   "since": "0.1.3",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7781-14392",
+    "components": [
+      {
+        "name": "Popover",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7781-14897"
+      }
+    ]
+  },
   "dependencies": {
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
     "@radix-ui/react-popover": "^1.1.19",
-    "class-variance-authority": "^0.7.1",
-    "lucide-react": "^1.17.0"
+    "class-variance-authority": "^0.7.1"
   },
   "parts": [
     "Popover",
@@ -101,7 +110,6 @@
     "--bh-content-subtle",
     "--bh-control-default",
     "--bh-font-family",
-    "--bh-icon-stroke-200",
     "--bh-interactive-ghost-hover",
     "--bh-popover-arrow-depth",
     "--bh-popover-arrow-width",
@@ -126,6 +134,7 @@
     "--bh-popover-trigger-gap",
     "--bh-radius-full",
     "--bh-shadow-behind",
+    "--bh-surface-ring",
     "--bh-text-base-letter-spacing",
     "--bh-text-body-sm-medium-font-size",
     "--bh-text-body-sm-medium-font-weight",
@@ -138,6 +147,7 @@
     "--bh-z-popover",
     "--elevation-button-focus",
     "--elevation-component-focus-ring-sm",
-    "--elevation-popover"
+    "--elevation-popover-ring",
+    "--elevation-popover-shadow"
   ]
 }

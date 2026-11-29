@@ -15,11 +15,9 @@ export function NavigationMenuDemo() {
         <NavigationMenuItem>
           <NavigationMenuTrigger>Products</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <div className="grid gap-[var(--bh-space-md-8)]">
-              <NavigationMenuLink href="#">Invoices</NavigationMenuLink>
-              <NavigationMenuLink href="#">Payroll</NavigationMenuLink>
-              <NavigationMenuLink href="#">Reports</NavigationMenuLink>
-            </div>
+            <NavigationMenuLink href="#">Invoices</NavigationMenuLink>
+            <NavigationMenuLink href="#">Payroll</NavigationMenuLink>
+            <NavigationMenuLink href="#">Reports</NavigationMenuLink>
           </NavigationMenuContent>
         </NavigationMenuItem>
       </NavigationMenuList>

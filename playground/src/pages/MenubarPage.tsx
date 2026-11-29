@@ -13,6 +13,9 @@ import {
   MenubarRadioItem,
   MenubarSeparator,
   MenubarShortcut,
+  MenubarSub,
+  MenubarSubContent,
+  MenubarSubTrigger,
   MenubarTrigger,
 } from "@/components/ui/menubar"
 
@@ -76,6 +79,35 @@ const shortcutsCode = `<Menubar>
         Paste
         <MenubarShortcut>⌘V</MenubarShortcut>
       </MenubarItem>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>`
+
+const submenusCode = `<Menubar>
+  <MenubarMenu>
+    <MenubarTrigger>File</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem>
+        New file
+        <MenubarShortcut>⌘N</MenubarShortcut>
+      </MenubarItem>
+      <MenubarSub>
+        <MenubarSubTrigger>Open recent</MenubarSubTrigger>
+        <MenubarSubContent>
+          <MenubarItem>Invoice template</MenubarItem>
+          <MenubarItem>Team handbook</MenubarItem>
+          <MenubarItem>Launch plan</MenubarItem>
+        </MenubarSubContent>
+      </MenubarSub>
+      <MenubarSeparator />
+      <MenubarSub>
+        <MenubarSubTrigger>Export as</MenubarSubTrigger>
+        <MenubarSubContent>
+          <MenubarItem>PDF</MenubarItem>
+          <MenubarItem>Word document</MenubarItem>
+          <MenubarItem disabled>Web page</MenubarItem>
+        </MenubarSubContent>
+      </MenubarSub>
     </MenubarContent>
   </MenubarMenu>
 </Menubar>`
@@ -346,6 +378,41 @@ const menubarAlternatives: DocAlternative[] = [
               Paste
               <MenubarShortcut>⌘V</MenubarShortcut>
             </MenubarItem>
+          </MenubarContent>
+        </MenubarMenu>
+      </Menubar>
+    ),
+  },
+  {
+    id: "submenus",
+    title: "Submenus",
+    code: submenusCode,
+    children: (
+      <Menubar>
+        <MenubarMenu>
+          <MenubarTrigger>File</MenubarTrigger>
+          <MenubarContent>
+            <MenubarItem>
+              New file
+              <MenubarShortcut>⌘N</MenubarShortcut>
+            </MenubarItem>
+            <MenubarSub>
+              <MenubarSubTrigger>Open recent</MenubarSubTrigger>
+              <MenubarSubContent>
+                <MenubarItem>Invoice template</MenubarItem>
+                <MenubarItem>Team handbook</MenubarItem>
+                <MenubarItem>Launch plan</MenubarItem>
+              </MenubarSubContent>
+            </MenubarSub>
+            <MenubarSeparator />
+            <MenubarSub>
+              <MenubarSubTrigger>Export as</MenubarSubTrigger>
+              <MenubarSubContent>
+                <MenubarItem>PDF</MenubarItem>
+                <MenubarItem>Word document</MenubarItem>
+                <MenubarItem disabled>Web page</MenubarItem>
+              </MenubarSubContent>
+            </MenubarSub>
           </MenubarContent>
         </MenubarMenu>
       </Menubar>

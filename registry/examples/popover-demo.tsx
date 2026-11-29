@@ -1,17 +1,17 @@
 import {
-  BellIcon,
-  ChevronDownIcon,
-  ChevronRightIcon,
-  DownloadIcon,
-  InfoIcon,
-  MoreVerticalIcon,
-  PrinterIcon,
-  SearchIcon,
-  SettingsIcon,
-  Share2Icon,
-  SlidersHorizontalIcon,
-  Trash2Icon,
-} from "lucide-react"
+  ChevronRight as ChevronRightIcon,
+  Delete as DeleteIcon,
+  Download as DownloadIcon,
+  Info as InfoIcon,
+  KeyboardArrowDown as KeyboardArrowDownIcon,
+  MoreVert as MoreVertIcon,
+  Notifications as NotificationsIcon,
+  Print as PrintIcon,
+  Search as SearchIcon,
+  Settings as SettingsIcon,
+  Share as ShareIcon,
+  Tune as TuneIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -127,7 +127,7 @@ export function PopoverDemo() {
           <Popover defaultOpen>
             <PopoverTrigger asChild>
               <Button aria-label="Open actions" size="icon-md" variant="outline">
-                <MoreVerticalIcon aria-hidden="true" />
+                <MoreVertIcon aria-hidden="true" />
               </Button>
             </PopoverTrigger>
             <PopoverContent align="center" size="auto">
@@ -140,7 +140,7 @@ export function PopoverDemo() {
           <Popover defaultOpen>
             <PopoverTrigger className="text-[length:var(--bh-text-body-sm-medium-font-size)] font-[var(--bh-text-body-sm-medium-font-weight)] leading-[var(--bh-text-body-sm-medium-line-height)] tracking-[var(--bh-text-body-sm-medium-letter-spacing)] text-[var(--bh-content-brand-default)] hover:text-[var(--bh-content-brand-strong)]">
               Learn more
-              <ChevronDownIcon aria-hidden="true" />
+              <KeyboardArrowDownIcon aria-hidden="true" className="size-[var(--bh-space-5xl-24)]" />
             </PopoverTrigger>
             <PopoverContent size="sm">
               <PopoverTitle>Text link trigger</PopoverTitle>
@@ -217,9 +217,9 @@ export function PopoverDemo() {
           <Popover defaultOpen>
             <PopoverTrigger asChild>
               <Button size="md" variant="outline">
-                <SlidersHorizontalIcon aria-hidden="true" />
+                <TuneIcon aria-hidden="true" />
                 Filters
-                <ChevronDownIcon aria-hidden="true" />
+                <KeyboardArrowDownIcon aria-hidden="true" />
               </Button>
             </PopoverTrigger>
             <PopoverContent align="center" size="md">
@@ -246,7 +246,7 @@ export function PopoverDemo() {
             <PopoverTrigger asChild>
               <Button size="md" variant="secondary">
                 More actions
-                <ChevronDownIcon aria-hidden="true" />
+                <KeyboardArrowDownIcon aria-hidden="true" />
               </Button>
             </PopoverTrigger>
             <PopoverContent align="center" size="auto">
@@ -452,9 +452,9 @@ function FilterContent() {
         <Select
           aria-label="Date range"
           className="[--bh-select-width:100%]"
-          expandIcon={<ChevronDownIcon aria-hidden="true" />}
+          expandIcon={<KeyboardArrowDownIcon aria-hidden="true" />}
           hasLabel={false}
-          leadingIcon={<BellIcon aria-hidden="true" />}
+          leadingIcon={<NotificationsIcon aria-hidden="true" />}
           size="sm"
           value="Last 30 days"
         />
@@ -485,7 +485,7 @@ function SettingsContent() {
         <ToggleField controlPosition="end" label="Dark mode" />
         <Select
           className="[--bh-select-width:100%]"
-          expandIcon={<ChevronDownIcon aria-hidden="true" />}
+          expandIcon={<KeyboardArrowDownIcon aria-hidden="true" />}
           hasLabel
           label="Language"
           size="sm"
@@ -509,7 +509,7 @@ function ActionsContent() {
     >
       <MenuItem>
         <MenuItemIcon>
-          <Share2Icon aria-hidden="true" />
+          <ShareIcon aria-hidden="true" />
         </MenuItemIcon>
         <MenuItemText>
           <MenuItemTitle>Share</MenuItemTitle>
@@ -525,7 +525,7 @@ function ActionsContent() {
       </MenuItem>
       <MenuItem>
         <MenuItemIcon>
-          <PrinterIcon aria-hidden="true" />
+          <PrintIcon aria-hidden="true" />
         </MenuItemIcon>
         <MenuItemText>
           <MenuItemTitle>Print</MenuItemTitle>
@@ -534,7 +534,7 @@ function ActionsContent() {
       <MenuSeparator />
       <MenuItem>
         <MenuItemIcon className="text-[var(--bh-content-danger-default)]">
-          <Trash2Icon aria-hidden="true" />
+          <DeleteIcon aria-hidden="true" />
         </MenuItemIcon>
         <MenuItemText>
           <MenuItemTitle className="text-[var(--bh-content-danger-default)]">

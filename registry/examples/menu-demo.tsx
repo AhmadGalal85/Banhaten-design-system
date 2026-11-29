@@ -1,15 +1,15 @@
 import {
-  ArchiveIcon,
-  ChevronDownIcon,
-  ChevronRightIcon,
-  CopyIcon,
-  DownloadIcon,
-  FilePlusIcon,
-  FolderIcon,
-  PencilIcon,
-  PanelRightIcon,
-  PlusIcon,
-} from "lucide-react"
+  Add as AddIcon,
+  ChevronRight as ChevronRightIcon,
+  ContentCopy as ContentCopyIcon,
+  DockToLeft as DockToLeftIcon,
+  Download as DownloadIcon,
+  Edit as EditIcon,
+  Folder as FolderIcon,
+  InventoryTwo as InventoryTwoIcon,
+  KeyboardArrowDown as KeyboardArrowDownIcon,
+  NoteAdd as NoteAddIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -36,9 +36,9 @@ export function MenuDemo() {
       <MenuRoot>
         <MenuTrigger asChild>
           <Button size="md" variant="outline">
-            <PlusIcon aria-hidden="true" data-icon="inline-start" />
+            <AddIcon aria-hidden="true" data-icon="inline-start" />
             Actions
-            <ChevronDownIcon aria-hidden="true" data-icon="inline-end" />
+            <KeyboardArrowDownIcon aria-hidden="true" data-icon="inline-end" />
           </Button>
         </MenuTrigger>
         <MenuPortal>
@@ -46,7 +46,7 @@ export function MenuDemo() {
             <MenuLabel label="Actions" />
             <MenuItem>
               <MenuItemIcon>
-                <FilePlusIcon aria-hidden="true" />
+                <NoteAddIcon aria-hidden="true" />
               </MenuItemIcon>
               <MenuItemText>
                 <MenuItemTitle>New file</MenuItemTitle>
@@ -55,7 +55,7 @@ export function MenuDemo() {
             </MenuItem>
             <MenuItem>
               <MenuItemIcon>
-                <PencilIcon aria-hidden="true" />
+                <EditIcon aria-hidden="true" />
               </MenuItemIcon>
               <MenuItemText>
                 <MenuItemTitle>Rename</MenuItemTitle>
@@ -64,7 +64,7 @@ export function MenuDemo() {
             </MenuItem>
             <MenuItem>
               <MenuItemIcon>
-                <CopyIcon aria-hidden="true" />
+                <ContentCopyIcon aria-hidden="true" />
               </MenuItemIcon>
               <MenuItemText>
                 <MenuItemTitle>Duplicate</MenuItemTitle>
@@ -91,7 +91,7 @@ export function MenuDemo() {
             <MenuSeparator />
             <MenuItem onSelect={(event: Event) => event.preventDefault()}>
               <MenuItemIcon>
-                <PanelRightIcon aria-hidden="true" />
+                <DockToLeftIcon aria-hidden="true" />
               </MenuItemIcon>
               <MenuItemText>
                 <MenuItemTitle>Show sidebar</MenuItemTitle>
@@ -108,7 +108,7 @@ export function MenuDemo() {
             </MenuItem>
             <MenuItem disabled>
               <MenuItemIcon>
-                <ArchiveIcon aria-hidden="true" />
+                <InventoryTwoIcon aria-hidden="true" />
               </MenuItemIcon>
               <MenuItemText>
                 <MenuItemTitle>Archive</MenuItemTitle>

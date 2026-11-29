@@ -7,6 +7,14 @@
     "--elevation-menu": {
       "type": "alias",
       "value": "var(--elevation-04)"
+    },
+    "--elevation-menu-ring": {
+      "type": "alias",
+      "value": "var(--elevation-04-ring)"
+    },
+    "--elevation-menu-shadow": {
+      "type": "alias",
+      "value": "var(--elevation-04-shadow)"
     }
   }
 }

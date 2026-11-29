@@ -1,35 +1,93 @@
 import * as React from "react"
-import { CalendarIcon, MapPinIcon, UsersIcon } from "lucide-react"
+import {
+  Check as CheckIcon,
+  Group as GroupIcon,
+  LocationOn as LocationOnIcon,
+  Schedule as ScheduleIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
-import { castPortrait } from "../lib/portraits"
+import { castPortrait, castPortraitPath } from "../lib/portraits"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
+import { AttributeItem, AttributeList } from "@/components/ui/attribute"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   HoverCard,
   HoverCardContent,
+  HoverCardDescription,
+  HoverCardFooter,
+  HoverCardHeader,
+  HoverCardHeading,
+  HoverCardMeta,
+  HoverCardMetaItem,
+  HoverCardSubtitle,
+  HoverCardTitle,
   HoverCardTrigger,
 } from "@/components/ui/hover-card"
 
-const baseCode = `import {
+/* ------------------------------------------------------------------ */
+/* Shared live pieces                                                  */
+/* ------------------------------------------------------------------ */
+
+// A text trigger is an inline, underlined Link Button.
+function LinkTrigger({ children }: { children: React.ReactNode }) {
+  return (
+    <HoverCardTrigger asChild>
+      <Button inline size="lg" underline variant="link">
+        {children}
+      </Button>
+    </HoverCardTrigger>
+  )
+}
+
+function FooterLink({ children }: { children: React.ReactNode }) {
+  return (
+    <Button asChild inline size="sm" variant="link">
+      <a href="#hover-card">{children}</a>
+    </Button>
+  )
+}
+
+function SimpleCard({
+  children,
+  label,
+  ...props
+}: React.ComponentProps<typeof HoverCardContent> & { label: string }) {
+  return (
+    <HoverCard>
+      <LinkTrigger>{label}</LinkTrigger>
+      <HoverCardContent {...props}>
+        <HoverCardDescription>{children}</HoverCardDescription>
+      </HoverCardContent>
+    </HoverCard>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Code samples                                                        */
+/* ------------------------------------------------------------------ */
+
+const baseCode = `import { Button } from "@/components/ui/button"
+import {
   HoverCard,
   HoverCardContent,
+  HoverCardDescription,
+  HoverCardTitle,
   HoverCardTrigger,
 } from "@/components/ui/hover-card"
 
 export function HoverCardBase() {
   return (
     <HoverCard>
-      <HoverCardTrigger className="underline underline-offset-4">
-        Workspace profile
+      <HoverCardTrigger asChild>
+        <Button inline size="lg" underline variant="link">
+          Workspace profile
+        </Button>
       </HoverCardTrigger>
       <HoverCardContent>
-        <div className="grid gap-1">
-          <strong>Atrib Labs</strong>
-          <span className="text-sm text-[var(--bh-content-subtle)]">
-            A small product studio in Banha.
-          </span>
+        <div className="grid gap-[var(--bh-space-xxs-2)]">
+          <HoverCardTitle>Atrib Labs</HoverCardTitle>
+          <HoverCardDescription>A small product studio in Banha.</HoverCardDescription>
         </div>
       </HoverCardContent>
     </HoverCard>
@@ -37,38 +95,77 @@ export function HoverCardBase() {
 }`
 
 const profileCode = `<HoverCard>
-  <HoverCardTrigger className="underline underline-offset-4">
-    @menna
+  <HoverCardTrigger asChild>
+    <Button inline size="lg" underline variant="link">@menna</Button>
   </HoverCardTrigger>
   <HoverCardContent>
-    <div className="grid gap-[var(--bh-space-xl-12)]">
-      <div className="flex items-center gap-[var(--bh-space-xl-12)]">
-        <Avatar>
-          <AvatarImage alt="Menna Hassan" src="/avatars/avatar-02.jpg" />
-          <AvatarFallback>MH</AvatarFallback>
-        </Avatar>
-        <div className="grid gap-1">
-          <strong>Menna Hassan</strong>
-          <span className="text-sm text-[var(--bh-content-subtle)]">
-            Engineering manager on the web team.
-          </span>
-        </div>
-      </div>
-      <div className="grid gap-1 text-sm text-[var(--bh-content-subtle)]">
-        <span className="inline-flex items-center gap-[var(--bh-space-xs-4)]">
-          <UsersIcon aria-hidden="true" className="size-[var(--bh-space-3xl-16)]" />
-          Leads 10 engineers
-        </span>
-        <span className="inline-flex items-center gap-[var(--bh-space-xs-4)]">
-          <MapPinIcon aria-hidden="true" className="size-[var(--bh-space-3xl-16)]" />
-          Banha, Egypt
-        </span>
-        <span className="inline-flex items-center gap-[var(--bh-space-xs-4)]">
-          <CalendarIcon aria-hidden="true" className="size-[var(--bh-space-3xl-16)]" />
-          Joined in March 2024
-        </span>
-      </div>
-    </div>
+    <HoverCardHeader>
+      <Avatar size="xl">
+        <AvatarImage alt="" src="${castPortraitPath("Menna")}" />
+        <AvatarFallback>MH</AvatarFallback>
+      </Avatar>
+      <HoverCardHeading>
+        <HoverCardTitle>Menna Hassan</HoverCardTitle>
+        <HoverCardSubtitle>Engineering manager · Web team</HoverCardSubtitle>
+      </HoverCardHeading>
+    </HoverCardHeader>
+    <HoverCardMeta>
+      <HoverCardMetaItem><GroupIcon aria-hidden="true" />Leads 10 engineers</HoverCardMetaItem>
+      <HoverCardMetaItem><LocationOnIcon aria-hidden="true" />Banha, Egypt</HoverCardMetaItem>
+      <HoverCardMetaItem><ScheduleIcon aria-hidden="true" />3:42 PM local time</HoverCardMetaItem>
+    </HoverCardMeta>
+    <HoverCardFooter>
+      <Button asChild inline size="sm" variant="link">
+        <a href="/people/menna">View profile</a>
+      </Button>
+    </HoverCardFooter>
+  </HoverCardContent>
+</HoverCard>`
+
+const statsCode = `<HoverCard>
+  <HoverCardTrigger asChild>
+    <Button inline size="lg" underline variant="link">@malek</Button>
+  </HoverCardTrigger>
+  <HoverCardContent>
+    <HoverCardHeader>
+      <Avatar size="xl">
+        <AvatarImage alt="" src="${castPortraitPath("Malek")}" />
+        <AvatarFallback>MA</AvatarFallback>
+      </Avatar>
+      <HoverCardHeading>
+        <HoverCardTitle>Malek Adel</HoverCardTitle>
+        <HoverCardSubtitle>Frontend engineer · Booking app</HoverCardSubtitle>
+      </HoverCardHeading>
+    </HoverCardHeader>
+    <AttributeList
+      className="grid-cols-2 gap-x-[var(--bh-space-xl-12)]"
+      density="comfortable"
+      layout="two-column"
+    >
+      <AttributeItem label="Following" value="180" />
+      <AttributeItem label="Followers" value="2,400" />
+    </AttributeList>
+    <HoverCardFooter>
+      <Button asChild inline size="sm" variant="link">
+        <a href="/people/malek">View profile</a>
+      </Button>
+    </HoverCardFooter>
+  </HoverCardContent>
+</HoverCard>`
+
+const linkPreviewCode = `<HoverCard>
+  <HoverCardTrigger asChild>
+    <Button inline size="lg" underline variant="link">the booking guide</Button>
+  </HoverCardTrigger>
+  <HoverCardContent size="lg">
+    <HoverCardHeading>
+      <HoverCardTitle>How to book a clinic visit online</HoverCardTitle>
+      <HoverCardSubtitle>help.atriblabs.com</HoverCardSubtitle>
+    </HoverCardHeading>
+    <HoverCardDescription>
+      Pick a clinic, choose a free slot and pay by card or at the desk.
+      You get a reminder the day before your visit.
+    </HoverCardDescription>
   </HoverCardContent>
 </HoverCard>`
 
@@ -77,102 +174,58 @@ const triggerCode = `<HoverCard>
     <Button variant="secondary">Plan details</Button>
   </HoverCardTrigger>
   <HoverCardContent>
-    <div className="grid gap-1">
-      <strong>Team plan</strong>
-      <span className="text-sm text-[var(--bh-content-subtle)]">
-        Unlimited projects for 25 people, EGP 2,400 a month.
-      </span>
-    </div>
+    <HoverCardHeading>
+      <HoverCardTitle>Team plan</HoverCardTitle>
+      <HoverCardSubtitle>EGP 2,400 a month</HoverCardSubtitle>
+    </HoverCardHeading>
+    <HoverCardMeta>
+      <HoverCardMetaItem><CheckIcon aria-hidden="true" />25 people</HoverCardMetaItem>
+      <HoverCardMetaItem><CheckIcon aria-hidden="true" />Unlimited projects</HoverCardMetaItem>
+      <HoverCardMetaItem><CheckIcon aria-hidden="true" />Arabic and English</HoverCardMetaItem>
+    </HoverCardMeta>
   </HoverCardContent>
 </HoverCard>`
 
-const sideCode = `<div className="flex flex-wrap items-center gap-6">
-  <HoverCard>
-    <HoverCardTrigger className="underline underline-offset-4">Top</HoverCardTrigger>
-    <HoverCardContent side="top">Opens above the link.</HoverCardContent>
-  </HoverCard>
-  <HoverCard>
-    <HoverCardTrigger className="underline underline-offset-4">Right</HoverCardTrigger>
-    <HoverCardContent side="right">Opens to the right.</HoverCardContent>
-  </HoverCard>
-  <HoverCard>
-    <HoverCardTrigger className="underline underline-offset-4">Bottom</HoverCardTrigger>
-    <HoverCardContent side="bottom">Opens below the link.</HoverCardContent>
-  </HoverCard>
-  <HoverCard>
-    <HoverCardTrigger className="underline underline-offset-4">Left</HoverCardTrigger>
-    <HoverCardContent side="left">Opens to the left.</HoverCardContent>
-  </HoverCard>
-</div>`
+const sizesCode = `<HoverCardContent size="sm">…</HoverCardContent>  {/* 224 */}
+<HoverCardContent>…</HoverCardContent>             {/* md 288, the default */}
+<HoverCardContent size="lg">…</HoverCardContent>  {/* 384 */}`
 
-const alignCode = `<div className="flex flex-wrap items-center gap-6">
-  <HoverCard>
-    <HoverCardTrigger className="underline underline-offset-4">Start</HoverCardTrigger>
-    <HoverCardContent align="start">Lines up with the start edge.</HoverCardContent>
-  </HoverCard>
-  <HoverCard>
-    <HoverCardTrigger className="underline underline-offset-4">Center</HoverCardTrigger>
-    <HoverCardContent align="center">Centered under the link.</HoverCardContent>
-  </HoverCard>
-  <HoverCard>
-    <HoverCardTrigger className="underline underline-offset-4">End</HoverCardTrigger>
-    <HoverCardContent align="end">Lines up with the end edge.</HoverCardContent>
-  </HoverCard>
-</div>`
-
-const offsetCode = `<HoverCard>
-  <HoverCardTrigger className="underline underline-offset-4">
-    Delivery address
+const arrowCode = `<HoverCard>
+  <HoverCardTrigger asChild>
+    <Button inline size="lg" underline variant="link">Delivery address</Button>
   </HoverCardTrigger>
-  <HoverCardContent sideOffset={16}>
-    12 Farid Nada Street, Banha.
+  <HoverCardContent showArrow>
+    <HoverCardDescription>12 Farid Nada Street, Banha.</HoverCardDescription>
   </HoverCardContent>
 </HoverCard>`
 
-const delaysCode = `<div className="flex flex-wrap items-center gap-6">
-  <HoverCard closeDelay={0} openDelay={0}>
-    <HoverCardTrigger className="underline underline-offset-4">
-      Instant
-    </HoverCardTrigger>
-    <HoverCardContent>Opens with no delay.</HoverCardContent>
-  </HoverCard>
+const sideCode = `<HoverCardContent side="top">…</HoverCardContent>
+<HoverCardContent side="right">…</HoverCardContent>
+<HoverCardContent side="bottom">…</HoverCardContent>
+<HoverCardContent side="left">…</HoverCardContent>`
 
-  <HoverCard closeDelay={300} openDelay={700}>
-    <HoverCardTrigger className="underline underline-offset-4">
-      Deliberate
-    </HoverCardTrigger>
-    <HoverCardContent>
-      Waits 700ms so a passing cursor never opens it.
-    </HoverCardContent>
-  </HoverCard>
-</div>`
+const alignCode = `<HoverCardContent align="start">…</HoverCardContent>
+<HoverCardContent align="center">…</HoverCardContent>
+<HoverCardContent align="end">…</HoverCardContent>`
 
-const widthCode = `<HoverCard>
-  <HoverCardTrigger className="underline underline-offset-4">
-    Release notes
-  </HoverCardTrigger>
-  <HoverCardContent className="w-[var(--bh-space-19xl-384)]">
-    <div className="grid gap-[var(--bh-space-md-8)]">
-      <div className="flex items-center justify-between gap-3">
-        <strong>v2.4.0</strong>
-        <Badge color="green">Stable</Badge>
-      </div>
-      <p className="text-sm text-[var(--bh-content-subtle)]">
-        Adds Arabic booking and online payment for clinic visits.
-      </p>
-    </div>
-  </HoverCardContent>
-</HoverCard>`
+const offsetCode = `<HoverCardContent sideOffset={16}>
+  <HoverCardDescription>12 Farid Nada Street, Banha.</HoverCardDescription>
+</HoverCardContent>`
+
+const delaysCode = `<HoverCard closeDelay={0} openDelay={0}>…</HoverCard>
+<HoverCard closeDelay={300} openDelay={700}>…</HoverCard>`
 
 const controlledCode = `const [open, setOpen] = React.useState(false)
 
 return (
   <div className="grid justify-items-start gap-3">
     <HoverCard onOpenChange={setOpen} open={open}>
-      <HoverCardTrigger className="underline underline-offset-4">
-        Delivery window
+      <HoverCardTrigger asChild>
+        <Button inline size="lg" underline variant="link">Delivery window</Button>
       </HoverCardTrigger>
-      <HoverCardContent>Between 2:00 and 4:00 PM today.</HoverCardContent>
+      <HoverCardContent>
+        <HoverCardDescription>Between 2:00 and 4:00 PM today.</HoverCardDescription>
+      </HoverCardContent>
     </HoverCard>
     <p className="text-sm text-[var(--bh-content-subtle)]">
       Preview is {open ? "open" : "closed"}.
@@ -180,70 +233,59 @@ return (
   </div>
 )`
 
-const rtlCode = `<div dir="rtl" className="flex flex-wrap items-center gap-6">
-  <HoverCard>
-    <HoverCardTrigger className="underline underline-offset-4">
-      ملف المساحة
-    </HoverCardTrigger>
-    <HoverCardContent dir="rtl">
-      <div className="grid gap-1">
-        <strong>أتريب لابز</strong>
-        <span className="text-sm text-[var(--bh-content-subtle)]">
-          استوديو منتجات صغير في بنها.
-        </span>
-      </div>
-    </HoverCardContent>
-  </HoverCard>
-
+const rtlCode = `<div dir="rtl">
   <HoverCard>
     <HoverCardTrigger asChild>
-      <Button variant="secondary">تفاصيل الخطة</Button>
+      <Button inline size="lg" underline variant="link">@منة</Button>
     </HoverCardTrigger>
-    <HoverCardContent align="start" dir="rtl">
-      <div className="grid gap-1">
-        <strong>خطة الفريق</strong>
-        <span className="text-sm text-[var(--bh-content-subtle)]">
-          مشاريع غير محدودة لـ25 شخصًا، 2,400 ج.م شهريًا.
-        </span>
-      </div>
+    <HoverCardContent dir="rtl">
+      <HoverCardHeader>
+        <Avatar size="xl">
+          <AvatarImage alt="" src="${castPortraitPath("Menna")}" />
+          <AvatarFallback>مح</AvatarFallback>
+        </Avatar>
+        <HoverCardHeading>
+          <HoverCardTitle>منة حسن</HoverCardTitle>
+          <HoverCardSubtitle>مديرة هندسة · فريق الويب</HoverCardSubtitle>
+        </HoverCardHeading>
+      </HoverCardHeader>
+      <HoverCardMeta>
+        <HoverCardMetaItem><LocationOnIcon aria-hidden="true" />بنها، مصر</HoverCardMetaItem>
+      </HoverCardMeta>
     </HoverCardContent>
   </HoverCard>
 </div>`
+
+/* ------------------------------------------------------------------ */
+/* Page                                                                */
+/* ------------------------------------------------------------------ */
 
 export function HoverCardPage() {
   return (
     <ComponentDocPage
       componentId="hover-card"
       title="Hover Card"
-      description="A preview card that appears when people hover over a link or a name."
+      description="A preview card that appears when people hover over or focus a link or a name."
       base={{
         children: (
           <HoverCard>
-            <HoverCardTrigger className="underline underline-offset-4">
-              Workspace profile
-            </HoverCardTrigger>
+            <LinkTrigger>Workspace profile</LinkTrigger>
             <HoverCardContent>
-              <div className="grid gap-1">
-                <strong>Atrib Labs</strong>
-                <span className="text-sm text-[var(--bh-content-subtle)]">
-                  A small product studio in Banha.
-                </span>
+              <div className="grid gap-[var(--bh-space-xxs-2)]">
+                <HoverCardTitle>Atrib Labs</HoverCardTitle>
+                <HoverCardDescription>A small product studio in Banha.</HoverCardDescription>
               </div>
             </HoverCardContent>
           </HoverCard>
         ),
         code: baseCode,
         description:
-          "The canonical hover card with no options applied. Hover or focus the trigger to reveal the raised surface; every alternative below varies one axis of it.",
+          "The canonical hover card: Popover's surface at the default md width. Hover or focus the trigger to open it; every example below varies one axis of it.",
       }}
       alternatives={hoverCardAlternatives}
     />
   )
 }
-
-/* ------------------------------------------------------------------ */
-/* Live previews that need state                                       */
-/* ------------------------------------------------------------------ */
 
 function ControlledExample() {
   const [open, setOpen] = React.useState(false)
@@ -251,10 +293,10 @@ function ControlledExample() {
   return (
     <div className="grid justify-items-start gap-3">
       <HoverCard onOpenChange={setOpen} open={open}>
-        <HoverCardTrigger className="underline underline-offset-4">
-          Delivery window
-        </HoverCardTrigger>
-        <HoverCardContent>Between 2:00 and 4:00 PM today.</HoverCardContent>
+        <LinkTrigger>Delivery window</LinkTrigger>
+        <HoverCardContent>
+          <HoverCardDescription>Between 2:00 and 4:00 PM today.</HoverCardDescription>
+        </HoverCardContent>
       </HoverCard>
       <p className="text-sm text-[var(--bh-content-subtle)]">
         Preview is {open ? "open" : "closed"}.
@@ -263,12 +305,7 @@ function ControlledExample() {
   )
 }
 
-const metaRowClassName = "inline-flex items-center gap-[var(--bh-space-xs-4)]"
-const metaIconClassName = "size-[var(--bh-space-3xl-16)]"
-
-/* ------------------------------------------------------------------ */
-/* Examples, one per variation                                         */
-/* ------------------------------------------------------------------ */
+const rowClassName = "flex flex-wrap items-center gap-6"
 
 const hoverCardAlternatives: DocAlternative[] = [
   {
@@ -277,38 +314,88 @@ const hoverCardAlternatives: DocAlternative[] = [
     code: profileCode,
     children: (
       <HoverCard>
-        <HoverCardTrigger className="underline underline-offset-4">
-          @menna
-        </HoverCardTrigger>
+        <LinkTrigger>@menna</LinkTrigger>
         <HoverCardContent>
-          <div className="grid gap-[var(--bh-space-xl-12)]">
-            <div className="flex items-center gap-[var(--bh-space-xl-12)]">
-              <Avatar>
-                <AvatarImage alt="Menna Hassan" src={castPortrait("Menna")} />
-                <AvatarFallback>MH</AvatarFallback>
-              </Avatar>
-              <div className="grid gap-1">
-                <strong>Menna Hassan</strong>
-                <span className="text-sm text-[var(--bh-content-subtle)]">
-                  Engineering manager on the web team.
-                </span>
-              </div>
-            </div>
-            <div className="grid gap-1 text-sm text-[var(--bh-content-subtle)]">
-              <span className={metaRowClassName}>
-                <UsersIcon aria-hidden="true" className={metaIconClassName} />
-                Leads 10 engineers
-              </span>
-              <span className={metaRowClassName}>
-                <MapPinIcon aria-hidden="true" className={metaIconClassName} />
-                Banha, Egypt
-              </span>
-              <span className={metaRowClassName}>
-                <CalendarIcon aria-hidden="true" className={metaIconClassName} />
-                Joined in March 2024
-              </span>
-            </div>
-          </div>
+          <HoverCardHeader>
+            <Avatar size="xl">
+              <AvatarImage alt="" src={castPortrait("Menna")} />
+              <AvatarFallback>MH</AvatarFallback>
+            </Avatar>
+            <HoverCardHeading>
+              <HoverCardTitle>Menna Hassan</HoverCardTitle>
+              <HoverCardSubtitle>Engineering manager · Web team</HoverCardSubtitle>
+            </HoverCardHeading>
+          </HoverCardHeader>
+          <HoverCardMeta>
+            <HoverCardMetaItem>
+              <GroupIcon aria-hidden="true" />
+              Leads 10 engineers
+            </HoverCardMetaItem>
+            <HoverCardMetaItem>
+              <LocationOnIcon aria-hidden="true" />
+              Banha, Egypt
+            </HoverCardMetaItem>
+            <HoverCardMetaItem>
+              <ScheduleIcon aria-hidden="true" />
+              3:42 PM local time
+            </HoverCardMetaItem>
+          </HoverCardMeta>
+          <HoverCardFooter>
+            <FooterLink>View profile</FooterLink>
+          </HoverCardFooter>
+        </HoverCardContent>
+      </HoverCard>
+    ),
+  },
+  {
+    id: "stats",
+    title: "Profile with stats",
+    code: statsCode,
+    children: (
+      <HoverCard>
+        <LinkTrigger>@malek</LinkTrigger>
+        <HoverCardContent>
+          <HoverCardHeader>
+            <Avatar size="xl">
+              <AvatarImage alt="" src={castPortrait("Malek")} />
+              <AvatarFallback>MA</AvatarFallback>
+            </Avatar>
+            <HoverCardHeading>
+              <HoverCardTitle>Malek Adel</HoverCardTitle>
+              <HoverCardSubtitle>Frontend engineer · Booking app</HoverCardSubtitle>
+            </HoverCardHeading>
+          </HoverCardHeader>
+          <AttributeList
+            className="grid-cols-2 gap-x-[var(--bh-space-xl-12)]"
+            density="comfortable"
+            layout="two-column"
+          >
+            <AttributeItem label="Following" value="180" />
+            <AttributeItem label="Followers" value="2,400" />
+          </AttributeList>
+          <HoverCardFooter>
+            <FooterLink>View profile</FooterLink>
+          </HoverCardFooter>
+        </HoverCardContent>
+      </HoverCard>
+    ),
+  },
+  {
+    id: "link-preview",
+    title: "Link preview",
+    code: linkPreviewCode,
+    children: (
+      <HoverCard>
+        <LinkTrigger>the booking guide</LinkTrigger>
+        <HoverCardContent size="lg">
+          <HoverCardHeading>
+            <HoverCardTitle>How to book a clinic visit online</HoverCardTitle>
+            <HoverCardSubtitle>help.atriblabs.com</HoverCardSubtitle>
+          </HoverCardHeading>
+          <HoverCardDescription>
+            Pick a clinic, choose a free slot and pay by card or at the desk. You get a
+            reminder the day before your visit.
+          </HoverCardDescription>
         </HoverCardContent>
       </HoverCard>
     ),
@@ -323,14 +410,54 @@ const hoverCardAlternatives: DocAlternative[] = [
           <Button variant="secondary">Plan details</Button>
         </HoverCardTrigger>
         <HoverCardContent>
-          <div className="grid gap-1">
-            <strong>Team plan</strong>
-            <span className="text-sm text-[var(--bh-content-subtle)]">
-              Unlimited projects for 25 people, EGP 2,400 a month.
-            </span>
-          </div>
+          <HoverCardHeading>
+            <HoverCardTitle>Team plan</HoverCardTitle>
+            <HoverCardSubtitle>EGP 2,400 a month</HoverCardSubtitle>
+          </HoverCardHeading>
+          <HoverCardMeta>
+            <HoverCardMetaItem>
+              <CheckIcon aria-hidden="true" />
+              25 people
+            </HoverCardMetaItem>
+            <HoverCardMetaItem>
+              <CheckIcon aria-hidden="true" />
+              Unlimited projects
+            </HoverCardMetaItem>
+            <HoverCardMetaItem>
+              <CheckIcon aria-hidden="true" />
+              Arabic and English
+            </HoverCardMetaItem>
+          </HoverCardMeta>
         </HoverCardContent>
       </HoverCard>
+    ),
+  },
+  {
+    id: "sizes",
+    title: "Sizes",
+    code: sizesCode,
+    children: (
+      <div className={rowClassName}>
+        <SimpleCard label="Small" size="sm">
+          224 wide, for a name and one line.
+        </SimpleCard>
+        <SimpleCard label="Medium">
+          288 wide, the default for people and records.
+        </SimpleCard>
+        <SimpleCard label="Large" size="lg">
+          384 wide, for link and document previews with a longer summary.
+        </SimpleCard>
+      </div>
+    ),
+  },
+  {
+    id: "arrow",
+    title: "Arrow",
+    code: arrowCode,
+    children: (
+      <SimpleCard label="Delivery address" showArrow>
+        12 Farid Nada Street, Banha.
+      </SimpleCard>
     ),
   },
   {
@@ -338,23 +465,11 @@ const hoverCardAlternatives: DocAlternative[] = [
     title: "Placement",
     code: sideCode,
     children: (
-      <div className="flex flex-wrap items-center gap-6">
-        <HoverCard>
-          <HoverCardTrigger className="underline underline-offset-4">Top</HoverCardTrigger>
-          <HoverCardContent side="top">Opens above the link.</HoverCardContent>
-        </HoverCard>
-        <HoverCard>
-          <HoverCardTrigger className="underline underline-offset-4">Right</HoverCardTrigger>
-          <HoverCardContent side="right">Opens to the right.</HoverCardContent>
-        </HoverCard>
-        <HoverCard>
-          <HoverCardTrigger className="underline underline-offset-4">Bottom</HoverCardTrigger>
-          <HoverCardContent side="bottom">Opens below the link.</HoverCardContent>
-        </HoverCard>
-        <HoverCard>
-          <HoverCardTrigger className="underline underline-offset-4">Left</HoverCardTrigger>
-          <HoverCardContent side="left">Opens to the left.</HoverCardContent>
-        </HoverCard>
+      <div className={rowClassName}>
+        <SimpleCard label="Top" side="top">Opens above the link.</SimpleCard>
+        <SimpleCard label="Right" side="right">Opens to the right.</SimpleCard>
+        <SimpleCard label="Bottom" side="bottom">Opens below the link.</SimpleCard>
+        <SimpleCard label="Left" side="left">Opens to the left.</SimpleCard>
       </div>
     ),
   },
@@ -363,19 +478,10 @@ const hoverCardAlternatives: DocAlternative[] = [
     title: "Alignment",
     code: alignCode,
     children: (
-      <div className="flex flex-wrap items-center gap-6">
-        <HoverCard>
-          <HoverCardTrigger className="underline underline-offset-4">Start</HoverCardTrigger>
-          <HoverCardContent align="start">Lines up with the start edge.</HoverCardContent>
-        </HoverCard>
-        <HoverCard>
-          <HoverCardTrigger className="underline underline-offset-4">Center</HoverCardTrigger>
-          <HoverCardContent align="center">Centered under the link.</HoverCardContent>
-        </HoverCard>
-        <HoverCard>
-          <HoverCardTrigger className="underline underline-offset-4">End</HoverCardTrigger>
-          <HoverCardContent align="end">Lines up with the end edge.</HoverCardContent>
-        </HoverCard>
+      <div className={rowClassName}>
+        <SimpleCard align="start" label="Start">Lines up with the start edge.</SimpleCard>
+        <SimpleCard align="center" label="Center">Centered under the link.</SimpleCard>
+        <SimpleCard align="end" label="End">Lines up with the end edge.</SimpleCard>
       </div>
     ),
   },
@@ -384,14 +490,9 @@ const hoverCardAlternatives: DocAlternative[] = [
     title: "Offset",
     code: offsetCode,
     children: (
-      <HoverCard>
-        <HoverCardTrigger className="underline underline-offset-4">
-          Delivery address
-        </HoverCardTrigger>
-        <HoverCardContent sideOffset={16}>
-          12 Farid Nada Street, Banha.
-        </HoverCardContent>
-      </HoverCard>
+      <SimpleCard label="Delivery address" sideOffset={16}>
+        12 Farid Nada Street, Banha.
+      </SimpleCard>
     ),
   },
   {
@@ -399,46 +500,22 @@ const hoverCardAlternatives: DocAlternative[] = [
     title: "Delays",
     code: delaysCode,
     children: (
-      <div className="flex flex-wrap items-center gap-6">
+      <div className={rowClassName}>
         <HoverCard closeDelay={0} openDelay={0}>
-          <HoverCardTrigger className="underline underline-offset-4">
-            Instant
-          </HoverCardTrigger>
-          <HoverCardContent>Opens with no delay.</HoverCardContent>
-        </HoverCard>
-
-        <HoverCard closeDelay={300} openDelay={700}>
-          <HoverCardTrigger className="underline underline-offset-4">
-            Deliberate
-          </HoverCardTrigger>
+          <LinkTrigger>Instant</LinkTrigger>
           <HoverCardContent>
-            Waits 700ms so a passing cursor never opens it.
+            <HoverCardDescription>Opens with no delay.</HoverCardDescription>
+          </HoverCardContent>
+        </HoverCard>
+        <HoverCard closeDelay={300} openDelay={700}>
+          <LinkTrigger>Deliberate</LinkTrigger>
+          <HoverCardContent>
+            <HoverCardDescription>
+              Waits 700ms so a passing cursor never opens it.
+            </HoverCardDescription>
           </HoverCardContent>
         </HoverCard>
       </div>
-    ),
-  },
-  {
-    id: "wide",
-    title: "Custom width",
-    code: widthCode,
-    children: (
-      <HoverCard>
-        <HoverCardTrigger className="underline underline-offset-4">
-          Release notes
-        </HoverCardTrigger>
-        <HoverCardContent className="w-[var(--bh-space-19xl-384)]">
-          <div className="grid gap-[var(--bh-space-md-8)]">
-            <div className="flex items-center justify-between gap-3">
-              <strong>v2.4.0</strong>
-              <Badge color="green">Stable</Badge>
-            </div>
-            <p className="text-sm text-[var(--bh-content-subtle)]">
-              Adds Arabic booking and online payment for clinic visits.
-            </p>
-          </div>
-        </HoverCardContent>
-      </HoverCard>
     ),
   },
   {
@@ -452,32 +529,26 @@ const hoverCardAlternatives: DocAlternative[] = [
     title: "Right to left",
     code: rtlCode,
     children: (
-      <div dir="rtl" className="flex flex-wrap items-center gap-6">
+      <div dir="rtl" className={rowClassName}>
         <HoverCard>
-          <HoverCardTrigger className="underline underline-offset-4">
-            ملف المساحة
-          </HoverCardTrigger>
+          <LinkTrigger>@منة</LinkTrigger>
           <HoverCardContent dir="rtl">
-            <div className="grid gap-1">
-              <strong>أتريب لابز</strong>
-              <span className="text-sm text-[var(--bh-content-subtle)]">
-                استوديو منتجات صغير في بنها.
-              </span>
-            </div>
-          </HoverCardContent>
-        </HoverCard>
-
-        <HoverCard>
-          <HoverCardTrigger asChild>
-            <Button variant="secondary">تفاصيل الخطة</Button>
-          </HoverCardTrigger>
-          <HoverCardContent align="start" dir="rtl">
-            <div className="grid gap-1">
-              <strong>خطة الفريق</strong>
-              <span className="text-sm text-[var(--bh-content-subtle)]">
-                مشاريع غير محدودة لـ25 شخصًا، 2,400 ج.م شهريًا.
-              </span>
-            </div>
+            <HoverCardHeader>
+              <Avatar size="xl">
+                <AvatarImage alt="" src={castPortrait("Menna")} />
+                <AvatarFallback>مح</AvatarFallback>
+              </Avatar>
+              <HoverCardHeading>
+                <HoverCardTitle>منة حسن</HoverCardTitle>
+                <HoverCardSubtitle>مديرة هندسة · فريق الويب</HoverCardSubtitle>
+              </HoverCardHeading>
+            </HoverCardHeader>
+            <HoverCardMeta>
+              <HoverCardMetaItem>
+                <LocationOnIcon aria-hidden="true" />
+                بنها، مصر
+              </HoverCardMetaItem>
+            </HoverCardMeta>
           </HoverCardContent>
         </HoverCard>
       </div>

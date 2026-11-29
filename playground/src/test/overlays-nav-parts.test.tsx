@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react"
-import { InfoIcon } from "lucide-react"
+import { Info as InfoIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 import { describe, expect, it } from "vitest"
 
 import {

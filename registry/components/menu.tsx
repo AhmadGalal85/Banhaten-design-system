@@ -1,7 +1,7 @@
 import * as React from "react"
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu"
 import { Slot } from "@radix-ui/react-slot"
-import { CheckIcon } from "lucide-react"
+import { Check as CheckIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
@@ -19,7 +19,7 @@ const MENU_COLLISION_PADDING_PX = 8
 const MENU_SUBCONTENT_SIDE_OFFSET_PX = 4
 
 const menuVariants = cva(
-  "flex flex-col items-start gap-[var(--bh-menu-gap)] overflow-hidden rounded-[var(--bh-menu-radius)] bg-[var(--bh-menu-bg)] py-[var(--bh-menu-padding-y)] shadow-[var(--elevation-menu)] bh-shadow-behind [--bh-shadow-behind:var(--elevation-menu)]",
+  "flex flex-col items-start gap-[var(--bh-menu-gap)] overflow-hidden rounded-[var(--bh-menu-radius)] bg-[var(--bh-menu-bg)] py-[var(--bh-menu-padding-y)] shadow-[var(--elevation-menu-shadow)] bh-shadow-behind [--bh-shadow-behind:var(--elevation-menu-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-menu-ring)]",
   {
     variants: {
       width: {
@@ -402,7 +402,7 @@ const MenuRadioItem = React.forwardRef<HTMLDivElement, MenuRadioItemProps>(funct
   const staticChecked = staticValue === value
   const indicator = (
     <MenuItemIcon data-slot="menu-radio-item-indicator" position="trailing">
-      <CheckIcon aria-hidden="true" focusable={false} strokeWidth="var(--bh-icon-stroke-200)" />
+      <CheckIcon aria-hidden="true" focusable={false} />
     </MenuItemIcon>
   )
   // In a live menu, role, aria-checked and data-state come from Radix and must not be overridden.
@@ -700,17 +700,38 @@ function MenuItemAvatar({
   )
 }
 
+// The light Badge colours, as on the Badge inside the Figma Menu item (its `color` property).
+const menuItemBadgeColorClassNames = {
+  neutral: "bg-[var(--bh-bg-neutral-subtle)] text-[var(--bh-content-default)]",
+  blue: "bg-[var(--bh-bg-accent-blue-subtle)] text-[var(--bh-content-accent-blue-strong)]",
+  green: "bg-[var(--bh-bg-accent-green-subtle)] text-[var(--bh-content-accent-green-strong)]",
+  amber: "bg-[var(--bh-bg-accent-amber-subtle)] text-[var(--bh-content-accent-amber-strong)]",
+  danger: "bg-[var(--bh-bg-accent-red-subtle)] text-[var(--bh-content-accent-red-strong)]",
+  purple: "bg-[var(--bh-bg-accent-purple-subtle)] text-[var(--bh-content-accent-purple-strong)]",
+  sky: "bg-[var(--bh-bg-accent-sky-subtle)] text-[var(--bh-content-accent-sky-strong)]",
+  golden: "bg-[var(--bh-bg-accent-golden-subtle)] text-[var(--bh-content-accent-golden-strong)]",
+} as const
+
+type MenuItemBadgeColor = keyof typeof menuItemBadgeColorClassNames
+
+type MenuItemBadgeProps = React.ComponentProps<"span"> & {
+  color?: MenuItemBadgeColor
+}
+
 function MenuItemBadge({
   className,
+  color = "neutral",
   dir = "auto",
   ...props
-}: React.ComponentProps<"span">) {
+}: MenuItemBadgeProps) {
   return (
     <span
+      data-color={color}
       data-slot="menu-item-badge"
       dir={dir}
       className={cn(
-        "inline-flex h-[var(--bh-menu-badge-height)] shrink-0 items-center justify-center rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-neutral-subtle)] px-[var(--bh-menu-badge-padding-x)] text-center text-[length:var(--bh-text-body-3xs-medium-font-size)] font-[var(--bh-text-body-3xs-medium-font-weight)] leading-[var(--bh-text-body-3xs-medium-line-height)] tracking-[var(--bh-text-body-3xs-medium-letter-spacing)] text-[var(--bh-content-default)] group-data-[disabled=true]/menu-item:opacity-[var(--bh-opacity-60)]",
+        "inline-flex h-[var(--bh-menu-badge-height)] shrink-0 items-center justify-center rounded-[var(--bh-radius-full)] px-[var(--bh-menu-badge-padding-x)] text-center text-[length:var(--bh-text-body-3xs-medium-font-size)] font-[var(--bh-text-body-3xs-medium-font-weight)] leading-[var(--bh-text-body-3xs-medium-line-height)] tracking-[var(--bh-text-body-3xs-medium-letter-spacing)] group-data-[disabled=true]/menu-item:opacity-[var(--bh-opacity-60)]",
+        menuItemBadgeColorClassNames[color],
         className
       )}
       {...props}
@@ -996,7 +1017,7 @@ function MenuCaption({
       <span
         dir={dir}
         className={cn(
-          "flex h-full min-w-0 flex-1 items-center justify-center px-[var(--bh-menu-item-content-padding)] py-[var(--bh-menu-item-content-compact-padding-y)] text-center text-[length:var(--bh-text-body-xs-regular-font-size)] font-[var(--bh-text-body-xs-regular-font-weight)] leading-[var(--bh-text-body-xs-regular-line-height)] tracking-[var(--bh-text-body-xs-regular-letter-spacing)] text-[var(--bh-content-subtle)]",
+          "flex h-full min-w-0 flex-1 items-center justify-start px-[var(--bh-menu-item-content-padding)] py-[var(--bh-menu-item-content-compact-padding-y)] text-start text-[length:var(--bh-text-body-xs-regular-font-size)] font-[var(--bh-text-body-xs-regular-font-weight)] leading-[var(--bh-text-body-xs-regular-line-height)] tracking-[var(--bh-text-body-xs-regular-letter-spacing)] text-[var(--bh-content-subtle)]",
           className
         )}
         {...props}

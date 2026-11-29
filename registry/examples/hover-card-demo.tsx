@@ -1,21 +1,24 @@
+import { Button } from "@/components/ui/button"
 import {
   HoverCard,
   HoverCardContent,
+  HoverCardDescription,
+  HoverCardTitle,
   HoverCardTrigger,
 } from "@/components/ui/hover-card"
 
 export function HoverCardDemo() {
   return (
     <HoverCard>
-      <HoverCardTrigger className="underline underline-offset-[var(--bh-space-xs-4)]">
-        Workspace profile
+      <HoverCardTrigger asChild>
+        <Button inline size="lg" underline variant="link">
+          Workspace profile
+        </Button>
       </HoverCardTrigger>
       <HoverCardContent>
-        <div className="grid gap-[var(--bh-space-xs-4)]">
-          <strong>Atrib Labs</strong>
-          <span className="text-sm text-[var(--bh-content-subtle)]">
-            A small product studio in Banha.
-          </span>
+        <div className="grid gap-[var(--bh-space-xxs-2)]">
+          <HoverCardTitle>Atrib Labs</HoverCardTitle>
+          <HoverCardDescription>A small product studio in Banha.</HoverCardDescription>
         </div>
       </HoverCardContent>
     </HoverCard>

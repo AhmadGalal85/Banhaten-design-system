@@ -4,6 +4,14 @@
     "--elevation-popover": {
       "type": "alias",
       "value": "var(--elevation-04)"
+    },
+    "--elevation-popover-ring": {
+      "type": "alias",
+      "value": "var(--elevation-04-ring)"
+    },
+    "--elevation-popover-shadow": {
+      "type": "alias",
+      "value": "var(--elevation-04-shadow)"
     }
   }
 }

@@ -1,18 +1,18 @@
 import * as React from "react"
 import {
-  BellIcon,
-  ChevronDownIcon,
-  ChevronRightIcon,
-  DownloadIcon,
-  InfoIcon,
-  MoreVerticalIcon,
-  PrinterIcon,
-  SearchIcon,
-  SettingsIcon,
-  Share2Icon,
-  SlidersHorizontalIcon,
-  Trash2Icon,
-} from "lucide-react"
+  ChevronRight as ChevronRightIcon,
+  Delete as DeleteIcon,
+  Download as DownloadIcon,
+  Info as InfoIcon,
+  KeyboardArrowDown as KeyboardArrowDownIcon,
+  MoreVert as MoreVertIcon,
+  Notifications as NotificationsIcon,
+  Print as PrintIcon,
+  Search as SearchIcon,
+  Settings as SettingsIcon,
+  Share as ShareIcon,
+  Tune as TuneIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import { Badge } from "@/components/ui/badge"
@@ -63,7 +63,7 @@ const baseCode = `import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { Button } from "@/components/ui/button"
-import { InfoIcon } from "lucide-react"
+import { Info as InfoIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 export function PopoverBase() {
   return (
@@ -190,7 +190,7 @@ const textTriggerCode = `<div className="flex min-h-56 w-full items-start justif
   <Popover defaultOpen>
     <PopoverTrigger className="text-[length:var(--bh-text-body-sm-medium-font-size)] font-[var(--bh-text-body-sm-medium-font-weight)] leading-[var(--bh-text-body-sm-medium-line-height)] tracking-[var(--bh-text-body-sm-medium-letter-spacing)] text-[var(--bh-content-brand-default)] hover:text-[var(--bh-content-brand-strong)]">
       Learn more
-      <ChevronDownIcon aria-hidden="true" />
+      <KeyboardArrowDownIcon aria-hidden="true" className="size-[var(--bh-space-5xl-24)]" />
     </PopoverTrigger>
     <PopoverContent align="center" size="sm">
       <PopoverTitle>Free returns</PopoverTitle>
@@ -359,9 +359,9 @@ const filterCode = `<div className="flex min-h-112 w-full items-start justify-ce
   <Popover defaultOpen>
     <PopoverTrigger asChild>
       <Button size="md" variant="outline">
-        <SlidersHorizontalIcon aria-hidden="true" />
+        <TuneIcon aria-hidden="true" />
         Filters
-        <ChevronDownIcon aria-hidden="true" />
+        <KeyboardArrowDownIcon aria-hidden="true" />
       </Button>
     </PopoverTrigger>
     <PopoverContent align="center" size="md">
@@ -394,9 +394,9 @@ const filterCode = `<div className="flex min-h-112 w-full items-start justify-ce
         <Select
           aria-label="Date range"
           className="[--bh-select-width:100%]"
-          expandIcon={<ChevronDownIcon aria-hidden="true" />}
+          expandIcon={<KeyboardArrowDownIcon aria-hidden="true" />}
           hasLabel={false}
-          leadingIcon={<BellIcon aria-hidden="true" />}
+          leadingIcon={<NotificationsIcon aria-hidden="true" />}
           size="sm"
           value="Last 30 days"
         />
@@ -432,7 +432,7 @@ const settingsCode = `<div className="flex min-h-112 w-full items-start justify-
         <ToggleField controlPosition="end" label="Dark mode" />
         <Select
           className="[--bh-select-width:100%]"
-          expandIcon={<ChevronDownIcon aria-hidden="true" />}
+          expandIcon={<KeyboardArrowDownIcon aria-hidden="true" />}
           hasLabel
           label="Language"
           size="sm"
@@ -451,7 +451,7 @@ const actionsCode = `<div className="flex min-h-80 w-full items-start justify-ce
   <Popover defaultOpen>
     <PopoverTrigger asChild>
       <Button aria-label="Open actions" size="icon-md" variant="outline">
-        <MoreVerticalIcon aria-hidden="true" />
+        <MoreVertIcon aria-hidden="true" />
       </Button>
     </PopoverTrigger>
     <PopoverContent align="center" size="auto">
@@ -462,7 +462,7 @@ const actionsCode = `<div className="flex min-h-80 w-full items-start justify-ce
       >
         <MenuItem>
           <MenuItemIcon>
-            <Share2Icon aria-hidden="true" />
+            <ShareIcon aria-hidden="true" />
           </MenuItemIcon>
           <MenuItemText>
             <MenuItemTitle>Share</MenuItemTitle>
@@ -478,7 +478,7 @@ const actionsCode = `<div className="flex min-h-80 w-full items-start justify-ce
         </MenuItem>
         <MenuItem>
           <MenuItemIcon>
-            <PrinterIcon aria-hidden="true" />
+            <PrintIcon aria-hidden="true" />
           </MenuItemIcon>
           <MenuItemText>
             <MenuItemTitle>Print</MenuItemTitle>
@@ -487,7 +487,7 @@ const actionsCode = `<div className="flex min-h-80 w-full items-start justify-ce
         <MenuSeparator />
         <MenuItem>
           <MenuItemIcon className="text-[var(--bh-content-danger-default)]">
-            <Trash2Icon aria-hidden="true" />
+            <DeleteIcon aria-hidden="true" />
           </MenuItemIcon>
           <MenuItemText>
             <MenuItemTitle className="text-[var(--bh-content-danger-default)]">
@@ -767,7 +767,7 @@ const popoverAlternatives: DocAlternative[] = [
         <Popover defaultOpen>
           <PopoverTrigger className="text-[length:var(--bh-text-body-sm-medium-font-size)] font-[var(--bh-text-body-sm-medium-font-weight)] leading-[var(--bh-text-body-sm-medium-line-height)] tracking-[var(--bh-text-body-sm-medium-letter-spacing)] text-[var(--bh-content-brand-default)] hover:text-[var(--bh-content-brand-strong)]">
             Learn more
-            <ChevronDownIcon aria-hidden="true" />
+            <KeyboardArrowDownIcon aria-hidden="true" className="size-[var(--bh-space-5xl-24)]" />
           </PopoverTrigger>
           <PopoverContent align="center" size="sm">
             <PopoverTitle>Free returns</PopoverTitle>
@@ -926,9 +926,9 @@ const popoverAlternatives: DocAlternative[] = [
         <Popover defaultOpen>
           <PopoverTrigger asChild>
             <Button size="md" variant="outline">
-              <SlidersHorizontalIcon aria-hidden="true" />
+              <TuneIcon aria-hidden="true" />
               Filters
-              <ChevronDownIcon aria-hidden="true" />
+              <KeyboardArrowDownIcon aria-hidden="true" />
             </Button>
           </PopoverTrigger>
           <PopoverContent align="center" size="md">
@@ -966,7 +966,7 @@ const popoverAlternatives: DocAlternative[] = [
         <Popover defaultOpen>
           <PopoverTrigger asChild>
             <Button aria-label="Open actions" size="icon-md" variant="outline">
-              <MoreVerticalIcon aria-hidden="true" />
+              <MoreVertIcon aria-hidden="true" />
             </Button>
           </PopoverTrigger>
           <PopoverContent align="center" size="auto">
@@ -1148,9 +1148,9 @@ function FilterContent() {
         <Select
           aria-label="Date range"
           className="[--bh-select-width:100%]"
-          expandIcon={<ChevronDownIcon aria-hidden="true" />}
+          expandIcon={<KeyboardArrowDownIcon aria-hidden="true" />}
           hasLabel={false}
-          leadingIcon={<BellIcon aria-hidden="true" />}
+          leadingIcon={<NotificationsIcon aria-hidden="true" />}
           size="sm"
           value="Last 30 days"
         />
@@ -1181,7 +1181,7 @@ function SettingsContent() {
         <ToggleField controlPosition="end" label="Dark mode" />
         <Select
           className="[--bh-select-width:100%]"
-          expandIcon={<ChevronDownIcon aria-hidden="true" />}
+          expandIcon={<KeyboardArrowDownIcon aria-hidden="true" />}
           hasLabel
           label="Language"
           size="sm"
@@ -1205,7 +1205,7 @@ function ActionsContent() {
     >
       <MenuItem>
         <MenuItemIcon>
-          <Share2Icon aria-hidden="true" />
+          <ShareIcon aria-hidden="true" />
         </MenuItemIcon>
         <MenuItemText>
           <MenuItemTitle>Share</MenuItemTitle>
@@ -1221,7 +1221,7 @@ function ActionsContent() {
       </MenuItem>
       <MenuItem>
         <MenuItemIcon>
-          <PrinterIcon aria-hidden="true" />
+          <PrintIcon aria-hidden="true" />
         </MenuItemIcon>
         <MenuItemText>
           <MenuItemTitle>Print</MenuItemTitle>
@@ -1230,7 +1230,7 @@ function ActionsContent() {
       <MenuSeparator />
       <MenuItem>
         <MenuItemIcon className="text-[var(--bh-content-danger-default)]">
-          <Trash2Icon aria-hidden="true" />
+          <DeleteIcon aria-hidden="true" />
         </MenuItemIcon>
         <MenuItemText>
           <MenuItemTitle className="text-[var(--bh-content-danger-default)]">

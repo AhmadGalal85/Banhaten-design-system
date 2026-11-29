@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import * as PopoverPrimitive from "@radix-ui/react-popover"
-import { XIcon } from "lucide-react"
+import { Close as CloseIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
@@ -24,7 +24,7 @@ const popoverContentVariants = cva(
   [
     "z-[var(--bh-z-popover)] grid max-w-[var(--bh-popover-max-width)] gap-[var(--bh-popover-content-gap)]",
     "rounded-[var(--bh-popover-radius)] bg-[var(--bh-popover-bg)] p-[var(--bh-popover-padding)]",
-    "text-start text-[var(--bh-content-default)] shadow-[var(--elevation-popover)] bh-shadow-behind [--bh-shadow-behind:var(--elevation-popover)] outline-none",
+    "text-start text-[var(--bh-content-default)] shadow-[var(--elevation-popover-shadow)] bh-shadow-behind [--bh-shadow-behind:var(--elevation-popover-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-popover-ring)]",
     "font-[var(--bh-font-family)] tracking-[var(--bh-text-base-letter-spacing)]",
     "data-[state=open]:animate-in data-[state=closed]:animate-out",
   ],
@@ -298,7 +298,7 @@ const PopoverClose = React.forwardRef<HTMLButtonElement, PopoverCloseProps>(
         type={asChild ? undefined : type || "button"}
         {...props}
       >
-        {children ?? <XIcon aria-hidden="true" className="size-[var(--bh-popover-close-icon-size)]" strokeWidth="var(--bh-icon-stroke-200)" />}
+        {children ?? <CloseIcon aria-hidden="true" className="size-[var(--bh-popover-close-icon-size)]" />}
       </PopoverPrimitive.Close>
     )
   }

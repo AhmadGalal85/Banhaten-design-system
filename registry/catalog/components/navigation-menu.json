@@ -3,8 +3,8 @@
   "lifecycle": "stable",
   "since": "0.1.3",
   "dependencies": {
-    "@radix-ui/react-navigation-menu": "^1.2.17",
-    "lucide-react": "^1.17.0"
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
+    "@radix-ui/react-navigation-menu": "^1.2.17"
   },
   "parts": [
     "NavigationMenu",
@@ -61,21 +61,37 @@
   ],
   "tokens": [
     "--bh-bg-raised",
+    "--bh-border-brand-strong",
     "--bh-border-subtle",
     "--bh-border-width-default",
+    "--bh-content-brand-default",
     "--bh-content-default",
     "--bh-content-disabled",
+    "--bh-duration-default",
+    "--bh-easing-out",
     "--bh-interactive-ghost-hover",
     "--bh-interactive-soft-default",
-    "--bh-radius-2xl-12",
+    "--bh-menu-bg",
+    "--bh-menu-gap",
+    "--bh-menu-item-content-compact-padding-y",
+    "--bh-menu-item-content-padding",
+    "--bh-menu-item-default-height",
+    "--bh-menu-item-hover-bg",
+    "--bh-menu-item-multiline-height",
+    "--bh-menu-item-multiline-width",
+    "--bh-menu-item-radius",
+    "--bh-menu-padding-y",
+    "--bh-menu-radius",
+    "--bh-menu-width",
     "--bh-radius-lg-8",
     "--bh-radius-sm-4",
-    "--bh-space-19xl-384",
     "--bh-space-3xl-16",
     "--bh-space-7xl-40",
     "--bh-space-lg-10",
+    "--bh-space-md-8",
     "--bh-space-xl-12",
     "--bh-space-xs-4",
+    "--bh-surface-ring",
     "--bh-text-body-sm-medium-font-size",
     "--bh-text-body-sm-medium-font-weight",
     "--bh-text-body-sm-medium-letter-spacing",
@@ -85,7 +101,8 @@
     "--bh-text-body-sm-regular-letter-spacing",
     "--bh-text-body-sm-regular-line-height",
     "--bh-z-popover",
-    "--bh-z-raised",
-    "--elevation-popover"
+    "--elevation-button-focus",
+    "--elevation-menu-ring",
+    "--elevation-menu-shadow"
   ]
 }

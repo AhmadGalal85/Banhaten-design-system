@@ -2,8 +2,33 @@
 
 import * as React from "react"
 import * as HoverCardPrimitive from "@radix-ui/react-hover-card"
+import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
+
+// Hover Card shares Popover's surface: the same padding, radius, width scale,
+// max width, arrow and elevation, so the two floating cards match.
+const hoverCardContentVariants = cva(
+  [
+    "z-[var(--bh-z-popover)] grid max-w-[var(--bh-popover-max-width)] gap-[var(--bh-space-xl-12)]",
+    "rounded-[var(--bh-popover-radius)] bg-[var(--bh-popover-bg)] p-[var(--bh-popover-padding)]",
+    "text-start text-[var(--bh-content-default)] shadow-[var(--elevation-popover-shadow)] bh-shadow-behind [--bh-shadow-behind:var(--elevation-popover-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-popover-ring)]",
+    "font-[var(--bh-font-family)] tracking-[var(--bh-text-base-letter-spacing)]",
+  ],
+  {
+    variants: {
+      size: {
+        sm: "w-[var(--bh-popover-sm-width)]",
+        md: "w-[var(--bh-popover-md-width)]",
+        lg: "w-[var(--bh-popover-lg-width)]",
+        auto: "w-max",
+      },
+    },
+    defaultVariants: {
+      size: "md",
+    },
+  }
+)
 
 type HoverCardProps = React.ComponentProps<typeof HoverCardPrimitive.Root>
 type HoverCardTriggerProps = React.ComponentPropsWithoutRef<
@@ -11,38 +36,268 @@ type HoverCardTriggerProps = React.ComponentPropsWithoutRef<
 >
 type HoverCardContentProps = React.ComponentPropsWithoutRef<
   typeof HoverCardPrimitive.Content
->
+> &
+  VariantProps<typeof hoverCardContentVariants> & {
+    /** Shows Popover's 12 × 8 arrow pointing at the trigger. Off by default. */
+    showArrow?: boolean
+  }
+type HoverCardHeaderProps = React.ComponentProps<"div">
+type HoverCardHeadingProps = React.ComponentProps<"div">
+type HoverCardTitleProps = React.ComponentProps<"p">
+type HoverCardSubtitleProps = React.ComponentProps<"p">
+type HoverCardDescriptionProps = React.ComponentProps<"p">
+type HoverCardMetaProps = React.ComponentProps<"ul">
+type HoverCardMetaItemProps = React.ComponentProps<"li">
+type HoverCardFooterProps = React.ComponentProps<"div">
 
-const HoverCard = HoverCardPrimitive.Root
-const HoverCardTrigger = HoverCardPrimitive.Trigger
+type HoverCardContextValue = {
+  contentId: string
+  open: boolean
+}
+
+const HoverCardContext = React.createContext<HoverCardContextValue | null>(null)
+
+// Tracks open state (controlled or not) so the trigger can point
+// aria-describedby at the card while it is open.
+function HoverCard({
+  defaultOpen = false,
+  onOpenChange,
+  open: openProp,
+  ...props
+}: HoverCardProps) {
+  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen)
+  const open = openProp ?? uncontrolledOpen
+  const contentId = `bh-hover-card-${React.useId().replace(/:/g, "")}`
+  const handleOpenChange = React.useCallback(
+    (next: boolean) => {
+      if (openProp === undefined) setUncontrolledOpen(next)
+      onOpenChange?.(next)
+    },
+    [onOpenChange, openProp]
+  )
+  const context = React.useMemo(() => ({ contentId, open }), [contentId, open])
+
+  return (
+    <HoverCardContext.Provider value={context}>
+      <HoverCardPrimitive.Root
+        onOpenChange={handleOpenChange}
+        open={open}
+        {...props}
+      />
+    </HoverCardContext.Provider>
+  )
+}
+
+// Radix renders the trigger as an <a>. Without an href an <a> is not
+// focusable, so keyboard and touch users could never open the card. A plain
+// text trigger joins the tab order; an href or an asChild element keeps its
+// own focus behaviour.
+const HoverCardTrigger = React.forwardRef<
+  React.ElementRef<typeof HoverCardPrimitive.Trigger>,
+  HoverCardTriggerProps
+>(function HoverCardTrigger(
+  { "aria-describedby": describedBy, asChild, className, href, tabIndex, ...props },
+  ref
+) {
+  const context = React.useContext(HoverCardContext)
+  const describedByIds =
+    [describedBy, context?.open ? context.contentId : undefined]
+      .filter(Boolean)
+      .join(" ") || undefined
+
+  return (
+    <HoverCardPrimitive.Trigger
+      aria-describedby={describedByIds}
+      asChild={asChild}
+      data-slot="hover-card-trigger"
+      href={href}
+      ref={ref}
+      tabIndex={tabIndex ?? (asChild || href !== undefined ? undefined : 0)}
+      className={cn(
+        !asChild &&
+          "rounded-[var(--bh-radius-sm-4)] outline-none focus-visible:shadow-[var(--elevation-component-focus-ring-sm)]",
+        className
+      )}
+      {...props}
+    />
+  )
+})
+
 const HoverCardPortal = HoverCardPrimitive.Portal
 
-// Radix sideOffset is numeric; this mirrors --bh-space-md-8.
+// Radix sideOffset and collisionPadding are numeric; these mirror
+// --bh-popover-offset-default (8) and Popover's collision padding (8).
 const HOVER_CARD_SIDE_OFFSET_PX = 8
+const HOVER_CARD_COLLISION_PADDING_PX = 8
 
 const HoverCardContent = React.forwardRef<
   React.ElementRef<typeof HoverCardPrimitive.Content>,
   HoverCardContentProps
 >(function HoverCardContent(
-  { align = "center", className, sideOffset = HOVER_CARD_SIDE_OFFSET_PX, ...props },
+  {
+    align = "center",
+    children,
+    className,
+    collisionPadding = HOVER_CARD_COLLISION_PADDING_PX,
+    id,
+    showArrow = false,
+    sideOffset = HOVER_CARD_SIDE_OFFSET_PX,
+    size,
+    ...props
+  },
   ref
 ) {
+  const context = React.useContext(HoverCardContext)
+
   return (
     <HoverCardPortal>
       <HoverCardPrimitive.Content
         align={align}
+        collisionPadding={collisionPadding}
+        data-size={size ?? "md"}
         data-slot="hover-card-content"
+        id={context?.contentId ?? id}
         ref={ref}
         sideOffset={sideOffset}
-        className={cn(
-          "z-[var(--bh-z-popover)] w-[var(--bh-space-18xl-320)] rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-raised)] p-[var(--bh-space-3xl-16)] text-start text-[var(--bh-content-default)] shadow-[var(--elevation-popover)] bh-shadow-behind [--bh-shadow-behind:var(--elevation-popover)] outline-none",
-          className
-        )}
+        className={cn(hoverCardContentVariants({ size }), className)}
         {...props}
-      />
+      >
+        {showArrow ? (
+          <HoverCardPrimitive.Arrow
+            className="h-[var(--bh-popover-arrow-depth)] w-[var(--bh-popover-arrow-width)] fill-[var(--bh-popover-bg)] stroke-[var(--bh-popover-border)]"
+            data-slot="hover-card-arrow"
+          />
+        ) : null}
+        {children}
+      </HoverCardPrimitive.Content>
     </HoverCardPortal>
   )
 })
 
-export { HoverCard, HoverCardContent, HoverCardPortal, HoverCardTrigger }
-export type { HoverCardContentProps, HoverCardProps, HoverCardTriggerProps }
+/** Media (an Avatar), the heading and an optional trailing Badge in one row. */
+function HoverCardHeader({ className, ...props }: HoverCardHeaderProps) {
+  return (
+    <div
+      data-slot="hover-card-header"
+      className={cn("flex min-w-0 items-center gap-[var(--bh-space-xl-12)]", className)}
+      {...props}
+    />
+  )
+}
+
+/** Stacks the title and subtitle; takes the free width in the header. */
+function HoverCardHeading({ className, ...props }: HoverCardHeadingProps) {
+  return (
+    <div
+      data-slot="hover-card-heading"
+      className={cn("grid min-w-0 flex-1", className)}
+      {...props}
+    />
+  )
+}
+
+function HoverCardTitle({ className, dir = "auto", ...props }: HoverCardTitleProps) {
+  return (
+    <p
+      data-slot="hover-card-title"
+      dir={dir}
+      className={cn(
+        "m-0 min-w-0 break-words text-start text-[length:var(--bh-text-body-sm-medium-font-size)] font-[var(--bh-text-body-sm-medium-font-weight)] leading-[var(--bh-text-body-sm-medium-line-height)] tracking-[var(--bh-text-body-sm-medium-letter-spacing)] text-[var(--bh-content-default)]",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+const hoverCardSmallTextClassName =
+  "m-0 min-w-0 break-words text-start text-[length:var(--bh-text-body-xs-regular-font-size)] font-[var(--bh-text-body-xs-regular-font-weight)] leading-[var(--bh-text-body-xs-regular-line-height)] tracking-[var(--bh-text-body-xs-regular-letter-spacing)] text-[var(--bh-content-subtle)]"
+
+/** Role, domain, file type or date under the title. */
+function HoverCardSubtitle({ className, dir = "auto", ...props }: HoverCardSubtitleProps) {
+  return (
+    <p
+      data-slot="hover-card-subtitle"
+      dir={dir}
+      className={cn(hoverCardSmallTextClassName, className)}
+      {...props}
+    />
+  )
+}
+
+function HoverCardDescription({ className, dir = "auto", ...props }: HoverCardDescriptionProps) {
+  return (
+    <p
+      data-slot="hover-card-description"
+      dir={dir}
+      className={cn(hoverCardSmallTextClassName, className)}
+      {...props}
+    />
+  )
+}
+
+/** A short list of icon + text facts. Keep it to two to four rows. */
+function HoverCardMeta({ className, ...props }: HoverCardMetaProps) {
+  return (
+    <ul
+      data-slot="hover-card-meta"
+      className={cn("m-0 grid min-w-0 list-none gap-[var(--bh-space-xs-4)] p-0", className)}
+      {...props}
+    />
+  )
+}
+
+/** One meta row. Its icon is one step quieter (muted) than its subtle text. */
+function HoverCardMetaItem({ className, ...props }: HoverCardMetaItemProps) {
+  return (
+    <li
+      data-slot="hover-card-meta-item"
+      className={cn(
+        hoverCardSmallTextClassName,
+        "flex items-center gap-[var(--bh-space-sm-6)] [&_svg]:size-[var(--bh-space-3xl-16)] [&_svg]:shrink-0 [&_svg]:text-[var(--bh-content-muted)]",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+/** Links (Link Button sm), at most two. Never destructive actions. */
+function HoverCardFooter({ className, ...props }: HoverCardFooterProps) {
+  return (
+    <div
+      data-slot="hover-card-footer"
+      className={cn("flex min-w-0 flex-wrap items-center gap-[var(--bh-space-xl-12)]", className)}
+      {...props}
+    />
+  )
+}
+
+export {
+  HoverCard,
+  HoverCardContent,
+  HoverCardDescription,
+  HoverCardFooter,
+  HoverCardHeader,
+  HoverCardHeading,
+  HoverCardMeta,
+  HoverCardMetaItem,
+  HoverCardPortal,
+  HoverCardSubtitle,
+  HoverCardTitle,
+  HoverCardTrigger,
+  hoverCardContentVariants,
+}
+export type {
+  HoverCardContentProps,
+  HoverCardDescriptionProps,
+  HoverCardFooterProps,
+  HoverCardHeaderProps,
+  HoverCardHeadingProps,
+  HoverCardMetaItemProps,
+  HoverCardMetaProps,
+  HoverCardProps,
+  HoverCardSubtitleProps,
+  HoverCardTitleProps,
+  HoverCardTriggerProps,
+}
