@@ -1,26 +1,26 @@
 import * as React from "react"
 import {
-  BarChart3Icon,
-  BugIcon,
-  CreditCardIcon,
-  FileIcon,
-  FolderIcon,
-  ImageIcon,
-  InboxIcon,
-  LayoutGridIcon,
-  LogOutIcon,
-  MoreHorizontalIcon,
-  PaletteIcon,
-  PlusIcon,
-  SearchIcon,
-  SettingsIcon,
-  SlidersHorizontalIcon,
-  SparklesIcon,
-  TestTube2Icon,
-  UserRoundIcon,
-  UsersIcon,
-  WrenchIcon,
-} from "lucide-react"
+  Add as AddIcon,
+  BarChart as BarChartIcon,
+  BugReport as BugReportIcon,
+  Build as BuildIcon,
+  CreditCard as CreditCardIcon,
+  Draft as DraftIcon,
+  Experiment as ExperimentIcon,
+  Folder as FolderIcon,
+  GridView as GridViewIcon,
+  Group as GroupIcon,
+  Image as ImageIcon,
+  Inbox as InboxIcon,
+  Logout as LogoutIcon,
+  MoreHoriz as MoreHorizIcon,
+  Palette as PaletteIcon,
+  Person as PersonIcon,
+  Search as SearchIcon,
+  Settings as SettingsIcon,
+  StarsTwo as StarsTwoIcon,
+  Tune as TuneIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { castPortrait, castPortraitPath } from "../lib/portraits"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
@@ -145,7 +145,7 @@ function BrandLogo() {
 /* ------------------------------------------------------------------ */
 
 const accountMenuItems = [
-  { icon: <UserRoundIcon />, iconName: "UserRoundIcon", label: "View profile" },
+  { icon: <PersonIcon />, iconName: "PersonIcon", label: "View profile" },
   { icon: <SettingsIcon />, iconName: "SettingsIcon", label: "Account settings" },
   { icon: <PaletteIcon />, iconName: "PaletteIcon", label: "Appearance" },
 ]
@@ -162,12 +162,12 @@ function WorkspaceNavigationSidebar({ collapsed = false }: { collapsed?: boolean
             <SidebarGroup>
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton icon={<LayoutGridIcon />} tooltip="Overview">
+                  <SidebarMenuButton icon={<GridViewIcon />} tooltip="Overview">
                     Overview
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton icon={<BarChart3Icon />} tooltip="Reports">
+                  <SidebarMenuButton icon={<BarChartIcon />} tooltip="Reports">
                     Reports
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -190,7 +190,7 @@ function WorkspaceNavigationSidebar({ collapsed = false }: { collapsed?: boolean
                   </SidebarMenuSub>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton icon={<UsersIcon />} tooltip="Clients">
+                  <SidebarMenuButton icon={<GroupIcon />} tooltip="Clients">
                     Clients
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -204,7 +204,7 @@ function WorkspaceNavigationSidebar({ collapsed = false }: { collapsed?: boolean
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton icon={<SlidersHorizontalIcon />} tooltip="Settings">
+                  <SidebarMenuButton icon={<TuneIcon />} tooltip="Settings">
                     Settings
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -218,7 +218,7 @@ function WorkspaceNavigationSidebar({ collapsed = false }: { collapsed?: boolean
                   avatar={<UserAvatar name="Menna Hassan" />}
                   name="Menna Hassan"
                   supportText="menna@banhaten.com"
-                  trailingIcon={<MoreHorizontalIcon />}
+                  trailingIcon={<MoreHorizIcon />}
                 />
               </MenuTrigger>
               <MenuPortal>
@@ -240,7 +240,7 @@ function WorkspaceNavigationSidebar({ collapsed = false }: { collapsed?: boolean
                   <MenuSeparator />
                   <MenuItem>
                     <MenuItemIcon>
-                      <LogOutIcon />
+                      <LogoutIcon />
                     </MenuItemIcon>
                     <MenuItemText>
                       <MenuItemTitle>Sign out</MenuItemTitle>
@@ -284,8 +284,8 @@ function workspaceNavigationCode(collapsed: boolean) {
     <SidebarBody>
       <SidebarGroup>
         <SidebarMenu>
-${indent(menuItemCode("LayoutGridIcon", "Overview"), 10)}
-${indent(menuItemCode("BarChart3Icon", "Reports"), 10)}
+${indent(menuItemCode("GridViewIcon", "Overview"), 10)}
+${indent(menuItemCode("BarChartIcon", "Reports"), 10)}
           <SidebarMenuItem>
             <SidebarMenuButton icon={<CreditCardIcon />} supportText="⌘2">
               Payroll
@@ -304,7 +304,7 @@ ${indent(menuItemCode("BarChart3Icon", "Reports"), 10)}
               </SidebarMenuItem>
             </SidebarMenuSub>
           </SidebarMenuItem>
-${indent(menuItemCode("UsersIcon", "Clients"), 10)}
+${indent(menuItemCode("GroupIcon", "Clients"), 10)}
           <SidebarMenuItem>
             <SidebarMenuButton
               badge={<SidebarMenuBadge>8</SidebarMenuBadge>}
@@ -314,7 +314,7 @@ ${indent(menuItemCode("UsersIcon", "Clients"), 10)}
               Inbox
             </SidebarMenuButton>
           </SidebarMenuItem>
-${indent(menuItemCode("SlidersHorizontalIcon", "Settings"), 10)}
+${indent(menuItemCode("TuneIcon", "Settings"), 10)}
         </SidebarMenu>
       </SidebarGroup>
     </SidebarBody>
@@ -327,7 +327,7 @@ ${indent(userAvatarCode("Menna Hassan"), 14)}
             }
             name="Menna Hassan"
             supportText="menna@banhaten.com"
-            trailingIcon={<MoreHorizontalIcon />}
+            trailingIcon={<MoreHorizIcon />}
           />
         </MenuTrigger>
         <MenuPortal>
@@ -340,7 +340,7 @@ ${indent(userAvatarCode("Menna Hassan"), 14)}
           >
 ${accountMenuItems.map((item) => indent(accountItemCode(item.iconName, item.label), 12)).join("\n")}
             <MenuSeparator />
-${indent(accountItemCode("LogOutIcon", "Sign out"), 12)}
+${indent(accountItemCode("LogoutIcon", "Sign out"), 12)}
           </MenuContent>
         </MenuPortal>
       </MenuRoot>
@@ -350,18 +350,18 @@ ${indent(accountItemCode("LogOutIcon", "Sign out"), 12)}
 }
 
 const baseCode = `import {
-  BarChart3Icon,
-  CreditCardIcon,
-  InboxIcon,
-  LayoutGridIcon,
-  LogOutIcon,
-  MoreHorizontalIcon,
-  PaletteIcon,
-  SettingsIcon,
-  SlidersHorizontalIcon,
-  UserRoundIcon,
-  UsersIcon,
-} from "lucide-react"
+  BarChart as BarChartIcon,
+  CreditCard as CreditCardIcon,
+  GridView as GridViewIcon,
+  Group as GroupIcon,
+  Inbox as InboxIcon,
+  Logout as LogoutIcon,
+  MoreHoriz as MoreHorizIcon,
+  Palette as PaletteIcon,
+  Person as PersonIcon,
+  Settings as SettingsIcon,
+  Tune as TuneIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
@@ -403,12 +403,12 @@ ${indent(workspaceNavigationCode(false), 4)}
 /* ------------------------------------------------------------------ */
 
 const comfortableItems = [
-  { icon: <LayoutGridIcon />, iconName: "LayoutGridIcon", label: "Overview" },
-  { icon: <FileIcon />, iconName: "FileIcon", label: "Requisitions" },
+  { icon: <GridViewIcon />, iconName: "GridViewIcon", label: "Overview" },
+  { icon: <DraftIcon />, iconName: "DraftIcon", label: "Requisitions" },
   { icon: <FolderIcon />, iconName: "FolderIcon", label: "Jobs" },
-  { icon: <UsersIcon />, iconName: "UsersIcon", label: "Candidates" },
+  { icon: <GroupIcon />, iconName: "GroupIcon", label: "Candidates" },
   { icon: <InboxIcon />, iconName: "InboxIcon", label: "Interviews" },
-  { icon: <SlidersHorizontalIcon />, iconName: "SlidersHorizontalIcon", label: "Settings" },
+  { icon: <TuneIcon />, iconName: "TuneIcon", label: "Settings" },
 ]
 
 function ComfortableSidebar() {
@@ -510,7 +510,7 @@ function RtlStartSidebar() {
               <SidebarGroupLabel>مساحة العمل</SidebarGroupLabel>
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton icon={<LayoutGridIcon />} tooltip="نظرة عامة">
+                  <SidebarMenuButton icon={<GridViewIcon />} tooltip="نظرة عامة">
                     نظرة عامة
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -528,7 +528,7 @@ function RtlStartSidebar() {
                   </SidebarMenuSub>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton icon={<UsersIcon />} tooltip="الأعضاء">
+                  <SidebarMenuButton icon={<GroupIcon />} tooltip="الأعضاء">
                     الأعضاء
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -569,7 +569,7 @@ const rtlCode = `<div
           <SidebarGroupLabel>مساحة العمل</SidebarGroupLabel>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton icon={<LayoutGridIcon />} tooltip="نظرة عامة">
+              <SidebarMenuButton icon={<GridViewIcon />} tooltip="نظرة عامة">
                 نظرة عامة
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -587,7 +587,7 @@ const rtlCode = `<div
               </SidebarMenuSub>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton icon={<UsersIcon />} tooltip="الأعضاء">
+              <SidebarMenuButton icon={<GroupIcon />} tooltip="الأعضاء">
                 الأعضاء
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -750,10 +750,10 @@ function GroupLabelExample({ mode }: { mode: "actions" | "expandable" }) {
                   actions={
                     <>
                       <SidebarGroupAction label="Add project">
-                        <PlusIcon />
+                        <AddIcon />
                       </SidebarGroupAction>
                       <SidebarGroupAction label="More options">
-                        <MoreHorizontalIcon />
+                        <MoreHorizIcon />
                       </SidebarGroupAction>
                     </>
                   }
@@ -791,10 +791,10 @@ function groupLabelCode(mode: "actions" | "expandable") {
   actions={
     <>
       <SidebarGroupAction label="Add project">
-        <PlusIcon />
+        <AddIcon />
       </SidebarGroupAction>
       <SidebarGroupAction label="More options">
-        <MoreHorizontalIcon />
+        <MoreHorizIcon />
       </SidebarGroupAction>
     </>
   }
@@ -843,13 +843,13 @@ function TreeExample() {
               <SidebarMenuTreeItem expanded icon={<FolderIcon />} level={2}>
                 tracking
               </SidebarMenuTreeItem>
-              <SidebarMenuTreeItem active icon={<FileIcon />} level={3} showChevron={false}>
+              <SidebarMenuTreeItem active icon={<DraftIcon />} level={3} showChevron={false}>
                 parcel.tsx
               </SidebarMenuTreeItem>
-              <SidebarMenuTreeItem icon={<FileIcon />} level={3} showChevron={false}>
+              <SidebarMenuTreeItem icon={<DraftIcon />} level={3} showChevron={false}>
                 useTracking.ts
               </SidebarMenuTreeItem>
-              <SidebarMenuTreeItem icon={<FileIcon />} level={4} showChevron={false}>
+              <SidebarMenuTreeItem icon={<DraftIcon />} level={4} showChevron={false}>
                 useTracking.test.ts
               </SidebarMenuTreeItem>
             </SidebarTreeGroup>
@@ -870,13 +870,13 @@ const treeCode = shellCode(`<SidebarProvider>
         <SidebarMenuTreeItem expanded icon={<FolderIcon />} level={2}>
           tracking
         </SidebarMenuTreeItem>
-        <SidebarMenuTreeItem active icon={<FileIcon />} level={3} showChevron={false}>
+        <SidebarMenuTreeItem active icon={<DraftIcon />} level={3} showChevron={false}>
           parcel.tsx
         </SidebarMenuTreeItem>
-        <SidebarMenuTreeItem icon={<FileIcon />} level={3} showChevron={false}>
+        <SidebarMenuTreeItem icon={<DraftIcon />} level={3} showChevron={false}>
           useTracking.ts
         </SidebarMenuTreeItem>
-        <SidebarMenuTreeItem icon={<FileIcon />} level={4} showChevron={false}>
+        <SidebarMenuTreeItem icon={<DraftIcon />} level={4} showChevron={false}>
           useTracking.test.ts
         </SidebarMenuTreeItem>
       </SidebarTreeGroup>
@@ -906,12 +906,12 @@ function SearchExample() {
               <SidebarGroupLabel>Build</SidebarGroupLabel>
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton active icon={<LayoutGridIcon />}>
+                  <SidebarMenuButton active icon={<GridViewIcon />}>
                     Overview
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton icon={<WrenchIcon />}>Components</SidebarMenuButton>
+                  <SidebarMenuButton icon={<BuildIcon />}>Components</SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
             </SidebarGroup>
@@ -945,12 +945,12 @@ const searchCode = shellCode(`<SidebarProvider>
         <SidebarGroupLabel>Build</SidebarGroupLabel>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton active icon={<LayoutGridIcon />}>
+            <SidebarMenuButton active icon={<GridViewIcon />}>
               Overview
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton icon={<WrenchIcon />}>Components</SidebarMenuButton>
+            <SidebarMenuButton icon={<BuildIcon />}>Components</SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarGroup>
@@ -986,12 +986,12 @@ function WorkspaceHeaderExample() {
                 <SidebarGroup>
                   <SidebarMenu>
                     <SidebarMenuItem>
-                      <SidebarMenuButton active icon={<LayoutGridIcon />} tooltip="Overview">
+                      <SidebarMenuButton active icon={<GridViewIcon />} tooltip="Overview">
                         Overview
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
-                      <SidebarMenuButton icon={<UsersIcon />} tooltip="Members">
+                      <SidebarMenuButton icon={<GroupIcon />} tooltip="Members">
                         Members
                       </SidebarMenuButton>
                     </SidebarMenuItem>
@@ -1039,12 +1039,12 @@ ${indent(
         <SidebarGroup>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton active icon={<LayoutGridIcon />} tooltip="Overview">
+              <SidebarMenuButton active icon={<GridViewIcon />} tooltip="Overview">
                 Overview
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton icon={<UsersIcon />} tooltip="Members">
+              <SidebarMenuButton icon={<GroupIcon />} tooltip="Members">
                 Members
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -1138,12 +1138,12 @@ function ControlledExample() {
               <SidebarGroup>
                 <SidebarMenu>
                   <SidebarMenuItem>
-                    <SidebarMenuButton active icon={<LayoutGridIcon />} tooltip="Overview">
+                    <SidebarMenuButton active icon={<GridViewIcon />} tooltip="Overview">
                       Overview
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                   <SidebarMenuItem>
-                    <SidebarMenuButton icon={<UsersIcon />} tooltip="Members">
+                    <SidebarMenuButton icon={<GroupIcon />} tooltip="Members">
                       Members
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -1188,12 +1188,12 @@ ${indent(
       <SidebarGroup>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton active icon={<LayoutGridIcon />} tooltip="Overview">
+            <SidebarMenuButton active icon={<GridViewIcon />} tooltip="Overview">
               Overview
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton icon={<UsersIcon />} tooltip="Members">
+            <SidebarMenuButton icon={<GroupIcon />} tooltip="Members">
               Members
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -1230,7 +1230,7 @@ function EndPlacementExample() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton icon={<UsersIcon />}>People</SidebarMenuButton>
+                  <SidebarMenuButton icon={<GroupIcon />}>People</SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
             </SidebarGroup>
@@ -1257,7 +1257,7 @@ const endPlacementCode = `<div className="w-full ${shellClassName} border-e">
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton icon={<UsersIcon />}>People</SidebarMenuButton>
+              <SidebarMenuButton icon={<GroupIcon />}>People</SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarGroup>
@@ -1321,7 +1321,7 @@ function MenuVariantStateMatrix() {
                       }
                       state={state}
                       trailingIcon={
-                        variant.id === "avatar" ? <MoreHorizontalIcon /> : undefined
+                        variant.id === "avatar" ? <MoreHorizIcon /> : undefined
                       }
                       variant={variant.id}
                     >
@@ -1416,7 +1416,7 @@ export function SidebarPage() {
                       state={state}
                       supportText={selection.slots === "all" ? "⌘I" : undefined}
                       trailingIcon={
-                        selection.slots === "all" ? <MoreHorizontalIcon /> : undefined
+                        selection.slots === "all" ? <MoreHorizIcon /> : undefined
                       }
                       variant={variant}
                     >
@@ -1510,7 +1510,7 @@ const sidebarAlternatives: DocAlternative[] = [
 <SidebarMenuItem>
   <SidebarMenuButton
     badge={<Badge color="purple" size="xs">New</Badge>}
-    icon={<SparklesIcon />}
+    icon={<StarsTwoIcon />}
   >
     AI Assistant
   </SidebarMenuButton>
@@ -1518,7 +1518,7 @@ const sidebarAlternatives: DocAlternative[] = [
 <SidebarMenuItem>
   <SidebarMenuButton
     badge={<Badge color="sky" size="xs">Beta</Badge>}
-    icon={<TestTube2Icon />}
+    icon={<ExperimentIcon />}
   >
     Playground
   </SidebarMenuButton>
@@ -1533,7 +1533,7 @@ const sidebarAlternatives: DocAlternative[] = [
         <SidebarMenuItem>
           <SidebarMenuButton
             badge={<Badge color="purple" size="xs">New</Badge>}
-            icon={<SparklesIcon />}
+            icon={<StarsTwoIcon />}
           >
             AI Assistant
           </SidebarMenuButton>
@@ -1541,7 +1541,7 @@ const sidebarAlternatives: DocAlternative[] = [
         <SidebarMenuItem>
           <SidebarMenuButton
             badge={<Badge color="sky" size="xs">Beta</Badge>}
-            icon={<TestTube2Icon />}
+            icon={<ExperimentIcon />}
           >
             Playground
           </SidebarMenuButton>
@@ -1553,24 +1553,24 @@ const sidebarAlternatives: DocAlternative[] = [
     id: "trailing-icon",
     title: "Trailing icon",
     code: compactMenuCode(`<SidebarMenuItem>
-  <SidebarMenuButton icon={<BugIcon />} trailingIcon={<MoreHorizontalIcon />}>
+  <SidebarMenuButton icon={<BugReportIcon />} trailingIcon={<MoreHorizIcon />}>
     Bug reports
   </SidebarMenuButton>
 </SidebarMenuItem>
 <SidebarMenuItem>
-  <SidebarMenuButton icon={<FolderIcon />} trailingIcon={<PlusIcon />}>
+  <SidebarMenuButton icon={<FolderIcon />} trailingIcon={<AddIcon />}>
     Files
   </SidebarMenuButton>
 </SidebarMenuItem>`),
     children: (
       <CompactMenu>
         <SidebarMenuItem>
-          <SidebarMenuButton icon={<BugIcon />} trailingIcon={<MoreHorizontalIcon />}>
+          <SidebarMenuButton icon={<BugReportIcon />} trailingIcon={<MoreHorizIcon />}>
             Bug reports
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
-          <SidebarMenuButton icon={<FolderIcon />} trailingIcon={<PlusIcon />}>
+          <SidebarMenuButton icon={<FolderIcon />} trailingIcon={<AddIcon />}>
             Files
           </SidebarMenuButton>
         </SidebarMenuItem>

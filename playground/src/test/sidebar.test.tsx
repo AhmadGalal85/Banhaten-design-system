@@ -1,5 +1,10 @@
 import { fireEvent, render, screen } from "@testing-library/react"
-import { FolderIcon, HomeIcon, InboxIcon, MoreHorizontalIcon } from "lucide-react"
+import {
+  Folder as FolderIcon,
+  Home as HomeIcon,
+  Inbox as InboxIcon,
+  MoreHoriz as MoreHorizIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 import { describe, expect, it, vi } from "vitest"
 
 import {
@@ -124,7 +129,7 @@ describe("Sidebar", () => {
               icon={<InboxIcon />}
               state="active"
               supportText="⌘I"
-              trailingIcon={<MoreHorizontalIcon />}
+              trailingIcon={<MoreHorizIcon />}
             >
               Inbox
             </SidebarMenuButton>

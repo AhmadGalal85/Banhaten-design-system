@@ -3,17 +3,17 @@
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import {
-  Building2Icon,
-  ChevronDownIcon,
-  ChevronRightIcon,
-  ChevronsUpDownIcon,
-  FolderIcon,
-  MoreHorizontalIcon,
-  PanelLeftIcon,
-  SearchIcon,
-  SparklesIcon,
-  UserIcon,
-} from "lucide-react"
+  Apartment as ApartmentIcon,
+  ChevronRight as ChevronRightIcon,
+  DockToRight as DockToRightIcon,
+  Folder as FolderIcon,
+  KeyboardArrowDown as KeyboardArrowDownIcon,
+  MoreHoriz as MoreHorizIcon,
+  Person as PersonIcon,
+  Search as SearchIcon,
+  StarsTwo as StarsTwoIcon,
+  UnfoldMore as UnfoldMoreIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import {
   Tooltip,
@@ -373,7 +373,7 @@ function SidebarHeaderBrand({
           >
             {logo ?? (
               <span className="inline-flex size-full items-center justify-center bg-[var(--bh-bg-brand-default)] text-[var(--bh-content-on-brand)]">
-                <SparklesIcon
+                <StarsTwoIcon
                   aria-hidden="true"
                   className="size-[var(--bh-sidebar-icon-size)]"
                 />
@@ -487,7 +487,7 @@ function SidebarHeaderWorkspaceSwitch({
         )}
       >
         {image ?? (
-          <Building2Icon
+          <ApartmentIcon
             aria-hidden="true"
             className="size-[var(--bh-sidebar-icon-size)]"
           />
@@ -534,7 +534,7 @@ function SidebarHeaderWorkspaceSwitch({
           >
             {label}
           </span>
-          <ChevronDownIcon
+          <KeyboardArrowDownIcon
             aria-hidden="true"
             className="size-[var(--bh-space-3xl-16)] shrink-0"
             data-rtl-flip="true"
@@ -552,12 +552,12 @@ function SidebarHeaderWorkspaceSwitch({
               "opacity-[var(--bh-opacity-100)] delay-[var(--bh-sidebar-motion-delay-content)]"
           )}
         >
-          <ChevronDownIcon className="size-[var(--bh-space-xl-12)]" />
+          <KeyboardArrowDownIcon className="size-[var(--bh-space-xl-12)]" />
         </span>
       ) : null}
 
       {card ? (
-        <ChevronsUpDownIcon
+        <UnfoldMoreIcon
           aria-hidden="true"
           className={cn(
             "size-[var(--bh-space-3xl-16)] shrink-0 text-[var(--bh-content-muted)] opacity-[var(--bh-opacity-100)] transition-opacity duration-[var(--bh-sidebar-motion-duration-content)] delay-[var(--bh-sidebar-motion-delay-content)] ease-[var(--bh-sidebar-motion-easing)] motion-reduce:transition-none",
@@ -739,7 +739,7 @@ const SidebarFooterUser = React.forwardRef<
             )}
           >
             {avatar === false || avatar === undefined || avatar === null ? (
-              <UserIcon
+              <PersonIcon
                 aria-hidden="true"
                 className="size-[var(--bh-sidebar-icon-size)]"
               />
@@ -796,7 +796,7 @@ const SidebarFooterUser = React.forwardRef<
               "pointer-events-none max-w-0 opacity-[var(--bh-opacity-0)] [transition-delay:var(--bh-sidebar-motion-duration-content),0ms]"
           )}
         >
-          {trailingIcon ?? <ChevronsUpDownIcon />}
+          {trailingIcon ?? <UnfoldMoreIcon />}
         </span>
       ) : null}
       {collapsed && showIdentityPreview ? (
@@ -824,7 +824,7 @@ const SidebarFooterUser = React.forwardRef<
             </span>
           </span>
           <span className="inline-flex size-[var(--bh-space-4xl-20)] shrink-0 items-center justify-center text-[var(--bh-content-muted)] [&_svg]:size-[var(--bh-space-3xl-16)]">
-            {trailingIcon ?? <MoreHorizontalIcon />}
+            {trailingIcon ?? <MoreHorizIcon />}
           </span>
         </span>
       ) : null}
@@ -1047,7 +1047,14 @@ const SidebarMenuButton = React.forwardRef<
             collapsed && variant === "avatar" &&
               "size-[var(--bh-space-5xl-24)] rounded-[var(--bh-radius-lg-8)]",
             collapsed && variant === "default" &&
-              "[&_svg]:size-[var(--bh-sidebar-icon-size-collapsed)]"
+              "[&_svg]:size-[var(--bh-sidebar-icon-size-collapsed)]",
+            // An icon next to the label sits one content step lighter than it. The collapsed rail shows the icon alone, so it keeps the label color.
+            !collapsed && variant !== "avatar" && [
+              active || state === "active"
+                ? "text-[var(--bh-content-subtle)]"
+                : "text-[var(--bh-content-muted)]",
+              "group-disabled/menu-button:text-[var(--bh-content-disabled)] group-data-[collapsed=true]/sidebar:text-current",
+            ]
           )}
         >
           {icon}
@@ -1249,6 +1256,11 @@ const SidebarMenuTreeItem = React.forwardRef<
   ref
 ) {
   const { collapsed } = useSidebarContext()
+  // The chevron and icon next to the label sit one content step lighter than it.
+  const treeIconColor =
+    active || state === "active"
+      ? "text-[var(--bh-content-subtle)]"
+      : "text-[var(--bh-content-muted)]"
 
   const label = getSlottableLabel(children, asChild)
   const resolvedLabel =
@@ -1259,10 +1271,13 @@ const SidebarMenuTreeItem = React.forwardRef<
         <span
           aria-hidden="true"
           data-slot="sidebar-tree-chevron"
-          className="inline-flex size-[var(--bh-space-3xl-16)] shrink-0 items-center justify-center [&_svg]:size-full"
+          className={cn(
+            "inline-flex size-[var(--bh-space-3xl-16)] shrink-0 items-center justify-center [&_svg]:size-full",
+            treeIconColor
+          )}
         >
           {expanded ? (
-            <ChevronDownIcon />
+            <KeyboardArrowDownIcon />
           ) : (
             <ChevronRightIcon data-rtl-flip="true" />
           )}
@@ -1271,7 +1286,10 @@ const SidebarMenuTreeItem = React.forwardRef<
       <span
         aria-hidden="true"
         data-slot="sidebar-tree-icon"
-        className="inline-flex size-[var(--bh-space-3xl-16)] shrink-0 items-center justify-center [&_svg]:size-full"
+        className={cn(
+          "inline-flex size-[var(--bh-space-3xl-16)] shrink-0 items-center justify-center [&_svg]:size-full",
+          treeIconColor
+        )}
       >
         {icon ?? <FolderIcon />}
       </span>
@@ -1358,7 +1376,7 @@ function SidebarTreeGroup({
                 "[&_[data-slot=sidebar-group-label-expand]]:opacity-[var(--bh-opacity-100)]"
             )}
             expandable={expandable}
-            expandIcon={expandIcon ?? (expandable ? <ChevronDownIcon /> : undefined)}
+            expandIcon={expandIcon ?? (expandable ? <KeyboardArrowDownIcon /> : undefined)}
           >
             {label}
           </SidebarGroupLabel>
@@ -1403,9 +1421,8 @@ const SidebarToggle = React.forwardRef<HTMLButtonElement, SidebarToggleProps>(
           className="inline-flex size-[var(--bh-sidebar-icon-slot-size)] items-center justify-center [&_svg]:size-[var(--bh-sidebar-icon-size)]"
         >
           {children ?? (
-            <PanelLeftIcon
+            <DockToRightIcon
               className="rtl:-scale-x-100"
-              strokeWidth="var(--bh-icon-stroke-200)"
             />
           )}
         </span>

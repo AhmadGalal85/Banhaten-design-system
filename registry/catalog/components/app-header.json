@@ -1,17 +1,25 @@
 {
-  "description": "Workspace bar above page content with a flexible location region, a search landmark, and flush icon or text actions that keep their design footprint while exposing 40px pointer targets.",
+  "description": "The bar across the top of an app: the logo and the main sections at the start, then search, actions with counts, and the account at the end. 56px tall, with a menu button and a More slot for narrow headers.",
   "lifecycle": "stable",
   "since": "0.5.0",
   "figma": {
-    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=242-3755"
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7697-2852"
   },
   "dependencies": {
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
     "@radix-ui/react-slot": "^1.2.3"
   },
-  "registryDependencies": [],
+  "registryDependencies": [
+    "badge"
+  ],
   "parts": [
     "AppHeader",
     "AppHeaderStart",
+    "AppHeaderMenuButton",
+    "AppHeaderBrand",
+    "AppHeaderNav",
+    "AppHeaderNavItem",
+    "AppHeaderNavMore",
     "AppHeaderEnd",
     "AppHeaderSearch",
     "AppHeaderAction"
@@ -22,17 +30,57 @@
       "values": [
         "AppHeader",
         "AppHeaderAction",
+        "AppHeaderBrand",
         "AppHeaderEnd",
+        "AppHeaderMenuButton",
+        "AppHeaderNav",
+        "AppHeaderNavItem",
+        "AppHeaderNavMore",
         "AppHeaderSearch",
         "AppHeaderStart"
       ]
     }
   ],
   "props": {
+    "AppHeaderBrand.asChild": {
+      "type": "boolean",
+      "default": false,
+      "description": "Renders the brand styles on the child element, such as the home link. Give an image-only link an aria-label."
+    },
+    "AppHeaderNavItem.current": {
+      "type": "boolean",
+      "default": false,
+      "description": "Marks the section the reader is in with the grey pill and sets aria-current=\"page\"."
+    },
+    "AppHeaderNavItem.icon": {
+      "type": "ReactNode",
+      "default": null,
+      "description": "Icon before the label, 20px."
+    },
+    "AppHeaderNavItem.count": {
+      "type": "ReactNode",
+      "default": null,
+      "description": "Count after the label, such as requests waiting, in a neutral Badge."
+    },
+    "AppHeaderNavItem.collapse": {
+      "type": "boolean",
+      "default": false,
+      "description": "Hides the section while the header is narrower than 1024px, when the nav has an AppHeaderNavMore to list it in."
+    },
+    "AppHeaderNavItem.asChild": {
+      "type": "boolean",
+      "default": false,
+      "description": "Renders the section styles on the child element, such as a router link or a menu trigger. The child supplies its own content."
+    },
     "AppHeaderAction.icon": {
       "type": "ReactNode",
       "default": null,
-      "description": "Icon content. Without children the action is icon-only and needs aria-label; the icon occupies 24px and the pointer target is 40px."
+      "description": "Icon content, 20px. Without children the action is a 36px square and needs aria-label."
+    },
+    "AppHeaderAction.count": {
+      "type": "ReactNode",
+      "default": null,
+      "description": "A small 18px count on the icon's top corner, such as unread notifications. It is hidden from assistive technology, so say it in aria-label."
     },
     "AppHeaderAction.size": {
       "type": "\"sm\" | \"md\"",
@@ -43,6 +91,11 @@
       "type": "boolean",
       "default": false,
       "description": "Renders the action styles on the child element, such as a link."
+    },
+    "AppHeaderMenuButton.icon": {
+      "type": "ReactNode",
+      "default": "Menu icon",
+      "description": "Icon of the button that opens the sections on a narrow header. The button shows only while the header is narrower than 672px and needs aria-label."
     },
     "AppHeaderSearch.role": {
       "type": "string",
@@ -58,27 +111,30 @@
     "md"
   ],
   "features": [
-    "72px bar with 24px inline padding, a 24px item gap, and a subtle bottom border",
-    "flexible start region for Breadcrumbs or a location label in body-sm medium subtle content",
-    "Breadcrumbs inside the header render their current item in the location color",
+    "56px bar with 24px inline padding, 16px between the start and end regions, and a subtle bottom border",
+    "brand slot for the logo, with or without the product name, that can be the home link",
+    "sections as links with the current one in a grey pill, optional icons and counts",
+    "36px ghost actions with 20px icons and an optional count; actions at the very start or end line their icon up with the content edge",
+    "sections that do not fit wrap out of view and become inert instead of sliding under the tools",
     "search landmark that sizes a nested Input to 320px",
-    "flush icon actions with a 24px footprint and a 40px target",
-    "flush text actions in md and sm sizes",
+    "responds to its own width: sections marked collapse move under a More slot below 1024px, and the sections give way to a menu button below 672px",
+    "flexible start region that also takes Breadcrumbs for a sidebar workspace",
     "logical layout that mirrors in RTL"
   ],
   "recommendedFor": [
-    "The bar above page content in a sidebar workspace, holding the location trail, workspace search, notifications, help, or language",
-    "Product shells that need workspace tools aligned to the page content edge"
+    "The bar across the top of a product, holding the logo, the main sections, search, notifications and the account",
+    "The bar above page content in a sidebar workspace, holding the location trail and workspace tools"
   ],
   "avoidWhen": [
     "Page titles, descriptions, and page actions; use Page Header inside the page",
     "Marketing or public site navigation with menus; use Navigation Menu",
-    "Toolbars that act on a selection or a document; use Toolbar"
+    "Toolbars that act on a selection or a document; use Toolbar",
+    "More than about six sections; use Sidebar"
   ],
   "rtl": {
     "inheritsDirection": true,
-    "layout": "Start and End regions, the inline padding, and the reserved width of small text actions use logical properties and mirror with inherited direction.",
-    "semantics": "The root is a header element. AppHeaderSearch is a search landmark. Icon-only actions require aria-label."
+    "layout": "Start and End regions, the sections, the inline padding, the count on an action, and the reserved width of small text actions use logical properties and mirror with inherited direction.",
+    "semantics": "The root is a header element. AppHeaderNav is a navigation landmark and needs a name; the current section carries aria-current=\"page\". AppHeaderSearch is a search landmark. Icon-only actions, the menu button and an image-only brand link require aria-label."
   },
   "files": [
     {
@@ -92,30 +148,62 @@
   "tokens": [
     "--bh-app-header-action-bg-hover",
     "--bh-app-header-action-content",
+    "--bh-app-header-action-count-bg",
+    "--bh-app-header-action-count-content",
+    "--bh-app-header-action-count-offset-x",
+    "--bh-app-header-action-count-offset-y",
+    "--bh-app-header-action-count-padding-x",
+    "--bh-app-header-action-count-size",
     "--bh-app-header-action-hit-inset",
     "--bh-app-header-action-radius",
     "--bh-app-header-action-sm-content",
     "--bh-app-header-action-sm-min-width",
     "--bh-app-header-bg",
     "--bh-app-header-border",
+    "--bh-app-header-brand-gap",
+    "--bh-app-header-end-gap",
     "--bh-app-header-gap",
     "--bh-app-header-height",
     "--bh-app-header-icon-size",
     "--bh-app-header-location-content",
+    "--bh-app-header-nav-gap",
+    "--bh-app-header-nav-item-bg-current",
+    "--bh-app-header-nav-item-bg-hover",
+    "--bh-app-header-nav-item-content",
+    "--bh-app-header-nav-item-content-current",
+    "--bh-app-header-nav-item-gap",
+    "--bh-app-header-nav-item-padding-x",
+    "--bh-app-header-nav-item-padding-y",
+    "--bh-app-header-nav-item-radius",
     "--bh-app-header-padding-x",
     "--bh-app-header-search-width",
     "--bh-app-header-start-gap",
     "--bh-app-header-start-min-width",
+    "--bh-border-focus",
     "--bh-border-width-default",
     "--bh-breadcrumbs-current-content",
+    "--bh-breadcrumbs-current-icon",
     "--bh-content-default",
     "--bh-content-disabled",
+    "--bh-content-muted",
+    "--bh-content-subtle",
     "--bh-input-width",
+    "--bh-radius-full",
+    "--bh-space-3xl-16",
     "--bh-space-xs-4",
+    "--bh-space-xxs-2",
+    "--bh-text-body-3xs-medium-font-size",
+    "--bh-text-body-3xs-medium-font-weight",
+    "--bh-text-body-3xs-medium-letter-spacing",
+    "--bh-text-body-3xs-medium-line-height",
+    "--bh-text-body-md-semibold-font-size",
+    "--bh-text-body-md-semibold-font-weight",
+    "--bh-text-body-md-semibold-letter-spacing",
+    "--bh-text-body-md-semibold-line-height",
     "--bh-text-body-sm-medium-font-size",
     "--bh-text-body-sm-medium-font-weight",
     "--bh-text-body-sm-medium-letter-spacing",
     "--bh-text-body-sm-medium-line-height",
-    "--elevation-component-focus-stroke"
+    "--elevation-component-focus-ring"
   ]
 }

@@ -12,8 +12,8 @@
     ]
   },
   "dependencies": {
-    "@radix-ui/react-slot": "^1.2.3",
-    "lucide-react": "^1.17.0"
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
+    "@radix-ui/react-slot": "^1.2.3"
   },
   "registryDependencies": [
     "tooltip"
@@ -242,7 +242,6 @@
     "--bh-content-on-brand",
     "--bh-content-subtle",
     "--bh-control-sm",
-    "--bh-icon-stroke-200",
     "--bh-interactive-ghost-active",
     "--bh-interactive-ghost-default",
     "--bh-interactive-ghost-hover",

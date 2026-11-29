@@ -1,10 +1,10 @@
 import {
-  CreditCardIcon,
-  InboxIcon,
-  LayoutGridIcon,
-  SettingsIcon,
-  UsersIcon,
-} from "lucide-react"
+  CreditCard as CreditCardIcon,
+  GridView as GridViewIcon,
+  Group as GroupIcon,
+  Inbox as InboxIcon,
+  Settings as SettingsIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
@@ -43,7 +43,7 @@ export function SidebarDemo() {
           <SidebarGroup>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton icon={<LayoutGridIcon />}>
+                <SidebarMenuButton icon={<GridViewIcon />}>
                   Overview
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -73,7 +73,7 @@ export function SidebarDemo() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton icon={<UsersIcon />}>Clients</SidebarMenuButton>
+                <SidebarMenuButton icon={<GroupIcon />}>Clients</SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton icon={<SettingsIcon />}>Settings</SidebarMenuButton>
