@@ -1,5 +1,8 @@
 import * as React from "react"
-import { CheckIcon, SmartphoneIcon } from "lucide-react"
+import {
+  Check as CheckIcon,
+  Mobile as MobileIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Button } from "@/components/ui/button"
 import { CardSurface } from "@/components/ui/card"
@@ -43,7 +46,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
       dir={direction}
     >
       <div className="flex flex-col items-start gap-[var(--bh-space-md-8)]">
-        <SmartphoneIcon aria-hidden="true" className="size-6 text-muted-foreground" />
+        <MobileIcon aria-hidden="true" className="size-6 text-muted-foreground" />
         <h2 className="m-0 text-lg font-semibold text-foreground">{text.title}</h2>
         <p className="m-0 text-muted-foreground">
           {text.explanation}{" "}

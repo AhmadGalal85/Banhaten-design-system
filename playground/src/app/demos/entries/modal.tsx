@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Trash2Icon } from "lucide-react"
+import { Delete as DeleteIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -19,7 +19,6 @@ import {
   ModalDivider,
   ModalFooter,
   ModalHeader,
-  ModalHeaderIcon,
   ModalRoot,
   ModalTitle,
   ModalTrigger,
@@ -79,13 +78,12 @@ export function Demo({ direction }: { direction: DemoDirection }) {
       <ModalRoot open={open} onOpenChange={handleOpenChange}>
         <ModalTrigger asChild>
           <Button variant="danger">
-            <Trash2Icon aria-hidden="true" data-icon="inline-start" />
+            <DeleteIcon aria-hidden="true" data-icon="inline-start" />
             {text.trigger}
           </Button>
         </ModalTrigger>
         <ModalContent className={themeClass} dir={direction} size="md">
           <ModalHeader>
-            <ModalHeaderIcon intent="danger" />
             <ModalTitle>{text.title}</ModalTitle>
             <ModalCloseButton label={text.close} />
           </ModalHeader>
@@ -117,7 +115,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
               <ModalActionButton
                 disabled={!matches}
                 onClick={() => handleOpenChange(false)}
-                variant="danger"
+                variant="soft-danger"
               >
                 {text.confirm}
               </ModalActionButton>

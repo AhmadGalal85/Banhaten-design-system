@@ -1,5 +1,8 @@
 import * as React from "react"
-import { FileIcon, RotateCwIcon } from "lucide-react"
+import {
+  Draft as DraftIcon,
+  RotateRight as RotateRightIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -89,7 +92,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
         {files.map((file) => (
           <li className="flex flex-col gap-[var(--bh-space-md-8)]" key={file.id}>
             <div className="flex items-center gap-[var(--bh-space-xl-12)]">
-              <FileIcon aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
+              <DraftIcon aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
               <div className="min-w-0 flex-1">
                 <p className="m-0 truncate text-sm font-medium text-foreground" dir="ltr">
                   {file.name}
@@ -106,7 +109,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
                   size="sm"
                   variant="outline"
                 >
-                  <RotateCwIcon aria-hidden="true" data-icon="inline-start" />
+                  <RotateRightIcon aria-hidden="true" data-icon="inline-start" />
                   {text.retry}
                 </Button>
               ) : null}

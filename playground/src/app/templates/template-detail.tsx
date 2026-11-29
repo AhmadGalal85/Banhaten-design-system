@@ -1,14 +1,14 @@
 import * as React from "react"
 import {
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  CheckIcon,
-  Code2Icon,
-  CopyIcon,
-  EyeIcon,
-  Grid2X2Icon,
-  LayoutTemplateIcon,
-} from "lucide-react"
+  ArrowBack as ArrowBackIcon,
+  ArrowForward as ArrowForwardIcon,
+  Check as CheckIcon,
+  Code as CodeIcon,
+  ContentCopy as ContentCopyIcon,
+  GridView as GridViewIcon,
+  ViewQuilt as ViewQuiltIcon,
+  Visibility as VisibilityIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Breadcrumbs } from "@/banban-components/Breadcrumbs"
 import { Badge } from "@/components/ui/badge"
@@ -77,12 +77,12 @@ export function TemplateDetailPage({ template }: { template: TemplateDefinition 
         <div className="bh-template-detail__header-actions">
           <Button asChild variant="secondary">
             <a href="#templates">
-              <Grid2X2Icon aria-hidden="true" />
+              <GridViewIcon aria-hidden="true" />
               All templates
             </a>
           </Button>
           <Button onClick={copyCode}>
-            {copied ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
+            {copied ? <CheckIcon aria-hidden="true" /> : <ContentCopyIcon aria-hidden="true" />}
             {copied ? "Copied" : "Copy starter"}
           </Button>
         </div>
@@ -92,7 +92,7 @@ export function TemplateDetailPage({ template }: { template: TemplateDefinition 
         {previousTemplate ? (
           <Button asChild size="md" variant="ghost">
             <a href={getTemplateHref(previousTemplate.id)}>
-              <ArrowLeftIcon aria-hidden="true" data-rtl-flip="true" />
+              <ArrowBackIcon aria-hidden="true" data-rtl-flip="true" />
               <span className="bh-template-detail__pager-copy">
                 <small>Previous</small>
                 <strong>{previousTemplate.title}</strong>
@@ -109,7 +109,7 @@ export function TemplateDetailPage({ template }: { template: TemplateDefinition 
                 <small>Next</small>
                 <strong>{nextTemplate.title}</strong>
               </span>
-              <ArrowRightIcon aria-hidden="true" data-rtl-flip="true" />
+              <ArrowForwardIcon aria-hidden="true" data-rtl-flip="true" />
             </a>
           </Button>
         ) : (
@@ -121,7 +121,7 @@ export function TemplateDetailPage({ template }: { template: TemplateDefinition 
         <div className="bh-template-detail__toolbar">
           <div>
             <span className="bh-template-detail__toolbar-icon">
-              <LayoutTemplateIcon aria-hidden="true" />
+              <ViewQuiltIcon aria-hidden="true" />
             </span>
             <div>
               <strong>{mode === "preview" ? "Full template" : "Starter code"}</strong>
@@ -142,11 +142,11 @@ export function TemplateDetailPage({ template }: { template: TemplateDefinition 
             value={mode}
           >
             <SegmentedControlItem value="preview">
-              <EyeIcon aria-hidden="true" />
+              <VisibilityIcon aria-hidden="true" />
               Preview
             </SegmentedControlItem>
             <SegmentedControlItem value="code">
-              <Code2Icon aria-hidden="true" />
+              <CodeIcon aria-hidden="true" />
               Code
             </SegmentedControlItem>
           </SegmentedControl>
@@ -159,7 +159,7 @@ export function TemplateDetailPage({ template }: { template: TemplateDefinition 
         ) : (
           <div className="bh-template-detail__code-wrap">
             <Button onClick={copyCode} size="sm" variant="secondary">
-              {copied ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
+              {copied ? <CheckIcon aria-hidden="true" /> : <ContentCopyIcon aria-hidden="true" />}
               {copied ? "Copied" : "Copy code"}
             </Button>
             <pre className="bh-template-code" tabIndex={0}>

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowRightIcon } from "lucide-react"
+import { ArrowForward as ArrowForwardIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 import { Button } from "@/components/ui/button"
 import { CardSurface } from "@/components/ui/card"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
@@ -55,7 +55,7 @@ export function WidgetFooter({ children, action, expanded, onAction, controls }:
     <footer className="bh-widget__footer">
       <span className="bh-widget__muted"><span dir="auto">{children}</span></span>
       <Button size="md" variant="ghost" aria-expanded={expanded} aria-controls={controls} onClick={onAction}>
-        {action}<ArrowRightIcon aria-hidden="true" data-rtl-flip="true" />
+        {action}<ArrowForwardIcon aria-hidden="true" data-rtl-flip="true" />
       </Button>
     </footer>
   )

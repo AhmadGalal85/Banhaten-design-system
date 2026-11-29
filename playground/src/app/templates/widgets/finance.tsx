@@ -1,5 +1,20 @@
 import * as React from "react"
-import { ArrowDownLeftIcon, ArrowDownRightIcon, ArrowLeftRightIcon, ArrowUpRightIcon, BellIcon, CheckIcon, CloudIcon, CoffeeIcon, Globe2Icon, HotelIcon, LandmarkIcon, PaletteIcon, PlaneIcon, WalletIcon } from "lucide-react"
+import {
+  AccountBalance as AccountBalanceIcon,
+  AccountBalanceWallet as AccountBalanceWalletIcon,
+  ArrowOutward as ArrowOutwardIcon,
+  Check as CheckIcon,
+  Cloud as CloudIcon,
+  Coffee as CoffeeIcon,
+  Flight as FlightIcon,
+  Hotel as HotelIcon,
+  Notifications as NotificationsIcon,
+  Palette as PaletteIcon,
+  Public as PublicIcon,
+  SouthEast as SouthEastIcon,
+  SouthWest as SouthWestIcon,
+  SwapHoriz as SwapHorizIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 import { Line, LineChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -36,10 +51,10 @@ export function ExchangeWidget() {
 
   return (
     <WidgetCard label="Currency converter" tone="aqua">
-      <WidgetHeader icon={<Globe2Icon aria-hidden="true" />} title="Currency converter" subtitle="A little clarity across currencies" action={<Badge color="neutral" badgeStyle="outline">Sample rate</Badge>} />
+      <WidgetHeader icon={<PublicIcon aria-hidden="true" />} title="Currency converter" subtitle="A little clarity across currencies" action={<Badge color="neutral" badgeStyle="outline">Sample rate</Badge>} />
       <div className="bh-widget__body">
         <div className="bh-widget__row"><span className="bh-widget__label">1 {from} equals</span><WidgetSwitch label="Exchange rate period" options={["1D", "1W", "1M"]} value={period} onChange={setPeriod} /></div>
-        <div className="bh-widget__hero" aria-live="polite"><strong className="bh-widget__number" dir="ltr">{rate.toFixed(reversed ? 4 : 2)}<span className="bh-widget__number-unit"> {to}</span></strong><span className="bh-widget__rate-change">{change >= 0 ? <ArrowUpRightIcon aria-hidden="true" /> : <ArrowDownRightIcon aria-hidden="true" />}{change > 0 ? "+" : ""}{change.toFixed(2)}% <span className="bh-widget__muted">over {period === "1D" ? "24 hours" : period === "1W" ? "7 days" : "30 days"}</span></span></div>
+        <div className="bh-widget__hero" aria-live="polite"><strong className="bh-widget__number" dir="ltr">{rate.toFixed(reversed ? 4 : 2)}<span className="bh-widget__number-unit"> {to}</span></strong><span className="bh-widget__rate-change">{change >= 0 ? <ArrowOutwardIcon aria-hidden="true" /> : <SouthEastIcon aria-hidden="true" />}{change > 0 ? "+" : ""}{change.toFixed(2)}% <span className="bh-widget__muted">over {period === "1D" ? "24 hours" : period === "1W" ? "7 days" : "30 days"}</span></span></div>
         <ChartContainer className="bh-widget__chart bh-widget__chart--rate" aria-label={`${from} to ${to} exchange rate over ${period}`}>
           <LineChart data={points} margin={{ top: chartSpace.inset, right: chartSpace.none, bottom: chartSpace.none, left: chartSpace.none }} accessibilityLayer>
             <CartesianGrid vertical={false} strokeDasharray="var(--bh-space-xs-4) var(--bh-space-xs-4)" />
@@ -51,11 +66,11 @@ export function ExchangeWidget() {
         <div className="bh-widget__row bh-widget__muted bh-widget__rate-range"><span>Low <strong>{Math.min(...points.map((point) => point.rate)).toFixed(reversed ? 4 : 2)}</strong></span><span>High <strong>{Math.max(...points.map((point) => point.rate)).toFixed(reversed ? 4 : 2)}</strong></span></div>
         <div className="bh-widget__converter">
           <Input aria-label={`Amount in ${from}`} hasLabel={false} kind="inline-add-on" inlineLeadingAddon={from} inputMode="decimal" type="number" min="0" step="any" value={amount} onChange={(event) => setAmount(event.currentTarget.value)} />
-          <Button aria-label="Swap currencies" className="bh-widget__swap" size="icon-md" variant="secondary" onClick={() => setReversed(!reversed)}><ArrowLeftRightIcon aria-hidden="true" /></Button>
+          <Button aria-label="Swap currencies" className="bh-widget__swap" size="icon-md" variant="secondary" onClick={() => setReversed(!reversed)}><SwapHorizIcon aria-hidden="true" /></Button>
           <div className="bh-widget__conversion-result"><span>{to}</span><output aria-label={`Converted amount in ${to}`} dir="ltr">{converted}</output></div>
         </div>
       </div>
-      <footer className="bh-widget__footer"><span className="bh-widget__muted" role="status">{alertSet ? "Demo alert · USD/EGP at 49.00" : "Nov 16 · 10:42 UTC"}</span><Button aria-pressed={alertSet} size="md" variant="ghost" onClick={() => setAlertSet(!alertSet)}>{alertSet ? <CheckIcon aria-hidden="true" /> : <BellIcon aria-hidden="true" />}{alertSet ? "Alert set" : "Set rate alert"}</Button></footer>
+      <footer className="bh-widget__footer"><span className="bh-widget__muted" role="status">{alertSet ? "Demo alert · USD/EGP at 49.00" : "Nov 16 · 10:42 UTC"}</span><Button aria-pressed={alertSet} size="md" variant="ghost" onClick={() => setAlertSet(!alertSet)}>{alertSet ? <CheckIcon aria-hidden="true" /> : <NotificationsIcon aria-hidden="true" />}{alertSet ? "Alert set" : "Set rate alert"}</Button></footer>
     </WidgetCard>
   )
 }
@@ -63,11 +78,11 @@ export function ExchangeWidget() {
 const transactions = [
   { name: "Seaside Hotel", category: "Travel & accommodation", amount: -6400, date: "Today", icon: HotelIcon, tone: "purple", status: "Completed" },
   { name: "Cloud Hosting", category: "Software & services", amount: -3150, date: "Today", icon: CloudIcon, tone: "blue", status: "Pending" },
-  { name: "City Bookshop", category: "Refund received", amount: 640, date: "Yesterday", icon: ArrowDownLeftIcon, tone: "green", status: "Completed" },
+  { name: "City Bookshop", category: "Refund received", amount: 640, date: "Yesterday", icon: SouthWestIcon, tone: "green", status: "Completed" },
   { name: "Design Studio", category: "Software & services", amount: -1450, date: "Yesterday", icon: PaletteIcon, tone: "purple", status: "Completed" },
   { name: "Corner Café", category: "Team meals", amount: -740, date: "Nov 14", icon: CoffeeIcon, tone: "neutral", status: "Completed" },
-  { name: "Workspace rent", category: "Office & operations", amount: -15000, date: "Nov 13", icon: LandmarkIcon, tone: "blue", status: "Completed" },
-  { name: "Flights to Aswan", category: "Travel & accommodation", amount: -9600, date: "Nov 12", icon: PlaneIcon, tone: "neutral", status: "Completed" },
+  { name: "Workspace rent", category: "Office & operations", amount: -15000, date: "Nov 13", icon: AccountBalanceIcon, tone: "blue", status: "Completed" },
+  { name: "Flights to Aswan", category: "Travel & accommodation", amount: -9600, date: "Nov 12", icon: FlightIcon, tone: "neutral", status: "Completed" },
 ]
 
 export function TransactionsWidget() {
@@ -79,9 +94,9 @@ export function TransactionsWidget() {
 
   return (
     <WidgetCard label="Recent transactions" tone="neutral">
-      <WidgetHeader icon={<WalletIcon aria-hidden="true" />} title="Recent transactions" subtitle="Operations account · 4829" action={<Badge color="neutral" badgeStyle="outline">This week</Badge>} />
+      <WidgetHeader icon={<AccountBalanceWalletIcon aria-hidden="true" />} title="Recent transactions" subtitle="Operations account · 4829" action={<Badge color="neutral" badgeStyle="outline">This week</Badge>} />
       <div className="bh-widget__body">
-        <div className="bh-widget__row bh-widget__hero"><div><span className="bh-widget__label">Money out</span><strong className="bh-widget__number" dir="ltr">{formatMoney(spent)}<span className="bh-widget__number-unit">.00</span></strong></div><div className="bh-widget__end"><Badge color="neutral" badgeStyle="light" type="leading-icon"><ArrowDownLeftIcon aria-hidden="true" />EGP 640.00</Badge><p className="bh-widget__muted">Money in</p></div></div>
+        <div className="bh-widget__row bh-widget__hero"><div><span className="bh-widget__label">Money out</span><strong className="bh-widget__number" dir="ltr">{formatMoney(spent)}<span className="bh-widget__number-unit">.00</span></strong></div><div className="bh-widget__end"><Badge color="neutral" badgeStyle="light" type="leading-icon"><SouthWestIcon aria-hidden="true" />EGP 640.00</Badge><p className="bh-widget__muted">Money in</p></div></div>
         <WidgetSwitch label="Transaction filter" options={["All activity", "Money out", "Money in"]} value={filter} onChange={(value) => { setFilter(value); setExpanded(false) }} />
         <ul className="bh-widget__transactions" id={listId} aria-label="Transactions">
           {matching.map((transaction, index) => <li key={transaction.name} hidden={!expanded && index > 3}>

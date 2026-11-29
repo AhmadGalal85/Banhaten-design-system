@@ -161,7 +161,6 @@ span.bh-widget__muted { display: inline-flex; align-items: center; gap: var(--bh
 .bh-widget__transaction-amount [data-pending="true"] { color: var(--bh-content-warning-default); }
 
 
-.bh-widget svg.lucide { stroke-width: var(--bh-icon-stroke-default); }
 .bh-widget__body > .bh-widget__row { flex-wrap: wrap; }
 .bh-widget__converter { grid-template-columns: minmax(0, 1fr) auto; }
 .bh-widget__conversion-result { grid-column: 1 / -1; justify-content: space-between; }

@@ -1,6 +1,13 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
-import { ArrowUpIcon, ChevronDownIcon, ChevronUpIcon, MousePointer2Icon, RulerIcon, XIcon } from "lucide-react"
+import {
+  ArrowSelectorTool as ArrowSelectorToolIcon,
+  ArrowUpward as ArrowUpwardIcon,
+  Close as CloseIcon,
+  KeyboardArrowDown as KeyboardArrowDownIcon,
+  KeyboardArrowUp as KeyboardArrowUpIcon,
+  Straighten as StraightenIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { pixels, surroundingDistances, spacingEquivalent, type Bounds, type DistanceGuide } from "./spacing-measurements"
@@ -115,13 +122,13 @@ export function TemplateSpacingInspector({ children }: { children: React.ReactNo
     {createPortal(<>
       {enabled && measurement && <SpacingOverlay measurement={measurement} />}
       <aside className="bh-spacing__dock" aria-label="Template spacing inspector">
-        {!enabled ? <Button ref={toggle} variant="outline" size="icon" aria-label="Inspect spacing" title="Inspect spacing" aria-pressed={false} onClick={() => setEnabled(true)}><RulerIcon aria-hidden="true" /></Button> : <div className="bh-spacing__panel">
-          <div className="bh-spacing__heading"><strong>Spacing inspector</strong><div className="bh-spacing__actions"><Button size="icon-md" variant="ghost" aria-label={expanded ? "Collapse spacing inspector" : "Expand spacing inspector"} aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? <ChevronDownIcon aria-hidden="true" /> : <ChevronUpIcon aria-hidden="true" />}</Button><Button size="icon-md" variant="ghost" aria-label="Close spacing inspector" onClick={stop}><XIcon aria-hidden="true" /></Button></div></div>
+        {!enabled ? <Button ref={toggle} variant="outline" size="icon" aria-label="Inspect spacing" title="Inspect spacing" aria-pressed={false} onClick={() => setEnabled(true)}><StraightenIcon aria-hidden="true" /></Button> : <div className="bh-spacing__panel">
+          <div className="bh-spacing__heading"><strong>Spacing inspector</strong><div className="bh-spacing__actions"><Button size="icon-md" variant="ghost" aria-label={expanded ? "Collapse spacing inspector" : "Expand spacing inspector"} aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? <KeyboardArrowDownIcon aria-hidden="true" /> : <KeyboardArrowUpIcon aria-hidden="true" />}</Button><Button size="icon-md" variant="ghost" aria-label="Close spacing inspector" onClick={stop}><CloseIcon aria-hidden="true" /></Button></div></div>
           {expanded ? <ScrollArea className="bh-spacing__scroll" type="auto" viewportProps={{ "aria-label": "Spacing measurements", role: "region" }}><div className="bh-spacing__content">
           <p className="bh-spacing__hint">{pinned ? "Pinned · Select another element to compare." : "Point or tab to an element. Click to pin."} Esc to exit.</p>
           {measurement ? <>
             <div className="bh-spacing__selection"><strong>{measurement.name}</strong><span>{pixels(measurement.rect.width)} × {pixels(measurement.rect.height)}</span></div>
-            <div className="bh-spacing__actions"><Button size="md" variant="outline" disabled={!canInspectParent} onClick={() => { if (parent && canInspectParent) { setSelected(parent); setPinned(true) } }}><ArrowUpIcon aria-hidden="true" />Inspect parent</Button><Button size="md" variant="ghost" disabled={!pinned} onClick={() => setPinned(false)}><MousePointer2Icon aria-hidden="true" />Unpin</Button></div>
+            <div className="bh-spacing__actions"><Button size="md" variant="outline" disabled={!canInspectParent} onClick={() => { if (parent && canInspectParent) { setSelected(parent); setPinned(true) } }}><ArrowUpwardIcon aria-hidden="true" />Inspect parent</Button><Button size="md" variant="ghost" disabled={!pinned} onClick={() => setPinned(false)}><ArrowSelectorToolIcon aria-hidden="true" />Unpin</Button></div>
             <div className="bh-spacing__measurements">
               <strong className="bh-spacing__subheading">Padding and layout</strong><dl>{measurement.metrics.map(({ label, value, token }) => <div key={label}><dt>{label}</dt><dd><strong>{value === "normal" ? "0px (normal)" : value}</strong><code>{token ? token.replace("--bh-", "") : value === "normal" ? "No explicit gap" : "No spacing token match"}</code></dd></div>)}</dl>
               <strong className="bh-spacing__subheading">Outside the selected box</strong><dl>{measurement.guides.map((guide) => <div key={guide.side}><dt>{guide.side === "Above" ? "Top" : guide.side === "Below" ? "Bottom" : guide.side}</dt><dd><strong>{pixels(guide.distance)}</strong><code>{guide.to}</code></dd></div>)}</dl>

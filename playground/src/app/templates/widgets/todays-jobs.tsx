@@ -1,5 +1,8 @@
 import * as React from "react"
-import { CheckCircle2Icon, ChevronRightIcon } from "lucide-react"
+import {
+  CheckCircle as CheckCircleIcon,
+  ChevronRight as ChevronRightIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -54,7 +57,7 @@ export function TodaysJobsWidget() {
           </div>
         </li>)}
       </ul>
-      {visibleJobs.length === 0 && <div className="bh-business__empty"><CheckCircle2Icon aria-hidden="true" /><strong>{filter === "Completed" ? "No completed jobs yet" : `No ${filter.toLowerCase()} jobs`}</strong><p className="bh-widget__muted">{filter === "Completed" ? "Finished work will appear here." : "View all to see the rest of today’s work."}</p></div>}
+      {visibleJobs.length === 0 && <div className="bh-business__empty"><CheckCircleIcon aria-hidden="true" /><strong>{filter === "Completed" ? "No completed jobs yet" : `No ${filter.toLowerCase()} jobs`}</strong><p className="bh-widget__muted">{filter === "Completed" ? "Finished work will appear here." : "View all to see the rest of today’s work."}</p></div>}
       {notice && <p className="bh-business__notice" role="status">{notice}</p>}
     </div>
     <footer className="bh-business__footnote">Nov 16 · {jobs.length} jobs today · Sample schedule</footer>

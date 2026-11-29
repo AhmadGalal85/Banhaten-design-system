@@ -1,13 +1,13 @@
 import * as React from "react"
 import {
-  ActivityIcon,
-  ArrowDownRightIcon,
-  ArrowUpRightIcon,
-  CheckCircle2Icon,
-  CircleIcon,
-  MoreHorizontalIcon,
-  SearchIcon,
-} from "lucide-react"
+  ArrowOutward as ArrowOutwardIcon,
+  CheckCircle as CheckCircleIcon,
+  Circle as CircleIcon,
+  MoreHoriz as MoreHorizIcon,
+  Search as SearchIcon,
+  SouthEast as SouthEastIcon,
+  VitalSigns as VitalSignsIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 import {
   Area,
   AreaChart,
@@ -84,7 +84,7 @@ export function CanvasHeader({ template }: { template: TemplateDefinition }) {
     <header className="bh-template-canvas__header">
       <div className="flex min-w-0 items-center gap-[var(--bh-space-md-8)]">
         <span className="grid size-[var(--bh-space-6xl-32)] shrink-0 place-items-center rounded-[var(--bh-control-md)] bg-[var(--bh-bg-brand-subtle)] text-[var(--bh-content-brand-default)]">
-          <ActivityIcon aria-hidden="true" className="size-[var(--bh-icon-size-default)]" />
+          <VitalSignsIcon aria-hidden="true" className="size-[var(--bh-icon-size-default)]" />
         </span>
         <span className="min-w-0">
           <span className="block truncate text-[length:var(--bh-text-body-xs-medium-font-size)] font-[var(--bh-text-body-xs-medium-font-weight)] text-[var(--bh-content-default)]">
@@ -100,7 +100,7 @@ export function CanvasHeader({ template }: { template: TemplateDefinition }) {
           {template.kind}
         </Badge>
         <Button aria-label="More template actions" size="icon-sm" variant="ghost">
-          <MoreHorizontalIcon aria-hidden="true" />
+          <MoreHorizIcon aria-hidden="true" />
         </Button>
       </div>
     </header>
@@ -138,9 +138,9 @@ export function MetricCard({
           )}
         >
           {isNegative ? (
-            <ArrowDownRightIcon aria-hidden="true" className="size-[var(--bh-space-xl-12)]" />
+            <SouthEastIcon aria-hidden="true" className="size-[var(--bh-space-xl-12)]" />
           ) : (
-            <ArrowUpRightIcon aria-hidden="true" className="size-[var(--bh-space-xl-12)]" />
+            <ArrowOutwardIcon aria-hidden="true" className="size-[var(--bh-space-xl-12)]" />
           )}
           {change}
         </span>
@@ -226,13 +226,13 @@ export function TemplateList({
 }) {
   return (
     <CardSurface className="bh-template-surface overflow-hidden p-[var(--bh-space-xs-4)]">
-      <ItemGroup>
+      <ItemGroup variant="plain">
         {items.map((item, index) => (
           <Item
             aria-current={activeIndex === index ? "true" : undefined}
             key={`${item}-${index}`}
             role="listitem"
-            size="sm"
+            size="md"
             variant={activeIndex === index ? "muted" : "default"}
           >
             {withAvatars ? (
@@ -243,7 +243,7 @@ export function TemplateList({
             ) : numbered ? (
               <Badge number={index + 1} showNumber />
             ) : index === activeIndex ? (
-              <CheckCircle2Icon
+              <CheckCircleIcon
                 aria-hidden="true"
                 className="size-[var(--bh-icon-size-default)] shrink-0 text-[var(--bh-content-success-default)]"
               />
@@ -438,7 +438,7 @@ export function StatusIcon({ status = "success" }: { status?: "danger" | "succes
         color
       )}
     >
-      <CheckCircle2Icon aria-hidden="true" className="size-[var(--bh-icon-size-default)]" />
+      <CheckCircleIcon aria-hidden="true" className="size-[var(--bh-icon-size-default)]" />
     </span>
   )
 }

@@ -1,25 +1,25 @@
 import * as React from "react"
 import {
-  BellIcon,
-  BookOpenIcon,
-  CalendarDaysIcon,
-  CheckCircle2Icon,
-  Clock3Icon,
-  FileTextIcon,
-  FolderIcon,
-  HeartHandshakeIcon,
-  MailIcon,
-  MapPinIcon,
-  MessageSquareTextIcon,
-  PackageIcon,
-  ReceiptTextIcon,
-  SendIcon,
-  ShieldAlertIcon,
-  SparklesIcon,
-  TruckIcon,
-  UserPlusIcon,
-  UsersIcon,
-} from "lucide-react"
+  CalendarMonth as CalendarMonthIcon,
+  Chat as ChatIcon,
+  CheckCircle as CheckCircleIcon,
+  Description as DescriptionIcon,
+  Folder as FolderIcon,
+  GppMaybe as GppMaybeIcon,
+  Group as GroupIcon,
+  LocalShipping as LocalShippingIcon,
+  LocationOn as LocationOnIcon,
+  Mail as MailIcon,
+  MenuBook as MenuBookIcon,
+  Notifications as NotificationsIcon,
+  PackageTwo as PackageTwoIcon,
+  PersonAdd as PersonAddIcon,
+  ReceiptLong as ReceiptLongIcon,
+  Schedule as ScheduleIcon,
+  Send as SendIcon,
+  StarsTwo as StarsTwoIcon,
+  VolunteerActivism as VolunteerActivismIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Alert } from "@/components/ui/alert"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -59,7 +59,7 @@ export function CollaborationFamily({ template }: FamilyProps) {
       <div className="grid gap-[var(--bh-space-xl-12)]">
         <div className="flex flex-wrap items-center justify-start gap-[var(--bh-space-md-8)]">
           <SearchField label="Search teammates" />
-          <Button size="md"><UserPlusIcon aria-hidden="true" />{action}</Button>
+          <Button size="md"><PersonAddIcon aria-hidden="true" />{action}</Button>
         </div>
         <div className="bh-template-card-grid">
           {items.map((item, index) => (
@@ -152,7 +152,7 @@ export function CollaborationFamily({ template }: FamilyProps) {
   return (
     <div className="bh-template-split bh-template-split--wide">
       <CardSurface className="bh-template-surface grid content-start gap-[var(--bh-space-xl-12)]">
-        <CalendarDaysIcon aria-hidden="true" className="size-[var(--bh-space-7xl-40)] text-[var(--bh-content-brand-default)]" />
+        <CalendarMonthIcon aria-hidden="true" className="size-[var(--bh-space-7xl-40)] text-[var(--bh-content-brand-default)]" />
         <strong className="bh-template-display">{primaryValue}</strong>
         <span className="text-[length:var(--bh-text-body-xs-regular-font-size)] text-[var(--bh-content-subtle)]">{secondaryValue}</span>
         <PeopleRow />
@@ -175,7 +175,7 @@ export function OperationsFamily({ template }: FamilyProps) {
           <MetricCard label={items[2]} value="1,204" />
         </div>
         <TemplateList activeIndex={1} items={["BH-2048 · Alexandria", "BH-1984 · Banha", "BH-1872 · Cairo"]} />
-        <Button className="justify-self-start" size="md"><TruckIcon aria-hidden="true" />{action}</Button>
+        <Button className="justify-self-start" size="md"><LocalShippingIcon aria-hidden="true" />{action}</Button>
       </div>
     )
   }
@@ -204,7 +204,7 @@ export function OperationsFamily({ template }: FamilyProps) {
         <div className="bh-template-split bh-template-split--wide">
           <TemplateList activeIndex={1} items={items} numbered />
           <CardSurface className="bh-template-surface grid content-start gap-[var(--bh-space-xl-12)]">
-            <ShieldAlertIcon aria-hidden="true" className="size-[var(--bh-space-7xl-40)] text-[var(--bh-content-danger-default)]" />
+            <GppMaybeIcon aria-hidden="true" className="size-[var(--bh-space-7xl-40)] text-[var(--bh-content-danger-default)]" />
             <PeopleRow />
             <Button size="md">{action}</Button>
           </CardSurface>
@@ -232,7 +232,7 @@ export function OperationsFamily({ template }: FamilyProps) {
     return (
       <div className="bh-template-split bh-template-split--wide">
         <CardSurface className="bh-template-surface grid content-start gap-[var(--bh-space-xl-12)]">
-          <HeartHandshakeIcon aria-hidden="true" className="size-[var(--bh-space-7xl-40)] text-[var(--bh-content-brand-default)]" />
+          <VolunteerActivismIcon aria-hidden="true" className="size-[var(--bh-space-7xl-40)] text-[var(--bh-content-brand-default)]" />
           <strong className="bh-template-display">{primaryValue}</strong>
           <Badge badgeStyle="light" color="amber">{secondaryValue}</Badge>
           <Button size="md">{action}</Button>
@@ -249,12 +249,12 @@ export function OperationsFamily({ template }: FamilyProps) {
           <strong className="bh-template-display block">{primaryValue}</strong>
           <span className="text-[length:var(--bh-text-body-xs-regular-font-size)] text-[var(--bh-content-subtle)]">{secondaryValue}</span>
         </div>
-        <Button size="md"><MapPinIcon aria-hidden="true" />{action}</Button>
+        <Button size="md"><LocationOnIcon aria-hidden="true" />{action}</Button>
       </div>
       <div className="bh-template-card-grid">
         {items.map((item, index) => (
           <CardSurface className="bh-template-surface grid gap-[var(--bh-space-lg-10)]" key={item}>
-            <PackageIcon aria-hidden="true" className="size-[var(--bh-space-6xl-32)] text-[var(--bh-content-brand-default)]" />
+            <PackageTwoIcon aria-hidden="true" className="size-[var(--bh-space-6xl-32)] text-[var(--bh-content-brand-default)]" />
             <strong className="text-[length:var(--bh-text-body-xs-medium-font-size)]">{item}</strong>
             <Badge badgeStyle="light" color={index === 1 ? "amber" : "green"}>{index === 1 ? "Busy" : "Available"}</Badge>
           </CardSurface>
@@ -294,7 +294,7 @@ export function SettingsFamily({ template }: FamilyProps) {
     return (
       <div className="bh-template-split bh-template-split--wide">
         <CardSurface className="bh-template-surface grid content-start gap-[var(--bh-space-xl-12)]">
-          <ReceiptTextIcon aria-hidden="true" className="size-[var(--bh-space-7xl-40)] text-[var(--bh-content-brand-default)]" />
+          <ReceiptLongIcon aria-hidden="true" className="size-[var(--bh-space-7xl-40)] text-[var(--bh-content-brand-default)]" />
           <strong className="bh-template-display">{primaryValue}</strong>
           <Badge badgeStyle="light" color="blue">{secondaryValue}</Badge>
           <Button size="md">{action}</Button>
@@ -308,7 +308,7 @@ export function SettingsFamily({ template }: FamilyProps) {
     return (
       <div className="grid gap-[var(--bh-space-xl-12)]">
         <div className="flex items-center gap-[var(--bh-space-md-8)]">
-          <BellIcon aria-hidden="true" className="size-[var(--bh-space-6xl-32)] text-[var(--bh-content-brand-default)]" />
+          <NotificationsIcon aria-hidden="true" className="size-[var(--bh-space-6xl-32)] text-[var(--bh-content-brand-default)]" />
           <div>
             <strong className="bh-template-display block">{primaryValue}</strong>
             <span className="text-[length:var(--bh-text-body-xs-regular-font-size)] text-[var(--bh-content-subtle)]">{secondaryValue}</span>
@@ -379,7 +379,7 @@ export function MarketingFamily({ template }: FamilyProps) {
         <div className="bh-template-board">
           {items.map((item, index) => (
             <CardSurface className="bh-template-surface grid gap-[var(--bh-space-lg-10)]" key={item}>
-              <CalendarDaysIcon aria-hidden="true" className="size-[var(--bh-space-6xl-32)] text-[var(--bh-content-brand-default)]" />
+              <CalendarMonthIcon aria-hidden="true" className="size-[var(--bh-space-6xl-32)] text-[var(--bh-content-brand-default)]" />
               <strong className="text-[length:var(--bh-text-body-xs-medium-font-size)]">{item}</strong>
               <PeopleRow count={index + 2} />
             </CardSurface>
@@ -399,7 +399,7 @@ export function MarketingFamily({ template }: FamilyProps) {
         <div className="bh-template-card-grid">
           {items.map((item, index) => (
             <CardSurface className="bh-template-surface grid gap-[var(--bh-space-lg-10)]" key={item}>
-              {index === 0 ? <FolderIcon aria-hidden="true" className="size-[var(--bh-space-6xl-32)] text-[var(--bh-content-brand-default)]" /> : <FileTextIcon aria-hidden="true" className="size-[var(--bh-space-6xl-32)] text-[var(--bh-content-subtle)]" />}
+              {index === 0 ? <FolderIcon aria-hidden="true" className="size-[var(--bh-space-6xl-32)] text-[var(--bh-content-brand-default)]" /> : <DescriptionIcon aria-hidden="true" className="size-[var(--bh-space-6xl-32)] text-[var(--bh-content-subtle)]" />}
               <strong className="text-[length:var(--bh-text-body-xs-medium-font-size)]">{item}</strong>
               <Badge badgeStyle="light" color="neutral">{index === 2 ? "Video" : "Ready"}</Badge>
             </CardSurface>
@@ -413,7 +413,7 @@ export function MarketingFamily({ template }: FamilyProps) {
     return (
       <div className="bh-template-split bh-template-split--wide">
         <CardSurface className="bh-template-surface grid content-start gap-[var(--bh-space-xl-12)]">
-          <CheckCircle2Icon aria-hidden="true" className="size-[var(--bh-space-7xl-40)] text-[var(--bh-content-success-default)]" />
+          <CheckCircleIcon aria-hidden="true" className="size-[var(--bh-space-7xl-40)] text-[var(--bh-content-success-default)]" />
           <strong className="bh-template-display">{primaryValue}</strong>
           <Badge badgeStyle="light" color="danger">{secondaryValue}</Badge>
           <Button size="md">{action}</Button>

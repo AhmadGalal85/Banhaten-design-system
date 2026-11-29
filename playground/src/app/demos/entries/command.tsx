@@ -1,14 +1,14 @@
 import * as React from "react"
 import {
-  ClockIcon,
-  CreditCardIcon,
-  FilePlusIcon,
-  FileTextIcon,
-  LayoutDashboardIcon,
-  MoonIcon,
-  UserPlusIcon,
-  UsersIcon,
-} from "lucide-react"
+  CreditCard as CreditCardIcon,
+  DarkMode as DarkModeIcon,
+  Dashboard as DashboardIcon,
+  Description as DescriptionIcon,
+  Group as GroupIcon,
+  NoteAdd as NoteAddIcon,
+  PersonAdd as PersonAddIcon,
+  Schedule as ScheduleIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import {
   Command,
@@ -65,29 +65,29 @@ type GroupKey = keyof (typeof copy)["ltr"]["groups"]
 
 const groups: {
   id: GroupKey
-  items: { icon: typeof ClockIcon; id: ItemKey; keys?: string[] }[]
+  items: { icon: typeof ScheduleIcon; id: ItemKey; keys?: string[] }[]
 }[] = [
   {
     id: "pages",
     items: [
-      { icon: LayoutDashboardIcon, id: "dashboard", keys: ["G", "D"] },
+      { icon: DashboardIcon, id: "dashboard", keys: ["G", "D"] },
       { icon: CreditCardIcon, id: "billing", keys: ["G", "P"] },
-      { icon: UsersIcon, id: "team", keys: ["G", "T"] },
+      { icon: GroupIcon, id: "team", keys: ["G", "T"] },
     ],
   },
   {
     id: "actions",
     items: [
-      { icon: FilePlusIcon, id: "invoice", keys: ["Mod", "N"] },
-      { icon: UserPlusIcon, id: "invite", keys: ["Mod", "I"] },
-      { icon: MoonIcon, id: "theme", keys: ["Mod", "⇧", "L"] },
+      { icon: NoteAddIcon, id: "invoice", keys: ["Mod", "N"] },
+      { icon: PersonAddIcon, id: "invite", keys: ["Mod", "I"] },
+      { icon: DarkModeIcon, id: "theme", keys: ["Mod", "⇧", "L"] },
     ],
   },
   {
     id: "recent",
     items: [
-      { icon: ClockIcon, id: "sent" },
-      { icon: FileTextIcon, id: "report" },
+      { icon: ScheduleIcon, id: "sent" },
+      { icon: DescriptionIcon, id: "report" },
     ],
   },
 ]

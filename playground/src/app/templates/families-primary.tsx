@@ -1,15 +1,15 @@
 import * as React from "react"
 import {
-  ArrowDownUpIcon,
-  CheckIcon,
-  CreditCardIcon,
-  FileSpreadsheetIcon,
-  PackageCheckIcon,
-  ShieldCheckIcon,
-  ShoppingBagIcon,
-  SparklesIcon,
-  WalletCardsIcon,
-} from "lucide-react"
+  Check as CheckIcon,
+  CreditCard as CreditCardIcon,
+  Inventory as InventoryIcon,
+  ShoppingBag as ShoppingBagIcon,
+  StarsTwo as StarsTwoIcon,
+  SwapVert as SwapVertIcon,
+  TableView as TableViewIcon,
+  VerifiedUser as VerifiedUserIcon,
+  Wallet as WalletIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Alert } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
@@ -110,7 +110,7 @@ export function AuthenticationFamily({ template }: FamilyProps) {
   if (variant === 5) {
     return (
       <CardSurface className="bh-template-surface mx-auto grid w-full max-w-[var(--bh-popover-lg-width)] justify-items-center gap-[var(--bh-space-xl-12)] text-center">
-        <ShieldCheckIcon aria-hidden="true" className="size-[var(--bh-space-8xl-48)] text-[var(--bh-content-brand-default)]" />
+        <VerifiedUserIcon aria-hidden="true" className="size-[var(--bh-space-8xl-48)] text-[var(--bh-content-brand-default)]" />
         <div>
           <strong className="bh-template-display block">{primaryValue}</strong>
           <span className="text-[length:var(--bh-text-body-xs-regular-font-size)] text-[var(--bh-content-subtle)]">
@@ -272,7 +272,7 @@ export function FinanceFamily({ template }: FamilyProps) {
     return (
       <div className="bh-template-split bh-template-split--wide">
         <CardSurface className="bh-template-surface grid content-start gap-[var(--bh-space-xl-12)]">
-          <WalletCardsIcon aria-hidden="true" className="size-[var(--bh-space-7xl-40)] text-[var(--bh-content-brand-default)]" />
+          <WalletIcon aria-hidden="true" className="size-[var(--bh-space-7xl-40)] text-[var(--bh-content-brand-default)]" />
           <strong className="bh-template-display">{primaryValue}</strong>
           <Badge badgeStyle="light" color="green">{secondaryValue}</Badge>
           <Progress label={items[0]} size="lg" value={72} />
@@ -296,7 +296,7 @@ export function FinanceFamily({ template }: FamilyProps) {
         <div className="flex gap-[var(--bh-space-md-8)]">
           <Button size="md">{action}</Button>
           <Button aria-label="Exchange currencies" size="icon-md" variant="soft">
-            <ArrowDownUpIcon aria-hidden="true" />
+            <SwapVertIcon aria-hidden="true" />
           </Button>
         </div>
       </CardSurface>
@@ -364,7 +364,7 @@ export function CommerceFamily({ template }: FamilyProps) {
       <div className="bh-template-split bh-template-split--wide">
         <TemplateForm action={action} fields={items} />
         <CardSurface className="bh-template-surface grid content-start gap-[var(--bh-space-xl-12)]">
-          <PackageCheckIcon aria-hidden="true" className="size-[var(--bh-space-7xl-40)] text-[var(--bh-content-brand-default)]" />
+          <InventoryIcon aria-hidden="true" className="size-[var(--bh-space-7xl-40)] text-[var(--bh-content-brand-default)]" />
           <strong className="bh-template-display">{primaryValue}</strong>
           <span className="text-[length:var(--bh-text-body-xs-regular-font-size)] text-[var(--bh-content-subtle)]">{secondaryValue}</span>
           <TemplateProgressList items={items} values={[100, 65, 20]} />
@@ -418,7 +418,7 @@ export function DataFamily({ template }: FamilyProps) {
           <TemplateList activeIndex={0} items={items} />
         </div>
         <CardSurface className="bh-template-surface grid content-start gap-[var(--bh-space-xl-12)]">
-          <FileSpreadsheetIcon aria-hidden="true" className="size-[var(--bh-space-7xl-40)] text-[var(--bh-content-brand-default)]" />
+          <TableViewIcon aria-hidden="true" className="size-[var(--bh-space-7xl-40)] text-[var(--bh-content-brand-default)]" />
           <strong className="bh-template-display">{primaryValue}</strong>
           <Badge badgeStyle="light" color="amber">{secondaryValue}</Badge>
           <Button size="md">{action}</Button>
@@ -454,7 +454,7 @@ export function DataFamily({ template }: FamilyProps) {
     return (
       <div className="bh-template-split bh-template-split--wide">
         <CardSurface className="bh-template-surface grid content-start gap-[var(--bh-space-xl-12)]">
-          <SparklesIcon aria-hidden="true" className="size-[var(--bh-space-7xl-40)] text-[var(--bh-content-brand-default)]" />
+          <StarsTwoIcon aria-hidden="true" className="size-[var(--bh-space-7xl-40)] text-[var(--bh-content-brand-default)]" />
           <strong className="bh-template-display">{primaryValue}</strong>
           <Badge badgeStyle="light" color="amber">{secondaryValue}</Badge>
           <Button size="md">{action}</Button>

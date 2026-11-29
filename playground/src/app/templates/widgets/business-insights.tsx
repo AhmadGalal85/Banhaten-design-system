@@ -1,5 +1,11 @@
 import * as React from "react"
-import { ArrowDownRightIcon, ArrowUpIcon, ArrowUpRightIcon, ChartPieIcon, SparklesIcon } from "lucide-react"
+import {
+  ArrowOutward as ArrowOutwardIcon,
+  ArrowUpward as ArrowUpwardIcon,
+  PieChart as PieChartIcon,
+  SouthEast as SouthEastIcon,
+  StarsTwo as StarsTwoIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -20,7 +26,7 @@ export function BusinessRevenueWidget() {
   return <WidgetCard label="Service revenue trends" tone="blue">
     <header className="bh-business__header"><h2>Revenue</h2><BusinessPeriodPicker label="Business revenue period" value={period} onChange={setPeriod} /></header>
     <div className="bh-widget__body">
-      <div className="bh-widget__row"><div><span className="bh-widget__label">Total collected</span><strong className="bh-widget__number" aria-live="polite">{formatMoney(snapshot.revenue)}</strong></div><Badge color="neutral" badgeStyle="light" type="leading-icon"><ArrowUpRightIcon aria-hidden="true" />{snapshot.growth.toFixed(0)}%</Badge></div>
+      <div className="bh-widget__row"><div><span className="bh-widget__label">Total collected</span><strong className="bh-widget__number" aria-live="polite">{formatMoney(snapshot.revenue)}</strong></div><Badge color="neutral" badgeStyle="light" type="leading-icon"><ArrowOutwardIcon aria-hidden="true" />{snapshot.growth.toFixed(0)}%</Badge></div>
       <div className="bh-widget__legend"><span><i />Current period</span><span><i className="bh-widget__legend-previous" />Previous period</span><span>EGP</span></div>
       <ChartContainer className="bh-business__chart" aria-label={`Revenue ${formatMoney(snapshot.revenue)}, compared with ${formatMoney(snapshot.previous)} in the previous period`} config={{ current: { color: "var(--bh-chart-categorical-information)", label: "Current period" }, previous: { color: "var(--bh-content-muted)", label: "Previous period" } }}>
         <LineChart data={getBusinessSeries(period)} margin={{ top: chartSpace.inset, right: chartSpace.inset, bottom: chartSpace.none, left: chartSpace.none }} accessibilityLayer>
@@ -55,13 +61,13 @@ export function BusinessSummaryWidget() {
   return <WidgetCard label="Business AI summary" tone="blue">
     <header className="bh-business__header"><h2>AI summary</h2><BusinessPeriodPicker label="Business summary period" value={period} onChange={(next) => { setPeriod(next); setAnswer("") }} /></header>
     <div className="bh-widget__body">
-      <div className="bh-business-summary__intro"><SparklesIcon aria-hidden="true" /><p>Your revenue is up <strong>{snapshot.growth.toFixed(0)}%</strong> despite completing fewer jobs. Higher-value design sprint packages helped lift your average ticket.</p></div>
+      <div className="bh-business-summary__intro"><StarsTwoIcon aria-hidden="true" /><p>Your revenue is up <strong>{snapshot.growth.toFixed(0)}%</strong> despite completing fewer jobs. Higher-value design sprint packages helped lift your average ticket.</p></div>
       <ul className="bh-business-summary__signals">
-        <li><ArrowUpRightIcon aria-hidden="true" className="bh-business__success" /><span>Average ticket increased <strong>{snapshot.ticketGrowth.toFixed(1)}%</strong></span></li>
-        <li><ArrowDownRightIcon aria-hidden="true" className="bh-business__danger" /><span><strong>{snapshot.fewerJobs} fewer jobs</strong> completed</span></li>
-        <li><ChartPieIcon aria-hidden="true" /><span>Sprints generated <strong>{snapshot.share}%</strong> of revenue</span></li>
+        <li><ArrowOutwardIcon aria-hidden="true" className="bh-business__success" /><span>Average ticket increased <strong>{snapshot.ticketGrowth.toFixed(1)}%</strong></span></li>
+        <li><SouthEastIcon aria-hidden="true" className="bh-business__danger" /><span><strong>{snapshot.fewerJobs} fewer jobs</strong> completed</span></li>
+        <li><PieChartIcon aria-hidden="true" /><span>Sprints generated <strong>{snapshot.share}%</strong> of revenue</span></li>
       </ul>
-      <form className="bh-business-summary__ask" onSubmit={ask}><Input aria-label="Ask about this business summary" hasLabel={false} placeholder="Ask about your business" value={question} onChange={(event) => setQuestion(event.target.value)} /><Button variant="secondary" size="icon-xl" type="submit" aria-label="Ask summary" disabled={!question.trim()}><ArrowUpIcon aria-hidden="true" /></Button></form>
+      <form className="bh-business-summary__ask" onSubmit={ask}><Input aria-label="Ask about this business summary" hasLabel={false} placeholder="Ask about your business" value={question} onChange={(event) => setQuestion(event.target.value)} /><Button variant="secondary" size="icon-xl" type="submit" aria-label="Ask summary" disabled={!question.trim()}><ArrowUpwardIcon aria-hidden="true" /></Button></form>
       {answer && <p className="bh-business__notice" role="status">{answer}</p>}
     </div>
     <footer className="bh-business__footnote">Sample insights · Based on the revenue snapshot</footer>

@@ -1,10 +1,10 @@
 import * as React from "react"
 import {
-  FolderPlusIcon,
-  RefreshCwIcon,
-  SearchXIcon,
-  WifiOffIcon,
-} from "lucide-react"
+  CreateNewFolder as CreateNewFolderIcon,
+  Refresh as RefreshIcon,
+  SearchOff as SearchOffIcon,
+  WifiOff as WifiOffIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { CardSurface } from "@/components/ui/card"
 import { EmptyState } from "@/components/ui/expanded/EmptyState"
@@ -52,11 +52,11 @@ export function Demo({ direction }: { direction: DemoDirection }) {
         <EmptyState
           actions={[
             { label: text.importLabel, variant: "secondary" },
-            { icon: <FolderPlusIcon aria-hidden="true" data-icon="inline-start" />, label: text.createLabel },
+            { icon: <CreateNewFolderIcon aria-hidden="true" data-icon="inline-start" />, label: text.createLabel },
           ]}
           description={text.createDescription}
           dir={direction}
-          icon={<FolderPlusIcon aria-hidden="true" />}
+          icon={<CreateNewFolderIcon aria-hidden="true" />}
           size="compact"
           title={text.createTitle}
         />
@@ -70,7 +70,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
           ]}
           description={text.searchDescription}
           dir={direction}
-          icon={<SearchXIcon aria-hidden="true" />}
+          icon={<SearchOffIcon aria-hidden="true" />}
           size="compact"
           title={text.searchTitle}
         />
@@ -80,7 +80,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
         <EmptyState
           actions={[
             {
-              icon: <RefreshCwIcon aria-hidden="true" data-icon="inline-start" />,
+              icon: <RefreshIcon aria-hidden="true" data-icon="inline-start" />,
               label: text.retry,
               onAction: () => setAttempts((current) => current + 1),
             },

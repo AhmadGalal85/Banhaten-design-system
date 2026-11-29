@@ -1,5 +1,12 @@
 import * as React from "react"
-import { CalendarDaysIcon, FileTextIcon, FilmIcon, FolderIcon, ImageIcon, VideoIcon } from "lucide-react"
+import {
+  CalendarMonth as CalendarMonthIcon,
+  Description as DescriptionIcon,
+  Folder as FolderIcon,
+  Image as ImageIcon,
+  Movie as MovieIcon,
+  Videocam as VideocamIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { WidgetCard, WidgetFooter, WidgetHeader } from "./shared"
@@ -16,11 +23,11 @@ export function AgendaWidget() {
   const [day, setDay] = React.useState(0)
   const [selected, setSelected] = React.useState<string | null>(null)
   return <WidgetCard label="Weekly agenda" tone="amber">
-    <WidgetHeader icon={<CalendarDaysIcon aria-hidden="true" />} title="A good week ahead" subtitle="November 15–19, 2026" action={<Badge color="neutral" badgeStyle="outline">UTC+2</Badge>} />
+    <WidgetHeader icon={<CalendarMonthIcon aria-hidden="true" />} title="A good week ahead" subtitle="November 15–19, 2026" action={<Badge color="neutral" badgeStyle="outline">UTC+2</Badge>} />
     <div className="bh-widget__body">
       <div className="bh-widget-week" role="group" aria-label="Agenda day">{week.map((item, index) => <Button variant={day === index ? "secondary" : "ghost"} key={item.day} aria-label={`${item.day}, November ${item.date}`} aria-pressed={day === index} onClick={() => { setDay(index); setSelected(null) }}><span>{item.day}</span><strong>{item.date}</strong><i aria-hidden="true" /></Button>)}</div>
       <div className="bh-widget__row"><strong>{week[day].day}, November {week[day].date}</strong><span className="bh-widget__muted">{week[day].events.length} events</span></div>
-      <ul className="bh-widget-agenda">{week[day].events.map((event) => <li key={event.title}><time>{event.time}</time><div data-tone={event.tone}><strong>{event.title}</strong><p className="bh-widget__muted">{event.detail}</p><Button size="md" variant="ghost" onClick={() => setSelected(selected === event.title ? null : event.title)} aria-expanded={selected === event.title}><VideoIcon aria-hidden="true" />{selected === event.title ? "Hide details" : "Meeting details"}</Button>{selected === event.title && <p className="bh-widget__muted">Sample meeting · Bring your latest work and one question for the team.</p>}</div></li>)}</ul>
+      <ul className="bh-widget-agenda">{week[day].events.map((event) => <li key={event.title}><time>{event.time}</time><div data-tone={event.tone}><strong>{event.title}</strong><p className="bh-widget__muted">{event.detail}</p><Button size="md" variant="ghost" onClick={() => setSelected(selected === event.title ? null : event.title)} aria-expanded={selected === event.title}><VideocamIcon aria-hidden="true" />{selected === event.title ? "Hide details" : "Meeting details"}</Button>{selected === event.title && <p className="bh-widget__muted">Sample meeting · Bring your latest work and one question for the team.</p>}</div></li>)}</ul>
       <p className="bh-widget-agenda__note">Leave a little space between the busy bits.</p>
     </div>
   </WidgetCard>
@@ -28,8 +35,8 @@ export function AgendaWidget() {
 
 const storage = [
   { label: "Images", size: 42, icon: ImageIcon, tone: "blue" },
-  { label: "Videos", size: 28, icon: FilmIcon, tone: "purple" },
-  { label: "Documents", size: 14, icon: FileTextIcon, tone: "aqua" },
+  { label: "Videos", size: 28, icon: MovieIcon, tone: "purple" },
+  { label: "Documents", size: 14, icon: DescriptionIcon, tone: "aqua" },
 ]
 export function StorageWidget() {
   const [expanded, setExpanded] = React.useState(false)

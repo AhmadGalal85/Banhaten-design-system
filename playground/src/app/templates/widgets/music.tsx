@@ -1,5 +1,12 @@
 import * as React from "react"
-import { HeadphonesIcon, PauseIcon, PlayIcon, RotateCcwIcon, RotateCwIcon, UploadIcon } from "lucide-react"
+import {
+  Headphones as HeadphonesIcon,
+  Pause as PauseIcon,
+  PlayArrow as PlayArrowIcon,
+  RotateLeft as RotateLeftIcon,
+  RotateRight as RotateRightIcon,
+  Upload as UploadIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Slider } from "@/components/ui/slider"
@@ -49,7 +56,7 @@ export function MusicWidget() {
     <header className="bh-everyday__header"><h2>Music</h2><HeadphonesIcon className="bh-everyday__small-icon" aria-hidden="true" /></header>
     <div className="bh-widget__body">
       <div className="bh-music__track"><img className="bh-music__cover" src={cover} alt="Warm architectural artwork from the Banhaten library" /><div className="bh-music__track-copy"><strong>{track?.name ?? "Commute to Cairo"}</strong><span className="bh-widget__muted">{track ? "From your device" : "Your personal soundtrack"}</span></div></div>
-      <div className="bh-music__controls"><Button variant="ghost" size="icon" disabled={!duration} aria-label="Back 10 seconds" onClick={() => seek(position - 10)}><RotateCcwIcon aria-hidden="true" /></Button><Button size="icon-xl" disabled={!duration || !!error} aria-label={playing ? "Pause audio" : "Play audio"} onClick={togglePlayback}>{playing ? <PauseIcon aria-hidden="true" /> : <PlayIcon aria-hidden="true" />}</Button><Button variant="ghost" size="icon" disabled={!duration} aria-label="Forward 10 seconds" onClick={() => seek(position + 10)}><RotateCwIcon aria-hidden="true" /></Button></div>
+      <div className="bh-music__controls"><Button variant="ghost" size="icon" disabled={!duration} aria-label="Back 10 seconds" onClick={() => seek(position - 10)}><RotateLeftIcon aria-hidden="true" /></Button><Button size="icon-xl" disabled={!duration || !!error} aria-label={playing ? "Pause audio" : "Play audio"} onClick={togglePlayback}>{playing ? <PauseIcon aria-hidden="true" /> : <PlayArrowIcon aria-hidden="true" />}</Button><Button variant="ghost" size="icon" disabled={!duration} aria-label="Forward 10 seconds" onClick={() => seek(position + 10)}><RotateRightIcon aria-hidden="true" /></Button></div>
       <div className="bh-music__seek"><Slider aria-label="Playback position" ariaValueText={clock(position)} tone="neutral" size="sm" min={0} max={duration || 1} value={[position]} disabled={!duration} onValueChange={([next]) => seek(next)} /><div className="bh-everyday__bottom"><span className="bh-widget__muted">{clock(position)}</span><span className="bh-widget__muted">{duration ? `−${clock(duration - position)}` : "—:—"}</span></div></div>
       <div className="bh-everyday__bottom bh-music__footer"><span className="bh-widget__muted">Audio stays on your device</span><Button size="md" variant="outline" onClick={() => input.current?.click()}><UploadIcon aria-hidden="true" />{track ? "Change audio" : "Choose audio"}</Button></div>
       <div className="bh-music__file"><Input ref={input} hasLabel={false} aria-label="Choose an audio file" type="file" accept="audio/*" onChange={chooseFile} /></div>

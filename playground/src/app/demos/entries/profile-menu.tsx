@@ -1,13 +1,13 @@
 import * as React from "react"
 import {
-  BellOffIcon,
-  ChevronRightIcon,
-  CreditCardIcon,
-  LanguagesIcon,
-  LogOutIcon,
-  SettingsIcon,
-  UserIcon,
-} from "lucide-react"
+  ChevronRight as ChevronRightIcon,
+  CreditCard as CreditCardIcon,
+  Logout as LogoutIcon,
+  NotificationsOff as NotificationsOffIcon,
+  Person as PersonIcon,
+  Settings as SettingsIcon,
+  Translate as TranslateIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
@@ -66,7 +66,7 @@ const copy = {
 } as const
 
 const links = [
-  { icon: UserIcon, id: "profile", keys: ["Mod", "P"] },
+  { icon: PersonIcon, id: "profile", keys: ["Mod", "P"] },
   { icon: CreditCardIcon, id: "billing", keys: ["Mod", "B"] },
   { icon: SettingsIcon, id: "settings", keys: ["Mod", ","] },
 ] as const
@@ -154,7 +154,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
                   }}
                 >
                   <MenuItemIcon>
-                    <BellOffIcon />
+                    <NotificationsOffIcon />
                   </MenuItemIcon>
                   <MenuItemText>
                     <MenuItemTitle>{text.dnd}</MenuItemTitle>
@@ -164,7 +164,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
                 <MenuSub>
                   <MenuSubTrigger>
                     <MenuItemIcon>
-                      <LanguagesIcon />
+                      <TranslateIcon />
                     </MenuItemIcon>
                     <MenuItemText>
                       <MenuItemTitle>{text.language}</MenuItemTitle>
@@ -186,7 +186,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
                 <MenuSeparator />
                 <MenuItem onSelect={() => setSignedOut(true)}>
                   <MenuItemIcon className="text-[var(--bh-content-danger-default)]">
-                    <LogOutIcon />
+                    <LogoutIcon />
                   </MenuItemIcon>
                   <MenuItemText>
                     <MenuItemTitle className="text-[var(--bh-content-danger-default)]">

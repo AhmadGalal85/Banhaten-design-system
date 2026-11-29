@@ -1,11 +1,11 @@
 import * as React from "react"
 import {
-  FolderKanbanIcon,
-  InboxIcon,
-  LayoutGridIcon,
-  SettingsIcon,
-  UsersIcon,
-} from "lucide-react"
+  FolderManaged as FolderManagedIcon,
+  GridView as GridViewIcon,
+  Group as GroupIcon,
+  Inbox as InboxIcon,
+  Settings as SettingsIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
@@ -103,15 +103,15 @@ export function Demo({ direction }: { direction: DemoDirection }) {
           <SidebarGroup>
             <SidebarGroupLabel>{text.workspace}</SidebarGroupLabel>
             <SidebarMenu>
-              {item("overview", <LayoutGridIcon />)}
-              {item("projects", <FolderKanbanIcon />)}
+              {item("overview", <GridViewIcon />)}
+              {item("projects", <FolderManagedIcon />)}
               {item("inbox", <InboxIcon />, <SidebarMenuBadge>12</SidebarMenuBadge>)}
             </SidebarMenu>
           </SidebarGroup>
           <SidebarGroup>
             <SidebarGroupLabel>{text.account}</SidebarGroupLabel>
             <SidebarMenu>
-              {item("team", <UsersIcon />)}
+              {item("team", <GroupIcon />)}
               {item("settings", <SettingsIcon />)}
             </SidebarMenu>
           </SidebarGroup>

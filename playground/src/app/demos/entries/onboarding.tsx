@@ -1,5 +1,9 @@
 import * as React from "react"
-import { CircleArrowRightIcon, CircleCheckIcon, CircleIcon } from "lucide-react"
+import {
+  ArrowCircleRight as ArrowCircleRightIcon,
+  CheckCircle as CheckCircleIcon,
+  Circle as CircleIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -70,7 +74,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
         label={text.summary}
         value={percent}
       />
-      <ItemGroup aria-label={text.title} className="gap-[var(--bh-space-md-8)]">
+      <ItemGroup aria-label={text.title} className="gap-[var(--bh-space-md-8)]" variant="plain">
         {steps.map((step) => {
           const isDone = done.includes(step)
           const isCurrent = step === current
@@ -92,9 +96,9 @@ export function Demo({ direction }: { direction: DemoDirection }) {
                 }
               >
                 {isDone ? (
-                  <CircleCheckIcon />
+                  <CheckCircleIcon />
                 ) : isCurrent ? (
-                  <CircleArrowRightIcon data-rtl-flip="true" />
+                  <ArrowCircleRightIcon data-rtl-flip="true" />
                 ) : (
                   <CircleIcon />
                 )}

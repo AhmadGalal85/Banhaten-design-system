@@ -1,5 +1,12 @@
 import * as React from "react"
-import { ArrowLeftIcon, CheckCircle2Icon, ChevronRightIcon, CircleIcon, MailIcon, MessageCircleIcon } from "lucide-react"
+import {
+  ArrowBack as ArrowBackIcon,
+  ChatBubble as ChatBubbleIcon,
+  CheckCircle as CheckCircleIcon,
+  ChevronRight as ChevronRightIcon,
+  Mail as MailIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
+import { Circle as CircleFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/filled"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -35,7 +42,7 @@ export function ActionCenterWidget() {
     <div className="bh-widget__body">
       <WidgetSwitch label="Action status" options={options} value={view === "pending" ? options[0] : options[1]} onChange={(value) => { setView(value === options[0] ? "pending" : "complete"); setActive(null) }} />
       <ul className="bh-business-actions">{actions.filter((item) => item.complete === (view === "complete")).map((item) => <li key={item.id}>
-        <div className="bh-business-actions__row"><div><strong>{item.title}</strong><p className="bh-widget__muted">{item.detail}</p></div>{item.complete ? <CheckCircle2Icon aria-label={item.result} className="bh-business__success" /> : <Button size="md" variant="ghost-primary" aria-expanded={active === item.id} onClick={() => setActive(active === item.id ? null : item.id)}>{item.action}</Button>}</div>
+        <div className="bh-business-actions__row"><div><strong>{item.title}</strong><p className="bh-widget__muted">{item.detail}</p></div>{item.complete ? <CheckCircleIcon aria-label={item.result} className="bh-business__success" /> : <Button size="md" variant="ghost-primary" aria-expanded={active === item.id} onClick={() => setActive(active === item.id ? null : item.id)}>{item.action}</Button>}</div>
         {item.complete && <p className="bh-widget__muted">{item.result}</p>}
         {active === item.id && <div className="bh-business__panel">
           {item.id === "invoice" && <><Input hasLabel={false} aria-label="Reminder draft" value={reminder} onChange={(event) => setReminder(event.target.value)} /><Button size="md" disabled={!reminder.trim()} onClick={() => complete(item.id)}>Save reminder draft</Button></>}
@@ -43,7 +50,7 @@ export function ActionCenterWidget() {
           {item.id === "estimate" && <><dl className="bh-business__facts"><div><dt>Discovery workshop</dt><dd>EGP 12,000</dd></div><div><dt>Clickable prototype</dt><dd>EGP 36,000</dd></div><div><dt>Total estimate</dt><dd>EGP 48,000</dd></div></dl><Button size="md" onClick={() => complete(item.id)}>Approve demo estimate</Button></>}
         </div>}
       </li>)}</ul>
-      {view === "pending" && pending === 0 && <div className="bh-business__empty"><CheckCircle2Icon aria-hidden="true" /><strong>You’re all caught up</strong><p className="bh-widget__muted">Your completed actions are one tab away.</p></div>}
+      {view === "pending" && pending === 0 && <div className="bh-business__empty"><CheckCircleIcon aria-hidden="true" /><strong>You’re all caught up</strong><p className="bh-widget__muted">Your completed actions are one tab away.</p></div>}
       {notice && <p className="bh-business__notice" role="status">{notice}</p>}
     </div>
     <footer className="bh-business__footnote">Sample workspace · Actions stay in this preview</footer>
@@ -67,10 +74,10 @@ export function MessagesWidget() {
   const message = selected === null ? null : messages[selected]
   return <WidgetCard label="New messages" tone="blue">
     <header className="bh-business__header"><div className="bh-widget__identity"><h2>New messages</h2><Badge aria-label={`${unread} unread messages`} color="neutral" badgeStyle="light">{unread} unread</Badge></div><Button variant="ghost" size="md" onClick={() => { setExpanded(!expanded); setSelected(null) }} aria-expanded={expanded}>{expanded ? "Show less" : "View all"}<ChevronRightIcon aria-hidden="true" data-rtl-flip="true" /></Button></header>
-    {message ? <div className="bh-widget__body"><Button variant="ghost" size="md" className="bh-business__back" onClick={() => setSelected(null)}><ArrowLeftIcon aria-hidden="true" data-rtl-flip="true" />Back to messages</Button><div className="bh-widget__identity"><Avatar size="lg"><AvatarImage src={message.avatar} alt="" /><AvatarFallback>{message.name.split(" ").map((part) => part[0]).join("")}</AvatarFallback></Avatar><div><strong>{message.name}</strong><p className="bh-widget__muted">{message.channel} · {message.time}</p></div></div><p className="bh-business__message-detail">{message.text}</p><Button variant="outline" size="md" onClick={() => { setMessages((items) => items.map((item, i) => i === selected ? { ...item, unread: true } : item)); setSelected(null) }}>Mark as unread</Button></div> : <ul className="bh-business-messages">{messages.slice(0, expanded ? messages.length : 4).map((item, index) => <li key={item.name}><Button variant="ghost" className="bh-business-message" aria-label={`Read message from ${item.name}`} onClick={() => { setSelected(index); setMessages((items) => items.map((entry, i) => i === index ? { ...entry, unread: false } : entry)) }}>
-      <CircleIcon className="bh-business-message__unread" aria-hidden="true" data-unread={item.unread} />
+    {message ? <div className="bh-widget__body"><Button variant="ghost" size="md" className="bh-business__back" onClick={() => setSelected(null)}><ArrowBackIcon aria-hidden="true" data-rtl-flip="true" />Back to messages</Button><div className="bh-widget__identity"><Avatar size="lg"><AvatarImage src={message.avatar} alt="" /><AvatarFallback>{message.name.split(" ").map((part) => part[0]).join("")}</AvatarFallback></Avatar><div><strong>{message.name}</strong><p className="bh-widget__muted">{message.channel} · {message.time}</p></div></div><p className="bh-business__message-detail">{message.text}</p><Button variant="outline" size="md" onClick={() => { setMessages((items) => items.map((item, i) => i === selected ? { ...item, unread: true } : item)); setSelected(null) }}>Mark as unread</Button></div> : <ul className="bh-business-messages">{messages.slice(0, expanded ? messages.length : 4).map((item, index) => <li key={item.name}><Button variant="ghost" className="bh-business-message" aria-label={`Read message from ${item.name}`} onClick={() => { setSelected(index); setMessages((items) => items.map((entry, i) => i === index ? { ...entry, unread: false } : entry)) }}>
+      <CircleFilledIcon className="bh-business-message__unread" aria-hidden="true" data-unread={item.unread} />
       <Avatar size="lg"><AvatarImage src={item.avatar} alt="" /><AvatarFallback>{item.name.split(" ").map((part) => part[0]).join("")}</AvatarFallback></Avatar>
-      <span className="bh-business-message__copy"><span className="bh-business-message__meta"><strong>{item.name}</strong><span>{item.time}</span></span><span className="bh-business-message__preview">{item.text}</span><span className="bh-business-message__channel">{item.channel === "Email" ? <MailIcon aria-hidden="true" /> : <MessageCircleIcon aria-hidden="true" />}{item.channel}</span></span>
+      <span className="bh-business-message__copy"><span className="bh-business-message__meta"><strong>{item.name}</strong><span>{item.time}</span></span><span className="bh-business-message__preview">{item.text}</span><span className="bh-business-message__channel">{item.channel === "Email" ? <MailIcon aria-hidden="true" /> : <ChatBubbleIcon aria-hidden="true" />}{item.channel}</span></span>
     </Button></li>)}</ul>}
     <footer className="bh-business__footnote">{selected === null ? `${expanded ? messages.length : 4} of ${messages.length} conversations` : "Sample conversation"}</footer>
   </WidgetCard>

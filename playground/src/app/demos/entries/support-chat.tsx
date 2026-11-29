@@ -1,5 +1,8 @@
 import * as React from "react"
-import { PaperclipIcon, SendHorizontalIcon } from "lucide-react"
+import {
+  AttachFile as AttachFileIcon,
+  Send as SendIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Avatar, AvatarFallback, AvatarImage, AvatarStatus } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
@@ -129,7 +132,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
             >
               <ChatBubble>{message.text}</ChatBubble>
               {message.attachment ? (
-                <Tag icon={<PaperclipIcon aria-hidden="true" />} type="icon">
+                <Tag icon={<AttachFileIcon aria-hidden="true" />} type="icon">
                   {message.attachment}
                 </Tag>
               ) : null}
@@ -152,7 +155,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
           value={draft}
         />
         <Button aria-label={text.send} disabled={!draft.trim()} size="icon" type="submit">
-          <SendHorizontalIcon aria-hidden="true" data-rtl-flip="true" />
+          <SendIcon aria-hidden="true" data-rtl-flip="true" />
         </Button>
       </form>
     </CardSurface>

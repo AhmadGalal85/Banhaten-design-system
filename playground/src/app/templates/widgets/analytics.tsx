@@ -1,5 +1,11 @@
 import * as React from "react"
-import { ArrowDownRightIcon, ArrowUpRightIcon, ChartNoAxesCombinedIcon, FunnelIcon, LightbulbIcon } from "lucide-react"
+import {
+  ArrowOutward as ArrowOutwardIcon,
+  FilterAlt as FilterAltIcon,
+  Lightbulb as LightbulbIcon,
+  Monitoring as MonitoringIcon,
+  SouthEast as SouthEastIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import { Badge } from "@/components/ui/badge"
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
@@ -28,12 +34,12 @@ export function RevenueWidget() {
 
   return (
     <WidgetCard label="Revenue overview">
-      <WidgetHeader icon={<ChartNoAxesCombinedIcon aria-hidden="true" />} title="Revenue overview" subtitle="Corner Pharmacy · Banha" />
+      <WidgetHeader icon={<MonitoringIcon aria-hidden="true" />} title="Revenue overview" subtitle="Corner Pharmacy · Banha" />
       <div className="bh-widget__body">
         <div className="bh-widget__row"><span className="bh-widget__label">Total revenue</span><WidgetSwitch label="Revenue period" options={periods} value={period} onChange={setPeriod} /></div>
         <div className="bh-widget__hero" aria-live="polite">
           <strong className="bh-widget__number" dir="ltr">{formatMoney(total)}</strong>
-          <div className="bh-widget__trend"><Badge badgeStyle="light" color="neutral" type="leading-icon"><ArrowUpRightIcon aria-hidden="true" />{change}%</Badge><span className="bh-widget__muted">vs. previous month</span></div>
+          <div className="bh-widget__trend"><Badge badgeStyle="light" color="neutral" type="leading-icon"><ArrowOutwardIcon aria-hidden="true" />{change}%</Badge><span className="bh-widget__muted">vs. previous month</span></div>
         </div>
         <div className="bh-widget__legend"><span><i />{isCurrent ? "August" : "July"}</span><span><i className="bh-widget__legend-previous" />{isCurrent ? "July" : "June"}</span><span className="bh-widget__muted">EGP</span></div>
         <ChartContainer className="bh-widget__chart" aria-label={`${period}: ${formatMoney(total)}, compared with ${formatMoney(baseline)}`} config={{ revenue: { color: "var(--bh-content-accent-blue-default)" }, previous: { color: "var(--bh-content-muted)" } }}>
@@ -47,7 +53,7 @@ export function RevenueWidget() {
           </BarChart>
         </ChartContainer>
         <WidgetStats items={[{ label: "Previous month", value: formatMoney(baseline) }, { label: "Monthly target", value: "EGP 200,000" }, { label: "Target reached", value: `${Math.round(total / 200000 * 100)}%` }]} />
-        <div id={detailsId} hidden={!expanded} className="bh-widget__insight"><ChartNoAxesCombinedIcon aria-hidden="true" /><p><strong>{formatMoney(total - baseline)} more revenue.</strong> You’re {formatMoney(200000 - total)} away from your monthly target.</p></div>
+        <div id={detailsId} hidden={!expanded} className="bh-widget__insight"><MonitoringIcon aria-hidden="true" /><p><strong>{formatMoney(total - baseline)} more revenue.</strong> You’re {formatMoney(200000 - total)} away from your monthly target.</p></div>
       </div>
       <WidgetFooter action={expanded ? "Close insights" : "Revenue insights"} controls={detailsId} expanded={expanded} onAction={() => setExpanded(!expanded)}>Monthly performance</WidgetFooter>
     </WidgetCard>
@@ -69,7 +75,7 @@ export function FunnelWidget() {
 
   return (
     <WidgetCard label="Conversion funnel">
-      <WidgetHeader icon={<FunnelIcon aria-hidden="true" />} title="Conversion funnel" subtitle="Aug 1 – 31, 2026" action={<Badge color="neutral" badgeStyle="outline">30 days</Badge>} />
+      <WidgetHeader icon={<FilterAltIcon aria-hidden="true" />} title="Conversion funnel" subtitle="Aug 1 – 31, 2026" action={<Badge color="neutral" badgeStyle="outline">30 days</Badge>} />
       <div className="bh-widget__body">
         <WidgetSwitch label="Funnel journey" options={["Signup", "Checkout"]} value={funnel} onChange={setFunnel} />
         <div className="bh-widget__row bh-widget__hero" aria-live="polite"><div><span className="bh-widget__label">Overall conversion</span><strong className="bh-widget__number">{conversion}<span className="bh-widget__number-unit">%</span></strong></div><div className="bh-widget__end"><strong>{stages[2].value.toLocaleString("en-US")}</strong><p className="bh-widget__muted">of {stages[0].value.toLocaleString("en-US")} visitors</p></div></div>
@@ -81,7 +87,7 @@ export function FunnelWidget() {
         </ol>
         <div className="bh-widget__insight bh-widget__insight--warning"><LightbulbIcon aria-hidden="true" /><p><strong>Your biggest opportunity</strong>{dropoff}% of visitors leave before {funnel === "Signup" ? "creating an account" : "adding to cart"}.</p></div>
         <div id={detailsId} hidden={!expanded} className="bh-widget__detail-list">
-          {stages.slice(1).map((stage, index) => <div className="bh-widget__row" key={stage.label}><span>{stages[index].label} → {stage.label}</span><span className="bh-widget__muted"><ArrowDownRightIcon aria-hidden="true" />{(stages[index].value - stage.value).toLocaleString("en-US")} left</span></div>)}
+          {stages.slice(1).map((stage, index) => <div className="bh-widget__row" key={stage.label}><span>{stages[index].label} → {stage.label}</span><span className="bh-widget__muted"><SouthEastIcon aria-hidden="true" />{(stages[index].value - stage.value).toLocaleString("en-US")} left</span></div>)}
         </div>
       </div>
       <WidgetFooter action={expanded ? "Hide breakdown" : "Explore drop-off"} controls={detailsId} expanded={expanded} onAction={() => setExpanded(!expanded)}>Unique visitors · All devices</WidgetFooter>

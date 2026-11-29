@@ -1,5 +1,9 @@
 import * as React from "react"
-import { MapPinIcon, MinusIcon, PlusIcon } from "lucide-react"
+import {
+  Add as AddIcon,
+  LocationOn as LocationOnIcon,
+  Remove as RemoveIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Button } from "@/components/ui/button"
 import { CardSurface } from "@/components/ui/card"
@@ -93,7 +97,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
               className="w-full"
               dir={direction}
               hasLeadingIcon
-              leadingIcon={<MapPinIcon />}
+              leadingIcon={<LocationOnIcon />}
               onValueChange={(next) => setCity(next as typeof city)}
               selectValue={city}
               triggerId={`${id}-city`}
@@ -161,7 +165,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
                 size="icon-md"
                 variant="outline"
               >
-                <MinusIcon />
+                <RemoveIcon />
               </Button>
               <output
                 aria-live="polite"
@@ -178,7 +182,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
                 size="icon-md"
                 variant="outline"
               >
-                <PlusIcon />
+                <AddIcon />
               </Button>
             </div>
           </Field>

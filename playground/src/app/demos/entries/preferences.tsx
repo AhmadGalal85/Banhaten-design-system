@@ -1,5 +1,9 @@
 import * as React from "react"
-import { BellIcon, MailIcon, MessageSquareIcon } from "lucide-react"
+import {
+  Mail as MailIcon,
+  ModeComment as ModeCommentIcon,
+  Notifications as NotificationsIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Button } from "@/components/ui/button"
 import { Checkbox, CheckboxCard } from "@/components/ui/checkbox"
@@ -74,7 +78,7 @@ const copy = {
   },
 } as const
 
-const channelIcons = { email: MailIcon, push: BellIcon, sms: MessageSquareIcon }
+const channelIcons = { email: MailIcon, push: NotificationsIcon, sms: ModeCommentIcon }
 
 export function Demo({ direction }: { direction: DemoDirection }) {
   const text = copy[direction]

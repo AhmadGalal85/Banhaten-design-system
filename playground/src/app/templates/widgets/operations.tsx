@@ -1,5 +1,14 @@
 import * as React from "react"
-import { ActivityIcon, CalendarDaysIcon, CheckIcon, CircleCheckIcon, DatabaseIcon, LayersIcon, ServerIcon, SmartphoneIcon } from "lucide-react"
+import {
+  CalendarMonth as CalendarMonthIcon,
+  CheckCircle as CheckCircleIcon,
+  Check as CheckIcon,
+  Database as DatabaseIcon,
+  Dns as DnsIcon,
+  Layers as LayersIcon,
+  Mobile as MobileIcon,
+  VitalSigns as VitalSignsIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 import { Bar, BarChart, Cell, XAxis } from "recharts"
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -23,13 +32,13 @@ export function TaskWidget() {
 
   return (
     <WidgetCard label="Mobile release progress" tone="purple">
-      <WidgetHeader icon={<SmartphoneIcon aria-hidden="true" />} title="People app v2.0" subtitle="Mobile team · Sprint 24" action={<Badge color="neutral" badgeStyle="light">{percent === 100 ? "Complete" : "On track"}</Badge>} />
+      <WidgetHeader icon={<MobileIcon aria-hidden="true" />} title="People app v2.0" subtitle="Mobile team · Sprint 24" action={<Badge color="neutral" badgeStyle="light">{percent === 100 ? "Complete" : "On track"}</Badge>} />
       <div className="bh-widget__body">
         <div className="bh-widget__row bh-widget__hero"><div><span className="bh-widget__label">Release progress</span><strong className="bh-widget__number" aria-live="polite">{totalCompleted}<span className="bh-widget__number-unit"> / 24</span></strong></div><div className="bh-widget__end"><strong className="bh-widget__accent">{percent}%</strong><p className="bh-widget__muted">tasks complete</p></div></div>
         <Progress aria-label="Release progress" labelPosition="none" size="lg" value={totalCompleted} max={24} />
         <div className="bh-widget__row bh-widget__team">
           <AvatarGroup aria-label="Project team">{teammates.map((person) => <Avatar key={person.name} size="md"><AvatarImage alt={person.name} src={person.src} /><AvatarFallback size="md">{person.initials}</AvatarFallback></Avatar>)}</AvatarGroup>
-          <span className="bh-widget__muted"><CalendarDaysIcon aria-hidden="true" />Due Nov 29</span>
+          <span className="bh-widget__muted"><CalendarMonthIcon aria-hidden="true" />Due Nov 29</span>
         </div>
         <div className="bh-widget__section-heading"><h3>On the launch checklist</h3><span className="bh-widget__muted" aria-live="polite">{24 - totalCompleted} remaining</span></div>
         <ul className="bh-widget__tasks" id={taskListId}>
@@ -48,16 +57,16 @@ const uptime = Array.from({ length: 30 }, (_, index) => ({
   day: index < 14 ? `Oct ${index + 18}` : `Nov ${index - 13}`,
   uptime: index === 26 ? 99.44 : 100,
 }))
-const services = [{ name: "API gateway", icon: ServerIcon, latency: "42 ms" }, { name: "Database", icon: DatabaseIcon, latency: "18 ms" }, { name: "Job queue", icon: LayersIcon, latency: "84 ms" }]
+const services = [{ name: "API gateway", icon: DnsIcon, latency: "42 ms" }, { name: "Database", icon: DatabaseIcon, latency: "18 ms" }, { name: "Job queue", icon: LayersIcon, latency: "84 ms" }]
 
 export function ServerWidget() {
   const [expanded, setExpanded] = React.useState(false)
   const historyId = React.useId()
   return (
     <WidgetCard label="Production service health" tone="green">
-      <WidgetHeader icon={<ActivityIcon aria-hidden="true" />} title="System status" subtitle="Production environment" action={<Badge color="neutral" badgeStyle="outline">eu-west-1</Badge>} />
+      <WidgetHeader icon={<VitalSignsIcon aria-hidden="true" />} title="System status" subtitle="Production environment" action={<Badge color="neutral" badgeStyle="outline">eu-west-1</Badge>} />
       <div className="bh-widget__body">
-        <div className="bh-widget__health"><span className="bh-widget__health-icon"><CircleCheckIcon aria-hidden="true" /></span><div><h3>All systems operational</h3><p className="bh-widget__muted">Everything is running smoothly.</p></div></div>
+        <div className="bh-widget__health"><span className="bh-widget__health-icon"><CheckCircleIcon aria-hidden="true" /></span><div><h3>All systems operational</h3><p className="bh-widget__muted">Everything is running smoothly.</p></div></div>
         <WidgetStats items={[{ label: "30-day uptime", value: "99.98%" }, { label: "Avg. response", value: "48 ms" }, { label: "Open incidents", value: "0" }]} />
         <div>
           <div className="bh-widget__section-heading"><h3>Service availability</h3><span className="bh-widget__muted">Last 30 days</span></div>
@@ -71,7 +80,7 @@ export function ServerWidget() {
           <div className="bh-widget__row bh-widget__muted"><span>Oct 18</span><span>Today</span></div>
         </div>
         <ul className="bh-widget__services">{services.map(({ name, icon: Icon, latency }) => <li key={name}><span className="bh-widget__identity"><Icon aria-hidden="true" /><strong>{name}</strong></span><span className="bh-widget__muted">{latency}</span><span className="bh-widget__service-status"><StatusDot />Operational</span></li>)}</ul>
-        <div id={historyId} hidden={!expanded} className="bh-widget__insight"><CircleCheckIcon aria-hidden="true" /><p><strong>Nov 13 · Queue latency resolved</strong>Service recovered after 8 minutes. No data was lost.</p></div>
+        <div id={historyId} hidden={!expanded} className="bh-widget__insight"><CheckCircleIcon aria-hidden="true" /><p><strong>Nov 13 · Queue latency resolved</strong>Service recovered after 8 minutes. No data was lost.</p></div>
       </div>
       <WidgetFooter action={expanded ? "Hide history" : "Incident history"} expanded={expanded} controls={historyId} onAction={() => setExpanded(!expanded)}>Snapshot · Nov 16, 10:42 UTC</WidgetFooter>
     </WidgetCard>

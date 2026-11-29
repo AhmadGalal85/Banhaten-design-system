@@ -1,5 +1,8 @@
 import * as React from "react"
-import { TrendingDownIcon, TrendingUpIcon } from "lucide-react"
+import {
+  TrendingDown as TrendingDownIcon,
+  TrendingUp as TrendingUpIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Badge } from "@/components/ui/badge"
 import { CardSurface } from "@/components/ui/card"

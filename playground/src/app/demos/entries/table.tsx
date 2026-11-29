@@ -1,5 +1,10 @@
 import * as React from "react"
-import { EllipsisIcon, PencilIcon, SendIcon, Trash2Icon } from "lucide-react"
+import {
+  Delete as DeleteIcon,
+  Edit as EditIcon,
+  MoreHoriz as MoreHorizIcon,
+  Send as SendIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -127,13 +132,13 @@ export function Demo({ direction }: { direction: DemoDirection }) {
         <Menu dir={direction}>
           <MenuTrigger asChild>
             <Button aria-label={text.rowActions(row.name)} size="icon-sm" type="button" variant="ghost">
-              <EllipsisIcon aria-hidden="true" />
+              <MoreHorizIcon aria-hidden="true" />
             </Button>
           </MenuTrigger>
           <MenuPortal>
             <MenuContent align="end" aria-label={text.rowActions(row.name)} sideOffset={4}>
               <MenuItem>
-                <MenuItemIcon><PencilIcon aria-hidden="true" /></MenuItemIcon>
+                <MenuItemIcon><EditIcon aria-hidden="true" /></MenuItemIcon>
                 <MenuItemText><MenuItemTitle>{text.edit}</MenuItemTitle></MenuItemText>
               </MenuItem>
               <MenuItem disabled={row.status !== "invited"}>
@@ -142,7 +147,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
               </MenuItem>
               <MenuSeparator />
               <MenuItem disabled={row.role === "owner"}>
-                <MenuItemIcon><Trash2Icon aria-hidden="true" /></MenuItemIcon>
+                <MenuItemIcon><DeleteIcon aria-hidden="true" /></MenuItemIcon>
                 <MenuItemText><MenuItemTitle>{text.remove}</MenuItemTitle></MenuItemText>
               </MenuItem>
             </MenuContent>

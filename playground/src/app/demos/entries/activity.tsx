@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CheckCheckIcon } from "lucide-react"
+import { DoneAll as DoneAllIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Button } from "@/components/ui/button"
 import { CardSurface } from "@/components/ui/card"
@@ -151,7 +151,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
           size="md"
           variant="ghost"
         >
-          <CheckCheckIcon aria-hidden="true" data-icon="inline-start" />
+          <DoneAllIcon aria-hidden="true" data-icon="inline-start" />
           {text.markAll}
         </Button>
       </div>
