@@ -122,7 +122,7 @@ they are all drawn at sm 384, and the Conversation at md 448.
 | Alert (compact, expandable) | 470, 500 | lg 512 |
 | Progress slider lg | 472 | lg 512 |
 | File Upload | 500 | lg 512 |
-| Sheet and Slideout | 340, 400, 500 | xs 320, sm 384, lg 512 |
+| Slideout | 340, 400, 500 | xs 320, sm 384, lg 512 |
 | Slideout on mobile | 375 | Fills its screen |
 | Modal and Alert Dialog md | 560 | xl 576 |
 | Activity Feed, Timeline (narrow) | 600 | xl 576 |
