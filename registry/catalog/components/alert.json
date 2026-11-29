@@ -12,8 +12,8 @@
     ]
   },
   "dependencies": {
-    "class-variance-authority": "^0.7.1",
-    "lucide-react": "^1.17.0"
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
+    "class-variance-authority": "^0.7.1"
   },
   "registryDependencies": [
     "button"
@@ -114,7 +114,6 @@
     "--bh-content-warning-strong",
     "--bh-font-family",
     "--bh-font-weight-regular",
-    "--bh-icon-stroke-225",
     "--bh-radius-full",
     "--bh-space-3xl-16",
     "--bh-space-5xl-24",

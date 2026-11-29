@@ -1,13 +1,13 @@
 import { useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import {
-  ArrowUpDownIcon,
-  EditIcon as LucideEditIcon,
-  EllipsisIcon,
-  EyeIcon,
-  FileIcon as LucideFileIcon,
-  StarIcon,
-  Trash2Icon,
-} from "lucide-react";
+  Delete as MaterialDeleteIcon,
+  Draft as MaterialDraftIcon,
+  EditSquare as MaterialEditSquareIcon,
+  MoreHoriz as MoreHorizIcon,
+  Star as StarIcon,
+  SwapVert as SwapVertIcon,
+  Visibility as VisibilityIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded";
 import { Pagination, type PaginationPage, type PaginationProps } from "@/components/ui/pagination";
 import { Spinner } from "@/components/ui/spinner";
 import { Avatar as AvatarPrimitive, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -1018,7 +1018,6 @@ function Rating({ max, value }: { max: number; value: number }) {
           aria-hidden="true"
           className={index < value ? "is-filled" : undefined}
           key={index}
-          strokeWidth="var(--bh-icon-stroke-190)"
         />
       ))}
     </span>
@@ -1081,28 +1080,28 @@ function renderActionIcon(icon: TableAction["icon"]) {
 
 function SortIcon({ direction }: { direction?: TableSortDirection }) {
   return (
-    <ArrowUpDownIcon aria-hidden="true" data-direction={direction ?? "none"} strokeWidth="var(--bh-icon-stroke-190)" />
+    <SwapVertIcon aria-hidden="true" data-direction={direction ?? "none"} />
   );
 }
 
 function MoreIcon() {
-  return <EllipsisIcon aria-hidden="true" strokeWidth="var(--bh-icon-stroke-225)" />;
+  return <MoreHorizIcon aria-hidden="true" />;
 }
 
 function ViewIcon() {
-  return <EyeIcon aria-hidden="true" strokeWidth="var(--bh-icon-stroke-190)" />;
+  return <VisibilityIcon aria-hidden="true" />;
 }
 
 function EditIcon() {
-  return <LucideEditIcon aria-hidden="true" strokeWidth="var(--bh-icon-stroke-190)" />;
+  return <MaterialEditSquareIcon aria-hidden="true" />;
 }
 
 function DeleteIcon() {
-  return <Trash2Icon aria-hidden="true" strokeWidth="var(--bh-icon-stroke-190)" />;
+  return <MaterialDeleteIcon aria-hidden="true" />;
 }
 
 function FileIcon() {
-  return <LucideFileIcon strokeWidth="var(--bh-icon-stroke-190)" />;
+  return <MaterialDraftIcon />;
 }
 
 function BrandIcon() {

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CheckIcon } from "lucide-react";
+import { Check as CheckIcon } from "@nine-thirty-five/material-symbols-react/rounded";
 import "./steps.css";
 
 /** Figma StepIconItem / StepNumberItem: a check icon, a number, or a 12px (dot-sm) or 20px (dot-lg) dot. */
@@ -433,7 +433,7 @@ function StepMarker({
       data-color={color}
       data-indicator="icon"
     >
-      <CheckIcon aria-hidden="true" focusable="false" strokeWidth="var(--bh-icon-stroke-300)" />
+      <CheckIcon aria-hidden="true" focusable="false" />
     </span>
   );
 }

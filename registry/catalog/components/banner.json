@@ -46,7 +46,7 @@
     "composition": "Actions and dismiss controls compose Button; the input mode composes Input."
   },
   "dependencies": {
-    "lucide-react": "^1.17.0"
+    "@nine-thirty-five/material-symbols-react": "^2.7.0"
   },
   "registryDependencies": [
     "button",
@@ -90,8 +90,6 @@
     "--bh-font-weight-semibold",
     "--bh-icon-size-default",
     "--bh-icon-slot-size-default",
-    "--bh-icon-stroke-210",
-    "--bh-icon-stroke-225",
     "--bh-input-width",
     "--bh-radius-xl-10",
     "--bh-space-10xl-80",
@@ -116,6 +114,8 @@
     "--bh-text-body-md-medium-font-weight",
     "--bh-text-body-md-medium-letter-spacing",
     "--bh-text-body-md-medium-line-height",
-    "--elevation-05"
+    "--elevation-05",
+    "--elevation-05-ring",
+    "--elevation-05-shadow"
   ]
 }

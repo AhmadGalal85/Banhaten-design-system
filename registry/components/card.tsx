@@ -1,5 +1,5 @@
 import * as React from "react"
-import { MoreHorizontalIcon } from "lucide-react"
+import { MoreHoriz as MoreHorizIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
@@ -14,7 +14,9 @@ const cardVariants = cva(
   [
     "group/card relative flex min-w-0 max-w-full overflow-hidden",
     "rounded-[var(--bh-card-radius)] bg-[var(--bh-card-bg)] text-start",
-    "text-[var(--bh-content-default)] shadow-[inset_0_0_0_var(--bh-border-width-default)_var(--bh-card-border)]",
+    // The 1px line is an inset outline, not an inset box-shadow: browsers snap outlines to whole device pixels,
+    // so the line is one even pixel all round at 125–175% screen scaling.
+    "text-[var(--bh-content-default)] outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-card-border)]",
     "[--bh-card-bg:var(--bh-bg-raised)]",
     "[--bh-card-border:var(--bh-border-subtle)]",
   ],
@@ -571,7 +573,7 @@ function CardMoreButton({
       )}
       {...props}
     >
-      <MoreHorizontalIcon className="size-[var(--bh-card-more-icon-size)]" aria-hidden="true" />
+      <MoreHorizIcon className="size-[var(--bh-card-more-icon-size)]" aria-hidden="true" />
     </button>
   )
 }

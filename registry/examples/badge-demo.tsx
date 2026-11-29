@@ -1,9 +1,9 @@
 import {
-  ArrowUpRightIcon,
-  BadgeCheckIcon,
-  BookmarkIcon,
-  ChevronRightIcon,
-} from "lucide-react"
+  ArrowOutward as ArrowOutwardIcon,
+  Bookmark as BookmarkIcon,
+  ChevronRight as ChevronRightIcon,
+  Verified as VerifiedIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Badge } from "@/components/ui/badge"
 import { Spinner } from "@/components/ui/spinner"
@@ -32,7 +32,7 @@ export function BadgeDemo() {
         2
       </Badge>
       <Badge color="green" type="leading-icon">
-        <BadgeCheckIcon data-icon="inline-start" />
+        <VerifiedIcon data-icon="inline-start" />
         Verified
       </Badge>
       <Badge badgeStyle="outline" color="neutral" type="trailing-icon">
@@ -46,7 +46,7 @@ export function BadgeDemo() {
       <Badge asChild badgeStyle="outline" color="blue" type="trailing-icon">
         <a href="#badge">
           Open
-          <ArrowUpRightIcon data-icon="inline-end" data-rtl-flip="true" />
+          <ArrowOutwardIcon data-icon="inline-end" data-rtl-flip="true" />
         </a>
       </Badge>
       <Badge

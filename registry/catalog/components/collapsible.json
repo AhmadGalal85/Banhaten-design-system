@@ -3,8 +3,8 @@
   "lifecycle": "deprecated",
   "since": "0.1.3",
   "dependencies": {
-    "@radix-ui/react-collapsible": "^1.1.15",
-    "lucide-react": "^1.17.0"
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
+    "@radix-ui/react-collapsible": "^1.1.15"
   },
   "parts": [
     "Collapsible",
@@ -54,11 +54,12 @@
     "examples/collapsible-demo.tsx"
   ],
   "tokens": [
+    "--bh-border-focus",
+    "--bh-border-width-default",
     "--bh-content-default",
     "--bh-content-subtle",
     "--bh-duration-moderate",
     "--bh-easing-emphasized",
-    "--bh-icon-stroke-200",
     "--bh-interactive-ghost-hover",
     "--bh-radius-lg-8",
     "--bh-space-3xl-16",
@@ -73,6 +74,6 @@
     "--bh-text-body-sm-regular-font-weight",
     "--bh-text-body-sm-regular-letter-spacing",
     "--bh-text-body-sm-regular-line-height",
-    "--elevation-component-focus-stroke"
+    "--elevation-component-focus-ring"
   ]
 }

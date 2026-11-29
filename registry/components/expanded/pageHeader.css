@@ -144,6 +144,11 @@
   color: var(--page-header-content-subtle);
 }
 
+.ds-page-header__icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
 .ds-page-header__home-icon {
   width: var(--bh-space-5xl-24);
   height: var(--bh-space-5xl-24);
@@ -221,7 +226,9 @@
 .ds-page-header__breadcrumbs a:focus-visible {
   border-radius: var(--bh-radius-sm-4);
   outline: none;
-  box-shadow: var(--elevation-component-focus-outline);
+  box-shadow: var(--elevation-component-focus-outline-halo);
+  outline: var(--bh-border-width-default) solid var(--bh-border-focus);
+  outline-offset: 0;
 }
 
 .ds-page-header__tabs-root {

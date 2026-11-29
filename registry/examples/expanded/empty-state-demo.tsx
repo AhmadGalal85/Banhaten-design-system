@@ -1,4 +1,8 @@
-import { InboxIcon, PlusIcon, SearchIcon } from "lucide-react"
+import {
+  Add as AddIcon,
+  Inbox as InboxIcon,
+  Search as SearchIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import {
   EmptyState,
@@ -12,7 +16,7 @@ const searchActions: EmptyStateAction[] = [
 
 const inboxActions: EmptyStateAction[] = [
   {
-    icon: <PlusIcon data-icon="inline-start" />,
+    icon: <AddIcon data-icon="inline-start" />,
     label: "New request",
   },
 ]

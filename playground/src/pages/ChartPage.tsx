@@ -1,4 +1,4 @@
-import { ArrowRightIcon } from "lucide-react"
+import { ArrowForward as ArrowForwardIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 import { ChartBlock, chartBlocks } from "@/components/ui/chart-block"
 import { DataChart } from "@/components/ui/data-chart"
 import type { ChartFamily } from "@/components/ui/chart-options"
@@ -31,7 +31,7 @@ function ChartDirectory() {
         return (
           <li key={family}>
             <a className="bh-chart-directory__link" href={`#${family}-chart`}>
-              <span className="bh-chart-directory__heading">{chartFamilyLabels[family]} Chart <ArrowRightIcon aria-hidden="true" /></span>
+              <span className="bh-chart-directory__heading">{chartFamilyLabels[family]} Chart <ArrowForwardIcon aria-hidden="true" /></span>
               <span className="bh-chart-directory__description">{chartFamilyDescriptions[family]}</span>
               <span className="bh-chart-directory__count">{chartExamples[family].length} examples{blockCount > 0 ? ` · ${blockCount} blocks` : ""}</span>
             </a>
@@ -40,14 +40,14 @@ function ChartDirectory() {
       })}
       <li>
         <a className="bh-chart-directory__link" href="#chart-blocks">
-          <span className="bh-chart-directory__heading">Blocks <ArrowRightIcon aria-hidden="true" /></span>
+          <span className="bh-chart-directory__heading">Blocks <ArrowForwardIcon aria-hidden="true" /></span>
           <span className="bh-chart-directory__description">Ready-made chart cards with metrics and time ranges.</span>
           <span className="bh-chart-directory__count">{chartBlocks.length} blocks</span>
         </a>
       </li>
       <li>
         <a className="bh-chart-directory__link" href="#chart-components">
-          <span className="bh-chart-directory__heading">Chart components <ArrowRightIcon aria-hidden="true" /></span>
+          <span className="bh-chart-directory__heading">Chart components <ArrowForwardIcon aria-hidden="true" /></span>
           <span className="bh-chart-directory__description">Explore tooltips, legends, markers, brushes, and chart states.</span>
           <span className="bh-chart-directory__count">Shared controls and styles</span>
         </a>

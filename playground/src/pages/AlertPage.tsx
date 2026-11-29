@@ -1,5 +1,7 @@
 import * as React from "react"
-import { CalendarClockIcon } from "lucide-react"
+import {
+  CalendarClock as CalendarClockIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Alert, arabicAlertMessages } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -308,14 +310,15 @@ return (
   {
     id: "icon",
     title: "Custom icon",
-    code: `import { CalendarClockIcon } from "lucide-react"
+    code: `import {
+  CalendarClock as CalendarClockIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 <Alert
   icon={
     <CalendarClockIcon
       aria-hidden="true"
       className="size-[var(--bh-alert-icon-size)]"
-      strokeWidth="var(--bh-icon-stroke-225)"
     />
   }
   status="info"
@@ -328,7 +331,6 @@ return (
           <CalendarClockIcon
             aria-hidden="true"
             className="size-[var(--bh-alert-icon-size)]"
-            strokeWidth="var(--bh-icon-stroke-225)"
           />
         }
         status="info"

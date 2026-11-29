@@ -69,12 +69,14 @@
     "--bh-bg-accent-purple-soft",
     "--bh-bg-accent-purple-subtle",
     "--bh-bg-neutral-medium",
+    "--bh-border-focus",
+    "--bh-border-width-default",
     "--bh-content-accent-purple-strong",
     "--bh-content-default",
     "--bh-font-family",
     "--bh-radius-sm-4",
     "--bh-space-3xl-16",
     "--bh-space-xs-4",
-    "--elevation-component-focus-stroke"
+    "--elevation-component-focus-ring"
   ]
 }

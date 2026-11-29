@@ -1,4 +1,4 @@
-import { MailIcon } from "lucide-react"
+import { Mail as MailIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { castPortrait } from "../lib/portraits"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
@@ -393,7 +393,7 @@ return (
   {
     id: "trigger",
     title: "In a button",
-    code: `import { MailIcon } from "lucide-react"
+    code: `import { Mail as MailIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 <div className="flex flex-wrap items-center gap-3">
   <Button variant="outline">

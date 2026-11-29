@@ -51,17 +51,17 @@ Design-system components use semantic props and tokens. Appearance presets may c
 - [Pagination](./pagination.md): numeric, simple, and summary pagination layouts with soft or ghost styling, captions, RTL layout, and explicit localized messages.
 - [Popover](./popover.md): contextual overlay primitive with click, focus, hover, positioning, arrows, close affordance, and RTL-safe composition.
 - [Progress](./progress.md): read-only progress meter with value fill, labels, helper text, indicator, spinner, and RTL support.
-- [Progress Slider](./progress-slider.md): Radix Slider-based progress control with start-anchored fill, semantic tones, ticks, and RTL keyboard behavior.
+- [Progress Slider](./progress-slider.md): deprecated, removal planned for 0.15.0; use Scrubber from Slider.
 - [Radio Card](./radio-card.md): rich single-choice option card with Figma content types, active/disabled states, and explicit RTL variants.
 - [Radio Group](./radio-group.md): native-input radio group with labels, descriptions, errors, controlled/uncontrolled values, and RTL-safe field rows.
 - [Select](./select.md): Radix Select-backed field and menu item system with item media, selection styles, validation states, and RTL layout.
 - [Segmented Control](./segmented-control.md): content-width single or multiple selection control with semantic density, an optional label segment, keyboard navigation, and RTL support.
 - [Resizable](./resizable.md): react-resizable-panels-backed split pane primitive with tokenized resize handle.
 - [Rolling Count](./rolling-count.md): tabular figures that roll each changed digit into place like an odometer while assistive technology reads the plain value.
-- [Sheet](./sheet.md): Radix Dialog-based edge panel with logical start/end placement, top/bottom placement, size variants, and RTL support.
+- [Sheet](./sheet.md): deprecated, removal planned for 0.15.0; use Slideout.
 - [Shimmer Text](./shimmer-text.md): text with a brightness sweep in reading direction for labels of work in progress.
 - [Sidebar](./sidebar.md): composable app sidebar with collapse state, grouped menu items, logical placement, and sidebar tokens.
-- [Slideout](./slideout.md): desktop and mobile side panel with header/footer actions, scrollable slots, example content, and RTL support.
+- [Slideout](./slideout.md): overlay side panel from the Figma Slideout, floating or full, with a header action, scrolling body, stacked footer actions, and RTL support.
 - [Scroll Area](./scroll-area.md): Radix ScrollArea wrapper with tokenized viewport, scrollbar, thumb, and corner styling.
 - [Slider](./slider.md): accessible value and range control with single, range, multi-thumb, vertical, ticked, pill, tone, size, disabled, and RTL variants.
 - [Skeleton](./skeleton.md): token-built loading placeholders for text, avatars, actions, forms, cards, lists, tables, shimmer motion, and RTL surfaces.
@@ -83,10 +83,15 @@ Design-system components use semantic props and tokens. Appearance presets may c
 
 Components for agent conversations: thinking states, streaming responses, citations, task progress, the prompt composer, and human-in-the-loop approvals. They compose the core components above, including Rolling Count and Shimmer Text, and move on the shared `--bh-duration-*` and `--bh-easing-*` foundation tokens.
 
-- [Agent Input](./agent-input.md): AI prompt composer with an auto-growing editor, slash-command skill palette, skill and attachment chips, add menu, prompt enhancement, and send action.
+- [Agent Input](./agent-input.md): AI prompt composer with the text on top and one toolbar underneath: add, Tools, pinned skills, model selector, dictation, and send or stop, plus attachment chips, a slash-command skill palette, prompt enhancement, and notices.
 - [Approval Card](./approval-card.md): human-in-the-loop decision cards for questions, shell command approval, and plan sign-off with an opt-in auto-approve countdown.
 - [Inline Citations](./inline-citations.md): prose with linked superscript citation chips, hover reference names, and a compact source list.
 - [Streaming Text](./streaming-text.md): token-by-token text reveal with a slim caret that stays solid while streaming and blinks when complete.
-- [Task List](./task-list.md): collapsible agent progress tracker with pending, active, and done rows, a list-to-pie-to-check header icon, and rolling counters.
+- [Task List](./task-list.md): collapsible agent progress tracker with a counter badge, a progress bar, and pending, active, done, failed, and skipped rows.
+- [Tool Button](./tool-button.md): compact text button for dense toolbars, with toggle and menu-trigger forms.
+- [Model Selector](./model-selector.md): compact trigger and short menu for choosing a model.
+- [Context Meter](./context-meter.md): ring that shows how full the chat context is.
+- [Context Window](./context-window.md): what fills the chat context, when it compacts, and what to do.
+- [Usage Card](./usage-card.md): plan limits that reset on a date.
 - [Thinking Reasoning](./thinking-reasoning.md): animated, collapsible reasoning block that reveals sentences as they arrive and folds into a Thought for Ns summary.
 - [Thinking State](./thinking-state.md): shimmering status label for the pre-response beat.

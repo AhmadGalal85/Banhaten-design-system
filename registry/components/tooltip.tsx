@@ -1,6 +1,6 @@
 import * as React from "react"
 import * as TooltipPrimitive from "@radix-ui/react-tooltip"
-import { XIcon } from "lucide-react"
+import { Close as CloseIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
@@ -29,16 +29,18 @@ const TOOLTIP_COLLISION_PADDING_PX = 8
 
 const tooltipContentVariants = cva(
   [
-    "z-[var(--bh-z-overlay)] overflow-visible bg-[var(--bh-tooltip-bg)] text-[var(--bh-tooltip-fg)] shadow-[var(--bh-tooltip-elevation)] outline-none",
+    "z-[var(--bh-z-overlay)] overflow-visible bg-[var(--bh-tooltip-bg)] text-[var(--bh-tooltip-fg)] shadow-[var(--bh-tooltip-elevation-shadow)] bh-shadow-behind [--bh-shadow-behind:var(--bh-tooltip-elevation-shadow)] bh-surface-ring [--bh-surface-ring:var(--bh-tooltip-ring)]",
+    // The body ring is an outline (snapped to whole device pixels) on the ::before layer that bh-shadow-behind adds in
+    // the popper; the pointer (z raised) paints over it where they meet. The pointer keeps --bh-tooltip-elevation.
     "font-[var(--bh-font-family)] tracking-[var(--bh-text-base-letter-spacing)]",
   ],
   {
     variants: {
       variant: {
         dark:
-          "[--bh-tooltip-bg:var(--bh-bg-always-dark)] [--bh-tooltip-close-fg:var(--bh-content-on-color)] [--bh-tooltip-fg:var(--bh-content-on-color)] [--bh-tooltip-elevation:none] [--bh-tooltip-shortcut-bg:var(--bh-bg-neutral-soft)] [--bh-tooltip-shortcut-border:var(--bh-border-inverse-subtle)]",
+          "[--bh-tooltip-bg:var(--bh-bg-always-dark)] [--bh-tooltip-close-fg:var(--bh-content-on-color)] [--bh-tooltip-fg:var(--bh-content-on-color)] [--bh-tooltip-elevation:none] [--bh-tooltip-elevation-shadow:none] [--bh-tooltip-ring:transparent] [--bh-tooltip-shortcut-bg:var(--bh-bg-neutral-soft)] [--bh-tooltip-shortcut-border:var(--bh-border-inverse-subtle)]",
         default:
-          "[--bh-tooltip-bg:var(--bh-bg-raised)] [--bh-tooltip-close-fg:var(--bh-content-subtle)] [--bh-tooltip-fg:var(--bh-content-default)] [--bh-tooltip-elevation:var(--elevation-04)] [--bh-tooltip-shortcut-bg:var(--bh-bg-neutral-subtle)] [--bh-tooltip-shortcut-border:var(--bh-border-subtle)]",
+          "[--bh-tooltip-bg:var(--bh-bg-raised)] [--bh-tooltip-close-fg:var(--bh-content-subtle)] [--bh-tooltip-fg:var(--bh-content-default)] [--bh-tooltip-elevation:var(--elevation-04)] [--bh-tooltip-elevation-shadow:var(--elevation-04-shadow)] [--bh-tooltip-ring:var(--elevation-04-ring)] [--bh-tooltip-shortcut-bg:var(--bh-bg-neutral-subtle)] [--bh-tooltip-shortcut-border:var(--bh-border-subtle)]",
       },
       size: {
         sm:
@@ -281,10 +283,9 @@ function TooltipCloseButton({
       )}
       {...props}
     >
-      <XIcon
+      <CloseIcon
         aria-hidden="true"
         className="size-[var(--bh-tooltip-close-icon-size)]"
-        strokeWidth="var(--bh-icon-stroke-200)"
       />
     </button>
   )

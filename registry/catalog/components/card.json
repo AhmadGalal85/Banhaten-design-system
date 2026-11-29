@@ -20,8 +20,8 @@
     ]
   },
   "dependencies": {
-    "class-variance-authority": "^0.7.1",
-    "lucide-react": "^1.17.0"
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
+    "class-variance-authority": "^0.7.1"
   },
   "registryDependencies": [
     "button"

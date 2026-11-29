@@ -2,7 +2,9 @@
 
 import * as React from "react"
 import * as AccordionPrimitive from "@radix-ui/react-accordion"
-import { ChevronDownIcon } from "lucide-react"
+import {
+  KeyboardArrowDown as KeyboardArrowDownIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
@@ -15,10 +17,10 @@ const accordionVariants = cva("w-full", {
       bordered:
         "rounded-[var(--bh-radius-md-6)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] [&>[data-slot=accordion-item]]:border-b-[var(--bh-space-xxxs-1)] [&>[data-slot=accordion-item]]:border-[var(--bh-border-subtle)] [&>[data-slot=accordion-item]:last-child]:border-b-0",
       cards:
-        "flex flex-col gap-[var(--bh-space-md-8)] [&>[data-slot=accordion-item]]:rounded-[var(--bh-radius-xl-10)] [&>[data-slot=accordion-item]]:bg-[var(--bh-bg-default)] [&>[data-slot=accordion-item]]:shadow-[inset_0_0_0_var(--bh-border-width-default)_var(--bh-border-subtle),var(--elevation-accordion-item)]",
+        "flex flex-col gap-[var(--bh-space-md-8)] [&>[data-slot=accordion-item]]:rounded-[var(--bh-radius-xl-10)] [&>[data-slot=accordion-item]]:bg-[var(--bh-bg-default)] [&>[data-slot=accordion-item]]:outline-solid [&>[data-slot=accordion-item]]:outline-[length:var(--bh-border-width-default)] [&>[data-slot=accordion-item]]:outline-offset-[calc(var(--bh-border-width-default)*-1)] [&>[data-slot=accordion-item]]:outline-[color:var(--bh-border-subtle)] [&>[data-slot=accordion-item]]:shadow-[var(--elevation-accordion-item)]",
       /** Figma style name for `cards`. */
       boxed:
-        "flex flex-col gap-[var(--bh-space-md-8)] [&>[data-slot=accordion-item]]:rounded-[var(--bh-radius-xl-10)] [&>[data-slot=accordion-item]]:bg-[var(--bh-bg-default)] [&>[data-slot=accordion-item]]:shadow-[inset_0_0_0_var(--bh-border-width-default)_var(--bh-border-subtle),var(--elevation-accordion-item)]",
+        "flex flex-col gap-[var(--bh-space-md-8)] [&>[data-slot=accordion-item]]:rounded-[var(--bh-radius-xl-10)] [&>[data-slot=accordion-item]]:bg-[var(--bh-bg-default)] [&>[data-slot=accordion-item]]:outline-solid [&>[data-slot=accordion-item]]:outline-[length:var(--bh-border-width-default)] [&>[data-slot=accordion-item]]:outline-offset-[calc(var(--bh-border-width-default)*-1)] [&>[data-slot=accordion-item]]:outline-[color:var(--bh-border-subtle)] [&>[data-slot=accordion-item]]:shadow-[var(--elevation-accordion-item)]",
       soft: "rounded-[var(--bh-radius-md-6)] bg-[var(--bh-bg-neutral-subtle)] p-[var(--bh-space-xs-4)] [&>[data-slot=accordion-item]]:rounded-[var(--bh-radius-xs-2)] [&>[data-slot=accordion-item]]:[--accordion-padding-x:var(--bh-space-xl-12)]",
     },
     size: {
@@ -91,7 +93,7 @@ function AccordionTrigger({
         dir={triggerDirection}
         data-slot="accordion-trigger"
         className={cn(
-          "flex flex-1 items-start justify-between gap-[var(--accordion-gap,var(--bh-space-xl-12))] rounded-[var(--bh-radius-md-6)] px-[var(--accordion-padding-x,var(--bh-space-4xl-20))] py-[var(--accordion-padding-y,var(--bh-space-4xl-20))] text-start text-[length:var(--bh-text-body-lg-semibold-font-size)] font-[var(--bh-text-body-lg-semibold-font-weight)] leading-[var(--bh-text-body-lg-semibold-line-height)] tracking-[var(--bh-text-body-lg-semibold-letter-spacing)] data-[state=open]:pb-[var(--accordion-title-gap,var(--bh-space-sm-6))] text-[var(--bh-content-default)] outline-none transition-[background-color,color,box-shadow] hover:text-[var(--bh-content-default)] focus-visible:shadow-[var(--elevation-component-focus-stroke)] disabled:pointer-events-none disabled:opacity-[var(--bh-opacity-50)] data-[disabled]:pointer-events-none data-[disabled]:opacity-[var(--bh-opacity-50)] [&[data-state=open]>svg]:rotate-180 [&_svg]:shrink-0 [&_svg]:size-[var(--accordion-icon-size,var(--bh-space-5xl-24))]",
+          "flex flex-1 items-start justify-between gap-[var(--accordion-gap,var(--bh-space-xl-12))] rounded-[var(--bh-radius-md-6)] px-[var(--accordion-padding-x,var(--bh-space-4xl-20))] py-[var(--accordion-padding-y,var(--bh-space-4xl-20))] text-start text-[length:var(--bh-text-body-lg-semibold-font-size)] font-[var(--bh-text-body-lg-semibold-font-weight)] leading-[var(--bh-text-body-lg-semibold-line-height)] tracking-[var(--bh-text-body-lg-semibold-letter-spacing)] data-[state=open]:pb-[var(--accordion-title-gap,var(--bh-space-sm-6))] text-[var(--bh-content-default)] outline-none transition-[background-color,color,box-shadow] hover:text-[var(--bh-content-default)] focus-visible:outline-solid focus-visible:outline-[length:var(--bh-border-width-default)] focus-visible:outline-offset-[calc(var(--bh-border-width-default)*-1)] focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring)] disabled:pointer-events-none disabled:opacity-[var(--bh-opacity-50)] data-[disabled]:pointer-events-none data-[disabled]:opacity-[var(--bh-opacity-50)] [&[data-state=open]>svg]:rotate-180 [&_svg]:shrink-0 [&_svg]:size-[var(--accordion-icon-size,var(--bh-space-5xl-24))]",
           className
         )}
         {...props}
@@ -117,7 +119,7 @@ function AccordionTrigger({
             children
           )}
         </span>
-        <ChevronDownIcon
+        <KeyboardArrowDownIcon
           aria-hidden="true"
           data-slot="accordion-chevron"
           className="pointer-events-none mt-[var(--bh-space-xxs-2)] shrink-0 text-[var(--bh-content-muted)] transition-transform duration-[var(--bh-duration-default)]"

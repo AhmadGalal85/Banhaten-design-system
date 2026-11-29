@@ -82,7 +82,9 @@
 .bh-chart-block [data-muted="true"] { opacity: var(--bh-opacity-muted); }
 .bh-chart-block-stat-button:focus-visible, button.bh-chart-block-list-row:focus-visible, .bh-chart-block-flow-viewport:focus-visible {
   outline: none;
-  box-shadow: var(--elevation-component-focus-stroke);
+  box-shadow: var(--elevation-component-focus-ring);
+  outline: var(--bh-border-width-default) solid var(--bh-border-focus);
+  outline-offset: calc(var(--bh-border-width-default) * -1);
 }
 
 .bh-chart-block-list { display: grid; min-inline-size: 0; gap: var(--bh-space-xs-4); }

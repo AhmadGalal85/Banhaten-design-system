@@ -153,8 +153,8 @@ export default defineConfig({
   const buttonDocsJson = JSON.parse(
     (await runCli("docs", "button", "--json")).stdout
   )
-  assert.equal(buttonDocsJson.props.density.default, "comfortable")
-  assert.equal(buttonDocsJson.defaults.densities, "comfortable")
+  assert.equal(buttonDocsJson.props.density.default, "default")
+  assert.equal(buttonDocsJson.defaults.densities, "default")
 
   const toolbarDocsJson = JSON.parse(
     (await runCli("docs", "toolbar", "--json")).stdout
@@ -381,7 +381,7 @@ export default defineConfig({
       name: "dependency-conflict",
       private: true,
       dependencies: {
-        "lucide-react": "^0.468.0",
+        "@nine-thirty-five/material-symbols-react": "^1.0.0",
       },
     },
   })
@@ -391,7 +391,7 @@ export default defineConfig({
     "--cwd",
     dependencyConflictRoot
   )
-  assert.match(dependencyConflictResult.stderr, /dependency version conflict for "lucide-react"/)
+  assert.match(dependencyConflictResult.stderr, /dependency version conflict for "@nine-thirty-five\/material-symbols-react"/)
   await assertMissing(path.join(dependencyConflictRoot, "banhaten.config.json"))
   await assertMissing(
     path.join(dependencyConflictRoot, "src", "components", "ui", "pagination.tsx")

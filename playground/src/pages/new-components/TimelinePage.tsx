@@ -1,4 +1,8 @@
-import { MapPinIcon, TicketIcon, TrainFrontIcon } from "lucide-react"
+import {
+  ConfirmationNumber as ConfirmationNumberIcon,
+  LocationOn as LocationOnIcon,
+  Train as TrainIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import {
   Timeline,
@@ -135,7 +139,7 @@ const customIconsCode = `const steps: TimelineStep[] = [
   {
     caption: "Coach 3, seat 42",
     date: "15 Nov 2026",
-    icon: <TicketIcon aria-hidden="true" className="ds-timeline__check" />,
+    icon: <ConfirmationNumberIcon aria-hidden="true" className="ds-timeline__check" />,
     id: "1",
     label: "Ticket booked",
     state: "finished",
@@ -143,7 +147,7 @@ const customIconsCode = `const steps: TimelineStep[] = [
   {
     caption: "Left at 07:40",
     date: "16 Nov 2026",
-    icon: <TrainFrontIcon aria-hidden="true" className="ds-timeline__check" />,
+    icon: <TrainIcon aria-hidden="true" className="ds-timeline__check" />,
     id: "2",
     label: "Banha",
     state: "finished",
@@ -151,7 +155,7 @@ const customIconsCode = `const steps: TimelineStep[] = [
   {
     caption: "Arrived at 08:37",
     date: "16 Nov 2026",
-    icon: <MapPinIcon aria-hidden="true" className="ds-timeline__check" />,
+    icon: <LocationOnIcon aria-hidden="true" className="ds-timeline__check" />,
     id: "3",
     label: "Cairo",
     showLine: false,
@@ -198,7 +202,7 @@ const iconSteps: TimelineStep[] = [
   {
     caption: "Coach 3, seat 42",
     date: "15 Nov 2026",
-    icon: <TicketIcon aria-hidden="true" className="ds-timeline__check" />,
+    icon: <ConfirmationNumberIcon aria-hidden="true" className="ds-timeline__check" />,
     id: "timeline-icon-1",
     label: "Ticket booked",
     state: "finished",
@@ -206,7 +210,7 @@ const iconSteps: TimelineStep[] = [
   {
     caption: "Left at 07:40",
     date: "16 Nov 2026",
-    icon: <TrainFrontIcon aria-hidden="true" className="ds-timeline__check" />,
+    icon: <TrainIcon aria-hidden="true" className="ds-timeline__check" />,
     id: "timeline-icon-2",
     label: "Banha",
     state: "finished",
@@ -214,7 +218,7 @@ const iconSteps: TimelineStep[] = [
   {
     caption: "Arrived at 08:37",
     date: "16 Nov 2026",
-    icon: <MapPinIcon aria-hidden="true" className="ds-timeline__check" />,
+    icon: <LocationOnIcon aria-hidden="true" className="ds-timeline__check" />,
     id: "timeline-icon-3",
     label: "Cairo",
     showLine: false,

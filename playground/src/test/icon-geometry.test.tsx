@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react"
-import { PlusIcon } from "lucide-react"
+import { Add as AddIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 import { expect, it } from "vitest"
 
 import { Alert } from "@/components/ui/alert"
@@ -31,7 +31,7 @@ function expectClassToken(element: Element | null, token: string) {
 it("keeps default button glyphs at 18px with a 20px margin box", () => {
   const { container } = render(
     <Button aria-label="Add" size="icon-md">
-      <PlusIcon />
+      <AddIcon />
     </Button>
   )
 
@@ -51,16 +51,16 @@ it("renders component-owned default glyph slots without changing compact excepti
       <MenuPreview>
         <MenuItem>
           <MenuItemIcon>
-            <PlusIcon />
+            <AddIcon />
           </MenuItemIcon>
           Add item
         </MenuItem>
       </MenuPreview>
       <Pagination type="simple" />
       <RadioCard label="Option" type="with-icon" />
-      <AttributeHeader icon={<PlusIcon />} title="Details" />
+      <AttributeHeader icon={<AddIcon />} title="Details" />
       <TagIcon>
-        <PlusIcon />
+        <AddIcon />
       </TagIcon>
       <OnboardingStepListItem label="Done" state="finished" />
     </div>
@@ -113,7 +113,7 @@ it("uses the same 18px glyph and 20px slot in the collapsed sidebar rail", () =>
     <SidebarProvider defaultCollapsed>
       <SidebarMenu>
         <SidebarMenuItem>
-          <SidebarMenuButton icon={<PlusIcon />}>Add item</SidebarMenuButton>
+          <SidebarMenuButton icon={<AddIcon />}>Add item</SidebarMenuButton>
         </SidebarMenuItem>
       </SidebarMenu>
     </SidebarProvider>

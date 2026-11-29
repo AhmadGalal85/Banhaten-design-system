@@ -12,9 +12,9 @@
     ]
   },
   "dependencies": {
-    "recharts": "^3.9.2",
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
     "echarts": "^6.1.0",
-    "lucide-react": "^1.17.0"
+    "recharts": "^3.9.2"
   },
   "parts": [
     "DataChart",
@@ -38,9 +38,10 @@
       ]
     },
     {
-      "source": "components/echart.tsx",
+      "source": "components/chart-block.tsx",
       "values": [
-        "EChart"
+        "ChartBlock",
+        "chartBlocks"
       ]
     },
     {
@@ -56,10 +57,9 @@
       ]
     },
     {
-      "source": "components/chart-block.tsx",
+      "source": "components/echart.tsx",
       "values": [
-        "ChartBlock",
-        "chartBlocks"
+        "EChart"
       ]
     }
   ],
@@ -76,6 +76,7 @@
     "--bh-bg-neutral-subtle",
     "--bh-bg-raised",
     "--bh-border-default",
+    "--bh-border-focus",
     "--bh-border-subtle",
     "--bh-border-width-default",
     "--bh-chart-categorical-aqua",
@@ -151,7 +152,7 @@
     "--bh-text-heading-xs-semibold-font-weight",
     "--bh-text-heading-xs-semibold-letter-spacing",
     "--bh-text-heading-xs-semibold-line-height",
-    "--elevation-component-focus-stroke"
+    "--elevation-component-focus-ring"
   ],
   "features": [
     "eight chart families",

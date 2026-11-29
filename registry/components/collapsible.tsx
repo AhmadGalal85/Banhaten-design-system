@@ -2,7 +2,9 @@
 
 import * as React from "react"
 import * as CollapsiblePrimitive from "@radix-ui/react-collapsible"
-import { ChevronDownIcon } from "lucide-react"
+import {
+  KeyboardArrowDown as KeyboardArrowDownIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { cn } from "@/lib/utils"
 
@@ -43,7 +45,7 @@ const CollapsibleTrigger = React.forwardRef<
       className={cn(
         "group/collapsible-trigger flex w-full items-center justify-between gap-[var(--bh-space-md-8)] rounded-[var(--bh-radius-lg-8)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-lg-10)] text-start",
         "text-[length:var(--bh-text-body-md-medium-font-size)] font-[var(--bh-text-body-md-medium-font-weight)] leading-[var(--bh-text-body-md-medium-line-height)] tracking-[var(--bh-text-body-md-medium-letter-spacing)] text-[var(--bh-content-default)]",
-        "outline-none transition-[background-color,box-shadow,color] hover:bg-[var(--bh-interactive-ghost-hover)] focus-visible:shadow-[var(--elevation-component-focus-stroke)]",
+        "outline-none transition-[background-color,box-shadow,color] hover:bg-[var(--bh-interactive-ghost-hover)] focus-visible:outline-solid focus-visible:outline-[length:var(--bh-border-width-default)] focus-visible:outline-offset-[calc(var(--bh-border-width-default)*-1)] focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring)]",
         className
       )}
       {...props}
@@ -51,10 +53,9 @@ const CollapsibleTrigger = React.forwardRef<
       <span className="min-w-0 flex-1" dir="auto">
         {children}
       </span>
-      <ChevronDownIcon
+      <KeyboardArrowDownIcon
         aria-hidden="true"
         className="size-[var(--bh-space-3xl-16)] shrink-0 text-[var(--bh-content-subtle)] transition-transform group-data-[state=open]/collapsible-trigger:rotate-180"
-        strokeWidth="var(--bh-icon-stroke-200)"
       />
     </CollapsiblePrimitive.Trigger>
   )

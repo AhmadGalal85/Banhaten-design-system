@@ -4,13 +4,15 @@ import * as React from "react"
 import * as AvatarPrimitive from "@radix-ui/react-avatar"
 import { cva, type VariantProps } from "class-variance-authority"
 import {
-  BadgeCheckIcon,
-  BanIcon,
-  PencilIcon,
-  PlusIcon,
-  UserIcon,
-  XIcon,
-} from "lucide-react"
+  Add as AddIcon,
+  Block as BlockIcon,
+  Close as CloseIcon,
+  Person as PersonIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
+import {
+  Edit as EditFilledIcon,
+  Verified as VerifiedFilledIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded/filled"
 
 import { cn } from "@/lib/utils"
 
@@ -297,10 +299,9 @@ function AvatarFallback({
     >
       {showIcon ? (
         <>
-          <UserIcon
+          <PersonIcon
             aria-hidden="true"
             className="size-[var(--bh-avatar-icon-size)] shrink-0"
-            strokeWidth="var(--bh-icon-stroke-210)"
           />
           {initials ? <span className="sr-only">{initials}</span> : null}
         </>
@@ -335,9 +336,8 @@ function AvatarIcon({
         className="flex size-[var(--bh-avatar-icon-slot-size,var(--bh-avatar-icon-size))] shrink-0 items-center justify-center [&_svg]:size-[var(--bh-avatar-icon-size)]"
       >
         {children ?? (
-          <UserIcon
+          <PersonIcon
             aria-hidden="true"
-            strokeWidth="var(--bh-icon-stroke-210)"
           />
         )}
       </span>
@@ -415,10 +415,9 @@ function AvatarStatus({
       {...props}
     >
       {status === "blocked" ? (
-        <BanIcon
+        <BlockIcon
           aria-hidden="true"
           className="size-full"
-          strokeWidth="var(--bh-icon-stroke-240)"
         />
       ) : null}
     </span>
@@ -527,42 +526,46 @@ function AvatarActionIcon({
   type: NonNullable<VariantProps<typeof avatarActionVariants>["type"]>
 }) {
   if (type === "edit") {
-    // Figma uses a filled pencil. Lucide's pencil fills more of its box than
-    // the plus and close glyphs, so it renders at 70% to match Figma's size.
+    // Figma uses a filled pencil. The pencil fills more of its box than the
+    // plus and close glyphs, so it renders at 70% to match Figma's size.
     return (
-      <PencilIcon
+      <EditFilledIcon
         aria-hidden="true"
-        className="size-[var(--bh-avatar-action-icon-size)] scale-70 fill-current"
-        strokeWidth="var(--bh-icon-stroke-260)"
+        className="size-[var(--bh-avatar-action-icon-size)] scale-70"
       />
     )
   }
 
   if (type === "remove") {
     return (
-      <XIcon
+      <CloseIcon
         aria-hidden="true"
         className="size-[var(--bh-avatar-action-icon-size)]"
-        strokeWidth="var(--bh-icon-stroke-280)"
       />
     )
   }
 
   if (type === "verified") {
+    // The filled badge has a see-through check, so a disc in the on-color
+    // sits behind it to keep the check white on any avatar.
     return (
-      <BadgeCheckIcon
-        aria-hidden="true"
-        className="size-[var(--bh-avatar-action-size)] fill-current text-[var(--bh-bg-accent-sky-base)] [stroke:var(--bh-content-on-color)]"
-        strokeWidth="var(--bh-icon-stroke-240)"
-      />
+      <span className="relative inline-grid size-[var(--bh-avatar-action-size)] place-items-center">
+        <span
+          aria-hidden="true"
+          className="absolute inset-[22%] rounded-full bg-[var(--bh-content-on-color)]"
+        />
+        <VerifiedFilledIcon
+          aria-hidden="true"
+          className="relative size-full text-[var(--bh-bg-accent-sky-base)]"
+        />
+      </span>
     )
   }
 
   return (
-    <PlusIcon
+    <AddIcon
       aria-hidden="true"
       className="size-[var(--bh-avatar-action-icon-size)]"
-      strokeWidth="var(--bh-icon-stroke-260)"
     />
   )
 }

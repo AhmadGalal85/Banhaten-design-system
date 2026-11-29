@@ -1,4 +1,7 @@
-import { InfoIcon, SettingsIcon } from "lucide-react"
+import {
+  Info as InfoIcon,
+  Settings as SettingsIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Button } from "@/components/ui/button"
 import {

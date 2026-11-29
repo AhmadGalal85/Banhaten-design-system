@@ -1,7 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { GripVerticalIcon } from "lucide-react"
+import {
+  DragIndicator as DragIndicatorIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 import {
   Group,
   Panel,
@@ -73,7 +75,7 @@ function ResizablePanel({
   return (
     <Panel
       className={cn(
-        "outline-none focus-visible:shadow-[var(--elevation-component-focus-stroke)]",
+        "outline-none focus-visible:outline-solid focus-visible:outline-[length:var(--bh-border-width-default)] focus-visible:outline-offset-[calc(var(--bh-border-width-default)*-1)] focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring)]",
         className
       )}
       elementRef={setElementRef}
@@ -98,7 +100,7 @@ function ResizableHandle({
     >
       {withHandle ? (
         <div className="z-[var(--bh-z-raised)] flex h-[var(--bh-space-6xl-32)] w-[var(--bh-space-4xl-20)] items-center justify-center rounded-[var(--bh-radius-full)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
-          <GripVerticalIcon className="size-[var(--bh-space-3xl-16)] text-[var(--bh-content-muted)]" />
+          <DragIndicatorIcon className="size-[var(--bh-space-3xl-16)] text-[var(--bh-content-muted)]" />
         </div>
       ) : null}
     </Separator>

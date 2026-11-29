@@ -86,7 +86,7 @@
     "semantics": "Every complete tab label remains available inside its trigger, every trigger owns a matching panel, and breadcrumb navigation receives a stable accessible label."
   },
   "dependencies": {
-    "lucide-react": "^1.17.0"
+    "@nine-thirty-five/material-symbols-react": "^2.7.0"
   },
   "registryDependencies": [
     "breadcrumbs",
@@ -118,13 +118,14 @@
     "examples/expanded/page-header-demo.tsx"
   ],
   "tokens": [
+    "--bh-border-focus",
+    "--bh-border-width-default",
     "--bh-button-label-padding-x",
     "--bh-content-brand-default",
     "--bh-content-default",
     "--bh-content-muted",
     "--bh-content-subtle",
     "--bh-font-family",
-    "--bh-icon-stroke-190",
     "--bh-page-header-comfortable-action-min-width",
     "--bh-page-header-comfortable-primary-action-min-width",
     "--bh-radius-sm-4",
@@ -151,6 +152,6 @@
     "--bh-text-heading-md-semibold-font-size",
     "--bh-text-heading-md-semibold-font-weight",
     "--bh-text-heading-md-semibold-line-height",
-    "--elevation-component-focus-outline"
+    "--elevation-component-focus-outline-halo"
   ]
 }

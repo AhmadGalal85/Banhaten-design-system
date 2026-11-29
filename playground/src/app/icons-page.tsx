@@ -1,71 +1,78 @@
 import * as React from "react"
+import type { Icon as MaterialIcon } from "@nine-thirty-five/material-symbols-react"
 import {
-  AlertCircleIcon,
-  AppleIcon,
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  ArrowUpDownIcon,
-  ArrowUpIcon,
-  ArrowUpRightIcon,
-  AtSignIcon,
-  BadgeCheckIcon,
-  BanIcon,
-  Bike,
-  BookOpenIcon,
-  Building2Icon,
-  CalendarDaysIcon,
-  ChartNoAxesCombinedIcon,
-  CheckIcon,
-  ChevronDownIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  ChevronsUpDownIcon,
-  ChevronUpIcon,
-  CircleAlertIcon,
-  CircleArrowRightIcon,
-  CircleCheckIcon,
-  CircleIcon,
-  CornerDownLeftIcon,
-  CreditCardIcon,
-  DownloadIcon,
-  EditIcon,
-  EllipsisIcon,
-  EyeIcon,
-  FileIcon,
-  FilterIcon,
-  FolderIcon,
-  Gauge,
-  GripVerticalIcon,
-  HomeIcon,
-  ImageIcon,
-  InfoIcon,
-  ListChecksIcon,
-  ListTodoIcon,
-  LoaderCircleIcon,
-  Maximize2Icon,
-  MegaphoneIcon,
-  MessageCircleIcon,
-  MessageCircleQuestionIcon,
-  MinusIcon,
-  MoreHorizontalIcon,
-  MoreVerticalIcon,
-  Mountain,
-  PanelLeftIcon,
-  PaperclipIcon,
-  PencilIcon,
-  PlusIcon,
-  SearchIcon,
-  SlashIcon,
-  SparklesIcon,
-  StarIcon,
-  TerminalIcon,
-  Trash2Icon,
-  TriangleAlertIcon,
-  UserIcon,
-  XIcon,
-  Zap,
-  type LucideIcon,
-} from "lucide-react"
+  Add as AddIcon,
+  AlternateEmail as AlternateEmailIcon,
+  Apartment as ApartmentIcon,
+  ArrowBack as ArrowBackIcon,
+  ArrowCircleRight as ArrowCircleRightIcon,
+  ArrowForward as ArrowForwardIcon,
+  ArrowOutward as ArrowOutwardIcon,
+  ArrowUpward as ArrowUpwardIcon,
+  AttachFile as AttachFileIcon,
+  Block as BlockIcon,
+  Bolt as BoltIcon,
+  CalendarMonth as CalendarMonthIcon,
+  Campaign as CampaignIcon,
+  ChatBubble as ChatBubbleIcon,
+  CheckCircle as CheckCircleIcon,
+  Check as CheckIcon,
+  Checklist as ChecklistIcon,
+  ChevronLeft as ChevronLeftIcon,
+  ChevronRight as ChevronRightIcon,
+  Circle as CircleIcon,
+  Close as CloseIcon,
+  CloudUpload as CloudUploadIcon,
+  ContactSupport as ContactSupportIcon,
+  CreditCard as CreditCardIcon,
+  Delete as DeleteIcon,
+  DirectionsBike as DirectionsBikeIcon,
+  DockToRight as DockToRightIcon,
+  Download as DownloadIcon,
+  Draft as DraftIcon,
+  DragIndicator as DragIndicatorIcon,
+  EditSquare as EditSquareIcon,
+  Error as ErrorIcon,
+  FilterAlt as FilterAltIcon,
+  Folder as FolderIcon,
+  Home as HomeIcon,
+  Image as ImageIcon,
+  Info as InfoIcon,
+  KeyboardArrowDown as KeyboardArrowDownIcon,
+  KeyboardArrowUp as KeyboardArrowUpIcon,
+  KeyboardCommandKey as KeyboardCommandKeyIcon,
+  KeyboardReturn as KeyboardReturnIcon,
+  Landscape as LandscapeIcon,
+  ListAltCheck as ListAltCheckIcon,
+  MenuBook as MenuBookIcon,
+  Monitoring as MonitoringIcon,
+  MoreHoriz as MoreHorizIcon,
+  MoreVert as MoreVertIcon,
+  Nutrition as NutritionIcon,
+  OpenInFull as OpenInFullIcon,
+  PenSizeTwo as PenSizeTwoIcon,
+  Person as PersonIcon,
+  ProgressActivity as ProgressActivityIcon,
+  Remove as RemoveIcon,
+  Search as SearchIcon,
+  Speed as SpeedIcon,
+  Star as StarIcon,
+  StarsTwo as StarsTwoIcon,
+  SwapVert as SwapVertIcon,
+  Terminal as TerminalIcon,
+  UnfoldMore as UnfoldMoreIcon,
+  Visibility as VisibilityIcon,
+  Warning as WarningIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
+import {
+  Cancel as CancelFilledIcon,
+  CheckCircle as CheckCircleFilledIcon,
+  Circle as CircleFilledIcon,
+  Edit as EditFilledIcon,
+  Error as ErrorFilledIcon,
+  Star as StarFilledIcon,
+  Verified as VerifiedFilledIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded/filled"
 
 import { ComponentPageHeader } from "../playground/shared"
 import { DocsDisclosure } from "../pages/shared/docs"
@@ -80,110 +87,118 @@ import {
 
 const IconPackReview = React.lazy(() => import("../pages/new-components/IconsPage"))
 
+const outlineModule = "@nine-thirty-five/material-symbols-react/rounded"
+const filledModule = `${outlineModule}/filled`
+
 type IconGroupId = "navigation" | "actions" | "status" | "objects"
 
 /**
- * Every lucide-react icon imported under registry/components, with the files
- * that import it. Refresh this list when a component starts using a new icon.
+ * Every Material Symbols icon imported under registry/components, with the
+ * files that import it. Names ending in FilledIcon come from the filled set.
+ * Refresh this list when a component starts using a new icon.
  */
 const iconUsage: Record<string, string[]> = {
-  AlertCircleIcon: ["select-content"],
-  AppleIcon: ["social-button"],
-  ArrowLeftIcon: ["carousel"],
-  ArrowRightIcon: ["carousel"],
-  ArrowUpDownIcon: ["Table"],
-  ArrowUpIcon: ["agent-input"],
-  ArrowUpRightIcon: ["inline-citations"],
-  AtSignIcon: ["input"],
-  BadgeCheckIcon: ["avatar"],
-  BanIcon: ["avatar"],
-  Bike: ["chart-block"],
-  BookOpenIcon: ["agent-input"],
-  Building2Icon: ["radio-card", "sidebar"],
-  CalendarDaysIcon: ["date-picker"],
-  ChartNoAxesCombinedIcon: ["select"],
-  CheckIcon: ["agent-input", "checkbox", "context-menu", "menu", "menubar", "select", "Steps", "Timeline", "toggle"],
-  ChevronDownIcon: ["accordion", "approval-questions", "collapsible", "date-picker", "input", "native-select", "navigation-menu", "select", "sidebar", "task-list", "thinking-reasoning", "toolbar"],
+  AddIcon: ["agent-input", "avatar", "input", "select", "tag"],
+  AlternateEmailIcon: ["input"],
+  ApartmentIcon: ["radio-card", "sidebar"],
+  ArrowBackIcon: ["carousel"],
+  ArrowCircleRightIcon: ["task-list"],
+  ArrowForwardIcon: ["carousel"],
+  ArrowOutwardIcon: ["inline-citations"],
+  ArrowUpwardIcon: ["agent-input"],
+  AttachFileIcon: ["agent-input", "FileUpload"],
+  BlockIcon: ["avatar"],
+  BoltIcon: ["chart-block"],
+  CalendarMonthIcon: ["date-picker"],
+  CampaignIcon: ["Banner"],
+  CancelFilledIcon: ["progress"],
+  ChatBubbleIcon: ["social-button"],
+  CheckCircleFilledIcon: ["FileUpload", "progress", "task-list"],
+  CheckCircleIcon: ["alert", "modal", "OnboardingStep", "task-list", "toast"],
+  CheckIcon: ["agent-input", "checkbox", "context-menu", "menu", "menubar", "select", "Steps", "Timeline"],
+  ChecklistIcon: ["task-list"],
   ChevronLeftIcon: ["date-picker", "pagination"],
-  ChevronRightIcon: ["Breadcrumbs", "context-menu", "date-picker", "pagination", "sidebar"],
-  ChevronsUpDownIcon: ["sidebar"],
-  ChevronUpIcon: ["approval-questions", "date-picker"],
-  CircleAlertIcon: ["alert", "textarea"],
-  CircleArrowRightIcon: ["task-list"],
-  CircleCheckIcon: ["alert", "modal", "OnboardingStep", "task-list"],
-  CircleIcon: ["context-menu", "menubar"],
-  CornerDownLeftIcon: ["approval-frame"],
+  ChevronRightIcon: ["Breadcrumbs", "context-menu", "date-picker", "menubar", "pagination", "sidebar"],
+  CircleFilledIcon: ["context-menu", "menubar"],
+  CircleIcon: ["task-list"],
+  CloseIcon: ["agent-input", "alert", "approval-card", "avatar", "Banner", "button", "FileUpload", "modal", "popover", "slideout", "tag", "textarea", "tooltip"],
+  CloudUploadIcon: ["FileUpload"],
+  ContactSupportIcon: ["approval-questions"],
   CreditCardIcon: ["radio-card"],
+  DeleteIcon: ["FileUpload", "Table"],
+  DirectionsBikeIcon: ["chart-block"],
+  DockToRightIcon: ["sidebar"],
   DownloadIcon: ["approval-card"],
-  EditIcon: ["Table"],
-  EllipsisIcon: ["Table"],
-  EyeIcon: ["Table"],
-  FileIcon: ["Table"],
-  FilterIcon: ["toolbar"],
+  DraftIcon: ["Table"],
+  DragIndicatorIcon: ["resizable"],
+  EditFilledIcon: ["avatar"],
+  EditSquareIcon: ["Table"],
+  ErrorFilledIcon: ["FileUpload"],
+  ErrorIcon: ["alert", "select", "textarea", "toast"],
+  FilterAltIcon: ["toolbar"],
   FolderIcon: ["Breadcrumbs", "sidebar"],
-  Gauge: ["chart-block"],
-  GripVerticalIcon: ["resizable"],
   HomeIcon: ["Breadcrumbs", "PageHeader"],
   ImageIcon: ["agent-input"],
-  InfoIcon: ["alert", "input", "modal", "native-select", "progress", "select", "textarea"],
-  ListChecksIcon: ["task-list"],
-  ListTodoIcon: ["approval-card"],
-  LoaderCircleIcon: ["progress"],
-  Maximize2Icon: ["approval-card"],
-  MegaphoneIcon: ["Banner"],
-  MessageCircleIcon: ["social-button"],
-  MessageCircleQuestionIcon: ["approval-questions"],
-  MinusIcon: ["checkbox", "input"],
-  MoreHorizontalIcon: ["card", "sidebar"],
-  MoreVerticalIcon: ["toolbar"],
-  Mountain: ["chart-block"],
-  PanelLeftIcon: ["sidebar"],
-  PaperclipIcon: ["agent-input"],
-  PencilIcon: ["avatar"],
-  PlusIcon: ["agent-input", "avatar", "input", "select", "tag"],
+  InfoIcon: ["alert", "input", "modal", "native-select", "progress", "select", "textarea", "toast"],
+  KeyboardArrowDownIcon: ["accordion", "approval-questions", "collapsible", "date-picker", "input", "native-select", "navigation-menu", "select", "sidebar", "task-list", "thinking-reasoning", "toolbar"],
+  KeyboardArrowUpIcon: ["approval-questions", "date-picker"],
+  KeyboardCommandKeyIcon: ["command", "kbd"],
+  KeyboardReturnIcon: ["approval-frame"],
+  LandscapeIcon: ["chart-block"],
+  ListAltCheckIcon: ["approval-card"],
+  MenuBookIcon: ["agent-input"],
+  MonitoringIcon: ["select"],
+  MoreHorizIcon: ["card", "FileUpload", "sidebar", "Table", "task-list"],
+  MoreVertIcon: ["toolbar"],
+  NutritionIcon: ["social-button"],
+  OpenInFullIcon: ["approval-card"],
+  PenSizeTwoIcon: ["agent-input"],
+  PersonIcon: ["avatar", "radio-card", "select", "sidebar"],
+  ProgressActivityIcon: ["FileUpload", "progress"],
+  RemoveIcon: ["checkbox", "input", "task-list"],
   SearchIcon: ["autocomplete", "command", "EmptyState", "sidebar", "toolbar"],
-  SlashIcon: ["agent-input"],
-  SparklesIcon: ["sidebar"],
+  SpeedIcon: ["chart-block"],
   StarIcon: ["alert", "Table"],
+  StarsTwoIcon: ["sidebar"],
+  SwapVertIcon: ["Table"],
   TerminalIcon: ["approval-card"],
-  Trash2Icon: ["Table"],
-  TriangleAlertIcon: ["alert", "alert-dialog", "modal"],
-  UserIcon: ["avatar", "radio-card", "select", "sidebar"],
-  XIcon: ["agent-input", "alert", "approval-card", "avatar", "Banner", "modal", "popover", "sheet", "Slideout", "tag", "textarea", "toggle", "tooltip"],
-  Zap: ["chart-block"],
+  UnfoldMoreIcon: ["sidebar"],
+  VerifiedFilledIcon: ["avatar"],
+  VisibilityIcon: ["Table"],
+  WarningIcon: ["alert", "alert-dialog", "modal", "toast"],
 }
 
 const iconGroups: {
   id: IconGroupId
   title: string
   description: string
-  icons: [string, LucideIcon][]
+  icons: [string, MaterialIcon][]
 }[] = [
   {
     id: "navigation",
     title: "Navigation",
     description: "Chevrons, arrows, and menus that move people around or open more.",
     icons: [
-      ["ChevronDownIcon", ChevronDownIcon],
-      ["ChevronUpIcon", ChevronUpIcon],
+      ["KeyboardArrowDownIcon", KeyboardArrowDownIcon],
+      ["KeyboardArrowUpIcon", KeyboardArrowUpIcon],
       ["ChevronLeftIcon", ChevronLeftIcon],
       ["ChevronRightIcon", ChevronRightIcon],
-      ["ChevronsUpDownIcon", ChevronsUpDownIcon],
-      ["ArrowLeftIcon", ArrowLeftIcon],
-      ["ArrowRightIcon", ArrowRightIcon],
-      ["ArrowUpIcon", ArrowUpIcon],
-      ["ArrowUpRightIcon", ArrowUpRightIcon],
-      ["ArrowUpDownIcon", ArrowUpDownIcon],
-      ["CircleArrowRightIcon", CircleArrowRightIcon],
-      ["CornerDownLeftIcon", CornerDownLeftIcon],
+      ["UnfoldMoreIcon", UnfoldMoreIcon],
+      ["ArrowBackIcon", ArrowBackIcon],
+      ["ArrowForwardIcon", ArrowForwardIcon],
+      ["ArrowUpwardIcon", ArrowUpwardIcon],
+      ["ArrowOutwardIcon", ArrowOutwardIcon],
+      ["SwapVertIcon", SwapVertIcon],
+      ["ArrowCircleRightIcon", ArrowCircleRightIcon],
+      ["KeyboardReturnIcon", KeyboardReturnIcon],
+      ["KeyboardCommandKeyIcon", KeyboardCommandKeyIcon],
       ["HomeIcon", HomeIcon],
-      ["PanelLeftIcon", PanelLeftIcon],
-      ["MoreHorizontalIcon", MoreHorizontalIcon],
-      ["MoreVerticalIcon", MoreVerticalIcon],
-      ["EllipsisIcon", EllipsisIcon],
-      ["GripVerticalIcon", GripVerticalIcon],
-      ["Maximize2Icon", Maximize2Icon],
-      ["SlashIcon", SlashIcon],
+      ["DockToRightIcon", DockToRightIcon],
+      ["MoreHorizIcon", MoreHorizIcon],
+      ["MoreVertIcon", MoreVertIcon],
+      ["DragIndicatorIcon", DragIndicatorIcon],
+      ["OpenInFullIcon", OpenInFullIcon],
+      ["PenSizeTwoIcon", PenSizeTwoIcon],
     ],
   },
   {
@@ -191,20 +206,21 @@ const iconGroups: {
     title: "Actions",
     description: "Verbs on buttons and menu items: close, add, search, edit, remove.",
     icons: [
-      ["XIcon", XIcon],
+      ["CloseIcon", CloseIcon],
       ["CheckIcon", CheckIcon],
-      ["PlusIcon", PlusIcon],
-      ["MinusIcon", MinusIcon],
+      ["AddIcon", AddIcon],
+      ["RemoveIcon", RemoveIcon],
       ["SearchIcon", SearchIcon],
-      ["FilterIcon", FilterIcon],
-      ["PencilIcon", PencilIcon],
-      ["EditIcon", EditIcon],
-      ["Trash2Icon", Trash2Icon],
+      ["FilterAltIcon", FilterAltIcon],
+      ["EditFilledIcon", EditFilledIcon],
+      ["EditSquareIcon", EditSquareIcon],
+      ["DeleteIcon", DeleteIcon],
       ["DownloadIcon", DownloadIcon],
-      ["PaperclipIcon", PaperclipIcon],
-      ["EyeIcon", EyeIcon],
-      ["ListChecksIcon", ListChecksIcon],
-      ["ListTodoIcon", ListTodoIcon],
+      ["CloudUploadIcon", CloudUploadIcon],
+      ["AttachFileIcon", AttachFileIcon],
+      ["VisibilityIcon", VisibilityIcon],
+      ["ChecklistIcon", ChecklistIcon],
+      ["ListAltCheckIcon", ListAltCheckIcon],
     ],
   },
   {
@@ -213,19 +229,22 @@ const iconGroups: {
     description: "Alerts, progress, and confirmation. Pair them with text; never rely on the icon alone.",
     icons: [
       ["InfoIcon", InfoIcon],
-      ["CircleCheckIcon", CircleCheckIcon],
-      ["CircleAlertIcon", CircleAlertIcon],
-      ["AlertCircleIcon", AlertCircleIcon],
-      ["TriangleAlertIcon", TriangleAlertIcon],
-      ["BadgeCheckIcon", BadgeCheckIcon],
-      ["BanIcon", BanIcon],
-      ["LoaderCircleIcon", LoaderCircleIcon],
+      ["CheckCircleIcon", CheckCircleIcon],
+      ["CheckCircleFilledIcon", CheckCircleFilledIcon],
+      ["ErrorIcon", ErrorIcon],
+      ["ErrorFilledIcon", ErrorFilledIcon],
+      ["CancelFilledIcon", CancelFilledIcon],
+      ["WarningIcon", WarningIcon],
+      ["VerifiedFilledIcon", VerifiedFilledIcon],
+      ["BlockIcon", BlockIcon],
+      ["ProgressActivityIcon", ProgressActivityIcon],
       ["CircleIcon", CircleIcon],
+      ["CircleFilledIcon", CircleFilledIcon],
       ["StarIcon", StarIcon],
-      ["SparklesIcon", SparklesIcon],
-      ["MegaphoneIcon", MegaphoneIcon],
-      ["MessageCircleIcon", MessageCircleIcon],
-      ["MessageCircleQuestionIcon", MessageCircleQuestionIcon],
+      ["StarsTwoIcon", StarsTwoIcon],
+      ["CampaignIcon", CampaignIcon],
+      ["ChatBubbleIcon", ChatBubbleIcon],
+      ["ContactSupportIcon", ContactSupportIcon],
     ],
   },
   {
@@ -233,47 +252,56 @@ const iconGroups: {
     title: "Objects",
     description: "Things people work with: people, files, places, dates, and payment.",
     icons: [
-      ["UserIcon", UserIcon],
-      ["Building2Icon", Building2Icon],
+      ["PersonIcon", PersonIcon],
+      ["ApartmentIcon", ApartmentIcon],
       ["FolderIcon", FolderIcon],
-      ["FileIcon", FileIcon],
+      ["DraftIcon", DraftIcon],
       ["ImageIcon", ImageIcon],
-      ["BookOpenIcon", BookOpenIcon],
-      ["CalendarDaysIcon", CalendarDaysIcon],
+      ["MenuBookIcon", MenuBookIcon],
+      ["CalendarMonthIcon", CalendarMonthIcon],
       ["CreditCardIcon", CreditCardIcon],
-      ["AtSignIcon", AtSignIcon],
+      ["AlternateEmailIcon", AlternateEmailIcon],
       ["TerminalIcon", TerminalIcon],
-      ["ChartNoAxesCombinedIcon", ChartNoAxesCombinedIcon],
-      ["AppleIcon", AppleIcon],
-      ["Bike", Bike],
-      ["Mountain", Mountain],
-      ["Gauge", Gauge],
-      ["Zap", Zap],
+      ["MonitoringIcon", MonitoringIcon],
+      ["NutritionIcon", NutritionIcon],
+      ["DirectionsBikeIcon", DirectionsBikeIcon],
+      ["LandscapeIcon", LandscapeIcon],
+      ["SpeedIcon", SpeedIcon],
+      ["BoltIcon", BoltIcon],
     ],
   },
 ]
 
-const strokes = [
-  { id: "thin", label: "Thin", value: "1.8" },
-  { id: "default", label: "Default", value: "2" },
-  { id: "medium", label: "Medium", value: "2.25" },
-  { id: "strong", label: "Strong", value: "2.5" },
-  { id: "bold", label: "Bold", value: "3" },
-] as const
-type StrokeId = (typeof strokes)[number]["id"]
+/** The same glyph in both styles, for the anatomy panel. */
+const stylePairs: [string, MaterialIcon, MaterialIcon][] = [
+  ["Star", StarIcon, StarFilledIcon],
+  ["Check circle", CheckCircleIcon, CheckCircleFilledIcon],
+  ["Error", ErrorIcon, ErrorFilledIcon],
+]
 
-const iconCount = iconGroups.reduce((count, group) => count + group.icons.length, 0)
+export const iconCount = iconGroups.reduce((count, group) => count + group.icons.length, 0)
+
+function isFilled(name: string) {
+  return name.endsWith("FilledIcon")
+}
+
+/** "CheckCircleFilledIcon" is the Material component "CheckCircle". */
+function materialName(name: string) {
+  return name.replace(/(Filled)?Icon$/, "")
+}
 
 function displayName(name: string) {
-  return name.replace(/Icon$/, "")
+  return isFilled(name) ? `${materialName(name)} (filled)` : materialName(name)
+}
+
+function importLineFor(name: string) {
+  return `import { ${materialName(name)} as ${name} } from "${isFilled(name) ? filledModule : outlineModule}"`
 }
 
 export function IconsPage() {
   const [rawQuery, setRawQuery] = React.useState("")
   const [group, setGroup] = React.useState<IconGroupId | "all">("all")
-  const [stroke, setStroke] = React.useState<StrokeId>("default")
   const query = rawQuery.trim().toLowerCase()
-  const strokeVar = `var(--bh-icon-stroke-${stroke})`
 
   const groups = iconGroups
     .filter((item) => group === "all" || group === item.id)
@@ -289,13 +317,10 @@ export function IconsPage() {
     <section id="icons" className="@container/page pb-8">
       <ComponentPageHeader
         title="Icons"
-        description="Lucide icons at one size and stroke, so they line up with Banhaten text and controls."
+        description="Material Symbols in the Rounded style, at one size and weight, so they line up with Banhaten text and controls."
       />
       <FoundationToolbar
         count={groups.reduce((count, item) => count + item.icons.length, 0)}
-        extraLabel="Stroke"
-        extraOptions={strokes.map((item) => ({ value: item.id, label: item.label }))}
-        extraValue={stroke}
         filter={group}
         filterOptions={[
           { value: "all", label: "All" },
@@ -304,17 +329,16 @@ export function IconsPage() {
             label: item.title.replace(" and feedback", ""),
           })),
         ]}
-        note="These are the icons Banhaten components use. Any other Lucide icon works the same way."
+        note="These are the icons Banhaten components use. Any other Material Symbols icon works the same way."
         placeholder="Search by icon or component name"
         query={rawQuery}
         total={iconCount}
         unit="icons"
-        onExtraChange={setStroke}
         onFilterChange={setGroup}
         onQueryChange={setRawQuery}
       />
 
-      {!query && group === "all" && <IconAnatomy strokeVar={strokeVar} />}
+      {!query && group === "all" && <IconAnatomy />}
 
       {groups.length === 0 && <EmptyResult query={rawQuery} />}
 
@@ -329,7 +353,7 @@ export function IconsPage() {
             <div className="grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-2">
               {item.icons.map(([name, Icon]) => {
                 const usedIn = iconUsage[name] ?? []
-                const importLine = `import { ${name} } from "lucide-react"`
+                const importLine = importLineFor(name)
                 return (
                   <TokenPopover
                     key={name}
@@ -337,7 +361,8 @@ export function IconsPage() {
                     details={{
                       title: displayName(name),
                       rows: [
-                        ["Import", name],
+                        ["Import", `${materialName(name)} as ${name}`],
+                        ["Style", isFilled(name) ? "Rounded, filled" : "Rounded"],
                         ["Used in", usedIn.join(", ") || "-"],
                       ],
                       copyLabel: `Copy import for ${name}`,
@@ -346,7 +371,7 @@ export function IconsPage() {
                       preview: (
                         <span className="flex h-20 items-center justify-center gap-6 rounded-lg bg-[var(--bh-bg-subtle)]">
                           {[16, 20, 24].map((size) => (
-                            <Icon key={size} aria-hidden="true" style={{ height: size, strokeWidth: strokeVar, width: size }} />
+                            <Icon key={size} aria-hidden="true" size={size} />
                           ))}
                         </span>
                       ),
@@ -356,7 +381,6 @@ export function IconsPage() {
                       <Icon
                         aria-hidden="true"
                         className="size-[var(--bh-icon-size-default)] text-foreground"
-                        style={{ strokeWidth: strokeVar }}
                       />
                       <span className="max-w-full truncate text-xs text-muted-foreground">
                         {displayName(name)}
@@ -373,7 +397,7 @@ export function IconsPage() {
       <FoundationSection
         id="icons-pack-review"
         title="Icon pack review"
-        description="The open-source packs that were compared before Lucide was chosen."
+        description="The open-source packs that were compared. Banhaten uses Material Symbols."
       >
         <DocsDisclosure id="icons-pack-review-panel" summary="Open the pack explorer">
           <React.Suspense fallback={<p className="text-sm text-muted-foreground">Loading explorer…</p>}>
@@ -385,11 +409,11 @@ export function IconsPage() {
   )
 }
 
-function IconAnatomy({ strokeVar }: { strokeVar: string }) {
+function IconAnatomy() {
   return (
     <FoundationSection
       id="icons-anatomy"
-      title="Size and stroke"
+      title="Size and style"
       description="Icons draw at 20px and fill a 20px slot, so they sit on the same line as 14 and 15px text."
     >
       <div className="grid gap-3 @[44rem]/page:grid-cols-2">
@@ -413,7 +437,7 @@ function IconAnatomy({ strokeVar }: { strokeVar: string }) {
               <span className="grid justify-items-center gap-2">
                 {/* Drawn four times larger so the slot is visible. */}
                 <span className="relative grid size-20 place-items-center rounded-sm bg-[var(--bh-bg-accent-sky-subtle)] shadow-[inset_0_0_0_1px_var(--bh-border-accent-sky-strong)]">
-                  <InfoIcon aria-hidden="true" className="size-20" style={{ strokeWidth: strokeVar }} />
+                  <InfoIcon aria-hidden="true" className="size-20" />
                 </span>
                 <span className="text-xs text-muted-foreground">20 in 20, at 4×</span>
               </span>
@@ -425,10 +449,9 @@ function IconAnatomy({ strokeVar }: { strokeVar: string }) {
               ].map(([label, token]) => (
                 <span key={label} className="flex items-center gap-2">
                   <span className="grid size-[var(--bh-icon-slot-size-default)] place-items-center">
-                    <CircleCheckIcon
+                    <CheckCircleIcon
                       aria-hidden="true"
                       className="size-[var(--bh-icon-size-default)] text-[var(--bh-content-success-default)]"
-                      style={{ strokeWidth: strokeVar }}
                     />
                   </span>
                   <span
@@ -448,30 +471,22 @@ function IconAnatomy({ strokeVar }: { strokeVar: string }) {
         </FoundationCanvas>
 
         <FoundationCanvas className="grid content-start gap-4">
-          <p className="text-xs font-medium text-muted-foreground">Stroke</p>
-          <div className="grid grid-cols-5 gap-2">
-            {strokes.map((item) => (
-              <TokenPopover
-                key={item.id}
-                label={`${item.label} stroke details`}
-                details={{
-                  title: `Stroke ${item.label.toLowerCase()}`,
-                  rows: [["Width", item.value]],
-                  cssVar: `--bh-icon-stroke-${item.id}`,
-                }}
-              >
-                <span className="grid justify-items-center gap-2 rounded-lg py-2 transition-colors group-hover/token:bg-[var(--bh-bg-subtle-hover)]">
-                  <SparklesIcon
-                    aria-hidden="true"
-                    className="size-8"
-                    style={{ strokeWidth: `var(--bh-icon-stroke-${item.id})` }}
-                  />
-                  <span className="text-xs font-medium">{item.label}</span>
-                  <span className="-mt-1.5 text-xs tabular-nums text-muted-foreground">{item.value}</span>
+          <p className="text-xs font-medium text-muted-foreground">Style</p>
+          <div className="grid grid-cols-3 gap-2">
+            {stylePairs.map(([label, Outline, Filled]) => (
+              <span key={label} className="grid justify-items-center gap-2 rounded-lg py-2">
+                <span className="flex items-center gap-3">
+                  <Outline aria-hidden="true" className="size-8" />
+                  <Filled aria-hidden="true" className="size-8" />
                 </span>
-              </TokenPopover>
+                <span className="text-xs font-medium">{label}</span>
+              </span>
             ))}
           </div>
+          <p className="text-xs text-muted-foreground">
+            Rounded style, weight 400. The outline glyph is the default; the filled glyph marks a selected or
+            finished state and comes from the <code>/rounded/filled</code> entry.
+          </p>
         </FoundationCanvas>
       </div>
     </FoundationSection>

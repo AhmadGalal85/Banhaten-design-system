@@ -68,7 +68,7 @@ const previewImageAmber = new URL("../../assets/images/art-05.jpg", import.meta.
 const previewImageGreen = new URL("../../assets/images/art-08.jpg", import.meta.url).href
 
 const compactTableStyle = {
-  "--ds-table-min-width": "0px",
+  "--bh-table-min-width": "0px",
 } as React.CSSProperties
 
 /**
@@ -109,7 +109,7 @@ const baseVariantColumns: TableColumn<VariantRow>[] = [
   {
     id: "note",
     header: "State",
-    width: 140,
+    width: 160,
     item: (row) => ({ type: "text", value: row.note, tone: "subtle" }),
   },
 ]
@@ -790,7 +790,8 @@ const anatomyColumns: TableColumn<AnatomyRow>[] = [
   {
     id: "name",
     header: "Name",
-    width: 200,
+    // Fills what the wrap's 1px border leaves; two fixed widths that add up to the wrap overflow it by 2px.
+    width: "fill",
     item: (row) => ({ type: "text", value: row.name, weight: "medium" }),
   },
   {
@@ -818,7 +819,7 @@ const columns: TableColumn<ProjectRow>[] = [
   {
     id: "name",
     header: "Name",
-    width: 200,
+    width: "fill",
     item: (row) => ({ type: "text", value: row.name, weight: "medium" }),
   },
   {
@@ -1134,7 +1135,7 @@ export default function TablePage() {
       title: "Localized pagination",
       code: localizedDataTableCode,
       children: (
-        <div className="w-full min-w-0">
+        <div className="w-full min-w-0" style={compactTableStyle}>
           <DataTable
             columns={densityColumns}
             dir="rtl"

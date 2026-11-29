@@ -13,7 +13,7 @@
     ]
   },
   "dependencies": {
-    "lucide-react": "^1.17.0"
+    "@nine-thirty-five/material-symbols-react": "^2.7.0"
   },
   "registryDependencies": [
     "button"

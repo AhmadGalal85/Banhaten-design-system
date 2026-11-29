@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import {
-  ChevronRightIcon,
-  FolderIcon,
-  HomeIcon,
-} from "lucide-react";
+  ChevronRight as ChevronRightIcon,
+  Folder as FolderIcon,
+  Home as HomeIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded";
 import "./breadcrumbs.css";
 
 export type BreadcrumbSeparator = "slash" | "chevron";
@@ -137,14 +137,14 @@ function Separator({ separator }: { separator: BreadcrumbSeparator }) {
 }
 
 export function BreadcrumbHomeIcon() {
-  return <HomeIcon aria-hidden="true" strokeWidth="var(--bh-icon-stroke-190)" />;
+  return <HomeIcon aria-hidden="true" />;
 }
 
 export function BreadcrumbFolderIcon() {
-  return <FolderIcon aria-hidden="true" strokeWidth="var(--bh-icon-stroke-190)" />;
+  return <FolderIcon aria-hidden="true" />;
 }
 
 function ChevronIcon() {
-  return <ChevronRightIcon aria-hidden="true" strokeWidth="var(--bh-icon-stroke-200)" />;
+  return <ChevronRightIcon aria-hidden="true" />;
 }
 

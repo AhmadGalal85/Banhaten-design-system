@@ -1,5 +1,5 @@
 import * as React from "react"
-import { LayersIcon } from "lucide-react"
+import { Layers as LayersIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -262,7 +262,7 @@ const customIconCode = `<PageHeader
   breadcrumbs={false}
   dir="ltr"
   headingLevel={4}
-  icon={<LayersIcon aria-hidden="true" strokeWidth="var(--bh-icon-stroke-190)" />}
+  icon={<LayersIcon aria-hidden="true" />}
   metaInfo="12 in transit"
   tabs={false}
   title="Shipments"
@@ -552,7 +552,6 @@ const pageHeaderAlternatives: DocAlternative[] = [
         icon={
           <LayersIcon
             aria-hidden="true"
-            strokeWidth="var(--bh-icon-stroke-190)"
           />
         }
         metaInfo="12 in transit"

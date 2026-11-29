@@ -1,6 +1,9 @@
 .ds-breadcrumbs {
   --breadcrumbs-color: var(--bh-content-subtle);
   --breadcrumbs-current: var(--bh-breadcrumbs-current-content);
+  /* An icon next to a label sits one content step lighter than the label: muted beside subtle links, subtle beside the default current page. */
+  --breadcrumbs-icon: var(--bh-content-muted);
+  --breadcrumbs-current-icon: var(--bh-breadcrumbs-current-icon, var(--bh-content-subtle));
   /* Figma BreadcrumbItem hover is content/muted: links ease back on hover, the current page stays content/default. */
   --breadcrumbs-hover: var(--bh-content-muted);
   --breadcrumbs-border: var(--bh-border-subtle);
@@ -82,7 +85,9 @@
 .ds-breadcrumbs a:focus-visible {
   border-radius: var(--bh-radius-sm-4);
   outline: none;
-  box-shadow: var(--elevation-component-focus-outline);
+  box-shadow: var(--elevation-component-focus-outline-halo);
+  outline: var(--bh-border-width-default) solid var(--bh-border-focus);
+  outline-offset: 0;
 }
 
 .ds-breadcrumbs .is-current {
@@ -96,6 +101,14 @@
   display: inline-grid;
   place-items: center;
   color: currentColor;
+}
+
+.ds-breadcrumbs__icon:not(.ds-breadcrumbs__icon--avatar):has(+ .ds-breadcrumbs__label:not(.ds-breadcrumbs__label--hidden)) {
+  color: var(--breadcrumbs-icon);
+}
+
+.ds-breadcrumbs .is-current .ds-breadcrumbs__icon:not(.ds-breadcrumbs__icon--avatar):has(+ .ds-breadcrumbs__label:not(.ds-breadcrumbs__label--hidden)) {
+  color: var(--breadcrumbs-current-icon);
 }
 
 .ds-breadcrumbs__icon:empty {

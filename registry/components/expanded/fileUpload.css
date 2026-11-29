@@ -82,18 +82,18 @@
   border: 0;
   border-radius: var(--bh-radius-2xl-12);
   background: var(--bh-bg-default);
-  color: var(--bh-content-default);
-  box-shadow:
-    inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-subtle),
-    var(--elevation-component-default);
+  color: var(--bh-content-subtle);
+  /* 1px lines in this file are inset outlines, not inset box-shadows: browsers snap outlines to whole device
+     pixels, so each line is one even pixel all round at 125-175% screen scaling. */
+  box-shadow: var(--elevation-component-default);
+  outline: var(--bh-border-width-default) solid var(--bh-border-subtle);
+  outline-offset: calc(var(--bh-border-width-default) * -1);
 }
 
 .ds-file-upload__dropzone:hover .ds-file-upload__icon,
 .ds-file-upload__dropzone.is-hover .ds-file-upload__icon,
 .ds-file-upload__dropzone[aria-disabled="true"] .ds-file-upload__icon {
-  box-shadow:
-    inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-subtle),
-    var(--elevation-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .ds-file-upload__icon svg {
@@ -162,9 +162,7 @@
 
 .ds-file-upload-row {
   --ds-file-upload-row-border: var(--bh-border-subtle);
-  --ds-file-upload-row-elevation:
-    inset 0px 0px 0px var(--bh-border-width-default) var(--ds-file-upload-row-border),
-    var(--elevation-component-default);
+  --ds-file-upload-row-elevation: var(--elevation-component-default);
 
   min-height: calc(var(--bh-space-9xl-64) + var(--bh-space-md-8));
   display: flex;
@@ -175,6 +173,8 @@
   border-radius: var(--bh-radius-2xl-12);
   background: var(--bh-bg-raised);
   box-shadow: var(--ds-file-upload-row-elevation);
+  outline: var(--bh-border-width-default) solid var(--ds-file-upload-row-border);
+  outline-offset: calc(var(--bh-border-width-default) * -1);
   overflow: clip;
 }
 
@@ -433,7 +433,8 @@
   overflow: hidden;
   border-radius: var(--bh-radius-lg-8);
   background: var(--bh-bg-default);
-  box-shadow: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-subtle);
+  outline: var(--bh-border-width-default) solid var(--bh-border-subtle);
+  outline-offset: calc(var(--bh-border-width-default) * -1);
   color: var(--bh-content-default);
   font-family: var(--bh-font-family);
 }

@@ -19,6 +19,8 @@
   --banner-height-title: calc(var(--bh-space-8xl-48) + var(--bh-space-xs-4));
   --banner-input-width: var(--bh-input-width);
   --banner-elevation-floating: var(--elevation-05);
+  --banner-elevation-floating-shadow: var(--elevation-05-shadow);
+  --banner-elevation-floating-ring: var(--elevation-05-ring);
 
   box-sizing: border-box;
   position: relative;
@@ -91,13 +93,23 @@
   --banner-fg: var(--banner-content-default);
   --banner-link-fg: var(--banner-content-link);
   --banner-icon-fg: var(--bh-content-subtle);
-  /* Figma INSIDE stroke: a full-width bar keeps only its bottom rule, a floating banner is outlined. Drawn inset
-     so the banner keeps its 48/52/60 height. */
-  box-shadow: inset 0 calc(var(--bh-space-xxxs-1) * -1) 0 0 var(--banner-border-subtle);
+  /* Figma INSIDE stroke: a full-width bar keeps only its bottom rule, a floating banner is outlined. Both are
+     drawn inside the box so the banner keeps its 48/52/60 height, and both are real borders or outlines, which
+     browsers snap to whole device pixels (an inset box-shadow was a full and a partial pixel at 150%). */
+}
+
+.ds-banner--grey:not(.ds-banner--floating)::after {
+  border-bottom: var(--bh-space-xxxs-1) solid var(--banner-border-subtle);
+  bottom: 0;
+  content: "";
+  inset-inline: 0;
+  pointer-events: none;
+  position: absolute;
 }
 
 .ds-banner--grey.ds-banner--floating {
-  box-shadow: inset 0 0 0 var(--bh-space-xxxs-1) var(--banner-border-subtle);
+  outline: var(--bh-space-xxxs-1) solid var(--banner-border-subtle);
+  outline-offset: calc(var(--bh-space-xxxs-1) * -1);
 }
 
 .ds-banner--brand-light {
@@ -109,7 +121,10 @@
 
 /* Every floating Brand banner carries elevation/05 in Figma, Slim included. */
 .ds-banner--floating.ds-banner--brand {
-  box-shadow: var(--banner-elevation-floating);
+  /* 1px outer ring as an outline (snapped to whole device pixels), not the ring inside elevation/05. */
+  box-shadow: var(--banner-elevation-floating-shadow);
+  outline: var(--bh-space-xxxs-1) solid var(--banner-elevation-floating-ring);
+  outline-offset: 0;
 }
 
 .ds-banner__main,

@@ -98,8 +98,8 @@
     "narrowContainers": "The toolbar wraps and the table owns local horizontal scrolling instead of overlapping controls or overflowing the page."
   },
   "dependencies": {
-    "@radix-ui/react-slot": "^1.2.3",
-    "lucide-react": "^1.17.0"
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
+    "@radix-ui/react-slot": "^1.2.3"
   },
   "registryDependencies": [
     "avatar",
@@ -215,8 +215,6 @@
     "--bh-font-weight-semibold",
     "--bh-icon-size-default",
     "--bh-icon-slot-size-default",
-    "--bh-icon-stroke-190",
-    "--bh-icon-stroke-225",
     "--bh-input-width",
     "--bh-interactive-ghost-hover",
     "--bh-opacity-0",
@@ -282,7 +280,7 @@
     "--bh-text-body-sm-regular-font-weight",
     "--bh-text-body-sm-regular-letter-spacing",
     "--bh-text-body-sm-regular-line-height",
-    "--elevation-component-focus-outline",
+    "--elevation-component-focus-outline-halo",
     "--elevation-component-focus-ring"
   ]
 }

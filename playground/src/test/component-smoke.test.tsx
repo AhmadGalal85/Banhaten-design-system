@@ -243,7 +243,16 @@ import {
 import { FileUpload, FileUploadPresentation } from "@/banban-components/FileUpload"
 import { OnboardingStepListItem } from "@/banban-components/OnboardingStepListItem"
 import { PageHeader } from "@/banban-components/PageHeader"
-import { Slideout } from "@/banban-components/Slideout"
+import {
+  Slideout,
+  SlideoutBody,
+  SlideoutClose,
+  SlideoutContent,
+  SlideoutFooter,
+  SlideoutHeader,
+  SlideoutTitle,
+  SlideoutTrigger,
+} from "@/components/ui/slideout"
 import { HorizontalStepItem, Steps, VerticalStepItem } from "@/banban-components/Steps"
 import {
   DataTable as ExpandedDataTable,
@@ -1061,7 +1070,21 @@ const expandedCases: SmokeCase[] = [
   },
   {
     name: "Slideout",
-    renderCase: (direction) => <Slideout dir={direction} />,
+    renderCase: (direction) => (
+      <Slideout defaultOpen>
+        <SlideoutTrigger asChild>
+          <Button size="md" variant="outline">
+            Open filters
+          </Button>
+        </SlideoutTrigger>
+        <SlideoutContent aria-describedby={undefined} dir={direction} variant="full">
+          <SlideoutHeader>
+            <SlideoutTitle>Filters</SlideoutTitle>
+          </SlideoutHeader>
+          <SlideoutBody>Slideout body</SlideoutBody>
+        </SlideoutContent>
+      </Slideout>
+    ),
   },
   {
     name: "Steps",
@@ -1233,7 +1256,8 @@ it("Toast renders semantic intents and action callbacks", async () => {
     const card = screen.getByText(text).closest("[data-slot=toast]")
     expect(toastElement?.getAttribute("data-type")).toBe(type)
     expect(card?.getAttribute("data-intent")).toBe(intent)
-    expect(card?.getAttribute("class")).toContain("shadow-[var(--elevation-05)]")
+    expect(card?.getAttribute("class")).toContain("shadow-[var(--elevation-05-shadow)]")
+    expect(card?.getAttribute("class")).toContain("[--bh-surface-ring:var(--elevation-05-ring)]")
     const icon = card?.querySelector("[data-slot=toast-icon]")
     expect(icon?.querySelector("svg")).not.toBeNull()
     expect(icon?.getAttribute("class")).toContain(color)
@@ -1457,7 +1481,7 @@ it("Input optional icon slots default off, infer custom nodes, and preserve fals
   rerender(<Input aria-label="Project name" showAtSign showInfo />)
 
   expect(
-    container.querySelector('[data-slot="input-leading-icon"] .lucide-at-sign')
+    container.querySelector('[data-slot="input-leading-icon"] svg')
   ).toBeInTheDocument()
   expect(container.querySelector('[data-slot="input-info-icon"]')).toBeInTheDocument()
 })
@@ -2097,6 +2121,21 @@ it("only describes Field controls with mounted description and error nodes", asy
   await waitFor(() => expect(control).not.toHaveAttribute("aria-describedby"))
 })
 
+it("lets a ScrollArea with only a max height shrink its viewport and scroll", () => {
+  // jsdom has no layout, so this guards the flex contract that makes max-height
+  // work: without it the viewport keeps its full content height and clips.
+  const { container } = render(
+    <ScrollArea className="max-h-48">
+      <div className="h-96">Scrollable content</div>
+    </ScrollArea>
+  )
+
+  const root = container.querySelector('[data-slot="scroll-area"]')
+  const viewport = container.querySelector('[data-slot="scroll-area-viewport"]')
+  expect(root).toHaveClass("flex", "flex-col", "overflow-hidden", "max-h-48")
+  expect(viewport).toHaveClass("min-h-0", "flex-1")
+})
+
 it("makes ScrollArea viewports keyboard reachable and configurable", () => {
   const { container, rerender } = render(
     <ScrollArea className="h-16 w-16">
@@ -2157,25 +2196,54 @@ it("names expanded Table progress meters", () => {
   expect(screen.getByRole("progressbar", { name: "86%" })).toBeInTheDocument()
 })
 
-it("defines Slideout as a named presentational region with owned actions", () => {
-  const { container } = render(
-    <Slideout
-      actionLabel="Reset"
-      closeLabel="Close"
-      primaryActionLabel="Apply"
-      secondaryActionLabel="Cancel"
-      title="Filters"
-    >
-      Filter content
+it("opens Slideout as a named dialog whose header and footer actions are owned Buttons", () => {
+  render(
+    <Slideout defaultOpen>
+      <SlideoutContent aria-describedby={undefined} closeLabel="Close filters" size="sm">
+        <SlideoutHeader
+          action={
+            <button data-slot="button" type="button">
+              Reset
+            </button>
+          }
+        >
+          <SlideoutTitle>Filters</SlideoutTitle>
+        </SlideoutHeader>
+        <SlideoutBody>Filter content</SlideoutBody>
+        <SlideoutFooter>
+          <SlideoutClose asChild>
+            <button data-slot="button" type="button">
+              Apply
+            </button>
+          </SlideoutClose>
+        </SlideoutFooter>
+      </SlideoutContent>
     </Slideout>
   )
 
-  expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
-  expect(screen.getByRole("region", { name: "Filters" })).toBeInTheDocument()
-  for (const button of screen.getAllByRole("button")) {
-    expect(button).toHaveAttribute("data-slot", "button")
-  }
-  expect(container.querySelectorAll("button")).toHaveLength(4)
+  const dialog = screen.getByRole("dialog", { name: "Filters" })
+  expect(dialog).toHaveAttribute("data-variant", "floating")
+  expect(dialog).toHaveAttribute("data-size", "sm")
+  const close = screen.getByRole("button", { name: "Close filters" })
+  expect(close).toHaveAttribute("data-slot", "button")
+  expect(close.closest("[data-slot='slideout-header']")).not.toBeNull()
+  expect(screen.getAllByRole("button")).toHaveLength(3)
+})
+
+it("keeps deprecated Sheet as an alias of Slideout with size default as md", () => {
+  render(
+    <Sheet defaultOpen>
+      <SheetContent aria-describedby={undefined} size="default">
+        <SheetHeader>
+          <SheetTitle>Workspace settings</SheetTitle>
+        </SheetHeader>
+      </SheetContent>
+    </Sheet>
+  )
+
+  const dialog = screen.getByRole("dialog", { name: "Workspace settings" })
+  expect(dialog).toHaveAttribute("data-slot", "slideout-content")
+  expect(dialog).toHaveAttribute("data-size", "md")
 })
 
 it("keeps expanded components inside an inherited RTL boundary", () => {
@@ -2187,7 +2255,6 @@ it("keeps expanded components inside an inherited RTL boundary", () => {
       <FileUpload files={[]} />
       <OnboardingStepListItem label="الخطوة" />
       <PageHeader title="العنوان" tabs={false} />
-      <Slideout title="مرشحات">محتوى</Slideout>
       <Steps items={[]} />
       <Timeline ariaLabel="الجدول الزمني" />
     </div>
@@ -2200,7 +2267,6 @@ it("keeps expanded components inside an inherited RTL boundary", () => {
     ".ds-file-upload",
     ".ds-onboarding-step",
     ".ds-page-header",
-    ".ds-slideout",
     ".ds-steps",
     ".ds-timeline",
   ]) {

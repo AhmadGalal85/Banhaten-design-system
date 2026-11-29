@@ -43,7 +43,7 @@
     "keyboard": "Horizontal timelines are focusable and own local inline scrolling in narrow containers."
   },
   "dependencies": {
-    "lucide-react": "^1.17.0"
+    "@nine-thirty-five/material-symbols-react": "^2.7.0"
   },
   "parts": [
     "Timeline",
@@ -77,14 +77,15 @@
     "--bh-bg-muted",
     "--bh-border-brand-strong",
     "--bh-border-default",
+    "--bh-border-focus",
     "--bh-border-subtle",
+    "--bh-border-width-default",
     "--bh-content-default",
     "--bh-content-on-brand",
     "--bh-content-subtle",
     "--bh-font-family",
     "--bh-font-weight-regular",
     "--bh-font-weight-semibold",
-    "--bh-icon-stroke-300",
     "--bh-radius-full",
     "--bh-space-3xl-16",
     "--bh-space-4xl-20",
@@ -107,6 +108,6 @@
     "--bh-timeline-leading-date-width",
     "--bh-timeline-narrow-width",
     "--bh-timeline-sidebar-width",
-    "--elevation-component-focus-stroke"
+    "--elevation-component-focus-ring"
   ]
 }

@@ -1,6 +1,9 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
+import {
+  ChevronLeft as ChevronLeftIcon,
+  ChevronRight as ChevronRightIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { cn } from "@/lib/utils"
 import { useResolvedDirection } from "@/hooks/use-direction"
@@ -516,7 +519,6 @@ function PaginationArrowIcon({ type }: { type: "previous" | "next" }) {
         className="size-[var(--bh-pagination-icon-size)]"
         data-rtl-flip="true"
         focusable="false"
-        strokeWidth="var(--bh-icon-stroke-225)"
       />
     </span>
   )

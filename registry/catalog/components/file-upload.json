@@ -52,7 +52,7 @@
     "semantics": "The native file input remains the owned component's intrinsic control; status graphics are decorative in rows and named only when standalone."
   },
   "dependencies": {
-    "lucide-react": "^1.17.0"
+    "@nine-thirty-five/material-symbols-react": "^2.7.0"
   },
   "registryDependencies": [
     "button",

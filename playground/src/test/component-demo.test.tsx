@@ -4,15 +4,19 @@ import { describe, expect, it } from "vitest"
 import { demos } from "../app/demos/catalog"
 import { DemosPage } from "../app/demos"
 
-describe("component demos page", () => {
+// Each test renders every demo twice (light and dark), which runs past
+// vitest's 5s default when the whole suite runs in parallel.
+describe("component demos page", { timeout: 20_000 }, () => {
   it("lists every demo in the anchor nav and as its own section", () => {
     const { container } = render(<DemosPage />)
 
     expect(demos.length).toBeGreaterThanOrEqual(1)
+    // The section bar is the DS Tabs: each tab controls (and jumps to) its section.
+    const nav = screen.getByRole("tablist", { name: "Page sections" })
     for (const demo of demos) {
-      expect(screen.getByRole("link", { name: demo.title })).toHaveAttribute(
-        "href",
-        `#demos-${demo.id}`
+      expect(within(nav).getByRole("tab", { name: demo.title })).toHaveAttribute(
+        "aria-controls",
+        `demos-${demo.id}`
       )
       expect(container.querySelector(`#demos-${demo.id}`)).not.toBeNull()
     }

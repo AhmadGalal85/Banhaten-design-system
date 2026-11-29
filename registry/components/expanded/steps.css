@@ -156,15 +156,15 @@
 .ds-step-marker--icon svg {
   width: var(--bh-space-3xl-16);
   height: var(--bh-space-3xl-16);
-  fill: none;
-  stroke: currentColor;
 }
 
 /* Figma StepNumberItem color: Default is muted with a border; the accents fill with on-color text (Golden uses on-light). */
 .ds-step-marker[data-color="default"] {
   color: var(--steps-content-default);
   background: var(--bh-bg-muted);
-  box-shadow: inset 0 0 0 var(--bh-border-width-default) var(--steps-border-default);
+  /* Inset outline, not an inset box-shadow: outlines snap to whole device pixels (even ring at 150%). */
+  outline: var(--bh-border-width-default) solid var(--steps-border-default);
+  outline-offset: calc(var(--bh-border-width-default) * -1);
 }
 
 .ds-step-marker[data-color="green"],

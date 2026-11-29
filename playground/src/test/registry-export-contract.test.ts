@@ -60,6 +60,8 @@ describe("registry supported export contract", () => {
         "MenubarPortal",
         "MenubarRadioGroup",
         "MenubarSub",
+        "MenubarSubContent",
+        "MenubarSubTrigger",
       ])
     )
   })

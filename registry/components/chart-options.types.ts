@@ -35,6 +35,7 @@ export interface ChartSpec {
   horizontal?: boolean
   legend?: boolean
   brush?: boolean
+  /** Value labels. Pie, donut and radial charts draw none unless this is `"inside"` or `"outside"`; Sankey shows node names unless it is `"none"`. */
   labels?: "none" | "inside" | "outside"
   max?: number
   grid?: "polygon" | "circle"

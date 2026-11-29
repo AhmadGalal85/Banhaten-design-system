@@ -1,4 +1,6 @@
-import { CircleCheckIcon } from "lucide-react";
+import {
+  CheckCircle as MaterialCheckCircleIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded";
 
 import "./onboardingStepListItem.css";
 
@@ -51,9 +53,8 @@ export function OnboardingStepListItem({
 function CheckCircleIcon() {
   return (
     <span className="ds-onboarding-step__check-slot" aria-hidden="true">
-      <CircleCheckIcon
+      <MaterialCheckCircleIcon
         className="ds-onboarding-step__check"
-        strokeWidth="var(--bh-icon-stroke-225)"
       />
     </span>
   );

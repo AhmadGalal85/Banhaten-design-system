@@ -57,7 +57,7 @@ const TableContainer = React.forwardRef<HTMLDivElement, TableContainerProps>(
         ref={ref}
         className={cn(
           "relative min-w-0 max-w-full overflow-hidden rounded-[var(--bh-table-container-radius)] bg-[var(--bh-table-container-bg)]",
-          "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_var(--bh-border-width-default)_var(--bh-table-container-border)] after:content-['']",
+          "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:border-[length:var(--bh-border-width-default)] after:border-solid after:border-[color:var(--bh-table-container-border)] after:content-['']",
           className
         )}
         {...props}
@@ -201,7 +201,13 @@ const TableCellText = React.forwardRef<HTMLSpanElement, TableCellTextProps>(
         {leading && (
           <span
             data-slot="table-cell-text-leading"
-            className="inline-flex shrink-0 items-center justify-center"
+            // A leading icon sits one content step lighter than the label: subtle beside default, muted beside subtle.
+            className={cn(
+              "inline-flex shrink-0 items-center justify-center",
+              tone === "subtle"
+                ? "[&>svg]:text-[var(--bh-content-muted)]"
+                : "[&>svg]:text-[var(--bh-content-subtle)]"
+            )}
           >
             {leading}
           </span>
@@ -251,7 +257,7 @@ const TableCellLink = React.forwardRef<HTMLButtonElement, TableCellLinkProps>(
         type={asChild ? undefined : (type ?? "button")}
         className={cn(
           "inline-block max-w-full cursor-pointer truncate rounded-[var(--bh-radius-sm-4)] border-0 bg-transparent p-[var(--bh-space-none)] text-start align-top [color:inherit] [font:inherit] tracking-[inherit] no-underline outline-none hover:underline",
-          "focus-visible:underline focus-visible:shadow-[var(--elevation-component-focus-outline)]",
+          "focus-visible:underline focus-visible:outline-solid focus-visible:outline-[length:var(--bh-border-width-default)] focus-visible:outline-offset-0 focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-outline-halo)]",
           className
         )}
         {...props}

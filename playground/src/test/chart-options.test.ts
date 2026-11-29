@@ -138,6 +138,17 @@ describe("native chart integration", () => {
     } finally { chart.dispose() }
   })
 
+  it("draws pie slices without labels by default and adds percentages only with labels inside", () => {
+    const pieLabel = (spec: ChartSpec) => {
+      const series = createChartOption(theme, spec).series as { label: { show: boolean; formatter?: string } }[]
+      return series[0].label
+    }
+    for (const variant of [undefined, "donut", "padded", "petal"] as const) {
+      expect(pieLabel({ family: "pie", data, series: [{ key: "a" }], variant }).show).toBe(false)
+    }
+    expect(pieLabel({ family: "pie", data, series: [{ key: "a" }], labels: "inside" })).toMatchObject({ show: true, formatter: "{d}%" })
+  })
+
   it("disables perpetual dash animation for reduced motion and cleans up pointer listeners", () => {
     const on = vi.fn()
     const off = vi.fn()

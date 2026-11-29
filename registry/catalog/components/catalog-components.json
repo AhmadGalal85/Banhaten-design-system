@@ -30,7 +30,7 @@
     "spacing": "Catalog dividers use logical flex order and gaps, so labels and actions remain centered in either direction."
   },
   "dependencies": {
-    "lucide-react": "^1.17.0"
+    "@nine-thirty-five/material-symbols-react": "^2.7.0"
   },
   "registryDependencies": [
     "breadcrumbs",

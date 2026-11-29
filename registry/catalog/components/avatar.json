@@ -20,9 +20,9 @@
     ]
   },
   "dependencies": {
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
     "@radix-ui/react-avatar": "^1.1.10",
-    "class-variance-authority": "^0.7.1",
-    "lucide-react": "^1.17.0"
+    "class-variance-authority": "^0.7.1"
   },
   "parts": [
     "Avatar",
@@ -250,10 +250,6 @@
     "--bh-font-weight-medium",
     "--bh-font-weight-semibold",
     "--bh-icon-slot-size-default",
-    "--bh-icon-stroke-210",
-    "--bh-icon-stroke-240",
-    "--bh-icon-stroke-260",
-    "--bh-icon-stroke-280",
     "--bh-interactive-brand-default",
     "--bh-radius-full",
     "--bh-radius-lg-8",

@@ -2,7 +2,12 @@
 
 import * as React from "react"
 import type { EChartsOption, PieSeriesOption } from "echarts"
-import { Bike, Gauge, Mountain, Zap } from "lucide-react"
+import {
+  Bolt as BoltIcon,
+  DirectionsBike as DirectionsBikeIcon,
+  Landscape as LandscapeIcon,
+  Speed as SpeedIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { cn } from "@/lib/utils"
 import { Badge } from "./badge"
@@ -185,9 +190,9 @@ function BudgetBlock({ spec }: { spec: ChartSpec }) {
 
 function RideBlock({ spec }: { spec: ChartSpec }) {
   const [distance, ...metrics] = spec.data
-  const icons = [Mountain, Zap, Gauge]
+  const icons = [LandscapeIcon, BoltIcon, SpeedIcon]
   return <div className="bh-chart-block-ride"><div className="bh-chart-block-ride-main">
-    <div className="bh-chart-block-ride-distance"><Bike aria-hidden="true" /><Stat label="Distance ridden" value={<>{distance.value}<small>km</small></>} detail={`Goal: ${distance.goal} km`} /></div>
+    <div className="bh-chart-block-ride-distance"><DirectionsBikeIcon aria-hidden="true" /><Stat label="Distance ridden" value={<>{distance.value}<small>km</small></>} detail={`Goal: ${distance.goal} km`} /></div>
     <Progress aria-label="Distance goal" value={numeric(distance, "value")} max={numeric(distance, "goal")} labelPosition="none" showIndicator={false} />
     <div className="bh-chart-block-metric-rings">{metrics.map((row, index) => {
       const Icon = icons[index]

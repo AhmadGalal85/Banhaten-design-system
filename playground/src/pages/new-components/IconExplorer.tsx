@@ -70,7 +70,7 @@ function collectionToRows(collection: CatalogResponse) {
 }
 
 export function IconExplorer() {
-  const [activePackId, setActivePackId] = useState("lucide");
+  const [activePackId, setActivePackId] = useState("material-symbols");
   const [activeVariantByPack, setActiveVariantByPack] = useState<Record<string, string>>({});
   const [view, setView] = useState<ExplorerView>("evaluate");
   const [packQuery, setPackQuery] = useState("");
@@ -208,7 +208,7 @@ export function IconExplorer() {
         <div className="icons-sidebar__header">
           <span className="icons-mark">
             <span className="inline-flex size-[var(--bh-icon-slot-size-default)] items-center justify-center">
-              <Icon name="lucide:boxes" size={18} />
+              <Icon name="material-symbols:widgets-outline-rounded" size={18} />
             </span>
           </span>
           <div>
@@ -555,7 +555,7 @@ export function IconExplorer() {
                   ))}
                 </select>
                 <button className="preview-button" disabled={activeCatalog.status === "loading"} onClick={loadCatalog} type="button">
-                  <Icon name="lucide:download-cloud" size={18} />
+                  <Icon name="material-symbols:cloud-download-outline-rounded" size={18} />
                   {activeCatalog.status === "loading" ? "Loading" : "Load catalog"}
                 </button>
               </div>
@@ -575,7 +575,7 @@ export function IconExplorer() {
 
             {activeCatalog.status === "loaded" && renderLimit < catalogRows.length && (
               <button className="preview-button icons-load-more" onClick={() => setRenderLimit((current) => current + 180)} type="button">
-                <Icon name="lucide:plus" size={18} />
+                <Icon name="material-symbols:add-rounded" size={18} />
                 Show more
               </button>
             )}

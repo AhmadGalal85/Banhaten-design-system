@@ -12,8 +12,8 @@
     ]
   },
   "dependencies": {
-    "class-variance-authority": "^0.7.1",
-    "lucide-react": "^1.17.0"
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
+    "class-variance-authority": "^0.7.1"
   },
   "parts": [
     "Pagination"
@@ -75,7 +75,6 @@
   "tokens": [
     "--bh-border-brand-strong",
     "--bh-content-disabled",
-    "--bh-icon-stroke-225",
     "--bh-pagination-action-gap",
     "--bh-pagination-active-bg",
     "--bh-pagination-active-border",

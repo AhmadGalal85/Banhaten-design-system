@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
-import { SearchIcon } from "lucide-react";
+import { Search as SearchIcon } from "@nine-thirty-five/material-symbols-react/rounded";
 
 import { Button, type ButtonProps } from "@/components/ui/button";
 

@@ -1,5 +1,9 @@
 import * as React from "react"
-import { CopyIcon, InfoIcon, SettingsIcon } from "lucide-react"
+import {
+  ContentCopy as ContentCopyIcon,
+  Info as InfoIcon,
+  Settings as SettingsIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -69,7 +73,7 @@ const pointerPositionsArrayCode = `const pointerPositions = [
   "center-right",
 ] as const`
 
-const baseCode = `import { InfoIcon } from "lucide-react"
+const baseCode = `import { Info as InfoIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -246,7 +250,7 @@ const hoverCode = `<TooltipProvider delayDuration={300}>
     <Tooltip>
       <TooltipTrigger asChild>
         <Button aria-label="Copy tracking link" size="icon-md" variant="secondary">
-          <CopyIcon aria-hidden="true" />
+          <ContentCopyIcon aria-hidden="true" />
         </Button>
       </TooltipTrigger>
       <TooltipContent pointerPosition="top-center" showShortcut={false}>
@@ -572,7 +576,7 @@ const tooltipAlternatives: DocAlternative[] = [
           <Tooltip>
             <TooltipTrigger asChild>
               <Button aria-label="Copy tracking link" size="icon-md" variant="secondary">
-                <CopyIcon aria-hidden="true" />
+                <ContentCopyIcon aria-hidden="true" />
               </Button>
             </TooltipTrigger>
             <TooltipContent pointerPosition="top-center" showShortcut={false}>

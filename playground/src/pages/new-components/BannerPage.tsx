@@ -1,5 +1,5 @@
 import * as React from "react"
-import { RocketIcon } from "lucide-react"
+import { RocketLaunch as RocketLaunchIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 import {
   Banner,
@@ -111,10 +111,9 @@ const contentCode = `${copyCode("payrollBannerCopy", payrollBannerCopy)}<div cla
 const customIconCode = `${bannerCopyCode}<Banner
   {...bannerCopy}
   icon={
-    <RocketIcon
+    <RocketLaunchIcon
       aria-hidden="true"
       className="ds-banner__icon"
-      strokeWidth="var(--bh-icon-stroke-210)"
     />
   }
   type="single-action-inline"
@@ -355,10 +354,9 @@ const bannerAlternatives: DocAlternative[] = [
       <Banner
         {...bannerCopy}
         icon={
-          <RocketIcon
+          <RocketLaunchIcon
             aria-hidden="true"
             className="ds-banner__icon"
-            strokeWidth="var(--bh-icon-stroke-210)"
           />
         }
         type="single-action-inline"

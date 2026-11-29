@@ -1,10 +1,10 @@
 import {
-  ArrowUpRightIcon,
-  BadgeCheckIcon,
-  BookmarkIcon,
-  ChevronRightIcon,
-  TrendingUpIcon,
-} from "lucide-react"
+  ArrowOutward as ArrowOutwardIcon,
+  Bookmark as BookmarkIcon,
+  ChevronRight as ChevronRightIcon,
+  TrendingUp as TrendingUpIcon,
+  Verified as VerifiedIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import { Badge } from "@/components/ui/badge"
@@ -71,11 +71,11 @@ export function BadgePage({ tokens }: { tokens: Record<string, string> }) {
             }
           >
             {selection.type === "leading-icon" && (
-              <BadgeCheckIcon data-anatomy-label="icon" data-icon="inline-start" />
+              <VerifiedIcon data-anatomy-label="icon" data-icon="inline-start" />
             )}
             Badge
             {selection.type === "trailing-icon" && (
-              <ArrowUpRightIcon
+              <ArrowOutwardIcon
                 data-anatomy-label="icon"
                 data-icon="inline-end"
                 data-rtl-flip="true"
@@ -175,11 +175,14 @@ return (
   {
     id: "icons",
     title: "Leading icon",
-    code: `import { BadgeCheckIcon, BookmarkIcon } from "lucide-react"
+    code: `import {
+  Bookmark as BookmarkIcon,
+  Verified as VerifiedIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 <div className="flex flex-wrap items-center gap-2">
   <Badge badgeStyle="solid" color="green" type="leading-icon">
-    <BadgeCheckIcon data-icon="inline-start" />
+    <VerifiedIcon data-icon="inline-start" />
     Verified
   </Badge>
   <Badge badgeStyle="outline" type="leading-icon">
@@ -190,7 +193,7 @@ return (
     children: (
       <div className="flex flex-wrap items-center gap-2">
         <Badge data-audit-badge badgeStyle="solid" color="green" type="leading-icon">
-          <BadgeCheckIcon data-icon="inline-start" />
+          <VerifiedIcon data-icon="inline-start" />
           Verified
         </Badge>
         <Badge data-audit-badge badgeStyle="outline" type="leading-icon">
@@ -203,7 +206,7 @@ return (
   {
     id: "trailing-icon",
     title: "Trailing icon",
-    code: `import { TrendingUpIcon } from "lucide-react"
+    code: `import { TrendingUp as TrendingUpIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 <Badge color="green" type="trailing-icon">
   Sales up 12%
@@ -285,12 +288,12 @@ return (
   {
     id: "link",
     title: "As a link",
-    code: `import { ArrowUpRightIcon } from "lucide-react"
+    code: `import { ArrowOutward as ArrowOutwardIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 <Badge asChild badgeStyle="outline" color="blue" type="trailing-icon">
   <a href="#badge">
     Open
-    <ArrowUpRightIcon data-icon="inline-end" data-rtl-flip="true" />
+    <ArrowOutwardIcon data-icon="inline-end" data-rtl-flip="true" />
   </a>
 </Badge>`,
     children: (
@@ -303,7 +306,7 @@ return (
       >
         <a href="#badge">
           Open
-          <ArrowUpRightIcon data-icon="inline-end" data-rtl-flip="true" />
+          <ArrowOutwardIcon data-icon="inline-end" data-rtl-flip="true" />
         </a>
       </Badge>
     ),
@@ -311,7 +314,7 @@ return (
   {
     id: "split-action",
     title: "Split action",
-    code: `import { ChevronRightIcon } from "lucide-react"
+    code: `import { ChevronRight as ChevronRightIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 <div className="flex flex-wrap items-center gap-2">
   <Badge asChild color="blue" splitAction type="trailing-icon">
@@ -361,14 +364,17 @@ return (
   {
     id: "rtl",
     title: "Right to left",
-    code: `import { BadgeCheckIcon, ChevronRightIcon } from "lucide-react"
+    code: `import {
+  ChevronRight as ChevronRightIcon,
+  Verified as VerifiedIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 <div dir="rtl" className="flex flex-wrap items-center gap-2">
   <Badge badgeStyle="solid" color="blue" dir="rtl">
     نشط
   </Badge>
   <Badge badgeStyle="solid" color="green" dir="rtl" type="leading-icon">
-    <BadgeCheckIcon data-icon="inline-start" />
+    <VerifiedIcon data-icon="inline-start" />
     متحقق
   </Badge>
   <Badge asChild color="amber" dir="rtl" splitAction type="trailing-icon">
@@ -390,7 +396,7 @@ return (
           dir="rtl"
           type="leading-icon"
         >
-          <BadgeCheckIcon data-icon="inline-start" />
+          <VerifiedIcon data-icon="inline-start" />
           متحقق
         </Badge>
         <Badge

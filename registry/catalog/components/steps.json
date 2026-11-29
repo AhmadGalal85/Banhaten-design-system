@@ -80,7 +80,7 @@
     "composition": "Step actions compose Button, and ordered progress structures preserve their semantic list order."
   },
   "dependencies": {
-    "lucide-react": "^1.17.0"
+    "@nine-thirty-five/material-symbols-react": "^2.7.0"
   },
   "registryDependencies": [
     "button"
@@ -144,7 +144,6 @@
     "--bh-font-weight-medium",
     "--bh-font-weight-regular",
     "--bh-font-weight-semibold",
-    "--bh-icon-stroke-300",
     "--bh-interactive-brand-default",
     "--bh-interactive-secondary-default",
     "--bh-radius-full",

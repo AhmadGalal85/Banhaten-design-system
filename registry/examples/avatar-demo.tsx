@@ -9,7 +9,7 @@ import {
   AvatarStatus,
 } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
-import { PlusIcon } from "lucide-react"
+import { Add as AddIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 const avatarUrl = new URL("../assets/avatars/avatar-01.jpg", import.meta.url).href
 
@@ -103,7 +103,7 @@ export function AvatarDemo() {
           type="button"
           variant="outline"
         >
-          <PlusIcon aria-hidden="true" className="size-[var(--bh-space-3xl-16)]" />
+          <AddIcon aria-hidden="true" className="size-[var(--bh-space-3xl-16)]" />
         </Button>
       </div>
 

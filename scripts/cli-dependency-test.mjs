@@ -26,42 +26,42 @@ import {
 const registry = JSON.parse(
   await fs.readFile(path.join(repoRoot, "registry", "index.json"), "utf8")
 )
-const requiredLucideRange = registry.components.pagination.dependencies["lucide-react"]
+const requiredIconRange = registry.components.pagination.dependencies["@nine-thirty-five/material-symbols-react"]
 const tempRoot = await fs.mkdtemp(
   path.join(os.tmpdir(), "banhaten-cli-dependencies-")
 )
 
 try {
   for (const declared of [
-    "1.17.0",
-    "1.17",
-    "~1.17.0",
-    ">=1.17.0 <2.0.0-0",
-    "1.17.x",
-    "1.17.0 - 1.99.0",
-    "^1.17.0 || ~1.20.0",
-    "1.17.0+build.2",
+    "2.7.0",
+    "2.7",
+    "~2.7.0",
+    ">=2.7.0 <3.0.0-0",
+    "2.7.x",
+    "2.7.0 - 2.99.0",
+    "^2.7.0 || ~2.10.0",
+    "2.7.0+build.2",
   ]) {
     assert.deepEqual(
-      reconcileDependencyRange(declared, requiredLucideRange),
+      reconcileDependencyRange(declared, requiredIconRange),
       { status: "satisfied", range: declared }
     )
   }
 
   for (const declared of [
     "*",
-    "1",
-    "1.x",
-    "~1",
-    "^1.0.0",
-    ">=1",
-    ">=1.17.0 <2.0.0",
-    "^1.17.0 || ^2",
-    "^1.17.0-beta.1",
+    "2",
+    "2.x",
+    "~2",
+    "^2.0.0",
+    ">=2",
+    ">=2.7.0 <3.0.0",
+    "^2.7.0 || ^3",
+    "^2.7.0-beta.1",
   ]) {
     assert.deepEqual(
-      reconcileDependencyRange(declared, requiredLucideRange),
-      { status: "strengthened", range: requiredLucideRange }
+      reconcileDependencyRange(declared, requiredIconRange),
+      { status: "strengthened", range: requiredIconRange }
     )
   }
 
@@ -70,23 +70,23 @@ try {
     "partial-overlap"
   )
   assert.equal(
-    reconcileDependencyRange(">=1.20.0", requiredLucideRange).status,
+    reconcileDependencyRange(">=2.10.0", requiredIconRange).status,
     "partial-overlap"
   )
   assert.equal(
-    reconcileDependencyRange("^2.0.0", requiredLucideRange).status,
+    reconcileDependencyRange("^3.0.0", requiredIconRange).status,
     "conflict"
   )
   assert.equal(
-    reconcileDependencyRange("1.17.0-beta.1", requiredLucideRange).status,
+    reconcileDependencyRange("2.7.0-beta.1", requiredIconRange).status,
     "conflict"
   )
   assert.equal(
-    reconcileDependencyRange(">2 <1", requiredLucideRange).status,
+    reconcileDependencyRange(">2 <1", requiredIconRange).status,
     "conflict"
   )
   assert.equal(
-    reconcileDependencyRange(requiredLucideRange, ">2 <1").status,
+    reconcileDependencyRange(requiredIconRange, ">2 <1").status,
     "invalid-required"
   )
   assert.equal(
@@ -111,7 +111,7 @@ try {
     "git+https://example.com/package.git",
   ]) {
     assert.equal(
-      reconcileDependencyRange(declared, requiredLucideRange).status,
+      reconcileDependencyRange(declared, requiredIconRange).status,
       "unsupported"
     )
   }
@@ -286,7 +286,7 @@ try {
   )
 
   const broadRoot = path.join(tempRoot, "broad-with-stale-lock")
-  await prepareDependencyProject(broadRoot, { lucideRange: ">=1.0.0" })
+  await prepareDependencyProject(broadRoot, { iconRange: ">=2.0.0" })
   const staleLockBefore = await fs.readFile(
     path.join(broadRoot, "package-lock.json"),
     "utf8"
@@ -295,7 +295,7 @@ try {
   const broadPackage = JSON.parse(
     await fs.readFile(path.join(broadRoot, "package.json"), "utf8")
   )
-  assert.equal(broadPackage.dependencies["lucide-react"], requiredLucideRange)
+  assert.equal(broadPackage.dependencies["@nine-thirty-five/material-symbols-react"], requiredIconRange)
   assert.match(broadResult.stdout, /updated package\.json/)
   assert.match(broadResult.stdout, /Next: run npm install/)
   assert.match(broadResult.stdout, /install the dependency changes/)
@@ -308,8 +308,8 @@ try {
   const safeRoot = path.join(tempRoot, "safe-range")
   await prepareDependencyProject(safeRoot, {
     installDependencies: true,
-    lockedVersion: "1.17.4",
-    lucideRange: "1.17.x",
+    lockedVersion: "2.7.4",
+    iconRange: "2.7.x",
   })
   const safePackageBefore = await fs.readFile(
     path.join(safeRoot, "package.json"),
@@ -325,8 +325,8 @@ try {
 
   const missingInstallRoot = path.join(tempRoot, "missing-install")
   await prepareDependencyProject(missingInstallRoot, {
-    lockedVersion: "1.17.4",
-    lucideRange: "1.17.x",
+    lockedVersion: "2.7.4",
+    iconRange: "2.7.x",
   })
   const missingInstallResult = await runCliFrom(
     missingInstallRoot,
@@ -339,9 +339,9 @@ try {
   const staleInstallRoot = path.join(tempRoot, "stale-install")
   await prepareDependencyProject(staleInstallRoot, {
     installDependencies: true,
-    installedVersions: { "lucide-react": "1.0.0" },
-    lockedVersion: "1.17.4",
-    lucideRange: "1.17.x",
+    installedVersions: { "@nine-thirty-five/material-symbols-react": "2.0.0" },
+    lockedVersion: "2.7.4",
+    iconRange: "2.7.x",
   })
   const staleInstallResult = await runCliFrom(
     staleInstallRoot,
@@ -354,9 +354,9 @@ try {
   const staleLockRoot = path.join(tempRoot, "stale-lock-compatible-install")
   await prepareDependencyProject(staleLockRoot, {
     installDependencies: true,
-    installedVersions: { "lucide-react": "1.17.4" },
-    lockedVersion: "1.0.0",
-    lucideRange: "1.17.x",
+    installedVersions: { "@nine-thirty-five/material-symbols-react": "2.7.4" },
+    lockedVersion: "2.0.0",
+    iconRange: "2.7.x",
   })
   const staleLockResult = await runCliFrom(
     staleLockRoot,
@@ -369,12 +369,12 @@ try {
   const staleLockSpecRoot = path.join(tempRoot, "stale-lock-spec")
   await prepareDependencyProject(staleLockSpecRoot, {
     installDependencies: true,
-    lockedVersion: "1.17.4",
-    lucideRange: "1.17.x",
+    lockedVersion: "2.7.4",
+    iconRange: "2.7.x",
   })
   const staleSpecLockPath = path.join(staleLockSpecRoot, "package-lock.json")
   const staleSpecLock = JSON.parse(await fs.readFile(staleSpecLockPath, "utf8"))
-  staleSpecLock.packages[""].dependencies["lucide-react"] = "^1.17.0"
+  staleSpecLock.packages[""].dependencies["@nine-thirty-five/material-symbols-react"] = "^2.7.0"
   await fs.writeFile(
     staleSpecLockPath,
     `${JSON.stringify(staleSpecLock, null, 2)}\n`
@@ -389,8 +389,8 @@ try {
   const noLockRoot = path.join(tempRoot, "compatible-without-lock")
   await prepareDependencyProject(noLockRoot, {
     installDependencies: true,
-    lockedVersion: "1.17.4",
-    lucideRange: "1.17.x",
+    lockedVersion: "2.7.4",
+    iconRange: "2.7.x",
   })
   await fs.rm(path.join(noLockRoot, "package-lock.json"))
   const noLockResult = await runCliFrom(noLockRoot, "add", "pagination")
@@ -398,10 +398,10 @@ try {
 
   const duplicateRoot = path.join(tempRoot, "duplicate-sections")
   await prepareDependencyProject(duplicateRoot, {
-    lucideRange: ">=1.0.0",
+    iconRange: ">=2.0.0",
     extraSections: {
       peerDependencies: {
-        "lucide-react": "1.17.x",
+        "@nine-thirty-five/material-symbols-react": "2.7.x",
       },
     },
   })
@@ -410,13 +410,13 @@ try {
     await fs.readFile(path.join(duplicateRoot, "package.json"), "utf8")
   )
   assert.equal(
-    duplicatePackage.dependencies["lucide-react"],
-    requiredLucideRange
+    duplicatePackage.dependencies["@nine-thirty-five/material-symbols-react"],
+    requiredIconRange
   )
-  assert.equal(duplicatePackage.peerDependencies["lucide-react"], "1.17.x")
+  assert.equal(duplicatePackage.peerDependencies["@nine-thirty-five/material-symbols-react"], "2.7.x")
 
   const dryRunRoot = path.join(tempRoot, "dry-run-strengthening")
-  await prepareDependencyProject(dryRunRoot, { lucideRange: "1.x" })
+  await prepareDependencyProject(dryRunRoot, { iconRange: "2.x" })
   const dryRunBefore = await snapshotDirectory(dryRunRoot)
   const dryRunResult = await runCliFrom(
     dryRunRoot,
@@ -429,7 +429,7 @@ try {
   assert.deepEqual(await snapshotDirectory(dryRunRoot), dryRunBefore)
 
   const jsonRoot = path.join(tempRoot, "json-install-action")
-  await prepareDependencyProject(jsonRoot, { lucideRange: "1.x" })
+  await prepareDependencyProject(jsonRoot, { iconRange: "2.x" })
   const jsonResult = JSON.parse(
     (await runCliFrom(jsonRoot, "add", "pagination", "--json")).stdout
   )
@@ -451,8 +451,8 @@ try {
   const pnpmRoot = path.join(tempRoot, "pnpm-lock-only")
   await prepareDependencyProject(pnpmRoot, {
     installDependencies: true,
-    lockedVersion: "1.17.4",
-    lucideRange: "1.17.x",
+    lockedVersion: "2.7.4",
+    iconRange: "2.7.x",
   })
   await fs.rm(path.join(pnpmRoot, "package-lock.json"))
   await fs.writeFile(
@@ -470,8 +470,8 @@ try {
   ]) {
     const managerRoot = path.join(tempRoot, `${packageManager}-${lockfile}`)
     await prepareDependencyProject(managerRoot, {
-      lockedVersion: "1.17.4",
-      lucideRange: "1.17.x",
+      lockedVersion: "2.7.4",
+      iconRange: "2.7.x",
     })
     await fs.rm(path.join(managerRoot, "package-lock.json"))
     await fs.writeFile(path.join(managerRoot, lockfile), "opaque lock\n")
@@ -509,8 +509,8 @@ try {
     "utf8"
   )
   await prepareDependencyProject(workspaceApp, {
-    lockedVersion: "1.17.4",
-    lucideRange: "1.17.x",
+    lockedVersion: "2.7.4",
+    iconRange: "2.7.x",
   })
   await fs.rm(path.join(workspaceApp, "package-lock.json"))
   const workspaceResult = await runCliFrom(
@@ -548,8 +548,8 @@ try {
     "packages:\n  - 'packages/*'\n  - '!tools/**'\n"
   )
   await prepareDependencyProject(excludedWorkspaceApp, {
-    lockedVersion: "1.17.4",
-    lucideRange: "1.17.x",
+    lockedVersion: "2.7.4",
+    iconRange: "2.7.x",
   })
   await fs.rm(path.join(excludedWorkspaceApp, "package-lock.json"))
   const excludedWorkspaceResult = JSON.parse(
@@ -590,8 +590,8 @@ try {
     "packages:\n  - 'packages/*'\n"
   )
   await prepareDependencyProject(managerConflictApp, {
-    lockedVersion: "1.17.4",
-    lucideRange: "1.17.x",
+    lockedVersion: "2.7.4",
+    iconRange: "2.7.x",
   })
   const managerConflictPackagePath = path.join(
     managerConflictApp,
@@ -632,8 +632,8 @@ try {
     }, null, 2)}\n`
   )
   await prepareDependencyProject(npmWorkspaceApp, {
-    lockedVersion: "1.17.4",
-    lucideRange: "1.17.x",
+    lockedVersion: "2.7.4",
+    iconRange: "2.7.x",
   })
   const workspacePackage = JSON.parse(
     await fs.readFile(path.join(npmWorkspaceApp, "package.json"), "utf8")
@@ -644,7 +644,7 @@ try {
     `${JSON.stringify(workspacePackage, null, 2)}\n`
   )
   const workspaceVersions = resolvePackageVersions(workspacePackage, {
-    "lucide-react": "1.17.4",
+    "@nine-thirty-five/material-symbols-react": "2.7.4",
   })
   await fs.rm(path.join(npmWorkspaceApp, "package-lock.json"))
   await writeNpmLock(npmWorkspaceRoot, workspacePackage, workspaceVersions, {
@@ -658,7 +658,7 @@ try {
   )
   assert.doesNotMatch(npmWorkspaceResult.stdout, /Next: run/)
   await fs.rm(
-    path.join(npmWorkspaceRoot, "node_modules", "lucide-react"),
+    path.join(npmWorkspaceRoot, "node_modules", "@nine-thirty-five/material-symbols-react"),
     { recursive: true }
   )
   const npmWorkspaceMissingResult = await runCliFrom(
@@ -675,8 +675,8 @@ try {
   const boundaryRoot = path.join(tempRoot, "repository-boundary")
   const boundaryProject = path.join(boundaryRoot, "standalone")
   await prepareDependencyProject(boundaryProject, {
-    lockedVersion: "1.17.4",
-    lucideRange: "1.17.x",
+    lockedVersion: "2.7.4",
+    iconRange: "2.7.x",
   })
   const boundaryPackage = JSON.parse(
     await fs.readFile(path.join(boundaryProject, "package.json"), "utf8")
@@ -685,7 +685,7 @@ try {
   await fs.mkdir(path.join(boundaryProject, ".git"))
   await writeInstalledPackages(
     boundaryRoot,
-    resolvePackageVersions(boundaryPackage, { "lucide-react": "1.17.4" })
+    resolvePackageVersions(boundaryPackage, { "@nine-thirty-five/material-symbols-react": "2.7.4" })
   )
   const boundaryResult = await runCliFrom(
     boundaryProject,
@@ -698,7 +698,7 @@ try {
   const malformedChild = path.join(malformedParent, "child")
   await fs.mkdir(malformedParent, { recursive: true })
   await fs.writeFile(path.join(malformedParent, "package.json"), "{broken\n")
-  await prepareDependencyProject(malformedChild, { lucideRange: "1.x" })
+  await prepareDependencyProject(malformedChild, { iconRange: "2.x" })
   await fs.rm(path.join(malformedChild, "package-lock.json"))
   const malformedParentResult = await runCliFrom(
     malformedChild,
@@ -711,7 +711,7 @@ try {
   const unrelatedCaller = path.join(tempRoot, "unrelated-caller")
   const cwdTarget = path.join(tempRoot, "cwd-target")
   await fs.mkdir(unrelatedCaller, { recursive: true })
-  await prepareDependencyProject(cwdTarget, { lucideRange: "1.x" })
+  await prepareDependencyProject(cwdTarget, { iconRange: "2.x" })
   const cwdResult = await runCliFrom(
     unrelatedCaller,
     "add",
@@ -724,8 +724,8 @@ try {
 
   const mixedLockRoot = path.join(tempRoot, "mixed-lockfiles")
   await prepareDependencyProject(mixedLockRoot, {
-    lockedVersion: "1.17.4",
-    lucideRange: "1.17.x",
+    lockedVersion: "2.7.4",
+    iconRange: "2.7.x",
   })
   await fs.writeFile(
     path.join(mixedLockRoot, "pnpm-lock.yaml"),
@@ -743,19 +743,19 @@ try {
   const failures = [
     {
       name: "partial-overlap",
-      lucideRange: ">=1.20.0",
+      iconRange: ">=2.10.0",
       error: /only partially overlaps/,
       args: ["add", "pagination"],
     },
     {
       name: "disjoint-force",
-      lucideRange: "^2.0.0",
+      iconRange: "^3.0.0",
       error: /dependency version conflict/,
       args: ["add", "pagination", "--force"],
     },
     {
       name: "opaque-workspace",
-      lucideRange: "workspace:*",
+      iconRange: "workspace:*",
       error: /unsupported non-semver spec/,
       args: ["add", "pagination"],
     },
@@ -764,7 +764,7 @@ try {
   for (const testCase of failures) {
     const projectRoot = path.join(tempRoot, testCase.name)
     await prepareDependencyProject(projectRoot, {
-      lucideRange: testCase.lucideRange,
+      iconRange: testCase.iconRange,
     })
     const before = await snapshotDirectory(projectRoot)
     const result = await runCliFailureFrom(projectRoot, ...testCase.args)
@@ -779,10 +779,10 @@ try {
     "incompatible-duplicate"
   )
   await prepareDependencyProject(incompatibleDuplicateRoot, {
-    lucideRange: ">=1.0.0",
+    iconRange: ">=2.0.0",
     extraSections: {
       optionalDependencies: {
-        "lucide-react": "^2.0.0",
+        "@nine-thirty-five/material-symbols-react": "^3.0.0",
       },
     },
   })
@@ -809,8 +809,8 @@ async function prepareDependencyProject(
     extraSections = {},
     installDependencies = false,
     installedVersions = {},
-    lockedVersion = "1.0.0",
-    lucideRange,
+    lockedVersion = "2.0.0",
+    iconRange,
   }
 ) {
   const packageJson = {
@@ -820,7 +820,7 @@ async function prepareDependencyProject(
     dependencies: {
       ...registry.base.dependencies,
       ...registry.components.pagination.dependencies,
-      "lucide-react": lucideRange,
+      "@nine-thirty-five/material-symbols-react": iconRange,
     },
     devDependencies: {
       tailwindcss: "^4.0.0",
@@ -829,7 +829,7 @@ async function prepareDependencyProject(
   }
   await writeMinimalProject(root, { packageJson })
   const resolvedVersions = resolvePackageVersions(packageJson, {
-    "lucide-react": lockedVersion,
+    "@nine-thirty-five/material-symbols-react": lockedVersion,
   })
   await writeNpmLock(root, packageJson, resolvedVersions)
 

@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
-import { MegaphoneIcon as LucideMegaphoneIcon, XIcon } from "lucide-react";
+import {
+  Campaign as MaterialCampaignIcon,
+  Close as MaterialCloseIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded";
 
 import { Button, type ButtonProps } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -35,11 +38,11 @@ export type BannerProps = {
 };
 
 function MegaphoneIcon() {
-  return <LucideMegaphoneIcon aria-hidden="true" className="ds-banner__icon" strokeWidth="var(--bh-icon-stroke-210)" />;
+  return <MaterialCampaignIcon aria-hidden="true" className="ds-banner__icon" />;
 }
 
 function CloseIcon() {
-  return <XIcon aria-hidden="true" className="ds-banner__close-icon" strokeWidth="var(--bh-icon-stroke-225)" />;
+  return <MaterialCloseIcon aria-hidden="true" className="ds-banner__close-icon" />;
 }
 
 function getBannerActionVariant(color: BannerColor): ButtonProps["variant"] {

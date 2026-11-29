@@ -1,10 +1,10 @@
 import {
-  BookOpenIcon,
-  InboxIcon,
-  PlusIcon,
-  SearchIcon,
-  WifiOffIcon,
-} from "lucide-react"
+  Add as AddIcon,
+  Inbox as InboxIcon,
+  MenuBook as MenuBookIcon,
+  Search as SearchIcon,
+  WifiOff as WifiOffIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { EmptyState } from "@/banban-components/EmptyState"
 import {
@@ -27,7 +27,7 @@ function NoResultsIllustration() {
 const captionClassName = "text-sm text-[var(--bh-content-subtle)]"
 
 const baseCode = `import { EmptyState } from "@/components/ui/expanded/EmptyState"
-import { SearchIcon } from "lucide-react"
+import { Search as SearchIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 export function EmptyStateBase() {
   return (
@@ -88,7 +88,7 @@ const actionsCode = `<EmptyState
 />`
 
 const actionIconCode = `<EmptyState
-  actions={[{ icon: <PlusIcon data-icon="inline-start" />, label: "New request" }]}
+  actions={[{ icon: <AddIcon data-icon="inline-start" />, label: "New request" }]}
   description="Leave requests you send show up here."
   icon={<InboxIcon />}
   title="No requests yet"
@@ -97,7 +97,7 @@ const actionIconCode = `<EmptyState
 const linkActionCode = `<EmptyState
   actions={[{ href: "#empty-state", label: "Read the guide", variant: "secondary" }]}
   description="Reports you build show up here."
-  icon={<BookOpenIcon />}
+  icon={<MenuBookIcon />}
   title="No reports yet"
 />`
 
@@ -279,7 +279,7 @@ const emptyStateAlternatives: DocAlternative[] = [
     children: (
       <EmptyState
         actions={[
-          { icon: <PlusIcon data-icon="inline-start" />, label: "New request" },
+          { icon: <AddIcon data-icon="inline-start" />, label: "New request" },
         ]}
         description="Leave requests you send show up here."
         icon={<InboxIcon />}
@@ -297,7 +297,7 @@ const emptyStateAlternatives: DocAlternative[] = [
           { href: "#empty-state", label: "Read the guide", variant: "secondary" },
         ]}
         description="Reports you build show up here."
-        icon={<BookOpenIcon />}
+        icon={<MenuBookIcon />}
         title="No reports yet"
       />
     ),

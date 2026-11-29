@@ -35,7 +35,7 @@
     "semantics": "Decorative progress geometry is hidden from assistive technology while the visible label remains readable."
   },
   "dependencies": {
-    "lucide-react": "^1.17.0"
+    "@nine-thirty-five/material-symbols-react": "^2.7.0"
   },
   "parts": [
     "OnboardingStepListItem"
@@ -73,7 +73,6 @@
     "--bh-font-family",
     "--bh-icon-size-default",
     "--bh-icon-slot-size-default",
-    "--bh-icon-stroke-225",
     "--bh-space-17xl-288",
     "--bh-space-2xl-14",
     "--bh-space-5xl-24",

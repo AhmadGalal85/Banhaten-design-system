@@ -56,7 +56,7 @@
     "semantics": "The root is a named navigation landmark and the final or explicitly current item exposes aria-current=\"page\"."
   },
   "dependencies": {
-    "lucide-react": "^1.17.0"
+    "@nine-thirty-five/material-symbols-react": "^2.7.0"
   },
   "parts": [
     "Breadcrumbs"
@@ -86,9 +86,11 @@
   ],
   "tokens": [
     "--bh-bg-raised",
+    "--bh-border-focus",
     "--bh-border-subtle",
     "--bh-border-width-default",
     "--bh-breadcrumbs-current-content",
+    "--bh-breadcrumbs-current-icon",
     "--bh-content-muted",
     "--bh-content-subtle",
     "--bh-focus-ring-width",
@@ -96,8 +98,6 @@
     "--bh-font-weight-medium",
     "--bh-icon-size-default",
     "--bh-icon-slot-size-default",
-    "--bh-icon-stroke-190",
-    "--bh-icon-stroke-200",
     "--bh-radius-full",
     "--bh-radius-lg-8",
     "--bh-radius-sm-4",
@@ -115,6 +115,6 @@
     "--bh-text-body-sm-medium-line-height",
     "--bh-text-body-sm-regular-font-size",
     "--bh-text-body-sm-regular-line-height",
-    "--elevation-component-focus-outline"
+    "--elevation-component-focus-outline-halo"
   ]
 }

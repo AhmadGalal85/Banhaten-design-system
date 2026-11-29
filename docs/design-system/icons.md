@@ -2,19 +2,36 @@
 
 The interactive icon explorer is available in the app under the `Icons` section.
 
-## Recommendation Posture
+## Decision
 
-Start the decision with five serious candidates:
+Banhaten uses Google Material Symbols in the Rounded style at weight 400. Lucide was the first choice and was replaced on 2026-11-23.
 
-- `Lucide`: best default for modern product UI, especially if we want light, consistent, stroke-based icons.
-- `Tabler Icons`: best coverage-first option. It has a huge set, outline/fill coverage, and a familiar 24px grid.
-- `Material Symbols`: best if we want Google-style recognizability and many built-in style axes.
-- `Radix Icons`: best for very dense component UI where 15px icons need to stay crisp.
-- `Phosphor`: best if we want expressive weight control, including thin, bold, fill, and duotone variants.
+Components import the icons as React components from `@nine-thirty-five/material-symbols-react`:
+
+```tsx
+import { Search as SearchIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+import { CheckCircle as CheckCircleFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/filled"
+```
+
+- Import each icon under its Material name plus `Icon` (`Close as CloseIcon`), so it cannot clash with a component such as `Menu`, `Tag` or `Table`. Filled glyphs end in `FilledIcon`.
+- The outline glyph is the default. Use the filled glyph for a selected or finished state, and for marks that must read as solid, such as a radio dot or a verified badge.
+- Give every icon a size, with a class or through the slot it sits in. An icon with no size follows the text size (`1em`).
+- Material glyphs are filled shapes, so `strokeWidth` does nothing on them. The `--bh-icon-stroke-*` tokens remain for drawn graphics such as the spinner.
+- Material Symbols has no brand logos. Keep provider logos as their own SVGs.
+- The icon package asks for Node 22 or newer.
+
+The spinner, the menu spinner and the Approval Card countdown pie are still drawn by hand: they are animated graphics, not icons from a set.
+
+## Packs That Were Reviewed
+
+The other serious candidates were:
+
+- `Lucide`: light, consistent, stroke-based icons for modern product UI.
+- `Tabler Icons`: the coverage-first option. A huge set with outline and fill, on a familiar 24px grid.
+- `Radix Icons`: for very dense component UI where 15px icons need to stay crisp.
+- `Phosphor`: expressive weight control, including thin, bold, fill, and duotone variants.
 
 Keep `Simple Icons` as a separate brand-logo source. It should not be the primary UI icon family.
-
-## Packs To Review
 
 | Pack | Prefix | License | Best for | Variants to compare |
 | --- | --- | --- | --- | --- |

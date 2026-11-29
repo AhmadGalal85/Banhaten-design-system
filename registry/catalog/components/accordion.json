@@ -12,9 +12,9 @@
     ]
   },
   "dependencies": {
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
     "@radix-ui/react-accordion": "^1.2.12",
-    "class-variance-authority": "^0.7.1",
-    "lucide-react": "^1.17.0"
+    "class-variance-authority": "^0.7.1"
   },
   "parts": [
     "Accordion",
@@ -78,6 +78,7 @@
     "--bh-bg-default",
     "--bh-bg-neutral-subtle",
     "--bh-bg-raised",
+    "--bh-border-focus",
     "--bh-border-subtle",
     "--bh-border-width-default",
     "--bh-content-default",
@@ -113,6 +114,6 @@
     "--bh-text-body-sm-regular-font-size",
     "--bh-text-body-sm-regular-line-height",
     "--elevation-accordion-item",
-    "--elevation-component-focus-stroke"
+    "--elevation-component-focus-ring"
   ]
 }

@@ -1,13 +1,13 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import {
-  CircleAlertIcon,
-  CircleCheckIcon,
-  InfoIcon,
-  StarIcon,
-  TriangleAlertIcon,
-  XIcon,
-} from "lucide-react"
+  CheckCircle as CheckCircleIcon,
+  Error as ErrorIcon,
+  Info as InfoIcon,
+  Close as MaterialCloseIcon,
+  Star as StarIcon,
+  Warning as WarningIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { cn } from "@/lib/utils"
 import { useResolvedDirection } from "@/hooks/use-direction"
@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button"
 const alertVariants = cva(
   [
     "ds-alert relative flex min-w-0 max-w-full overflow-hidden",
-    "bg-[var(--alert-bg)] text-[var(--alert-title)] shadow-[inset_0_0_0_var(--bh-border-width-default)_var(--alert-border)]",
+    "bg-[var(--alert-bg)] text-[var(--alert-title)] outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--alert-border)]",
     "font-[var(--bh-font-family)] tracking-[var(--bh-text-base-letter-spacing)]",
   ],
   {
@@ -31,7 +31,7 @@ const alertVariants = cva(
         info:
           "[--alert-bg:var(--bh-bg-info-subtle)] [--alert-border:var(--bh-border-info-subtle)] [--alert-title:var(--bh-content-brand-strong)] [--alert-description:var(--bh-content-brand-strong)] [--alert-icon:var(--bh-content-brand-default)]",
         neutral:
-          "[--alert-bg:var(--bh-bg-neutral-subtle)] [--alert-border:var(--bh-border-subtle)] [--alert-title:var(--bh-content-default)] [--alert-description:var(--bh-content-default)] [--alert-icon:var(--bh-content-default)]",
+          "[--alert-bg:var(--bh-bg-neutral-subtle)] [--alert-border:var(--bh-border-subtle)] [--alert-title:var(--bh-content-default)] [--alert-description:var(--bh-content-default)] [--alert-icon:var(--bh-content-subtle)]",
       },
       isExpandable: {
         false:
@@ -273,27 +273,27 @@ function AlertActions({
 
 function AlertStatusIcon({ status }: { status: AlertStatus }) {
   if (status === "success") {
-    return <CircleCheckIcon aria-hidden="true" className="size-[var(--bh-alert-icon-size)]" strokeWidth="var(--bh-icon-stroke-225)" />
+    return <CheckCircleIcon aria-hidden="true" className="size-[var(--bh-alert-icon-size)]" />
   }
 
   if (status === "warning") {
-    return <TriangleAlertIcon aria-hidden="true" className="size-[var(--bh-alert-icon-size)]" strokeWidth="var(--bh-icon-stroke-225)" />
+    return <WarningIcon aria-hidden="true" className="size-[var(--bh-alert-icon-size)]" />
   }
 
   if (status === "info") {
-    return <InfoIcon aria-hidden="true" className="size-[var(--bh-alert-icon-size)]" strokeWidth="var(--bh-icon-stroke-225)" />
+    return <InfoIcon aria-hidden="true" className="size-[var(--bh-alert-icon-size)]" />
   }
 
   if (status === "neutral") {
-    return <StarIcon aria-hidden="true" className="size-[var(--bh-alert-icon-size)]" strokeWidth="var(--bh-icon-stroke-225)" />
+    return <StarIcon aria-hidden="true" className="size-[var(--bh-alert-icon-size)]" />
   }
 
-  return <CircleAlertIcon aria-hidden="true" className="size-[var(--bh-alert-icon-size)]" strokeWidth="var(--bh-icon-stroke-225)" />
+  return <ErrorIcon aria-hidden="true" className="size-[var(--bh-alert-icon-size)]" />
 }
 
 function CloseIcon() {
   return (
-    <XIcon aria-hidden="true" className="size-[var(--bh-space-3xl-16)]" strokeWidth="var(--bh-icon-stroke-225)" />
+    <MaterialCloseIcon aria-hidden="true" className="size-[var(--bh-space-3xl-16)]" />
   )
 }
 
