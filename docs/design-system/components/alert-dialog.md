@@ -120,7 +120,7 @@ Open the live component page or run `npx banhaten docs alert-dialog` to inspect 
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Added:** `AlertDialogContent` takes an `intent` (`danger`, the default, `warning` or `default`) that sets the icon color and the action button together. `danger` gives a Soft Danger action (red text on a light red fill); `warning` and `default` give the primary action, the same rule `ConfirmModal` uses. An `intent` on `AlertDialogIcon` or a `variant` on `AlertDialogAction` still overrides it. `ConfirmModal` passes its intent through.
 - **Added:** `AlertDialogContent` takes `align` (`start`, the default, or `center`), and `AlertDialogFooter` takes `appearance` (`tinted`, the default, or `plain`). Centered dialogs center the icon, title and text and split the footer into equal buttons. A tinted footer gives `AlertDialogCancel` the Secondary style; a plain one keeps Soft.

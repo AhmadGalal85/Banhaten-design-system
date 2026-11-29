@@ -117,7 +117,7 @@ Open the live component page or run `npx banhaten docs hover-card` to inspect so
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Added:** `HoverCard` has parts for a structured preview: `HoverCardHeader` (an Avatar, the heading and an optional Badge in one row), `HoverCardHeading`, `HoverCardTitle` (14/20 medium, like `PopoverTitle`), `HoverCardSubtitle` and `HoverCardDescription` (13/20 subtle), `HoverCardMeta` with `HoverCardMetaItem` (icon + text rows; the 16px icon is muted, one step quieter than its text) and `HoverCardFooter` for up to two small Link Buttons. `HoverCardContent` takes `size` (`sm` 224, `md` 288, the default, `lg` 384 or `auto`) and `showArrow` (Popover's arrow, off by default). The docs page shows a profile, a profile with Following and Followers as Attribute items, a link preview and a plan, with inline Link Button triggers.
 - **Changed:** `HoverCardContent` uses Popover's surface, so the two floating cards match: padding 12 (was 16), radius 10 (was 12), width 288 by default (was 320) from Popover's width tokens, a max width of the viewport minus 32 (there was none), and 8px collision padding. Content you put in it keeps its own styles; for the old size pass `className="w-[var(--bh-space-18xl-320)] p-[var(--bh-space-3xl-16)] rounded-[var(--bh-radius-2xl-12)]"`.

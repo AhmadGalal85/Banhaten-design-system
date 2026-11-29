@@ -175,7 +175,7 @@ npx banhaten add button
 
 Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 10; the [changelog](../../../CHANGELOG.md) has the rest.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Changed:** **Button** pills get their own side padding, because a round end takes space from a label and pushes an icon off-centre. It applies to `shape="pill"` and to every text Button under the Rounded radius theme (`data-radius="rounded"`). A label side gets 4px more padding on `sm`, `md` and `lg` and 6px more on `xl` and `2xl` (the area the curve removes, averaged over the height). A leading or trailing icon sits as far from the end as from the top (6, 8, 10, 14 and 16px from `sm` to `2xl`), so it is centred in the round end. A `md` pill went from 12 / 12 to 16 / 16 with text only and to 8 / 16 with a leading icon. New tokens `--bh-button-{sm,md,lg,xl}-pill-edge` and `--bh-button-{sm,md,lg,xl,2xl}-pill-icon-inset`; `--bh-button-pill` (0 or 1) switches them on. The default and Sharp radius themes, icon-only sizes and the inline Link Button are unchanged.
 - **Changed:** Button `secondary`, `soft`, `outline` and `ghost`, and the neutral Link Button: icons beside a label are subtle (icon sizes unchanged).

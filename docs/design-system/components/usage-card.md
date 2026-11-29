@@ -96,7 +96,7 @@ The card is a `group` named by its heading and the rows are a list. Each bar is 
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Added:** `UsageCard` (beta): plan limits that reset on a date, one row per limit with a label, what has been used, a small Progress and a hint, plus a `badge` and a `footer`.
 <!-- recent-changes:end -->

@@ -125,7 +125,7 @@ Open the live component page or run `npx banhaten docs chat-bubble` to inspect s
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Added:** `ChatMessage` (beta) takes a `name` prop for group threads: the sender name sits above the bubbles in body-2xs medium `--bh-content-subtle`, inset 12px so it starts where the bubble text starts, and the avatar stays level with the last bubble. The Chat Bubble docs page has a "With sender name" example and a Name toggle in the anatomy. The Figma Chat Message set has matching `Show name`, `Name` and `RTL name` properties (off by default), and its Examples boards have the same group-chat row.
 - **Added:** `ChatReactions` (beta), the emoji reaction pill for chat threads, and a `reactions` slot on `ChatBubble`. The pill overlaps the bubble's bottom edge at its inline end (received) or start (sent), shows up to three emoji and then the total count ("👍 4", "😍🙏👏 7", "99+"), takes a brand border and count when one of the reactions is yours, and becomes a button with `onClick`. A 2px ring in the thread background cuts it out of the bubble; it has no shadow. The avatar stays level with a bubble that has reactions. The Chat Bubble docs page has "With reactions" and "Reaction pill" examples. The Figma library has a matching Chat Reactions set (Reacted × RTL; Emoji, Count, Show count) and a Show reactions toggle on Chat Message.

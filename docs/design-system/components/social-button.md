@@ -107,7 +107,7 @@ Open the live component page or run `npx banhaten docs social-button` to inspect
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Deprecated:** `SocialButton` (`SocialButton`, `arabicSocialButtonMessages`, `socialButtonVariants`, `socialPlatformConfig`) is deprecated and will be removed in 0.15.0, with its `--bh-social-*` and `--elevation-social-button*` tokens. Most design systems leave provider sign-in out, because Google, Apple and others publish their own button rules. It keeps working until then; its docs page has moved out of the Components list to the Internal group, and the Figma library no longer has a Social button component. Migration: use `Button` with the provider's own logo as a leading icon and the provider's wording, for example `<Button variant="secondary"><GoogleLogo /> Continue with Google</Button>`, and follow that provider's brand rules. The Login demo no longer shows social sign-in buttons.
 

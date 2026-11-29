@@ -134,7 +134,7 @@ Open the live component page or run `npx banhaten docs command` to inspect sourc
 
 Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 8; the [changelog](../../../CHANGELOG.md) has the rest.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Changed:** Command items are more compact, matching the Figma CommandBar Item: 6px top and bottom padding, 8px sides and an 8px gap between the icon, text and shortcut (was 12px padding and gap). They no longer have a 64px minimum height, so a row with a description is 48px and a single-line row with an icon is 44px. Rows also sit 8px from the sides and bottom of the list (were 12px): `CommandGroup` drops its 4px side and bottom padding, and group headings move to 12px side padding so they stay 20px from the edge.
 - **Changed:** `CommandInput` search icon is 18px (was 24px), and the search row is 48px tall (was 60px) with 16px side padding (the end side was 20px).

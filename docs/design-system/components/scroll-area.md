@@ -90,7 +90,7 @@ Open the live component page or run `npx banhaten docs scroll-area` to inspect s
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Fixed:** `ScrollArea` scrolls when you give it only a maximum height. With `max-h-*` and no height, the box stopped at the maximum but the viewport kept the full height of its content, so the rest was cut off and couldn't be scrolled to. The root is now a flex column and the viewport shrinks to fit it, so the box grows with its content up to the maximum and scrolls from there. Boxes with a fixed height behave as before. The Scroll Area docs page has a new "Max height" example. Its "Short content" example no longer shows a scrollbar; its list was 1px taller than the box. The docs examples and the registry demo use more compact rows: 32px tall with 8px side padding, radius 8 and body-sm medium text whose lines sit 2px apart when a row wraps (54px for two lines), in a list with 14px / 12px padding and a 4px gap, inside a box with a 12px radius.
 - **Fixed:** Scroll Area's viewport and underline Tabs paint `--bh-surface-bg`, attached locally so the fill scrolls with the content. The new `bh-scroll-surface` utility does this for any transparent scroller. Set `--bh-surface-bg` to the solid color behind the scroller, usually on the page or card. Unset, it is transparent and nothing changes. In an underline Tabs row that overflows, the baseline now runs to the end of the scrolled content instead of stopping 6px short of the visible edge.

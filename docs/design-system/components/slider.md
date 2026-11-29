@@ -180,7 +180,7 @@ This component relies on `@radix-ui/react-slider` for its base accessibility beh
 
 Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 8; the [changelog](../../../CHANGELOG.md) has the rest.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Changed:** `Scrubber` works like the sliders in Josh Puckett's DialKit. The handle is hidden at rest and shows while the bar is hovered, focused or pressed (it stays visible on touch screens), and it fades to 10% and shortens when it runs into the label or the value. Ticks (1×8px, `--bh-scrubber-tick-*`) show while you interact: one per step up to 10 steps, otherwise one every 10%, and a click on a bar with more than 10 steps snaps to the nearest 10%. The value can be typed: hover it until it underlines and click, or press Enter on the bar; the new `editableValue` (default `true`) and `valueInputLabel` props control it. Clicks and arrow keys glide the fill (`--bh-scrubber-glide-duration`, `--bh-scrubber-glide-easing`), and dragging past an end stretches the bar by up to 8px; both are off with reduced motion. New `showTicks` prop (default `true`). The bar's background now sits on its track, so the root no longer clips its children.
 - **Fixed:** Slider thumbs draw their white ring again, so the thumb is a white disc with a colored center as in Figma (8px ring at the default size, 6px at `sm`, 9px at `lg`). The class read the ring width as a color, so the border was 0px and every thumb showed as a solid colored dot. This dated from 0.1.0.

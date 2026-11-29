@@ -108,7 +108,7 @@ The card is a `group` named by its heading. The bar is an image with a name such
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Added:** `ContextWindow` (beta): the detail behind a Context Meter, with the percentage, a stacked bar and legend of `segments`, a `note`, and `actions`. `surface="plain"` drops its card for use inside a Popover.
 <!-- recent-changes:end -->

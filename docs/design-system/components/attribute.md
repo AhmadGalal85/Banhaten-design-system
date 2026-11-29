@@ -150,7 +150,7 @@ Keep native semantics, accessible names, keyboard reachability, focus-visible tr
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Added:** `AttributeHeader` takes an `action`, one control at the end of the header row, such as `<Button size="sm" variant="outline">Edit</Button>`. An empty `AttributeItem` value (`null`, `undefined`, `false` or blank text) shows an em dash in `--bh-content-muted` and is read out as "Not set"; rename that with `emptyLabel`.
 - **Changed:** **Attribute** is rebuilt as option A of the Figma Attributes Test page (`7689:12721`), in code and in the Figma library. Inline rows are 36px from `sm` up, whatever the value (text, Badge, Link Button or a 32px Button), and sit 4px apart; `density="compact"` keeps the 36px row with no space between rows. The label column is 128px (`--bh-attribute-label-width`, was 220px) with 16px before the value (was 4px). `AttributeCard` padding is 20px inline and 12px block (was 24 / 24 / 16 / 24), so every label sits 20px inside the border. `AttributeHeader` puts the title (heading-xs semibold, 17/22), the description (body-sm, 14/20) and an optional icon and action in one row with 8px above and below; the icon used to sit above a 20/24 title. When a string value wraps, the label stays on its first line. `density="comfortable"` and the stacked and two-column layouts are unchanged apart from 8px row padding in the stacked layouts. Pass `labelWidth="220px"` to keep the old column.

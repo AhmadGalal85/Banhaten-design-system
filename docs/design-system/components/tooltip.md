@@ -132,7 +132,7 @@ This component relies on `@radix-ui/react-tooltip` for its base accessibility be
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Added:** `TooltipContent` takes a `container`, the element the tooltip is portalled into (default `document.body`), as Radix's portal does. Use it to keep a tooltip inside a scrolling panel or a shadow root.
 <!-- recent-changes:end -->

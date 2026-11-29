@@ -166,7 +166,7 @@ Open the live component page or run `npx banhaten docs input` to inspect source 
 
 Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 10; the [changelog](../../../CHANGELOG.md) has the rest.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Added:** `Input` has a clear (×) button for search fields. With `type="search"` it appears at the end of the field as soon as there is a value, and clicking it empties the field, fires `onChange` with an empty value (so controlled fields update), returns focus to the field and calls the new `onClear`. Turn it off with `clearable={false}`, turn it on for any other Input with `clearable`, and rename it with `clearButtonLabel` (default "Clear"). It is hidden while the field is disabled or read-only.
 - **Fixed:** `Input` ends text that does not fit in "…" instead of cutting it mid-letter, for both the placeholder and a value that is not being edited. With `type="search"` it also hides the browser's own clear button (a blue × in Chrome) and search decoration, so a search field looks like every other Input; Escape still clears the value.

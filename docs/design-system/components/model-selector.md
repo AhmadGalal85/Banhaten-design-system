@@ -98,7 +98,7 @@ The trigger is a button named by the label and the chosen model, for example "Mo
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Added:** `ModelSelector` (beta): a Tool Button that names the model in use and opens a short menu of models, each with an optional one-word `hint` and a check on the chosen one. Rows without the check keep its place, so the hints line up. `value` / `defaultValue` / `onValueChange`, a `label`, and `children` for extra items such as "More models".
 <!-- recent-changes:end -->

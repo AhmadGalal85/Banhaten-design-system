@@ -165,7 +165,7 @@ Chips expose remove buttons named after their item, and a chip that is uploading
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Added:** `AgentInput` takes `streaming` and `onStop` (Send becomes Stop while an answer streams, and Enter no longer sends), `voice` (a microphone and a dictation layout with the transcript, a waveform, the elapsed time, cancel and confirm, driven by the host), `toolbarStart` and `toolbarEnd` slots (`toolbarEnd` is where a `ContextMeter` goes), and `toolLabels` (`auto`, `show` or `hide`). Attachments take a `status` of `uploading` or `failed`: an uploading chip shows a spinner and holds Send back, and a failed chip takes a danger icon and border. Files can be dropped on the field, which turns into a drop target with `labels.dropTitle` and `labels.dropHint`. A skill with `pinned: true` shows as a toggle in the toolbar instead of inside the Tools menu, and a model takes a one-word `hint`.
 - **Changed:** **Agent Input** is redesigned as a toolbar composer, in code and in the Figma library (AI page, Agent input). The text sits on top at 15/24 and one toolbar sits underneath: add, Tools and pinned skills from the start; the model, a slot for a Context Meter, the microphone and Send at the end. What changes for an existing integration:

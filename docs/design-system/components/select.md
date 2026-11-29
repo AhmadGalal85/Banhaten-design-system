@@ -169,7 +169,7 @@ Open the live component page or run `npx banhaten docs select` to inspect source
 
 Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 7; the [changelog](../../../CHANGELOG.md) has the rest.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Changed:** Select trigger leading icon is muted beside the placeholder (still subtle beside a value); the Input dropdown segment chevron is muted beside its label; a Table cell leading icon is subtle, or muted with `tone="subtle"` (it used to inherit the darker cell color).
 - **Fixed:** Select: the Radix menu now sits in the popper wrapper's flow instead of being absolutely positioned inside an empty wrapper. It still opens 8px below the trigger (`sideOffset` is now 8), and Radix can now flip it above the trigger near the bottom of the screen. The payment-card icon isolates its multiply blend, which had turned ClearType off for the whole menu.

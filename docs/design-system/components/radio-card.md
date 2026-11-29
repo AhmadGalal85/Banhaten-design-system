@@ -94,7 +94,7 @@ Open the live component page or run `npx banhaten docs radio-card` to inspect so
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Fixed:** `RadioCard` selects when you click it. The selected look came only from the `checked` prop, so an uncontrolled card (or a `defaultChecked` group) checked its hidden radio but never showed it, and a card that a sibling in the same `name` group unchecked kept looking selected. The border, radio dot and focus ring now read the card's own input, so cards that share `inputProps.name` work as a radio group with no state of your own, including arrow keys. Cards show a pointer cursor, and disabled cards a not-allowed cursor. Hover and selection no longer move anything inside the card: Avatar and Company cards stay centred, With Icon keeps a 4px label gap, and RTL uses the same 10px gaps as LTR, where hovering or selecting had re-aligned the content and grown With Icon by 2px. Icon Radio – Left caps its support text at half the row so the label no longer wraps into a narrow column (94px tall, as in Figma, instead of 134px), and keeps its support items in RTL. RTL cards are exact mirrors of LTR. A selected disabled card shows a disabled radio, as Radio does, instead of a brand one. The docs examples and registry demo are live groups.
 <!-- recent-changes:end -->

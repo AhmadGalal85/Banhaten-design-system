@@ -81,7 +81,7 @@ This installs Slideout too, since Sheet forwards to it.
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Deprecated:** `Sheet` (`Sheet`, `SheetTrigger`, `SheetContent`, `SheetHeader`, `SheetTitle`, `SheetDescription`, `SheetBody`, `SheetFooter`, `SheetClose`, `SheetCloseButton`, `SheetOverlay`, `SheetPortal`, `sheetContentVariants`) is deprecated and will be removed in 0.15.0. Sheet and Slideout were two components for one panel: Sheet worked but didn't match Figma, and Slideout matched Figma but didn't open. Every Sheet part now forwards to the Slideout part of the same name, so Sheets take the Figma look: a 64px header with a divider and a 32px close button, 20px body padding, and footer buttons side by side in equal columns. `size="default"` maps to `md`. Its docs page has moved out of the Components list to the Internal group. Migration: rename `Sheet*` to `Slideout*`, import from `@/components/ui/slideout`, and rename `size="default"` to `size="md"`.
 

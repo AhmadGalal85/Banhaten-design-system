@@ -100,7 +100,7 @@ Open the live component page or run `npx banhaten docs aspect-ratio` to inspect 
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Added:** `AspectRatio` takes a ratio per breakpoint: `ratio={{ base: 1, sm: 4 / 3, md: 16 / 9 }}`, mobile first on Tailwind's default breakpoints. An `img`, `video`, `iframe` or `picture` placed directly inside now fills the box (images and video cropped with `object-fit: cover`, iframes without a border), so media no longer needs `size-full object-cover`. The defaults have zero specificity, so a class on the media, such as `object-contain`, still wins. The Aspect Ratio docs page has new Responsive ratio, Whole image, Video and In a row examples, and a 9:16 ratio.
 - **Changed:** `AspectRatio` is now one box sized by the CSS `aspect-ratio` property (**breaking** for code that targets the old wrapper), in place of Radix's sizing wrapper around an absolutely positioned inner box. `className` and `style` now reach the box that has the ratio, so a width class sizes it directly (`className="w-24 shrink-0"` for a thumbnail in a flex row, `h-24 w-auto` to size it from a height) and no wrapper `div` is needed. With `asChild` on an `img` or `video`, the media is the box and is cropped to the ratio. The component no longer depends on `@radix-ui/react-aspect-ratio`. Ratios, the full-width default and the look are unchanged.

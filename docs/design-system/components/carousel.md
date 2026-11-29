@@ -88,7 +88,7 @@ Open the live component page or run `npx banhaten docs carousel` to inspect sour
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Fixed:** Carousel works with the keyboard and screen readers, following the W3C carousel pattern. With focus anywhere inside a carousel, Left and Right arrows move to the previous and next slide (swapped in right to left), or Up and Down when it is vertical; arrows typed in a text field inside a slide are left alone. Each `CarouselItem` is now a "slide" named by its position, such as "2 of 5", and a polite live region announces the new position after each move. It stays quiet while an Embla Autoplay plugin is playing. Two new `messages` keys localize this: `slideRoleDescription` and `slideLabel(current, total)`; `arabicCarouselMessages` includes both. A direct `aria-label` on an item still wins. The carousel also stops listening for Embla's `reInit` event when it unmounts; it used to leave that listener behind.
 <!-- recent-changes:end -->

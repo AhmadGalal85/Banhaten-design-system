@@ -146,7 +146,7 @@ Open the live component page or run `npx banhaten docs menu` to inspect source f
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Added:** `MenuItemBadge` takes a `color`: `neutral` (the default, as before), `blue`, `green`, `amber`, `danger`, `purple`, `sky` or `golden`, the light Badge colours, matching the Badge colour property on the Figma Menu item. The Menu docs page has new examples to match the Figma Menu examples: Account, Switch account, Assign to, With shortcuts, Submenu, With switches, Usage and plan, With actions and Right to left, with people's portraits where a person appears. Dropdown, Radio items and Widths stay; the single-part examples they replace (Groups, Caption, With avatar, With badge, Multiline, Call to action, Progress, Button, Disabled) are all covered inside the new ones.
 - **Changed:** `MenuCaption` text starts at the menu's leading edge (left in left to right, right in right to left), 12px in, where a row without an icon starts its text, as in the Figma Menu item's Caption; it was centred.

@@ -117,7 +117,7 @@ The collapsible header and the "more" control are Radix Collapsible triggers wit
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Added:** `TaskList` rows take two more statuses, `failed` and `skipped`, and a `meta` shown at the end of the row, such as how long a task took. `onRetry` shows a retry button on failed rows. `labels` gains `progress(done, total)` for the badge and `retry`.
 - **Changed:** **Task List** is redesigned, in code and in the Figma library (AI page, Task list). The header shows a checklist icon, the title, and a badge that counts finished tasks ("2 of 5", green when all are done) with a small progress bar underneath. Rows are 32px high and touch, with 20px icons: a circle for pending, a spinner for the active task, a filled check for done. Text is 14/20. What changes for an existing integration:

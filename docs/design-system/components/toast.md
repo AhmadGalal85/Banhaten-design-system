@@ -121,7 +121,7 @@ Open the live component page or run `npx banhaten docs toast` to inspect source 
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Changed:** Toast has a new look, matching the new Toast component in the Figma library (page Toast). Each toast is now a Banhaten card built from library parts; Sonner only queues, stacks, times and swipes them. The card is 384px wide on `--bh-bg-raised` with `--elevation-05` (was a 1px border over the flat `--elevation-component-default` button shadow) and a 12px radius (was 10px). The intent icon uses the same icons and colors as Alert (was Sonner's own icons). The title and description are both 14/20, with the description in `--bh-content-subtle` (was a 13px semibold title and a 12px description). `action` and `cancel` are inline Link Buttons under the text, Primary then Neutral (were Sonner's 24px filled buttons at the end of the row). The close button is the library `CloseButton` (Ghost, `sm`) inside the top-end corner; it was Sonner's 20px round badge hanging off the opposite corner. New: a `loading` intent with `Spinner`, used by `toast.loading` and `toast.promise`; `closeButton` and `icon` options per toast. `richColors` and Sonner's `icons` no longer change anything.
 - **Fixed:** Toast: the card's children repeat its background (see Changed for the new Toast). If you override the shadow of a popup surface, set `--bh-shadow-behind` as well: inside a popup, that variable draws the shadow.

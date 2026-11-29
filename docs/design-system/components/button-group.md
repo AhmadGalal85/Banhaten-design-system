@@ -138,7 +138,7 @@ This component relies on `@radix-ui/react-slot` for its base accessibility behav
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Changed:** Button Group items, App Header nav items, Sidebar menu and tree items, Breadcrumbs icons, Task list "more" row: muted beside the subtle resting label, subtle beside the default active or current one. The collapsed Sidebar rail keeps the label color.
 - **Fixed:** `ButtonGroup` (and `ToggleGroup` and `SegmentedControl`) dividers now look the same on both sides of a pressed or hovered item. Each divider was a translucent 1px line inside the item after it, so the one before the pressed item was drawn over its grey fill and came out darker, while the one after it sat on white. At 125–175% screen scaling it also spread over two pixels. Dividers are now a start border with the item fill clipped inside it, so every divider sits on the group fill and snaps to one device pixel, like the outer outline. Content-width items are 1px wider.

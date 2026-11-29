@@ -102,7 +102,7 @@ Without a click handler it is a `span` with `role="meter"`, `aria-valuenow`, and
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Added:** `ContextMeter` (beta): an 18px ring that shows how full the chat context is, brand under 70%, warning from 70% and danger from 90% (`warningAt`, `dangerAt`). Hovering or focusing it states the number in a tooltip (`tooltip` replaces the text or turns it off). `showValue` adds the percentage. It is a `meter` by default and renders as a button when it gets an `onClick`, for example as a Popover trigger.
 <!-- recent-changes:end -->

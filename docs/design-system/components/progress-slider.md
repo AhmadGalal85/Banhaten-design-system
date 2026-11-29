@@ -104,7 +104,7 @@ Open the live component page or run `npx banhaten docs progress-slider` to inspe
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Deprecated:** `ProgressSlider` (`ProgressSlider`, `progressSliderVariants`) is deprecated and will be removed in 0.15.0, with its `--bh-progress-slider-*` and `--elevation-progress-slider-thumb-focus` tokens. It never had a Figma design and was built wrong: its fill was lighter than its track, its grip hid under the fill above 50%, its ticks didn't sit on values, and its fill grew from the left in right-to-left pages. It keeps working until then; its docs page has moved out of the Components list to the Internal group. Migration: use `Scrubber` from Slider with the same number API, `<Scrubber defaultValue={40} label="Volume" />`; `tone="brand"` stays brand, other tones become neutral, and both sizes become `md`. The research is on the Figma page Progress Slider Testing.
 <!-- recent-changes:end -->

@@ -108,7 +108,7 @@ Open the live component page or run `npx banhaten docs badge` to inspect source 
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Changed:** Badge `light` (neutral and every accent colour) and neutral `outline`, leading and trailing icon types: new `--badge-icon-color`.
 

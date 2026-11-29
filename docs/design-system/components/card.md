@@ -150,7 +150,7 @@ Keep native semantics, accessible names, keyboard reachability, focus-visible tr
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Fixed:** Card actions span the full content width in vertical and mobile cards, in both directions, as in Figma. They were capped at 360px, which left a gap beside the buttons (on the left in right-to-left cards). Only horizontal desktop cards keep the compact 360px action row.
 

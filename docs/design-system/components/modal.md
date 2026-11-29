@@ -168,7 +168,7 @@ Open the live component page or run `npx banhaten docs modal` to inspect source 
 
 Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 8; the [changelog](../../../CHANGELOG.md) has the rest.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Changed:** `ConfirmModal` matches the new Alert Dialog: it is now built from the Alert Dialog header, body and footer parts instead of the Modal ones. It shows no icon by default (`showIcon` defaults to `false`; it was `true`); when shown, the icon is the 48px featured icon above the title. `headerLayout` defaults to `stacked`, `inline` is kept as an alias of it because the icon no longer sits beside the title, and `centered` centers the dialog with equal-width buttons. The footer is the tinted Alert Dialog footer with a Secondary Cancel; pass the new `footerAppearance="plain"` for a white footer with a Soft Cancel. Its buttons now stack full width on narrow dialogs, and `footerLayout` (`basic`, `stretch`, `vertical`, `center`) still sets the wide layout. `showDivider={false}` removes the line above the footer.
 - **Changed:** `Modal` has no icon by default, and an icon always sits above the title, as in Alert Dialog and `ConfirmModal`. `showIcon` now defaults to `false` (it was `true`). With `showIcon`, the icon is the 48px featured icon above the title: the default `inline` header becomes `stacked`, and `centered` still centers it. `Modal` no longer puts a 24px icon beside the title. `iconTone` and `icon` set the featured icon's color and glyph. The `ModalHeaderIcon` part still exists for headers you compose yourself, but the examples no longer use it.

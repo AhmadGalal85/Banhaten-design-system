@@ -148,7 +148,7 @@ In `ApprovalQuestions`, each question is a group of native radio inputs labelled
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.14.0 (2026-11-30)
 
 - **Added:** `ApprovalPlan` labels gain `progress(done, total)`, the text of the plan's counter badge.
 - **Changed:** **Approval Card** plans show their to-dos with the new Task List header: a "0 of 6" badge and an empty progress bar until the plan is approved.

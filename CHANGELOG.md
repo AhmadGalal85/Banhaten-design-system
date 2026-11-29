@@ -4,6 +4,8 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ## Unreleased
 
+## 0.14.0 - 2026-11-30
+
 ### Added
 
 - `ToolButton` (beta), a compact text button for dense toolbars. It is as tall as a small Button (32px) but puts a label 8px from the edge, an icon 6px and a chevron 4px, about 12px narrower per button than `Button size="sm"`. `pressed` and `onPressedChange` make it a toggle with a brand-tinted on state and `aria-pressed`; `chevron` marks a menu trigger; `iconOnly` hides the label and keeps it as the accessible name. It matches the Tool button component on the AI page of the Figma library. It is separate from Toolbar's `ToolbarButton`, which stays a full-size Button.
