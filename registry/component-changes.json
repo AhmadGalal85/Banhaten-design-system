@@ -58,6 +58,29 @@
     ],
     "agent-input": [
       {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`AgentInput` takes `streaming` and `onStop` (Send becomes Stop while an answer streams, and Enter no longer sends), `voice` (a microphone and a dictation layout with the transcript, a waveform, the elapsed time, cancel and confirm, driven by the host), `toolbarStart` and `toolbarEnd` slots (`toolbarEnd` is where a `ContextMeter` goes), and `toolLabels` (`auto`, `show` or `hide`). Attachments take a `status` of `uploading` or `failed`: an uploading chip shows a spinner and holds Send back, and a failed chip takes a danger icon and border. Files can be dropped on the field, which turns into a drop target with `labels.dropTitle` and `labels.dropHint`. A skill with `pinned: true` shows as a toggle in the toolbar instead of inside the Tools menu, and a model takes a one-word `hint`.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "**Agent Input** is redesigned as a toolbar composer, in code and in the Figma library (AI page, Agent input). The text sits on top at 15/24 and one toolbar sits underneath: add, Tools and pinned skills from the start; the model, a slot for a Context Meter, the microphone and Send at the end. What changes for an existing integration:",
+        "details": [
+          "Models leave the add menu. They show in a `ModelSelector` in the toolbar, and their rows are `menuitemradio`. `AgentInputModel.description` is no longer shown; set `hint` for a one-word note (`meta` is used if there is no `hint`).",
+          "Skills leave the add menu's submenu. They open from a Tools button (`labels.tools`), and the slash palette is unchanged.",
+          "The add menu holds only photos and files, so the default `labels.addMenu` is now \"Add photos or files\".",
+          "Attachment and skill chips keep the small Tag with an icon, the name and a remove button, and line up with the text.",
+          "Enhance Prompt is an icon button beside Send. Its accessible names (`labels.enhance`, `labels.revert`) are unchanged.",
+          "Send and the add button are ghost and pill shaped: Send is a round primary button, as in Figma.",
+          "The frame is 16px round with 12px padding, a `--bh-border-default` outline and `--elevation-01`. Labels fold to icons on their own when the toolbar overflows, so the composer still fits a 384px panel.",
+          "New registry dependencies: `model-selector` and `tool-button`."
+        ]
+      },
+      {
         "version": "0.12.0",
         "date": "2026-11-17",
         "type": "Added",
@@ -128,7 +151,7 @@
         "version": "unreleased",
         "date": null,
         "type": "Added",
-        "text": "`AlertDialogContent` takes an `intent` (`danger`, the default, `warning` or `default`) that sets the icon color and the action button together. `danger` gives a danger action; `warning` and `default` give the primary action, the same rule `ConfirmModal` and the Figma footer use. An `intent` on `AlertDialogIcon` or a `variant` on `AlertDialogAction` still overrides it. `ConfirmModal` passes its intent through.",
+        "text": "`AlertDialogContent` takes an `intent` (`danger`, the default, `warning` or `default`) that sets the icon color and the action button together. `danger` gives a Soft Danger action (red text on a light red fill); `warning` and `default` give the primary action, the same rule `ConfirmModal` uses. An `intent` on `AlertDialogIcon` or a `variant` on `AlertDialogAction` still overrides it. `ConfirmModal` passes its intent through.",
         "details": []
       },
       {
@@ -163,11 +186,25 @@
         "version": "unreleased",
         "date": null,
         "type": "Migration",
-        "text": "Alert Dialog actions: `AlertDialogAction` no longer falls back to the label \"Confirm\", and TypeScript now requires a label. Give it one that names the action, such as \"Delete project\". Existing dialogs look the same: the content intent defaults to `danger`, so an action without a `variant` stays a danger button. To match a `warning` or `default` icon, move its `intent` to `AlertDialogContent` and drop the action's `variant`.",
+        "text": "Alert Dialog actions: `AlertDialogAction` no longer falls back to the label \"Confirm\", and TypeScript now requires a label. Give it one that names the action, such as \"Delete project\". The content intent defaults to `danger`, so an action without a `variant` is a destructive one; it is now the Soft Danger button (see the next note). To match a `warning` or `default` icon, move its `intent` to `AlertDialogContent` and drop the action's `variant`.",
         "details": []
       }
     ],
     "app-header": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`AppHeader` has parts for the logo and the app's sections, matching the new App Header component in the Figma library (Top Bar page): `AppHeaderBrand`, `AppHeaderNav`, `AppHeaderNavItem` (`current`, `icon`, `count`, `collapse`, `asChild`), `AppHeaderNavMore` and `AppHeaderMenuButton`. The current section sits in a grey pill and carries `aria-current=\"page\"`. `AppHeaderAction` takes a `count`, a small 18px count on the icon's top corner, for unread notifications. The header responds to its own width, not the window's: below 1024px, sections marked `collapse` hide and `AppHeaderNavMore` shows a menu for them; below 672px, the sections give way to `AppHeaderMenuButton` when the header has one. Sections that still do not fit never slide under the tools; they wrap out of view and are made inert. The header is a named container, so `@max-4xl/app-header:hidden` hides anything else on a narrow header.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "`AppHeader` is 56px tall (was 72px), matching the new App Header component in the Figma library. Its actions are 36px ghost controls with 20px icons; they were flush 24px icons with a 40px target. An action at the very start or end of the bar still lines its icon or label up with the content edge; actions between other items now take their full 36px. The start and end regions sit 16px apart (was 24px), items in `AppHeaderEnd` 12px apart (was 24px; new token `--bh-app-header-end-gap`), and items in `AppHeaderStart` 24px apart (was 12px). `--bh-app-header-height`, `--bh-app-header-gap`, `--bh-app-header-start-gap` and `--bh-app-header-icon-size` changed value. `AppHeaderStart` still takes Breadcrumbs for a sidebar workspace. The header is now a size container (`@container/app-header`), so it takes its width from its parent and no longer grows to fit its content: inside a parent that shrinks to its content, such as a centered flex row, give that parent a width. Installing `app-header` now also installs `badge`, for the counts.",
+        "details": []
+      },
       {
         "version": "0.6.0",
         "date": "2026-10-28",
@@ -177,6 +214,20 @@
       }
     ],
     "approval-card": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`ApprovalPlan` labels gain `progress(done, total)`, the text of the plan's counter badge.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "**Approval Card** plans show their to-dos with the new Task List header: a \"0 of 6\" badge and an empty progress bar until the plan is approved.",
+        "details": []
+      },
       {
         "version": "unreleased",
         "date": null,
@@ -192,8 +243,51 @@
         "details": []
       }
     ],
-    "aspect-ratio": [],
+    "aspect-ratio": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`AspectRatio` takes a ratio per breakpoint: `ratio={{ base: 1, sm: 4 / 3, md: 16 / 9 }}`, mobile first on Tailwind's default breakpoints. An `img`, `video`, `iframe` or `picture` placed directly inside now fills the box (images and video cropped with `object-fit: cover`, iframes without a border), so media no longer needs `size-full object-cover`. The defaults have zero specificity, so a class on the media, such as `object-contain`, still wins. The Aspect Ratio docs page has new Responsive ratio, Whole image, Video and In a row examples, and a 9:16 ratio.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "`AspectRatio` is now one box sized by the CSS `aspect-ratio` property (**breaking** for code that targets the old wrapper), in place of Radix's sizing wrapper around an absolutely positioned inner box. `className` and `style` now reach the box that has the ratio, so a width class sizes it directly (`className=\"w-24 shrink-0\"` for a thumbnail in a flex row, `h-24 w-auto` to size it from a height) and no wrapper `div` is needed. With `asChild` on an `img` or `video`, the media is the box and is cropped to the ratio. The component no longer depends on `@radix-ui/react-aspect-ratio`. Ratios, the full-width default and the look are unchanged.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Migration",
+        "text": "Aspect Ratio: nothing to change for the usual `<AspectRatio ratio={16 / 9}>` inside a sized parent. The outer `data-radix-aspect-ratio-wrapper` element is gone, so CSS or tests that select it should target `[data-slot=\"aspect-ratio\"]`. Sizing classes passed in `className` now size the whole box instead of the inner one, so a wrapper `div` that only set the width can go. You can uninstall `@radix-ui/react-aspect-ratio` if nothing else uses it.",
+        "details": []
+      }
+    ],
     "attribute": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`AttributeHeader` takes an `action`, one control at the end of the header row, such as `<Button size=\"sm\" variant=\"outline\">Edit</Button>`. An empty `AttributeItem` value (`null`, `undefined`, `false` or blank text) shows an em dash in `--bh-content-muted` and is read out as \"Not set\"; rename that with `emptyLabel`.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "**Attribute** is rebuilt as option A of the Figma Attributes Test page (`7689:12721`), in code and in the Figma library. Inline rows are 36px from `sm` up, whatever the value (text, Badge, Link Button or a 32px Button), and sit 4px apart; `density=\"compact\"` keeps the 36px row with no space between rows. The label column is 128px (`--bh-attribute-label-width`, was 220px) with 16px before the value (was 4px). `AttributeCard` padding is 20px inline and 12px block (was 24 / 24 / 16 / 24), so every label sits 20px inside the border. `AttributeHeader` puts the title (heading-xs semibold, 17/22), the description (body-sm, 14/20) and an optional icon and action in one row with 8px above and below; the icon used to sit above a 20/24 title. When a string value wraps, the label stays on its first line. `density=\"comfortable\"` and the stacked and two-column layouts are unchanged apart from 8px row padding in the stacked layouts. Pass `labelWidth=\"220px\"` to keep the old column.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Migration",
+        "text": "Attribute: cards are shorter and the label column narrower. To keep the old look on a card, pass `labelWidth=\"220px\"` to `AttributeList` and set the old padding with a class on `AttributeCard`, such as `px-[var(--bh-space-5xl-24)] pt-[var(--bh-space-5xl-24)] pb-[var(--bh-space-3xl-16)]`. A value of `\"-\"` you used for \"empty\" can go: leave the value out and the row shows an em dash.",
+        "details": []
+      },
       {
         "version": "0.12.0",
         "date": "2026-11-17",
@@ -286,6 +380,13 @@
     ],
     "badge": [
       {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "Badge `light` (neutral and every accent colour) and neutral `outline`, leading and trailing icon types: new `--badge-icon-color`.",
+        "details": []
+      },
+      {
         "version": "0.12.0",
         "date": "2026-11-17",
         "type": "Changed",
@@ -347,6 +448,20 @@
       }
     ],
     "button": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "**Button** pills get their own side padding, because a round end takes space from a label and pushes an icon off-centre. It applies to `shape=\"pill\"` and to every text Button under the Rounded radius theme (`data-radius=\"rounded\"`). A label side gets 4px more padding on `sm`, `md` and `lg` and 6px more on `xl` and `2xl` (the area the curve removes, averaged over the height). A leading or trailing icon sits as far from the end as from the top (6, 8, 10, 14 and 16px from `sm` to `2xl`), so it is centred in the round end. A `md` pill went from 12 / 12 to 16 / 16 with text only and to 8 / 16 with a leading icon. New tokens `--bh-button-{sm,md,lg,xl}-pill-edge` and `--bh-button-{sm,md,lg,xl,2xl}-pill-icon-inset`; `--bh-button-pill` (0 or 1) switches them on. The default and Sharp radius themes, icon-only sizes and the inline Link Button are unchanged.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "Button `secondary`, `soft`, `outline` and `ghost`, and the neutral Link Button: icons beside a label are subtle (icon sizes unchanged).",
+        "details": []
+      },
       {
         "version": "0.12.0",
         "date": "2026-11-17",
@@ -416,6 +531,20 @@
       }
     ],
     "button-group": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "Button Group items, App Header nav items, Sidebar menu and tree items, Breadcrumbs icons, Task list \"more\" row: muted beside the subtle resting label, subtle beside the default active or current one. The collapsed Sidebar rail keeps the label color.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "`ButtonGroup` (and `ToggleGroup` and `SegmentedControl`) dividers now look the same on both sides of a pressed or hovered item. Each divider was a translucent 1px line inside the item after it, so the one before the pressed item was drawn over its grey fill and came out darker, while the one after it sat on white. At 125–175% screen scaling it also spread over two pixels. Dividers are now a start border with the item fill clipped inside it, so every divider sits on the group fill and snaps to one device pixel, like the outer outline. Content-width items are 1px wider.",
+        "details": []
+      },
       {
         "version": "0.12.0",
         "date": "2026-11-17",
@@ -583,7 +712,7 @@
         "version": "unreleased",
         "date": null,
         "type": "Changed",
-        "text": "`CommandInput` search icon is 20px (was 24px), and the search row has 16px padding on every side (the end side was 20px). The row stays 60px tall. The Figma CommandBar search input matches.",
+        "text": "`CommandInput` search icon is 18px (was 24px), and the search row is 48px tall (was 60px) with 16px side padding (the end side was 20px).",
         "details": []
       },
       {
@@ -638,6 +767,24 @@
         "date": "2026-11-17",
         "type": "Changed",
         "text": "**Context Menu**: 6px padding, 36px items 4px apart, and 6px around separators.",
+        "details": []
+      }
+    ],
+    "context-meter": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`ContextMeter` (beta): an 18px ring that shows how full the chat context is, brand under 70%, warning from 70% and danger from 90% (`warningAt`, `dangerAt`). Hovering or focusing it states the number in a tooltip (`tooltip` replaces the text or turns it off). `showValue` adds the percentage. It is a `meter` by default and renders as a button when it gets an `onClick`, for example as a Popover trigger.",
+        "details": []
+      }
+    ],
+    "context-window": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`ContextWindow` (beta): the detail behind a Context Meter, with the percentage, a stacked bar and legend of `segments`, a `note`, and `actions`. `surface=\"plain\"` drops its card for use inside a Popover.",
         "details": []
       }
     ],
@@ -776,9 +923,52 @@
         ]
       }
     ],
-    "hover-card": [],
+    "hover-card": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`HoverCard` has parts for a structured preview: `HoverCardHeader` (an Avatar, the heading and an optional Badge in one row), `HoverCardHeading`, `HoverCardTitle` (14/20 medium, like `PopoverTitle`), `HoverCardSubtitle` and `HoverCardDescription` (13/20 subtle), `HoverCardMeta` with `HoverCardMetaItem` (icon + text rows; the 16px icon is muted, one step quieter than its text) and `HoverCardFooter` for up to two small Link Buttons. `HoverCardContent` takes `size` (`sm` 224, `md` 288, the default, `lg` 384 or `auto`) and `showArrow` (Popover's arrow, off by default). The docs page shows a profile, a profile with Following and Followers as Attribute items, a link preview and a plan, with inline Link Button triggers.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "`HoverCardContent` uses Popover's surface, so the two floating cards match: padding 12 (was 16), radius 10 (was 12), width 288 by default (was 320) from Popover's width tokens, a max width of the viewport minus 32 (there was none), and 8px collision padding. Content you put in it keeps its own styles; for the old size pass `className=\"w-[var(--bh-space-18xl-320)] p-[var(--bh-space-3xl-16)] rounded-[var(--bh-radius-2xl-12)]\"`.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "`HoverCard` opens from the keyboard and on touch. Radix renders the trigger as an `<a>`, and without an `href` that link cannot take focus, so plain text triggers only ever opened for a mouse. A text `HoverCardTrigger` with no `href` and no `asChild` now joins the tab order (`tabIndex={0}`) and shows the small focus ring when focused from the keyboard. A tap focuses it on a phone, so the card opens there too. Triggers with an `href` or `asChild` keep their own focus behaviour. While the card is open, the trigger points `aria-describedby` at it, so a screen reader reads the preview as the trigger's description. Your own `aria-describedby` is kept.",
+        "details": []
+      }
+    ],
     "inline-citations": [],
     "input": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`Input` has a clear (×) button for search fields. With `type=\"search\"` it appears at the end of the field as soon as there is a value, and clicking it empties the field, fires `onChange` with an empty value (so controlled fields update), returns focus to the field and calls the new `onClear`. Turn it off with `clearable={false}`, turn it on for any other Input with `clearable`, and rename it with `clearButtonLabel` (default \"Clear\"). It is hidden while the field is disabled or read-only.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "`Input` ends text that does not fit in \"…\" instead of cutting it mid-letter, for both the placeholder and a value that is not being edited. With `type=\"search\"` it also hides the browser's own clear button (a blue × in Chrome) and search decoration, so a search field looks like every other Input; Escape still clears the value.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "`Input` and `InputOTP` draw their 1px outline and focus line as a real border, so the line is the same width all the way round at 125%, 150% and 175% screen scaling. It was an inset box-shadow, which browsers do not snap to device pixels: at 150% each side was a dark and a grey pixel, and the line thinned out on the rounded corners. It looks the same at 100% and 200%. The overlay shadow variables `--elevation-input-overlay`, `--elevation-input-focus-overlay` and `--elevation-input-disabled-overlay` are replaced by the line colours `--bh-input-rest-line`, `--bh-input-focus-line` and `--bh-input-soft-line`.",
+        "details": []
+      },
       {
         "version": "0.13.0",
         "date": "2026-11-19",
@@ -859,7 +1049,14 @@
         "version": "unreleased",
         "date": null,
         "type": "Changed",
-        "text": "Shortcut chips draw the Mac Command key as an icon instead of the ⌘ font character. `CommandInput`, `CommandItem` and `CommandShortcut` (Lucide `CommandIcon`, 14px) and `Kbd`, `KbdShortcut` and `Shortcut` (12px) replace each ⌘ in their text with the icon and keep \"Command\" for screen readers, so you still write `shortcut=\"⌘K\"`. `Kbd` now depends on `lucide-react`. The Figma `shortcut` key chip has a matching Command icon property (Remix `command-line`) with \"K\" as the default text; chips showing other keys, such as Esc or Ctrl L, have it turned off.",
+        "text": "`Kbd` is rebuilt like shadcn/ui's Kbd. It has one size: a 20px keycap (20px minimum width, 4px side padding, 6px radius) with body-2xs medium text (12/16) in `--bh-content-subtle` on `--bh-interactive-soft-default`. The border and the button highlight are gone. Keys are plain text, modifiers included: ⌘ ⇧ ⌥ ⌃ are font characters again, not icons, in `Kbd`, `KbdShortcut`, `Shortcut`, `CommandInput`, `CommandItem` and `CommandShortcut`, and `Kbd` no longer depends on `@nine-thirty-five/material-symbols-react`. An icon placed inside a Kbd without its own `size-*` class is drawn at 12px, and inside a `Tooltip` a Kbd takes a see-through fill of the tooltip's text color. New `KbdGroup` lays keys out 4px apart and takes any children, so `<KbdGroup><Kbd>Ctrl</Kbd><span>+</span><Kbd>B</Kbd></KbdGroup>` works. `Shortcut` is now a `Kbd` chip (it was a separate 20px chip with a border), and `KbdShortcut` is a row of them. Migration: `size` on `Kbd` and `KbdShortcut` is deprecated and ignored, so a `size=\"md\"` key is now 20px, not 32px; `shortcutVariants` is deprecated, use `kbdVariants`; both are removed in 0.15.0. A bare `<Kbd>⌘</Kbd>` is read out as the symbol, so give a lone modifier an `aria-label`. The Figma Kbd component and the `shortcut` chip match.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "`Kbd` and `Shortcut` give screen readers their label. A `<kbd>` has no role, so an `aria-label` on it is not allowed and screen readers skip it: an icon-only key was read as nothing, and `⌘K` was read symbol by symbol. Now an `aria-label` you pass to `Kbd`, and the label `Shortcut` builds from its keys (\"Command plus K\"), becomes hidden text inside the key, and the visible keys are hidden from screen readers. The key looks the same; keep passing `aria-label` as before.",
         "details": []
       },
       {
@@ -872,6 +1069,27 @@
     ],
     "label": [],
     "menu": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`MenuItemBadge` takes a `color`: `neutral` (the default, as before), `blue`, `green`, `amber`, `danger`, `purple`, `sky` or `golden`, the light Badge colours, matching the Badge colour property on the Figma Menu item. The Menu docs page has new examples to match the Figma Menu examples: Account, Switch account, Assign to, With shortcuts, Submenu, With switches, Usage and plan, With actions and Right to left, with people's portraits where a person appears. Dropdown, Radio items and Widths stay; the single-part examples they replace (Groups, Caption, With avatar, With badge, Multiline, Call to action, Progress, Button, Disabled) are all covered inside the new ones.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "`MenuCaption` text starts at the menu's leading edge (left in left to right, right in right to left), 12px in, where a row without an icon starts its text, as in the Figma Menu item's Caption; it was centred.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "Menu rows touch: `--bh-menu-gap` is 0 (was 4px), like most other systems' menus. This removes the space between rows and between groups in `Menu`, `Menubar` menus, `ContextMenu` and the `NavigationMenu` dropdown; the menu's 6px padding and 36px rows are unchanged, and a five-row menu is 16px shorter.",
+        "details": []
+      },
       {
         "version": "0.13.0",
         "date": "2026-11-19",
@@ -888,6 +1106,20 @@
       }
     ],
     "menubar": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`Menubar` has submenus: `MenubarSubTrigger` and `MenubarSubContent`. `MenubarSub` was already exported, but without these two parts a submenu could not be built. `MenubarSubTrigger` is a menu row with a 16px chevron at its end that flips in right to left; it keeps the hover fill while its submenu is open and takes `inset` like `MenubarItem`. `MenubarSubContent` is the same surface as the menu, portalled to `document.body`. It opens 4px beside its menu with its first row level with the row that opened it (`sideOffset` 10, `alignOffset` -6, both overridable). The Menubar docs page has a \"Submenus\" example.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "`Menubar` menus open below the bar. `MenubarContent` had no offset, so a menu started at its trigger's bottom edge and covered the bar's bottom 4px, border included. It now opens 4px under the bar (`sideOffset` 8) and 4px back from its trigger (`alignOffset` -4), so the first menu lines up with the bar's edge and item text starts where the trigger label starts, in both directions. It also keeps 8px from the screen edge. All three are props you can override. Triggers show the focus ring on keyboard focus, a 1px brand line and the 3px button halo; they only had the hover fill, so focus and hover looked the same. A disabled trigger now reads as disabled. The menu is spaced like Menu and Context Menu, where it had 4px padding and no gap between rows: a 6px inset, rows 4px apart (also inside `MenubarGroup` and `MenubarRadioGroup`), text 12px from the edge, and 2px above and below a separator. `MenubarShortcut` uses Menu's trailing text style, body-2xs regular in `--bh-content-subtle` (was 13px medium in `--bh-content-muted`). The bar draws its edge as an inset ring, like Input, instead of a CSS border, so the edge and the control shadow's bottom line no longer stack into two lines.",
+        "details": []
+      },
       {
         "version": "0.13.0",
         "date": "2026-11-19",
@@ -907,8 +1139,29 @@
       {
         "version": "unreleased",
         "date": null,
+        "type": "Changed",
+        "text": "`Modal` has no icon by default, and an icon always sits above the title, as in Alert Dialog and `ConfirmModal`. `showIcon` now defaults to `false` (it was `true`). With `showIcon`, the icon is the 48px featured icon above the title: the default `inline` header becomes `stacked`, and `centered` still centers it. `Modal` no longer puts a 24px icon beside the title. `iconTone` and `icon` set the featured icon's color and glyph. The `ModalHeaderIcon` part still exists for headers you compose yourself, but the examples no longer use it.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "`ModalHeaderIcon`, the icon beside a Modal title, is 24px, as in the Figma `_Modal Header` (Simple). It drew a 16px glyph inside its 24px slot, so the icon looked small next to the 20px title. A custom icon passed as its child is now sized to 24px too; it had no size rule. With `intent=\"danger\"` or `\"warning\"` the icon is only colored: the 24px tinted circle behind it is gone, because the Figma header has none and the larger glyph would fill it. For a tinted circle, use the 48px `ModalFeaturedIcon` (`headerLayout=\"stacked\"` or `\"centered\"`).",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
         "type": "Migration",
         "text": "ConfirmModal icon: it no longer shows an icon unless you pass `showIcon`. To keep an icon, add `showIcon`; it now sits above the title. To keep the old white footer with a Soft Cancel, pass `footerAppearance=\"plain\"`.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Migration",
+        "text": "Modal icon: `Modal` no longer shows an icon unless you pass `showIcon`, and the icon sits above the title. To keep an icon, add `showIcon`; `showIcon={false}` is no longer needed.",
         "details": []
       },
       {
@@ -937,8 +1190,25 @@
         "details": []
       }
     ],
+    "model-selector": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`ModelSelector` (beta): a Tool Button that names the model in use and opens a short menu of models, each with an optional one-word `hint` and a check on the chosen one. Rows without the check keep its place, so the hints line up. `value` / `defaultValue` / `onValueChange`, a `label`, and `children` for extra items such as \"More models\".",
+        "details": []
+      }
+    ],
     "native-select": [],
-    "navigation-menu": [],
+    "navigation-menu": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "Navigation Menu dropdowns show and stay open. The viewport rendered inside the menu, so any parent that clipped its overflow (a header, a card, the docs preview) cut the dropdown off or hid it. It is now portalled to `document.body`, like Popover and Menu, and placed under the menu: at its start edge, at its end edge in right to left, and across the screen with 8px gutters below 768px. It follows the menu when the page scrolls or resizes. Clicking a trigger that hover had just opened used to close it again, so a click often showed nothing; that click now keeps the menu open and the next click closes it. Keyboard use is unchanged: Tab moves from a trigger into its dropdown and on past the last link. Links placed straight in the list now look like triggers (40px tall, medium weight) instead of dropdown rows, `active` links get the soft fill and brand text, triggers and links show the focus ring, and the viewport draws its shadow on a separate layer so the clip does not soften the text. The dropdown is now spaced like Menu, where it had 16px padding, 12px link padding and 8px gaps: the panel has Menu's 10px radius, background and shadow and a 6px inset, rows are 36px tall with a 6px radius and sit 4px apart, text starts 12px from the edge, and a row with a title and a description is at least 48px with 4px top and bottom. `NavigationMenuContent` lays its links out itself and sizes to them, from Menu's 224px up to 384px, so the examples no longer wrap the links in a `grid gap-2` div.",
+        "details": []
+      }
+    ],
     "onboarding-step": [],
     "page-header": [
       {
@@ -1022,8 +1292,24 @@
         "details": []
       }
     ],
-    "progress-slider": [],
-    "radio-card": [],
+    "progress-slider": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Deprecated",
+        "text": "`ProgressSlider` (`ProgressSlider`, `progressSliderVariants`) is deprecated and will be removed in 0.15.0, with its `--bh-progress-slider-*` and `--elevation-progress-slider-thumb-focus` tokens. It never had a Figma design and was built wrong: its fill was lighter than its track, its grip hid under the fill above 50%, its ticks didn't sit on values, and its fill grew from the left in right-to-left pages. It keeps working until then; its docs page has moved out of the Components list to the Internal group. Migration: use `Scrubber` from Slider with the same number API, `<Scrubber defaultValue={40} label=\"Volume\" />`; `tone=\"brand\"` stays brand, other tones become neutral, and both sizes become `md`. The research is on the Figma page Progress Slider Testing.",
+        "details": []
+      }
+    ],
+    "radio-card": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "`RadioCard` selects when you click it. The selected look came only from the `checked` prop, so an uncontrolled card (or a `defaultChecked` group) checked its hidden radio but never showed it, and a card that a sibling in the same `name` group unchecked kept looking selected. The border, radio dot and focus ring now read the card's own input, so cards that share `inputProps.name` work as a radio group with no state of your own, including arrow keys. Cards show a pointer cursor, and disabled cards a not-allowed cursor. Hover and selection no longer move anything inside the card: Avatar and Company cards stay centred, With Icon keeps a 4px label gap, and RTL uses the same 10px gaps as LTR, where hovering or selecting had re-aligned the content and grown With Icon by 2px. Icon Radio – Left caps its support text at half the row so the label no longer wraps into a narrow column (94px tall, as in Figma, instead of 134px), and keeps its support items in RTL. RTL cards are exact mirrors of LTR. A selected disabled card shows a disabled radio, as Radio does, instead of a brand one. The docs examples and registry demo are live groups.",
+        "details": []
+      }
+    ],
     "radio-group": [
       {
         "version": "0.12.0",
@@ -1060,6 +1346,13 @@
         "version": "unreleased",
         "date": null,
         "type": "Fixed",
+        "text": "`ScrollArea` scrolls when you give it only a maximum height. With `max-h-*` and no height, the box stopped at the maximum but the viewport kept the full height of its content, so the rest was cut off and couldn't be scrolled to. The root is now a flex column and the viewport shrinks to fit it, so the box grows with its content up to the maximum and scrolls from there. Boxes with a fixed height behave as before. The Scroll Area docs page has a new \"Max height\" example. Its \"Short content\" example no longer shows a scrollbar; its list was 1px taller than the box. The docs examples and the registry demo use more compact rows: 32px tall with 8px side padding, radius 8 and body-sm medium text whose lines sit 2px apart when a row wraps (54px for two lines), in a list with 14px / 12px padding and a 4px gap, inside a box with a 12px radius.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
         "text": "Scroll Area's viewport and underline Tabs paint `--bh-surface-bg`, attached locally so the fill scrolls with the content. The new `bh-scroll-surface` utility does this for any transparent scroller. Set `--bh-surface-bg` to the solid color behind the scroller, usually on the page or card. Unset, it is transparent and nothing changes. In an underline Tabs row that overflows, the baseline now runs to the end of the scrolled content instead of stopping 6px short of the visible edge.",
         "details": []
       }
@@ -1074,6 +1367,13 @@
       }
     ],
     "select": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "Select trigger leading icon is muted beside the placeholder (still subtle beside a value); the Input dropdown segment chevron is muted beside its label; a Table cell leading icon is subtle, or muted with `tone=\"subtle\"` (it used to inherit the darker cell color).",
+        "details": []
+      },
       {
         "version": "unreleased",
         "date": null,
@@ -1127,6 +1427,13 @@
       }
     ],
     "sheet": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Deprecated",
+        "text": "`Sheet` (`Sheet`, `SheetTrigger`, `SheetContent`, `SheetHeader`, `SheetTitle`, `SheetDescription`, `SheetBody`, `SheetFooter`, `SheetClose`, `SheetCloseButton`, `SheetOverlay`, `SheetPortal`, `sheetContentVariants`) is deprecated and will be removed in 0.15.0. Sheet and Slideout were two components for one panel: Sheet worked but didn't match Figma, and Slideout matched Figma but didn't open. Every Sheet part now forwards to the Slideout part of the same name, so Sheets take the Figma look: a 64px header with a divider and a 32px close button, 20px body padding, and footer buttons side by side in equal columns. `size=\"default\"` maps to `md`. Its docs page has moved out of the Components list to the Internal group. Migration: rename `Sheet*` to `Slideout*`, import from `@/components/ui/slideout`, and rename `size=\"default\"` to `size=\"md\"`.",
+        "details": []
+      },
       {
         "version": "0.12.0",
         "date": "2026-11-17",
@@ -1240,6 +1547,20 @@
     "skeleton": [],
     "slideout": [
       {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "`Slideout` is now the overlay side panel, with the Figma Slideout's look and Sheet's behaviour. **Breaking:** the static props-based Slideout is gone (see Migration). It opens over the page from a trigger, traps focus, closes on Escape or an outside click, and returns focus. Its parts follow the Sheet pattern: `Slideout`, `SlideoutTrigger`, `SlideoutContent`, `SlideoutHeader`, `SlideoutTitle`, `SlideoutDescription`, `SlideoutBody`, `SlideoutFooter`, `SlideoutClose`, `SlideoutCloseButton`, `SlideoutOverlay`, `SlideoutPortal` and `slideoutContentVariants`. `SlideoutContent` takes `variant`: `floating` (default) sits 8px from the edge with a 12px radius, as in Figma, and `full` sits flush against the edge at full height. It also takes `side` (`start`, `end`, `top` or `bottom`) and `size` (`sm` 320, `md` 384, `lg` 512; `md` is the default). Below 640px a start or end panel fills the screen. The header is 64px with a border, takes an `action` such as an inline link Button, and ends with a 32px close button. The body has 20px padding and scrolls. The footer puts its buttons side by side in equal columns, secondary first and primary last. It is installed with `npx banhaten add slideout` from `@/components/ui/slideout`; the old `components/ui/expanded/Slideout.tsx` and `slideout.css` are gone.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Migration",
+        "text": "Slideout: the props-based static `<Slideout title actionLabel primaryActionLabel ...>` is gone. Compose the parts instead: `title` becomes `<SlideoutTitle>`, `actionLabel` and `onAction` become `<SlideoutHeader action={<Button inline size=\"lg\" variant=\"link\">Clear all</Button>}>`, `closeLabel` moves to `SlideoutContent`, `primaryActionLabel` and `secondaryActionLabel` become `<Button size=\"lg\">` and `<Button size=\"lg\" variant=\"soft\">` inside `<SlideoutFooter>`, and `size=\"small|medium|large\"` becomes `sm|md|lg`. Drop `breakpoint`: the panel fills the screen below 640px by itself. To show a panel inside the page layout instead of over it, use Resizable or a page region.",
+        "details": []
+      },
+      {
         "version": "0.12.0",
         "date": "2026-11-17",
         "type": "Migration",
@@ -1255,6 +1576,13 @@
       }
     ],
     "slider": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "`Scrubber` works like the sliders in Josh Puckett's DialKit. The handle is hidden at rest and shows while the bar is hovered, focused or pressed (it stays visible on touch screens), and it fades to 10% and shortens when it runs into the label or the value. Ticks (1×8px, `--bh-scrubber-tick-*`) show while you interact: one per step up to 10 steps, otherwise one every 10%, and a click on a bar with more than 10 steps snaps to the nearest 10%. The value can be typed: hover it until it underlines and click, or press Enter on the bar; the new `editableValue` (default `true`) and `valueInputLabel` props control it. Clicks and arrow keys glide the fill (`--bh-scrubber-glide-duration`, `--bh-scrubber-glide-easing`), and dragging past an end stretches the bar by up to 8px; both are off with reduced motion. New `showTicks` prop (default `true`). The bar's background now sits on its track, so the root no longer clips its children.",
+        "details": []
+      },
       {
         "version": "unreleased",
         "date": null,
@@ -1397,6 +1725,13 @@
       {
         "version": "unreleased",
         "date": null,
+        "type": "Changed",
+        "text": "Tabs (every style): muted at rest, subtle when selected or hovered, only when the tab holds an icon and text (`data-icon-label`).",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
         "type": "Fixed",
         "text": "Tabs show a hover state on every style. Underline, segment and rounded tabs had none in code, and in the Figma library segment and rounded Hover matched Default while underline Hover drew a 1px line lighter than the divider. Now the label darkens to `--bh-content-default` on hover; segment and rounded tabs also take the `--bh-interactive-ghost-hover` fill that pills use, and underline tabs show a 2px `--bh-border-default` line. Selected and disabled tabs are unchanged. The Figma Tab Item Hover variants match.",
         "details": []
@@ -1439,6 +1774,27 @@
       }
     ],
     "task-list": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`TaskList` rows take two more statuses, `failed` and `skipped`, and a `meta` shown at the end of the row, such as how long a task took. `onRetry` shows a retry button on failed rows. `labels` gains `progress(done, total)` for the badge and `retry`.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "**Task List** is redesigned, in code and in the Figma library (AI page, Task list). The header shows a checklist icon, the title, and a badge that counts finished tasks (\"2 of 5\", green when all are done) with a small progress bar underneath. Rows are 32px high and touch, with 20px icons: a circle for pending, a spinner for the active task, a filled check for done. Text is 14/20. What changes for an existing integration:",
+        "details": [
+          "The counter reads \"2 of 5\" instead of \"2/5\".",
+          "Done rows are no longer struck through, and the active row no longer shimmers or gets heavier: it takes `--bh-content-default` while the others stay `--bh-content-subtle`.",
+          "The header icon no longer turns into a pie or a check. `data-slot=\"task-list-progress\"` is now the bar under the header.",
+          "`TaskListHeader` shows the progress of `items` in a badge and a bar; with only `count` it shows that value in a badge.",
+          "Card and well padding is 16px. `--bh-task-list-icon-size` is 20px.",
+          "Registry dependencies are now `badge`, `button`, `progress`, `rolling-count` and `spinner`; `shimmer-text` is no longer needed."
+        ]
+      },
       {
         "version": "unreleased",
         "date": null,
@@ -1508,6 +1864,15 @@
         "details": []
       }
     ],
+    "tool-button": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`ToolButton` (beta), a compact text button for dense toolbars. It is as tall as a small Button (32px) but puts a label 8px from the edge, an icon 6px and a chevron 4px, about 12px narrower per button than `Button size=\"sm\"`. `pressed` and `onPressedChange` make it a toggle with a brand-tinted on state and `aria-pressed`; `chevron` marks a menu trigger; `iconOnly` hides the label and keeps it as the accessible name. It matches the Tool button component on the AI page of the Figma library. It is separate from Toolbar's `ToolbarButton`, which stays a full-size Button.",
+        "details": []
+      }
+    ],
     "toolbar": [
       {
         "version": "0.2.0",
@@ -1523,6 +1888,15 @@
         "date": null,
         "type": "Added",
         "text": "`TooltipContent` takes a `container`, the element the tooltip is portalled into (default `document.body`), as Radix's portal does. Use it to keep a tooltip inside a scrolling panel or a shadow root.",
+        "details": []
+      }
+    ],
+    "usage-card": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`UsageCard` (beta): plan limits that reset on a date, one row per limit with a label, what has been used, a small Progress and a hint, plus a `badge` and a `footer`.",
         "details": []
       }
     ]

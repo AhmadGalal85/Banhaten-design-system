@@ -69,9 +69,9 @@
         "base"
       ],
       "dependencies": [
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
         "@radix-ui/react-accordion@^1.2.12",
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.17.0"
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -85,13 +85,13 @@
       "name": "aspect-ratio",
       "type": "registry:component",
       "title": "Aspect Ratio",
-      "description": "Radix AspectRatio wrapper for fixed-format media, screenshots, previews, and product surfaces with Banhaten radius and neutral background tokens.",
+      "description": "Fixed-ratio box for media, screenshots, previews, and product surfaces, built on the CSS aspect-ratio property with Banhaten radius and neutral background tokens; media children fill the box, the ratio can change per breakpoint, and className sizes the box directly.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base"
       ],
       "dependencies": [
-        "@radix-ui/react-aspect-ratio@^1.1.11"
+        "@radix-ui/react-slot@^1.2.3"
       ],
       "files": [
         {
@@ -111,9 +111,9 @@
         "base"
       ],
       "dependencies": [
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
         "@radix-ui/react-avatar@^1.1.10",
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.17.0"
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -159,9 +159,9 @@
         "base"
       ],
       "dependencies": [
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
         "@radix-ui/react-slot@^1.2.3",
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.17.0"
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -224,8 +224,8 @@
         "button"
       ],
       "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -273,9 +273,9 @@
         "progress"
       ],
       "dependencies": [
-        "recharts@^3.9.2",
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
         "echarts@^6.1.0",
-        "lucide-react@^1.17.0"
+        "recharts@^3.9.2"
       ],
       "files": [
         {
@@ -371,8 +371,8 @@
         "button"
       ],
       "dependencies": [
-        "embla-carousel-react@^8.6.0",
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
+        "embla-carousel-react@^8.6.0"
       ],
       "files": [
         {
@@ -432,9 +432,9 @@
         "base"
       ],
       "dependencies": [
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
         "@radix-ui/react-switch@^1.3.0",
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.17.0"
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -454,10 +454,10 @@
         "base"
       ],
       "dependencies": [
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
         "@radix-ui/react-dropdown-menu@^2.1.17",
         "@radix-ui/react-slot@^1.2.3",
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.17.0"
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -471,14 +471,14 @@
       "name": "menubar",
       "type": "registry:component",
       "title": "Menubar",
-      "description": "Radix Menubar-backed application menu with trigger, content, item, checkbox, radio, label, separator, shortcut, and keyboard navigation parts.",
+      "description": "Radix Menubar-backed application menu with trigger, content, item, checkbox, radio, label, separator, shortcut, submenu, and keyboard navigation parts.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base"
       ],
       "dependencies": [
-        "@radix-ui/react-menubar@^1.1.19",
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
+        "@radix-ui/react-menubar@^1.1.19"
       ],
       "files": [
         {
@@ -498,8 +498,8 @@
         "base"
       ],
       "dependencies": [
-        "cmdk@^1.1.1",
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
+        "cmdk@^1.1.1"
       ],
       "files": [
         {
@@ -519,8 +519,8 @@
         "base"
       ],
       "dependencies": [
-        "@radix-ui/react-context-menu@^2.3.2",
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
+        "@radix-ui/react-context-menu@^2.3.2"
       ],
       "files": [
         {
@@ -540,9 +540,9 @@
         "base"
       ],
       "dependencies": [
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
         "@radix-ui/react-tooltip@^1.2.9",
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.17.0"
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -562,9 +562,9 @@
         "base"
       ],
       "dependencies": [
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
         "@radix-ui/react-popover@^1.1.19",
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.17.0"
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -578,13 +578,14 @@
       "name": "hover-card",
       "type": "registry:component",
       "title": "Hover Card",
-      "description": "Radix HoverCard-backed preview surface for rich hover and focus context with tokenized raised content.",
+      "description": "Radix HoverCard-backed preview card on Popover's surface, with header, title, subtitle, description, meta and footer parts, three sizes and an optional arrow.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base"
       ],
       "dependencies": [
-        "@radix-ui/react-hover-card@^1.1.18"
+        "@radix-ui/react-hover-card@^1.1.18",
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -608,9 +609,9 @@
         "spinner"
       ],
       "dependencies": [
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
         "@radix-ui/react-dialog@^1.1.16",
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.17.0"
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -631,9 +632,9 @@
         "button"
       ],
       "dependencies": [
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
         "@radix-ui/react-alert-dialog@^1.1.18",
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.17.0"
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -653,9 +654,9 @@
         "base"
       ],
       "dependencies": [
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
         "@radix-ui/react-checkbox@^1.3.3",
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.17.0"
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -675,8 +676,8 @@
         "base"
       ],
       "dependencies": [
-        "@radix-ui/react-collapsible@^1.1.15",
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
+        "@radix-ui/react-collapsible@^1.1.15"
       ],
       "files": [
         {
@@ -716,8 +717,8 @@
         "base"
       ],
       "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -757,8 +758,8 @@
         "base"
       ],
       "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -784,9 +785,9 @@
         "kbd"
       ],
       "dependencies": [
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
         "@radix-ui/react-slot@^1.2.3",
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.17.0"
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -806,9 +807,9 @@
         "base"
       ],
       "dependencies": [
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
         "@radix-ui/react-slot@^1.2.3",
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.17.0"
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -829,8 +830,8 @@
         "kbd"
       ],
       "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -892,14 +893,13 @@
       "name": "kbd",
       "type": "registry:component",
       "title": "Kbd",
-      "description": "Keyboard key and platform-aware shortcut primitives: physical keycaps, separated chords, and compact combined hints for inputs and command rows.",
+      "description": "Keyboard keys built like shadcn/ui's Kbd: one 20px muted keycap with plain-text keys, KbdGroup for combinations, and platform-aware shortcut helpers.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base"
       ],
       "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.17.0"
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -913,7 +913,7 @@
       "name": "item",
       "type": "registry:component",
       "title": "Item",
-      "description": "Composable Banhaten list item with media, content, title, description, actions, grouping, separators, three surface variants, three sizes, and RTL-safe logical layout.",
+      "description": "Composable Banhaten list row with media, header, title, description, footer and actions; three sizes (sm 52, md 70, lg 80), three surfaces, selected and disabled states, and an Item Group surface with dividers.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base"
@@ -983,10 +983,10 @@
         "tag"
       ],
       "dependencies": [
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
         "@radix-ui/react-popover@^1.1.19",
         "@radix-ui/react-select@^2.3.0",
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.17.0"
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -1012,8 +1012,8 @@
         "label"
       ],
       "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -1027,16 +1027,13 @@
       "name": "sheet",
       "type": "registry:component",
       "title": "Sheet",
-      "description": "Radix Dialog-based edge panel with logical start/end placement, top and bottom placement, size variants, overlay, close control, header, body, footer, and RTL-safe layout.",
+      "description": "Deprecated: use Slideout instead. Removal is planned for 0.15.0. Every Sheet part forwards to the Slideout part of the same name; size default maps to md.",
       "author": "Ahmad Galal",
       "registryDependencies": [
-        "base"
+        "base",
+        "slideout"
       ],
-      "dependencies": [
-        "@radix-ui/react-dialog@^1.1.16",
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.17.0"
-      ],
+      "dependencies": [],
       "files": [
         {
           "path": "registry/components/sheet.tsx",
@@ -1056,8 +1053,8 @@
         "tooltip"
       ],
       "dependencies": [
-        "@radix-ui/react-slot@^1.2.3",
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
+        "@radix-ui/react-slot@^1.2.3"
       ],
       "files": [
         {
@@ -1071,12 +1068,14 @@
       "name": "app-header",
       "type": "registry:component",
       "title": "App Header",
-      "description": "Workspace bar above page content with a flexible location region, a search landmark, and flush icon or text actions that keep their design footprint while exposing 40px pointer targets.",
+      "description": "The bar across the top of an app: the logo and the main sections at the start, then search, actions with counts, and the account at the end. 56px tall, with a menu button and a More slot for narrow headers.",
       "author": "Ahmad Galal",
       "registryDependencies": [
-        "base"
+        "base",
+        "badge"
       ],
       "dependencies": [
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
         "@radix-ui/react-slot@^1.2.3"
       ],
       "files": [
@@ -1097,8 +1096,8 @@
         "base"
       ],
       "dependencies": [
-        "@radix-ui/react-navigation-menu@^1.2.17",
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
+        "@radix-ui/react-navigation-menu@^1.2.17"
       ],
       "files": [
         {
@@ -1138,7 +1137,7 @@
         "base"
       ],
       "dependencies": [
-        "lucide-react@^1.17.0",
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
         "react-resizable-panels@^4.12.1"
       ],
       "files": [
@@ -1163,7 +1162,7 @@
         "tag"
       ],
       "dependencies": [
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0"
       ],
       "files": [
         {
@@ -1184,8 +1183,8 @@
         "popover"
       ],
       "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -1231,8 +1230,8 @@
         "base"
       ],
       "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -1246,7 +1245,7 @@
       "name": "progress-slider",
       "type": "registry:component",
       "title": "Progress Slider",
-      "description": "Start-anchored progress slider built on Radix Slider where the filled surface grows from the start edge and the grip handle stays on the trailing edge.",
+      "description": "Deprecated: use Scrubber from Slider instead. Removal is planned for 0.15.0. Start-anchored slider built on Radix Slider with a filled surface and a grip handle.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base"
@@ -1273,8 +1272,8 @@
         "base"
       ],
       "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -1339,8 +1338,8 @@
         "spinner"
       ],
       "dependencies": [
-        "sonner@^2.0.7",
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
+        "sonner@^2.0.7"
       ],
       "files": [
         {
@@ -1413,8 +1412,8 @@
         "button"
       ],
       "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -1436,7 +1435,7 @@
         "input"
       ],
       "dependencies": [
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0"
       ],
       "files": [
         {
@@ -1466,7 +1465,7 @@
         "tag"
       ],
       "dependencies": [
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0"
       ],
       "files": [
         {
@@ -1501,7 +1500,7 @@
         "base"
       ],
       "dependencies": [
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0"
       ],
       "files": [
         {
@@ -1529,7 +1528,7 @@
         "divider"
       ],
       "dependencies": [
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0"
       ],
       "files": [
         {
@@ -1564,8 +1563,8 @@
         "toolbar"
       ],
       "dependencies": [
-        "@radix-ui/react-slot@^1.2.3",
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
+        "@radix-ui/react-slot@^1.2.3"
       ],
       "files": [
         {
@@ -1596,7 +1595,7 @@
         "button"
       ],
       "dependencies": [
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0"
       ],
       "files": [
         {
@@ -1621,7 +1620,7 @@
         "base"
       ],
       "dependencies": [
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0"
       ],
       "files": [
         {
@@ -1649,7 +1648,7 @@
         "tabs"
       ],
       "dependencies": [
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0"
       ],
       "files": [
         {
@@ -1666,27 +1665,24 @@
     },
     {
       "name": "slideout",
-      "type": "registry:block",
+      "type": "registry:component",
       "title": "Slideout",
-      "description": "Expanded presentational slideout panel with desktop and mobile breakpoints, header and footer actions, slotted content, and RTL coverage. Use Sheet or Modal when overlay behavior is required.",
+      "description": "Radix Dialog-based side panel matching the Figma Slideout: floating (8px from the edge, rounded) or full (flush to the edge), start, end, top and bottom placement, sm/md/lg widths, a 64px header with an optional text action and close button, a scrollable body, stacked footer actions, and RTL-safe layout.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base",
         "button"
       ],
       "dependencies": [
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
+        "@radix-ui/react-dialog@^1.1.16",
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
-          "path": "registry/components/expanded/slideout.css",
-          "type": "registry:style",
-          "target": "@ui/expanded/slideout.css"
-        },
-        {
-          "path": "registry/components/expanded/Slideout.tsx",
+          "path": "registry/components/slideout.tsx",
           "type": "registry:component",
-          "target": "@ui/expanded/Slideout.tsx"
+          "target": "@ui/slideout.tsx"
         }
       ]
     },
@@ -1701,7 +1697,7 @@
         "button"
       ],
       "dependencies": [
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0"
       ],
       "files": [
         {
@@ -1751,7 +1747,7 @@
         "base"
       ],
       "dependencies": [
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0"
       ],
       "files": [
         {
@@ -1824,7 +1820,7 @@
         "shimmer-text"
       ],
       "dependencies": [
-        "lucide-react@^1.17.0",
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
         "@radix-ui/react-collapsible@^1.1.15"
       ],
       "files": [
@@ -1874,7 +1870,7 @@
         "tooltip"
       ],
       "dependencies": [
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0"
       ],
       "files": [
         {
@@ -1916,15 +1912,18 @@
       "name": "task-list",
       "type": "registry:component",
       "title": "Task List",
-      "description": "Collapsible agent progress tracker with pending, active, and done rows, a header icon that moves from list to pie to check, and rolling counters, plus parts that compose static and folded lists.",
+      "description": "Collapsible agent progress tracker with a counter badge, a progress bar, and rows that move between pending, active, done, failed, and skipped, plus parts that compose static and folded lists.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base",
+        "badge",
+        "button",
+        "progress",
         "rolling-count",
-        "shimmer-text"
+        "spinner"
       ],
       "dependencies": [
-        "lucide-react@^1.17.0",
+        "@nine-thirty-five/material-symbols-react@^2.7.0",
         "@radix-ui/react-collapsible@^1.1.15"
       ],
       "files": [
@@ -1941,21 +1940,144 @@
       ]
     },
     {
+      "name": "tool-button",
+      "type": "registry:component",
+      "title": "Tool Button",
+      "description": "Compact text button for a dense toolbar, such as the one inside Agent Input: the height of a small Button with tighter side padding, usable as an action, a toggle, or a menu trigger.",
+      "author": "Ahmad Galal",
+      "registryDependencies": [
+        "base"
+      ],
+      "dependencies": [
+        "@nine-thirty-five/material-symbols-react@^2.7.0"
+      ],
+      "files": [
+        {
+          "path": "registry/components/tool-button.css",
+          "type": "registry:style",
+          "target": "@ui/tool-button.css"
+        },
+        {
+          "path": "registry/components/tool-button.tsx",
+          "type": "registry:component",
+          "target": "@ui/tool-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "model-selector",
+      "type": "registry:component",
+      "title": "Model Selector",
+      "description": "A compact trigger that names the model in use and opens a short list of models, each with a hint and a check on the chosen one.",
+      "author": "Ahmad Galal",
+      "registryDependencies": [
+        "base",
+        "menu",
+        "tool-button"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/model-selector.css",
+          "type": "registry:style",
+          "target": "@ui/model-selector.css"
+        },
+        {
+          "path": "registry/components/model-selector.tsx",
+          "type": "registry:component",
+          "target": "@ui/model-selector.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-meter",
+      "type": "registry:component",
+      "title": "Context Meter",
+      "description": "A small ring that shows how full the chat context is, turning warning from 70% and danger from 90%, with a tooltip that states the number and an optional percentage; it becomes a button when clicked.",
+      "author": "Ahmad Galal",
+      "registryDependencies": [
+        "base",
+        "tooltip"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/context-meter.css",
+          "type": "registry:style",
+          "target": "@ui/context-meter.css"
+        },
+        {
+          "path": "registry/components/context-meter.tsx",
+          "type": "registry:component",
+          "target": "@ui/context-meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-window",
+      "type": "registry:component",
+      "title": "Context Window",
+      "description": "The detail behind a Context Meter: how full the chat context is, a stacked bar and legend of what fills it, a note on when it compacts, and actions.",
+      "author": "Ahmad Galal",
+      "registryDependencies": [
+        "base"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/context-window.css",
+          "type": "registry:style",
+          "target": "@ui/context-window.css"
+        },
+        {
+          "path": "registry/components/context-window.tsx",
+          "type": "registry:component",
+          "target": "@ui/context-window.tsx"
+        }
+      ]
+    },
+    {
+      "name": "usage-card",
+      "type": "registry:component",
+      "title": "Usage Card",
+      "description": "Plan limits that reset on a date: one row per limit with a label, what has been used, a bar, and when it resets, plus a badge and a footer action.",
+      "author": "Ahmad Galal",
+      "registryDependencies": [
+        "base",
+        "progress"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/usage-card.css",
+          "type": "registry:style",
+          "target": "@ui/usage-card.css"
+        },
+        {
+          "path": "registry/components/usage-card.tsx",
+          "type": "registry:component",
+          "target": "@ui/usage-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-input",
       "type": "registry:component",
       "title": "Agent Input",
-      "description": "Composable AI prompt field with an auto-growing editor, slash-command skill palette, skill and attachment chips, an add menu for files, skills, and models, prompt enhancement with an optional sweeping ring, a send action, and notice strips that tuck under the frame.",
+      "description": "AI prompt composer with the text on top and one toolbar underneath: an add menu for photos and files, skills under Tools or pinned as toggles, a model selector, dictation, send or stop, attachment chips with upload states, a drop zone, a slash-command skill palette, prompt enhancement, and notice strips that tuck under the frame.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base",
         "button",
         "menu",
+        "model-selector",
         "shimmer-text",
         "spinner",
-        "tag"
+        "tag",
+        "tool-button"
       ],
       "dependencies": [
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0"
       ],
       "files": [
         {
@@ -1995,7 +2117,7 @@
         "tooltip"
       ],
       "dependencies": [
-        "lucide-react@^1.17.0"
+        "@nine-thirty-five/material-symbols-react@^2.7.0"
       ],
       "files": [
         {

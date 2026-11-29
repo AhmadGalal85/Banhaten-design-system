@@ -174,11 +174,15 @@ npm run playground:dev
 
 ## Components
 
-The registry includes core primitives such as Button, Input, Select, Field, Modal, Sheet, Sidebar, Menu, Tabs, Toast, Table, and Chart. It also includes Banhaten-specific and product-oriented components such as Attribute, Radio Card, Progress Slider, Tag, Toolbar, Timeline, Banner, File Upload, Page Header, Command Bar, Slideout, Activity Feed, and Steps.
+The registry includes core primitives such as Button, Input, Select, Field, Modal, Slideout, Sidebar, Menu, Tabs, Toast, Table, and Chart. It also includes Banhaten-specific and product-oriented components such as Attribute, Radio Card, Tag, Toolbar, Timeline, Banner, File Upload, Page Header, Command Bar, Activity Feed, and Steps.
 
 Expanded components are larger app compositions. They are installed through the same CLI but documented as a separate tier because their layout contracts are broader than primitive controls.
 
 Templates sit above those reusable components and patterns. They demonstrate realistic page, flow, and widget assemblies without claiming product behavior or generated-file ownership; candidates become installable blocks only after their APIs and state contracts stabilize.
+
+## Third-Party Libraries
+
+Charts are powered by [Apache ECharts](https://echarts.apache.org/) (Apache-2.0) and [Recharts](https://recharts.org/) (MIT). Both are installed as dependencies of the Chart component and keep their own licenses. Chart designs and sample block data are adapted from the MIT-licensed [EvilCharts](https://github.com/legions-developer/evilcharts) repository; its notice ships in the installed chart files.
 
 ## Development
 

@@ -26,11 +26,19 @@
       "keyboard": [
         {
           "file": "playground/src/test/ai/agent-input.test.tsx",
+          "test": "offers photos and files, skills under Tools, and a model selector, and sends with the picked model"
+        },
+        {
+          "file": "playground/src/test/ai/agent-input.test.tsx",
           "test": "opens the slash palette, inserts a skill chip, and sends the prompt"
         },
         {
           "file": "playground/src/test/ai/agent-input.test.tsx",
           "test": "sends with Enter and leaves Shift+Enter and IME confirmations to the editor"
+        },
+        {
+          "file": "playground/src/test/ai/agent-input.test.tsx",
+          "test": "swaps Send for Stop while an answer streams"
         },
         {
           "file": "playground/src/test/listbox-navigation.test.tsx",
@@ -68,6 +76,14 @@
         },
         {
           "file": "playground/src/test/ai/agent-input.test.tsx",
+          "test": "holds Send back while a file uploads and reads each state aloud"
+        },
+        {
+          "file": "playground/src/test/ai/agent-input.test.tsx",
+          "test": "keeps a folded label as the accessible name"
+        },
+        {
+          "file": "playground/src/test/ai/agent-input.test.tsx",
           "test": "keeps attachments the host adds right after a removal"
         },
         {
@@ -88,7 +104,7 @@
         },
         {
           "file": "playground/src/test/ai/agent-input.test.tsx",
-          "test": "offers photos, files, skills, and models, and sends with the picked model"
+          "test": "offers photos and files, skills under Tools, and a model selector, and sends with the picked model"
         },
         {
           "file": "playground/src/test/ai/agent-input.test.tsx",
@@ -116,11 +132,23 @@
         },
         {
           "file": "playground/src/test/ai/agent-input.test.tsx",
+          "test": "shows a pinned skill as a toggle that adds no chip"
+        },
+        {
+          "file": "playground/src/test/ai/agent-input.test.tsx",
           "test": "shows the enhance action only with a handler and text"
         },
         {
           "file": "playground/src/test/ai/agent-input.test.tsx",
+          "test": "shows the microphone, then the dictation layout while recording"
+        },
+        {
+          "file": "playground/src/test/ai/agent-input.test.tsx",
           "test": "stacks notices before the frame and dismisses them one at a time"
+        },
+        {
+          "file": "playground/src/test/ai/agent-input.test.tsx",
+          "test": "swaps Send for Stop while an answer streams"
         },
         {
           "file": "playground/src/test/listbox-navigation.test.tsx",
@@ -197,11 +225,19 @@
       "semantics": [
         {
           "file": "playground/src/test/app-header.test.tsx",
-          "test": "renders a header with a location trail, a search landmark, and flush actions"
+          "test": "renders a header with a location trail, a search landmark, and actions"
         },
         {
           "file": "playground/src/test/app-header.test.tsx",
           "test": "renders action styles on a link with asChild"
+        },
+        {
+          "file": "playground/src/test/app-header.test.tsx",
+          "test": "renders section styles on a child with asChild and keeps its current state"
+        },
+        {
+          "file": "playground/src/test/app-header.test.tsx",
+          "test": "renders the brand, the sections with the current one marked, and the tools"
         }
       ],
       "rtl": []
@@ -296,7 +332,16 @@
     },
     "attribute": {
       "keyboard": [],
-      "semantics": [],
+      "semantics": [
+        {
+          "file": "playground/src/test/attribute-option-a.test.tsx",
+          "test": "puts the title, description and action in one header row"
+        },
+        {
+          "file": "playground/src/test/attribute-option-a.test.tsx",
+          "test": "shows an em dash for an empty value and reads it as Not set"
+        }
+      ],
       "rtl": []
     },
     "autocomplete": {
@@ -314,6 +359,10 @@
         {
           "file": "playground/e2e/autocomplete-menu.spec.ts",
           "test": "Autocomplete menu lines up with the field in LTR and RTL"
+        },
+        {
+          "file": "playground/e2e/autocomplete-menu.spec.ts",
+          "test": "Autocomplete menu opens once on click and stays open"
         },
         {
           "file": "playground/src/test/component-smoke.test.tsx",
@@ -564,6 +613,66 @@
       "semantics": [],
       "rtl": []
     },
+    "context-meter": {
+      "keyboard": [],
+      "semantics": [
+        {
+          "file": "playground/src/test/ai/context-meter.test.tsx",
+          "test": "becomes a button when it gets a click handler"
+        },
+        {
+          "file": "playground/src/test/ai/context-meter.test.tsx",
+          "test": "clamps the value and shows the percentage on request"
+        },
+        {
+          "file": "playground/src/test/ai/context-meter.test.tsx",
+          "test": "disables the button form"
+        },
+        {
+          "file": "playground/src/test/ai/context-meter.test.tsx",
+          "test": "has no tooltip when the percentage is visible or it is turned off"
+        },
+        {
+          "file": "playground/src/test/ai/context-meter.test.tsx",
+          "test": "is a meter named by its percentage, with the ring hidden from assistive technology"
+        },
+        {
+          "file": "playground/src/test/ai/context-meter.test.tsx",
+          "test": "keeps the tooltip closed while it is an expanded trigger"
+        },
+        {
+          "file": "playground/src/test/ai/context-meter.test.tsx",
+          "test": "moves from low to medium to high at the thresholds"
+        },
+        {
+          "file": "playground/src/test/ai/context-meter.test.tsx",
+          "test": "states the number in a tooltip on focus without repeating it as a description"
+        },
+        {
+          "file": "playground/src/test/ai/context-meter.test.tsx",
+          "test": "takes custom tooltip text and describes the meter with it"
+        }
+      ],
+      "rtl": []
+    },
+    "context-window": {
+      "keyboard": [],
+      "semantics": [
+        {
+          "file": "playground/src/test/ai/context-window.test.tsx",
+          "test": "is a group named by its title that shows the rounded percentage"
+        },
+        {
+          "file": "playground/src/test/ai/context-window.test.tsx",
+          "test": "renders the note and the actions, and drops the card on a plain surface"
+        },
+        {
+          "file": "playground/src/test/ai/context-window.test.tsx",
+          "test": "sizes each segment by its share and reads the legend as terms and values"
+        }
+      ],
+      "rtl": []
+    },
     "date-picker": {
       "keyboard": [
         {
@@ -671,8 +780,30 @@
       "rtl": []
     },
     "hover-card": {
-      "keyboard": [],
-      "semantics": [],
+      "keyboard": [
+        {
+          "file": "playground/src/test/hover-card.test.tsx",
+          "test": "opens on keyboard focus, describes the trigger with the card, and closes on Escape"
+        }
+      ],
+      "semantics": [
+        {
+          "file": "playground/src/test/hover-card.test.tsx",
+          "test": "keeps controlled open state and onOpenChange working"
+        },
+        {
+          "file": "playground/src/test/hover-card.test.tsx",
+          "test": "opens on keyboard focus, describes the trigger with the card, and closes on Escape"
+        },
+        {
+          "file": "playground/src/test/hover-card.test.tsx",
+          "test": "puts a plain text trigger in the tab order and keeps link and asChild triggers as they are"
+        },
+        {
+          "file": "playground/src/test/hover-card.test.tsx",
+          "test": "renders the parts with their slots and puts meta items in a list"
+        }
+      ],
       "rtl": []
     },
     "inline-citations": {
@@ -758,6 +889,22 @@
           "test": "quantity stepping respects decimal steps and bounds without redundant changes"
         },
         {
+          "file": "playground/src/test/input-clear.test.tsx",
+          "test": "clear button empties a controlled search Input through onChange"
+        },
+        {
+          "file": "playground/src/test/input-clear.test.tsx",
+          "test": "clear button is hidden when disabled, read-only, opted out, or not a search field"
+        },
+        {
+          "file": "playground/src/test/input-clear.test.tsx",
+          "test": "clearable opts any Input into the clear button"
+        },
+        {
+          "file": "playground/src/test/input-clear.test.tsx",
+          "test": "search Input shows a clear button once the user types and clears an uncontrolled value"
+        },
+        {
           "file": "playground/src/test/input-inset.test.tsx",
           "test": "pads md and lg Input content like the library frame and insets a leading value"
         },
@@ -810,6 +957,10 @@
         },
         {
           "file": "playground/src/test/kbd.test.tsx",
+          "test": "reads a labelled key from hidden text, not a prohibited aria-label"
+        },
+        {
+          "file": "playground/src/test/kbd.test.tsx",
           "test": "renders compact shortcuts as one platform-aware chip"
         },
         {
@@ -821,6 +972,10 @@
         {
           "file": "playground/e2e/kbd-direction.spec.ts",
           "test": "keeps a bare Kbd chord in physical order inside RTL copy"
+        },
+        {
+          "file": "playground/src/test/kbd.test.tsx",
+          "test": "groups keys with KbdGroup, separators included"
         },
         {
           "file": "playground/src/test/kbd.test.tsx",
@@ -902,7 +1057,7 @@
         },
         {
           "file": "playground/src/test/modal-command-parts.test.tsx",
-          "test": "matches the Alert Dialog: no icon by default, tinted footer with an Secondary Cancel"
+          "test": "matches the Alert Dialog: no icon by default, tinted footer, Outline Cancel next to Soft Danger"
         },
         {
           "file": "playground/src/test/modal-command-parts.test.tsx",
@@ -924,6 +1079,36 @@
         }
       ]
     },
+    "model-selector": {
+      "keyboard": [],
+      "semantics": [
+        {
+          "file": "playground/src/test/ai/model-selector.test.tsx",
+          "test": "disables the trigger"
+        },
+        {
+          "file": "playground/src/test/ai/model-selector.test.tsx",
+          "test": "lists models as radio items with hints and checks the chosen one"
+        },
+        {
+          "file": "playground/src/test/ai/model-selector.test.tsx",
+          "test": "names the trigger by the model in use and falls back to the first model"
+        },
+        {
+          "file": "playground/src/test/ai/model-selector.test.tsx",
+          "test": "picks a model when uncontrolled and updates the trigger"
+        },
+        {
+          "file": "playground/src/test/ai/model-selector.test.tsx",
+          "test": "renders extra items under the list, after a separator"
+        },
+        {
+          "file": "playground/src/test/ai/model-selector.test.tsx",
+          "test": "reports a pick without applying it while the host controls the value"
+        }
+      ],
+      "rtl": []
+    },
     "native-select": {
       "keyboard": [],
       "semantics": [],
@@ -931,7 +1116,12 @@
     },
     "navigation-menu": {
       "keyboard": [],
-      "semantics": [],
+      "semantics": [
+        {
+          "file": "playground/src/test/navigation-menu.test.tsx",
+          "test": "reports changes in controlled mode"
+        }
+      ],
       "rtl": []
     },
     "onboarding-step": {
@@ -1200,7 +1390,12 @@
     },
     "sheet": {
       "keyboard": [],
-      "semantics": [],
+      "semantics": [
+        {
+          "file": "playground/src/test/component-smoke.test.tsx",
+          "test": "keeps deprecated Sheet as an alias of Slideout with size default as md"
+        }
+      ],
       "rtl": []
     },
     "shimmer-text": {
@@ -1265,7 +1460,7 @@
       "semantics": [
         {
           "file": "playground/src/test/component-smoke.test.tsx",
-          "test": "defines Slideout as a named presentational region with owned actions"
+          "test": "opens Slideout as a named dialog whose header and footer actions are owned Buttons"
         }
       ],
       "rtl": []
@@ -1466,11 +1661,19 @@
         },
         {
           "file": "playground/src/test/ai/task-list.test.tsx",
+          "test": "hides the bar from assistive technology, since the header reads the count"
+        },
+        {
+          "file": "playground/src/test/ai/task-list.test.tsx",
           "test": "leaves a controlled fold to its parent"
         },
         {
           "file": "playground/src/test/ai/task-list.test.tsx",
-          "test": "moves the header icon from list to progress pie to check as work completes"
+          "test": "moves the badge and the bar from idle to running to done as work completes"
+        },
+        {
+          "file": "playground/src/test/ai/task-list.test.tsx",
+          "test": "offers no retry without a handler"
         },
         {
           "file": "playground/src/test/ai/task-list.test.tsx",
@@ -1478,7 +1681,11 @@
         },
         {
           "file": "playground/src/test/ai/task-list.test.tsx",
-          "test": "renders statuses, a rolling counter, and a collapsible header"
+          "test": "renders statuses, a counter badge, a progress bar, and a collapsible header"
+        },
+        {
+          "file": "playground/src/test/ai/task-list.test.tsx",
+          "test": "shows a row's meta at its end and a retry button only on failed rows"
         },
         {
           "file": "playground/src/test/ai/task-list.test.tsx",
@@ -1570,6 +1777,32 @@
       "semantics": [],
       "rtl": []
     },
+    "tool-button": {
+      "keyboard": [],
+      "semantics": [
+        {
+          "file": "playground/src/test/ai/tool-button.test.tsx",
+          "test": "adds a decorative chevron for a menu trigger and disables like a button"
+        },
+        {
+          "file": "playground/src/test/ai/tool-button.test.tsx",
+          "test": "announces a toggle through aria-pressed and reports the next state"
+        },
+        {
+          "file": "playground/src/test/ai/tool-button.test.tsx",
+          "test": "does not toggle when the click is prevented"
+        },
+        {
+          "file": "playground/src/test/ai/tool-button.test.tsx",
+          "test": "is a plain button with no pressed state by default"
+        },
+        {
+          "file": "playground/src/test/ai/tool-button.test.tsx",
+          "test": "keeps the label as the accessible name when only the icon shows"
+        }
+      ],
+      "rtl": []
+    },
     "toolbar": {
       "keyboard": [
         {
@@ -1607,6 +1840,24 @@
           "test": "keeps tooltip shortcut glyphs left-to-right inside RTL content"
         }
       ]
+    },
+    "usage-card": {
+      "keyboard": [],
+      "semantics": [
+        {
+          "file": "playground/src/test/ai/usage-card.test.tsx",
+          "test": "is a group named by its title with one list row per limit"
+        },
+        {
+          "file": "playground/src/test/ai/usage-card.test.tsx",
+          "test": "labels each bar by its row and scales it to the row's maximum"
+        },
+        {
+          "file": "playground/src/test/ai/usage-card.test.tsx",
+          "test": "shows a badge beside a custom title and a footer under the rows"
+        }
+      ],
+      "rtl": []
     }
   }
 }

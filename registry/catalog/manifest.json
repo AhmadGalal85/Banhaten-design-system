@@ -79,6 +79,11 @@
     "inline-citations",
     "rolling-count",
     "task-list",
+    "tool-button",
+    "model-selector",
+    "context-meter",
+    "context-window",
+    "usage-card",
     "agent-input",
     "approval-card"
   ]

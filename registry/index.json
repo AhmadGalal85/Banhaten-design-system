@@ -55,9 +55,9 @@
         ]
       },
       "dependencies": {
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
         "@radix-ui/react-accordion": "^1.2.12",
-        "class-variance-authority": "^0.7.1",
-        "lucide-react": "^1.17.0"
+        "class-variance-authority": "^0.7.1"
       },
       "parts": [
         "Accordion",
@@ -121,6 +121,7 @@
         "--bh-bg-default",
         "--bh-bg-neutral-subtle",
         "--bh-bg-raised",
+        "--bh-border-focus",
         "--bh-border-subtle",
         "--bh-border-width-default",
         "--bh-content-default",
@@ -156,15 +157,15 @@
         "--bh-text-body-sm-regular-font-size",
         "--bh-text-body-sm-regular-line-height",
         "--elevation-accordion-item",
-        "--elevation-component-focus-stroke"
+        "--elevation-component-focus-ring"
       ]
     },
     "aspect-ratio": {
-      "description": "Radix AspectRatio wrapper for fixed-format media, screenshots, previews, and product surfaces with Banhaten radius and neutral background tokens.",
+      "description": "Fixed-ratio box for media, screenshots, previews, and product surfaces, built on the CSS aspect-ratio property with Banhaten radius and neutral background tokens; media children fill the box, the ratio can change per breakpoint, and className sizes the box directly.",
       "lifecycle": "stable",
       "since": "0.1.3",
       "dependencies": {
-        "@radix-ui/react-aspect-ratio": "^1.1.11"
+        "@radix-ui/react-slot": "^1.2.3"
       },
       "parts": [
         "AspectRatio"
@@ -187,7 +188,9 @@
       ],
       "features": [
         "fixed media ratios",
+        "media fills the box",
         "preview surfaces",
+        "responsive ratios",
         "responsive sizing"
       ],
       "rtl": {
@@ -230,9 +233,9 @@
         ]
       },
       "dependencies": {
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
         "@radix-ui/react-avatar": "^1.1.10",
-        "class-variance-authority": "^0.7.1",
-        "lucide-react": "^1.17.0"
+        "class-variance-authority": "^0.7.1"
       },
       "parts": [
         "Avatar",
@@ -460,10 +463,6 @@
         "--bh-font-weight-medium",
         "--bh-font-weight-semibold",
         "--bh-icon-slot-size-default",
-        "--bh-icon-stroke-210",
-        "--bh-icon-stroke-240",
-        "--bh-icon-stroke-260",
-        "--bh-icon-stroke-280",
         "--bh-interactive-brand-default",
         "--bh-radius-full",
         "--bh-radius-lg-8",
@@ -609,28 +608,18 @@
         "--bh-bg-accent-sky-subtle",
         "--bh-bg-neutral-bold",
         "--bh-bg-neutral-subtle",
-        "--bh-border-accent-amber-strong",
         "--bh-border-accent-amber-subtle",
-        "--bh-border-accent-blue-strong",
         "--bh-border-accent-blue-subtle",
-        "--bh-border-accent-fuchsia-strong",
         "--bh-border-accent-fuchsia-subtle",
-        "--bh-border-accent-golden-strong",
         "--bh-border-accent-golden-subtle",
-        "--bh-border-accent-green-strong",
         "--bh-border-accent-green-subtle",
-        "--bh-border-accent-purple-strong",
         "--bh-border-accent-purple-subtle",
-        "--bh-border-accent-red-strong",
         "--bh-border-accent-red-subtle",
-        "--bh-border-accent-rose-strong",
         "--bh-border-accent-rose-subtle",
-        "--bh-border-accent-sky-strong",
         "--bh-border-accent-sky-subtle",
         "--bh-border-default",
         "--bh-border-focus",
         "--bh-border-focus-danger",
-        "--bh-border-strong",
         "--bh-border-subtle",
         "--bh-border-width-default",
         "--bh-content-accent-amber-default",
@@ -657,6 +646,7 @@
         "--bh-content-on-color",
         "--bh-content-on-light",
         "--bh-content-on-neutral",
+        "--bh-content-subtle",
         "--bh-interactive-ghost-default",
         "--bh-opacity-35",
         "--bh-radius-full",
@@ -694,9 +684,9 @@
         ]
       },
       "dependencies": {
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
         "@radix-ui/react-slot": "^1.2.3",
-        "class-variance-authority": "^0.7.1",
-        "lucide-react": "^1.17.0"
+        "class-variance-authority": "^0.7.1"
       },
       "parts": [
         "Tag",
@@ -782,8 +772,6 @@
         "--bh-content-on-neutral",
         "--bh-control-default",
         "--bh-control-md",
-        "--bh-icon-stroke-200",
-        "--bh-icon-stroke-225",
         "--bh-interactive-ghost-hover",
         "--bh-interactive-secondary-default",
         "--bh-interactive-secondary-disabled",
@@ -846,7 +834,7 @@
         "AttributeList.density": {
           "type": "\"compact\" | \"default\" | \"comfortable\"",
           "default": "default",
-          "description": "compact and default set the row padding (8px; default 12px below sm, 16px from sm up). Values are body-sm regular. comfortable is the app-shell detail row: no row padding, rows 16px apart, a 14/20 label in a 176px column and 16px before the value."
+          "description": "default is option A: 36px rows (2px of row padding around 32px cells) 4px apart, a 128px label column and 16px before the value. compact is the same row with no space between rows. Values are body-sm regular. comfortable is the app-shell detail row: no row padding, rows 16px apart, a 14/20 label in a 176px column and 16px before the value."
         },
         "AttributeList.layout": {
           "type": "\"inline\" | \"end\" | \"stacked\" | \"two-column\"",
@@ -859,6 +847,18 @@
           "default": "end in the end layout, start otherwise",
           "description": "Where the value sits in its row. end uses logical alignment, so it is the left edge in RTL.",
           "since": "0.12.0"
+        },
+        "AttributeHeader.action": {
+          "type": "ReactNode",
+          "default": "none",
+          "description": "One action at the end of the header row, beside the title and description, such as an outline Button size=\"sm\".",
+          "since": "unreleased"
+        },
+        "AttributeItem.emptyLabel": {
+          "type": "string",
+          "default": "Not set",
+          "description": "An empty value shows an em dash in content/muted; this is what screen readers hear instead.",
+          "since": "unreleased"
         }
       },
       "parts": [
@@ -931,6 +931,7 @@
         "--bh-bg-neutral-soft",
         "--bh-border-subtle",
         "--bh-content-default",
+        "--bh-content-muted",
         "--bh-content-subtle",
         "--bh-icon-size-default",
         "--bh-icon-slot-size-default",
@@ -946,19 +947,16 @@
         "--bh-space-sm-6",
         "--bh-space-xl-12",
         "--bh-space-xs-4",
-        "--bh-text-body-md-regular-font-size",
-        "--bh-text-body-md-regular-font-weight",
-        "--bh-text-body-md-regular-letter-spacing",
-        "--bh-text-body-md-regular-line-height",
+        "--bh-space-xxs-2",
         "--bh-text-body-sm-medium-font-weight",
         "--bh-text-body-sm-regular-font-size",
         "--bh-text-body-sm-regular-font-weight",
         "--bh-text-body-sm-regular-letter-spacing",
         "--bh-text-body-sm-regular-line-height",
-        "--bh-text-heading-sm-medium-font-size",
-        "--bh-text-heading-sm-medium-font-weight",
-        "--bh-text-heading-sm-medium-letter-spacing",
-        "--bh-text-heading-sm-medium-line-height"
+        "--bh-text-heading-xs-semibold-font-size",
+        "--bh-text-heading-xs-semibold-font-weight",
+        "--bh-text-heading-xs-semibold-letter-spacing",
+        "--bh-text-heading-xs-semibold-line-height"
       ]
     },
     "button": {
@@ -1028,7 +1026,7 @@
         "inline": {
           "type": "boolean",
           "default": false,
-          "description": "With variant=\"link\", renders the Figma Link Button: no padding or fill, 20/24/28px tall for sm/default/lg, a 2px icon gap, and an underline on hover and press. Without it the link keeps the button box.",
+          "description": "With variant=\"link\", renders the Figma Link Button: no padding or fill, 16/20/24/28px tall for xs/sm/default/lg, a 2px icon gap, and an underline on hover and press. Without it the link keeps the button box.",
           "since": "0.12.0"
         },
         "linkStyle": {
@@ -1067,6 +1065,7 @@
         "link"
       ],
       "sizes": [
+        "xs",
         "sm",
         "md",
         "default",
@@ -1135,6 +1134,7 @@
         "--bh-border-width-default",
         "--bh-button-2xl-height",
         "--bh-button-2xl-padding-y",
+        "--bh-button-2xl-pill-icon-inset",
         "--bh-button-close-icon-size-current",
         "--bh-button-close-lg-icon-size",
         "--bh-button-close-lg-size",
@@ -1153,21 +1153,34 @@
         "--bh-button-label-padding-x",
         "--bh-button-lg-height",
         "--bh-button-lg-padding-x",
+        "--bh-button-lg-pill-edge",
+        "--bh-button-lg-pill-icon-inset",
         "--bh-button-link-gap",
         "--bh-button-link-lg-height",
         "--bh-button-link-md-height",
         "--bh-button-link-padding",
         "--bh-button-link-sm-height",
+        "--bh-button-link-xs-height",
         "--bh-button-md-height",
         "--bh-button-md-padding-x",
         "--bh-button-md-padding-y",
+        "--bh-button-md-pill-edge",
+        "--bh-button-md-pill-icon-inset",
+        "--bh-button-padding-x-current",
+        "--bh-button-pill",
+        "--bh-button-pill-edge-current",
+        "--bh-button-pill-icon-inset-current",
         "--bh-button-secondary-border",
         "--bh-button-secondary-focus-border",
         "--bh-button-sm-height",
         "--bh-button-sm-padding-x",
+        "--bh-button-sm-pill-edge",
+        "--bh-button-sm-pill-icon-inset",
         "--bh-button-xl-height",
         "--bh-button-xl-padding-x",
         "--bh-button-xl-padding-y",
+        "--bh-button-xl-pill-edge",
+        "--bh-button-xl-pill-icon-inset",
         "--bh-button-xs-height",
         "--bh-content-brand-default",
         "--bh-content-danger-default",
@@ -1180,7 +1193,6 @@
         "--bh-content-on-light",
         "--bh-content-subtle",
         "--bh-control-default",
-        "--bh-icon-stroke-200",
         "--bh-interactive-brand-default",
         "--bh-interactive-brand-disabled",
         "--bh-interactive-brand-hover",
@@ -1213,6 +1225,9 @@
         "--bh-opacity-50",
         "--bh-radius-full",
         "--bh-space-none",
+        "--bh-text-body-2xs-medium-font-size",
+        "--bh-text-body-2xs-medium-letter-spacing",
+        "--bh-text-body-2xs-medium-line-height",
         "--bh-text-body-lg-medium-font-size",
         "--bh-text-body-lg-medium-letter-spacing",
         "--bh-text-body-lg-medium-line-height",
@@ -1232,9 +1247,8 @@
         "--elevation-button-danger-focus",
         "--elevation-button-focus",
         "--elevation-button-raised",
-        "--elevation-button-secondary",
-        "--elevation-button-secondary-focus",
         "--elevation-button-soft",
+        "--elevation-button-surface",
         "--elevation-component-focus-ring-sm"
       ],
       "features": [
@@ -1263,8 +1277,8 @@
         ]
       },
       "dependencies": {
-        "class-variance-authority": "^0.7.1",
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
+        "class-variance-authority": "^0.7.1"
       },
       "registryDependencies": [
         "button"
@@ -1549,6 +1563,8 @@
         "--bh-border-brand-subtle",
         "--bh-border-subtle",
         "--bh-border-width-default",
+        "--bh-chat-reactions-offset",
+        "--bh-chat-reactions-ring",
         "--bh-content-brand-default",
         "--bh-content-default",
         "--bh-content-on-brand",
@@ -1597,9 +1613,9 @@
         ]
       },
       "dependencies": {
-        "recharts": "^3.9.2",
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
         "echarts": "^6.1.0",
-        "lucide-react": "^1.17.0"
+        "recharts": "^3.9.2"
       },
       "parts": [
         "DataChart",
@@ -1623,9 +1639,10 @@
           ]
         },
         {
-          "source": "components/echart.tsx",
+          "source": "components/chart-block.tsx",
           "values": [
-            "EChart"
+            "ChartBlock",
+            "chartBlocks"
           ]
         },
         {
@@ -1641,10 +1658,9 @@
           ]
         },
         {
-          "source": "components/chart-block.tsx",
+          "source": "components/echart.tsx",
           "values": [
-            "ChartBlock",
-            "chartBlocks"
+            "EChart"
           ]
         }
       ],
@@ -1661,6 +1677,7 @@
         "--bh-bg-neutral-subtle",
         "--bh-bg-raised",
         "--bh-border-default",
+        "--bh-border-focus",
         "--bh-border-subtle",
         "--bh-border-width-default",
         "--bh-chart-categorical-aqua",
@@ -1736,7 +1753,7 @@
         "--bh-text-heading-xs-semibold-font-weight",
         "--bh-text-heading-xs-semibold-letter-spacing",
         "--bh-text-heading-xs-semibold-line-height",
-        "--elevation-component-focus-stroke"
+        "--elevation-component-focus-ring"
       ],
       "features": [
         "eight chart families",
@@ -1880,8 +1897,8 @@
       "lifecycle": "stable",
       "since": "0.1.3",
       "dependencies": {
-        "embla-carousel-react": "^8.6.0",
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
+        "embla-carousel-react": "^8.6.0"
       },
       "registryDependencies": [
         "button"
@@ -2092,6 +2109,8 @@
         "--bh-button-group-sm-item-rtl-width",
         "--bh-button-group-sm-item-width",
         "--bh-button-group-sm-padding-x",
+        "--bh-content-muted",
+        "--bh-content-subtle",
         "--bh-text-button-font-size",
         "--bh-text-button-font-weight",
         "--bh-text-button-letter-spacing",
@@ -2102,7 +2121,8 @@
         "--bh-z-raised",
         "--elevation-button-group",
         "--elevation-button-group-focus",
-        "--elevation-component-default"
+        "--elevation-component-default",
+        "--elevation-component-focus-ring"
       ]
     },
     "segmented-control": {
@@ -2220,9 +2240,9 @@
         ]
       },
       "dependencies": {
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
         "@radix-ui/react-switch": "^1.3.0",
-        "class-variance-authority": "^0.7.1",
-        "lucide-react": "^1.17.0"
+        "class-variance-authority": "^0.7.1"
       },
       "parts": [
         "Toggle",
@@ -2320,6 +2340,7 @@
         "--bh-space-sm-6",
         "--bh-space-xl-12",
         "--bh-space-xxs-2",
+        "--bh-surface-ring",
         "--bh-text-body-sm-medium-font-weight",
         "--bh-text-body-sm-regular-font-size",
         "--bh-text-body-sm-regular-font-weight",
@@ -2331,7 +2352,8 @@
         "--bh-text-body-xs-regular-line-height",
         "--bh-toggle-handle-size",
         "--bh-toggle-offset",
-        "--elevation-03",
+        "--elevation-03-ring",
+        "--elevation-03-shadow",
         "--elevation-component-focus-ring-md"
       ]
     },
@@ -2353,10 +2375,10 @@
         ]
       },
       "dependencies": {
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
         "@radix-ui/react-dropdown-menu": "^2.1.17",
         "@radix-ui/react-slot": "^1.2.3",
-        "class-variance-authority": "^0.7.1",
-        "lucide-react": "^1.17.0"
+        "class-variance-authority": "^0.7.1"
       },
       "parts": [
         "Menu",
@@ -2551,17 +2573,30 @@
         "examples/menu-demo.tsx"
       ],
       "tokens": [
+        "--bh-bg-accent-amber-subtle",
+        "--bh-bg-accent-blue-subtle",
+        "--bh-bg-accent-golden-subtle",
+        "--bh-bg-accent-green-subtle",
+        "--bh-bg-accent-purple-subtle",
+        "--bh-bg-accent-red-subtle",
+        "--bh-bg-accent-sky-subtle",
         "--bh-bg-neutral-soft",
         "--bh-bg-neutral-subtle",
         "--bh-border-brand-strong",
         "--bh-border-default",
         "--bh-border-subtle",
+        "--bh-content-accent-amber-strong",
+        "--bh-content-accent-blue-strong",
+        "--bh-content-accent-golden-strong",
+        "--bh-content-accent-green-strong",
+        "--bh-content-accent-purple-strong",
+        "--bh-content-accent-red-strong",
+        "--bh-content-accent-sky-strong",
         "--bh-content-default",
         "--bh-content-disabled",
         "--bh-content-muted",
         "--bh-content-subtle",
         "--bh-control-default",
-        "--bh-icon-stroke-200",
         "--bh-icon-stroke-300",
         "--bh-interactive-indicator-default",
         "--bh-interactive-outlined-default",
@@ -2620,6 +2655,7 @@
         "--bh-space-md-8",
         "--bh-space-xs-4",
         "--bh-space-xxs-2",
+        "--bh-surface-ring",
         "--bh-text-body-2xs-regular-font-size",
         "--bh-text-body-2xs-regular-font-weight",
         "--bh-text-body-2xs-regular-letter-spacing",
@@ -2644,16 +2680,17 @@
         "--bh-text-body-xs-regular-font-weight",
         "--bh-text-body-xs-regular-letter-spacing",
         "--bh-text-body-xs-regular-line-height",
-        "--elevation-menu"
+        "--elevation-menu-ring",
+        "--elevation-menu-shadow"
       ]
     },
     "menubar": {
-      "description": "Radix Menubar-backed application menu with trigger, content, item, checkbox, radio, label, separator, shortcut, and keyboard navigation parts.",
+      "description": "Radix Menubar-backed application menu with trigger, content, item, checkbox, radio, label, separator, shortcut, submenu, and keyboard navigation parts.",
       "lifecycle": "stable",
       "since": "0.1.3",
       "dependencies": {
-        "@radix-ui/react-menubar": "^1.1.19",
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
+        "@radix-ui/react-menubar": "^1.1.19"
       },
       "parts": [
         "Menubar",
@@ -2665,7 +2702,10 @@
         "MenubarRadioItem",
         "MenubarLabel",
         "MenubarSeparator",
-        "MenubarShortcut"
+        "MenubarShortcut",
+        "MenubarSub",
+        "MenubarSubTrigger",
+        "MenubarSubContent"
       ],
       "supportedExports": [
         {
@@ -2684,6 +2724,8 @@
             "MenubarSeparator",
             "MenubarShortcut",
             "MenubarSub",
+            "MenubarSubContent",
+            "MenubarSubTrigger",
             "MenubarTrigger"
           ]
         }
@@ -2700,13 +2742,15 @@
       "features": [
         "top menu",
         "keyboard navigation",
+        "submenus",
         "checkbox items",
         "radio items",
         "shortcuts"
       ],
       "rtl": {
         "inheritsDirection": true,
-        "spacing": "Triggers, items, and shortcuts use logical spacing."
+        "spacing": "Triggers, items, and shortcuts use logical spacing.",
+        "directionalIconFlip": "Submenu chevrons flip in RTL."
       },
       "files": [
         {
@@ -2719,19 +2763,28 @@
       ],
       "tokens": [
         "--bh-bg-raised",
+        "--bh-border-brand-strong",
         "--bh-border-subtle",
         "--bh-border-width-default",
         "--bh-content-default",
         "--bh-content-disabled",
         "--bh-content-muted",
+        "--bh-content-subtle",
         "--bh-interactive-ghost-hover",
         "--bh-interactive-soft-default",
+        "--bh-menu-bg",
+        "--bh-menu-divider-padding-y",
+        "--bh-menu-gap",
+        "--bh-menu-item-content-padding",
         "--bh-menu-item-default-height",
         "--bh-menu-item-hover-bg",
+        "--bh-menu-item-padding-x",
+        "--bh-menu-item-radius",
+        "--bh-menu-padding-y",
+        "--bh-menu-radius",
         "--bh-menu-width",
         "--bh-radius-lg-8",
         "--bh-radius-md-6",
-        "--bh-radius-xl-10",
         "--bh-shadow-behind",
         "--bh-space-3xl-16",
         "--bh-space-5xl-24",
@@ -2741,6 +2794,11 @@
         "--bh-space-md-8",
         "--bh-space-sm-6",
         "--bh-space-xs-4",
+        "--bh-surface-ring",
+        "--bh-text-body-2xs-regular-font-size",
+        "--bh-text-body-2xs-regular-font-weight",
+        "--bh-text-body-2xs-regular-letter-spacing",
+        "--bh-text-body-2xs-regular-line-height",
         "--bh-text-body-sm-medium-font-size",
         "--bh-text-body-sm-medium-font-weight",
         "--bh-text-body-sm-medium-letter-spacing",
@@ -2754,8 +2812,10 @@
         "--bh-text-body-xs-medium-letter-spacing",
         "--bh-text-body-xs-medium-line-height",
         "--bh-z-popover",
+        "--elevation-button-focus",
         "--elevation-component-default",
-        "--elevation-menu"
+        "--elevation-menu-ring",
+        "--elevation-menu-shadow"
       ]
     },
     "command": {
@@ -2772,8 +2832,8 @@
         ]
       },
       "dependencies": {
-        "cmdk": "^1.1.1",
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
+        "cmdk": "^1.1.1"
       },
       "parts": [
         "Command",
@@ -2899,7 +2959,6 @@
         "--bh-content-subtle",
         "--bh-font-family",
         "--bh-icon-size-default",
-        "--bh-icon-stroke-200",
         "--bh-interactive-ghost-hover",
         "--bh-interactive-soft-default",
         "--bh-radius-3xl-16",
@@ -2920,6 +2979,7 @@
         "--bh-space-xl-12",
         "--bh-space-xs-4",
         "--bh-space-xxs-2",
+        "--bh-surface-ring",
         "--bh-text-body-2xs-regular-font-size",
         "--bh-text-body-2xs-regular-font-weight",
         "--bh-text-body-2xs-regular-letter-spacing",
@@ -2941,7 +3001,9 @@
         "--bh-text-body-xs-medium-letter-spacing",
         "--bh-text-body-xs-medium-line-height",
         "--bh-width-2xl-672",
-        "--elevation-menu"
+        "--bh-z-raised",
+        "--elevation-menu-ring",
+        "--elevation-menu-shadow"
       ]
     },
     "context-menu": {
@@ -2949,8 +3011,8 @@
       "lifecycle": "stable",
       "since": "0.1.3",
       "dependencies": {
-        "@radix-ui/react-context-menu": "^2.3.2",
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
+        "@radix-ui/react-context-menu": "^2.3.2"
       },
       "parts": [
         "ContextMenu",
@@ -3040,6 +3102,7 @@
         "--bh-space-8xl-48",
         "--bh-space-md-8",
         "--bh-space-sm-6",
+        "--bh-surface-ring",
         "--bh-text-body-sm-regular-font-size",
         "--bh-text-body-sm-regular-font-weight",
         "--bh-text-body-sm-regular-letter-spacing",
@@ -3049,7 +3112,8 @@
         "--bh-text-body-xs-medium-letter-spacing",
         "--bh-text-body-xs-medium-line-height",
         "--bh-z-popover",
-        "--elevation-menu"
+        "--elevation-menu-ring",
+        "--elevation-menu-shadow"
       ]
     },
     "tooltip": {
@@ -3066,9 +3130,9 @@
         ]
       },
       "dependencies": {
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
         "@radix-ui/react-tooltip": "^1.2.9",
-        "class-variance-authority": "^0.7.1",
-        "lucide-react": "^1.17.0"
+        "class-variance-authority": "^0.7.1"
       },
       "parts": [
         "Tooltip",
@@ -3158,13 +3222,14 @@
         "--bh-content-on-color",
         "--bh-content-subtle",
         "--bh-font-family",
-        "--bh-icon-stroke-200",
         "--bh-interactive-ghost-hover",
         "--bh-radius-full",
         "--bh-radius-sm-4",
+        "--bh-shadow-behind",
         "--bh-space-md-8",
         "--bh-space-none",
         "--bh-space-xs-4",
+        "--bh-surface-ring",
         "--bh-text-base-letter-spacing",
         "--bh-text-body-2xs-medium-font-size",
         "--bh-text-body-2xs-medium-font-weight",
@@ -3183,6 +3248,7 @@
         "--bh-tooltip-close-icon-size",
         "--bh-tooltip-close-size",
         "--bh-tooltip-elevation",
+        "--bh-tooltip-elevation-shadow",
         "--bh-tooltip-fg",
         "--bh-tooltip-lg-padding",
         "--bh-tooltip-lg-radius",
@@ -3190,6 +3256,7 @@
         "--bh-tooltip-max-width",
         "--bh-tooltip-pointer-inline-offset",
         "--bh-tooltip-pointer-width",
+        "--bh-tooltip-ring",
         "--bh-tooltip-shortcut-bg",
         "--bh-tooltip-shortcut-border",
         "--bh-tooltip-shortcut-height",
@@ -3200,6 +3267,8 @@
         "--bh-z-overlay",
         "--bh-z-raised",
         "--elevation-04",
+        "--elevation-04-ring",
+        "--elevation-04-shadow",
         "--elevation-button-focus"
       ]
     },
@@ -3207,10 +3276,19 @@
       "description": "Token-built popover primitive with click, focus, and hover-capable triggers, positioned content, optional arrow, alignment and offset controls, close affordance, small to large surfaces, and RTL-safe composition.",
       "lifecycle": "stable",
       "since": "0.1.3",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7781-14392",
+        "components": [
+          {
+            "name": "Popover",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7781-14897"
+          }
+        ]
+      },
       "dependencies": {
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
         "@radix-ui/react-popover": "^1.1.19",
-        "class-variance-authority": "^0.7.1",
-        "lucide-react": "^1.17.0"
+        "class-variance-authority": "^0.7.1"
       },
       "parts": [
         "Popover",
@@ -3306,7 +3384,6 @@
         "--bh-content-subtle",
         "--bh-control-default",
         "--bh-font-family",
-        "--bh-icon-stroke-200",
         "--bh-interactive-ghost-hover",
         "--bh-popover-arrow-depth",
         "--bh-popover-arrow-width",
@@ -3331,6 +3408,7 @@
         "--bh-popover-trigger-gap",
         "--bh-radius-full",
         "--bh-shadow-behind",
+        "--bh-surface-ring",
         "--bh-text-base-letter-spacing",
         "--bh-text-body-sm-medium-font-size",
         "--bh-text-body-sm-medium-font-weight",
@@ -3343,20 +3421,39 @@
         "--bh-z-popover",
         "--elevation-button-focus",
         "--elevation-component-focus-ring-sm",
-        "--elevation-popover"
+        "--elevation-popover-ring",
+        "--elevation-popover-shadow"
       ]
     },
     "hover-card": {
-      "description": "Radix HoverCard-backed preview surface for rich hover and focus context with tokenized raised content.",
+      "description": "Radix HoverCard-backed preview card on Popover's surface, with header, title, subtitle, description, meta and footer parts, three sizes and an optional arrow.",
       "lifecycle": "stable",
       "since": "0.1.3",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7771-12431",
+        "components": [
+          {
+            "name": "Hover Card",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7771-13390"
+          }
+        ]
+      },
       "dependencies": {
-        "@radix-ui/react-hover-card": "^1.1.18"
+        "@radix-ui/react-hover-card": "^1.1.18",
+        "class-variance-authority": "^0.7.1"
       },
       "parts": [
         "HoverCard",
         "HoverCardTrigger",
         "HoverCardContent",
+        "HoverCardHeader",
+        "HoverCardHeading",
+        "HoverCardTitle",
+        "HoverCardSubtitle",
+        "HoverCardDescription",
+        "HoverCardMeta",
+        "HoverCardMetaItem",
+        "HoverCardFooter",
         "HoverCardPortal"
       ],
       "supportedExports": [
@@ -3365,8 +3462,17 @@
           "values": [
             "HoverCard",
             "HoverCardContent",
+            "HoverCardDescription",
+            "HoverCardFooter",
+            "HoverCardHeader",
+            "HoverCardHeading",
+            "HoverCardMeta",
+            "HoverCardMetaItem",
             "HoverCardPortal",
-            "HoverCardTrigger"
+            "HoverCardSubtitle",
+            "HoverCardTitle",
+            "HoverCardTrigger",
+            "hoverCardContentVariants"
           ]
         }
       ],
@@ -3383,7 +3489,10 @@
         "hover preview",
         "focus preview",
         "open delay",
-        "close delay"
+        "close delay",
+        "sizes",
+        "optional arrow",
+        "structured parts"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -3399,15 +3508,41 @@
         "examples/hover-card-demo.tsx"
       ],
       "tokens": [
-        "--bh-bg-raised",
         "--bh-content-default",
-        "--bh-radius-2xl-12",
+        "--bh-content-muted",
+        "--bh-content-subtle",
+        "--bh-font-family",
+        "--bh-popover-arrow-depth",
+        "--bh-popover-arrow-width",
+        "--bh-popover-bg",
+        "--bh-popover-border",
+        "--bh-popover-lg-width",
+        "--bh-popover-max-width",
+        "--bh-popover-md-width",
+        "--bh-popover-offset-default",
+        "--bh-popover-padding",
+        "--bh-popover-radius",
+        "--bh-popover-sm-width",
+        "--bh-radius-sm-4",
         "--bh-shadow-behind",
-        "--bh-space-18xl-320",
         "--bh-space-3xl-16",
-        "--bh-space-md-8",
+        "--bh-space-sm-6",
+        "--bh-space-xl-12",
+        "--bh-space-xs-4",
+        "--bh-surface-ring",
+        "--bh-text-base-letter-spacing",
+        "--bh-text-body-sm-medium-font-size",
+        "--bh-text-body-sm-medium-font-weight",
+        "--bh-text-body-sm-medium-letter-spacing",
+        "--bh-text-body-sm-medium-line-height",
+        "--bh-text-body-xs-regular-font-size",
+        "--bh-text-body-xs-regular-font-weight",
+        "--bh-text-body-xs-regular-letter-spacing",
+        "--bh-text-body-xs-regular-line-height",
         "--bh-z-popover",
-        "--elevation-popover"
+        "--elevation-component-focus-ring-sm",
+        "--elevation-popover-ring",
+        "--elevation-popover-shadow"
       ]
     },
     "modal": {
@@ -3424,9 +3559,9 @@
         ]
       },
       "dependencies": {
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
         "@radix-ui/react-dialog": "^1.1.16",
-        "class-variance-authority": "^0.7.1",
-        "lucide-react": "^1.17.0"
+        "class-variance-authority": "^0.7.1"
       },
       "registryDependencies": [
         "alert-dialog",
@@ -3547,7 +3682,7 @@
         }
       ],
       "features": [
-        "featured icon header: 48px status-tinted circle above the title (headerLayout stacked or centered, iconTone)",
+        "no icon by default; showIcon adds a 48px status-tinted featured icon above the title (iconTone, headerLayout centered to center it)",
         "footer layouts from Figma: basic, stretch, vertical, center (ModalFooter layout / footerLayout)",
         "Footer layouts through ModalFooter layout or Modal footerLayout: basic, stretch, vertical, center.",
         "ConfirmModal built from Alert Dialog parts: no icon by default, icon above the title, tinted or plain footer (footerAppearance), stacks on narrow dialogs"
@@ -3585,7 +3720,6 @@
         "--bh-content-subtle",
         "--bh-content-success-default",
         "--bh-content-warning-default",
-        "--bh-icon-stroke-200",
         "--bh-interactive-ghost-hover",
         "--bh-layout-floating-max",
         "--bh-modal-action-label-padding-x",
@@ -3605,6 +3739,7 @@
         "--bh-space-none",
         "--bh-space-sm-6",
         "--bh-space-xl-12",
+        "--bh-surface-ring",
         "--bh-text-body-md-regular-font-size",
         "--bh-text-body-md-regular-font-weight",
         "--bh-text-body-md-regular-letter-spacing",
@@ -3622,8 +3757,12 @@
         "--bh-width-xl-576",
         "--bh-z-overlay",
         "--elevation-06",
+        "--elevation-06-ring",
+        "--elevation-06-shadow",
         "--elevation-component-focus-ring-sm",
-        "--elevation-modal"
+        "--elevation-modal",
+        "--elevation-modal-ring",
+        "--elevation-modal-shadow"
       ]
     },
     "alert-dialog": {
@@ -3631,9 +3770,9 @@
       "lifecycle": "stable",
       "since": "0.1.3",
       "dependencies": {
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
         "@radix-ui/react-alert-dialog": "^1.1.18",
-        "class-variance-authority": "^0.7.1",
-        "lucide-react": "^1.17.0"
+        "class-variance-authority": "^0.7.1"
       },
       "registryDependencies": [
         "button"
@@ -3734,7 +3873,6 @@
         "--bh-content-default",
         "--bh-content-subtle",
         "--bh-content-warning-default",
-        "--bh-icon-stroke-200",
         "--bh-interactive-secondary-default",
         "--bh-layout-floating-max",
         "--bh-radius-2xl-12",
@@ -3744,6 +3882,7 @@
         "--bh-space-8xl-48",
         "--bh-space-md-8",
         "--bh-space-none",
+        "--bh-surface-ring",
         "--bh-text-body-md-regular-font-size",
         "--bh-text-body-md-regular-font-weight",
         "--bh-text-body-md-regular-letter-spacing",
@@ -3757,7 +3896,11 @@
         "--bh-width-xl-576",
         "--bh-z-overlay",
         "--elevation-06",
-        "--elevation-modal"
+        "--elevation-06-ring",
+        "--elevation-06-shadow",
+        "--elevation-modal",
+        "--elevation-modal-ring",
+        "--elevation-modal-shadow"
       ]
     },
     "checkbox": {
@@ -3782,9 +3925,9 @@
         ]
       },
       "dependencies": {
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
         "@radix-ui/react-checkbox": "^1.3.3",
-        "class-variance-authority": "^0.7.1",
-        "lucide-react": "^1.17.0"
+        "class-variance-authority": "^0.7.1"
       },
       "parts": [
         "Checkbox",
@@ -3863,6 +4006,7 @@
         "--bh-bg-raised-hover",
         "--bh-border-brand-strong",
         "--bh-border-disabled",
+        "--bh-border-focus",
         "--bh-border-input",
         "--bh-border-subtle",
         "--bh-border-width-default",
@@ -3888,7 +4032,6 @@
         "--bh-content-default",
         "--bh-content-disabled",
         "--bh-content-subtle",
-        "--bh-icon-stroke-300",
         "--bh-interactive-checkbox-content",
         "--bh-interactive-checkbox-default",
         "--bh-interactive-checkbox-hover",
@@ -3905,11 +4048,11 @@
         "--bh-text-body-xs-regular-font-weight",
         "--bh-text-body-xs-regular-letter-spacing",
         "--bh-text-body-xs-regular-line-height",
+        "--elevation-button-focus",
         "--elevation-checkbox-card",
-        "--elevation-checkbox-card-focus",
         "--elevation-checkbox-control",
-        "--elevation-checkbox-focus",
-        "--elevation-component-default"
+        "--elevation-component-default",
+        "--elevation-component-focus-ring-sm"
       ],
       "controlPositions": [
         "start",
@@ -3924,8 +4067,8 @@
       "lifecycle": "deprecated",
       "since": "0.1.3",
       "dependencies": {
-        "@radix-ui/react-collapsible": "^1.1.15",
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
+        "@radix-ui/react-collapsible": "^1.1.15"
       },
       "parts": [
         "Collapsible",
@@ -3975,11 +4118,12 @@
         "examples/collapsible-demo.tsx"
       ],
       "tokens": [
+        "--bh-border-focus",
+        "--bh-border-width-default",
         "--bh-content-default",
         "--bh-content-subtle",
         "--bh-duration-moderate",
         "--bh-easing-emphasized",
-        "--bh-icon-stroke-200",
         "--bh-interactive-ghost-hover",
         "--bh-radius-lg-8",
         "--bh-space-3xl-16",
@@ -3994,7 +4138,7 @@
         "--bh-text-body-sm-regular-font-weight",
         "--bh-text-body-sm-regular-letter-spacing",
         "--bh-text-body-sm-regular-line-height",
-        "--elevation-component-focus-stroke"
+        "--elevation-component-focus-ring"
       ]
     },
     "radio-group": {
@@ -4079,19 +4223,23 @@
       "tokens": [
         "--bh-bg-default",
         "--bh-bg-disabled",
+        "--bh-border-brand-strong",
         "--bh-border-danger-strong",
         "--bh-border-disabled",
+        "--bh-border-focus",
         "--bh-border-input",
         "--bh-border-width-default",
         "--bh-content-danger-default",
         "--bh-content-default",
         "--bh-content-disabled",
         "--bh-content-subtle",
+        "--bh-focus-ring-width",
         "--bh-interactive-radiobutton-default",
         "--bh-interactive-radiobutton-hover",
         "--bh-opacity-0",
-        "--bh-opacity-100",
         "--bh-radio-control-border",
+        "--bh-radio-control-fill",
+        "--bh-radio-control-fill-width",
         "--bh-radio-group-message-max-width",
         "--bh-radius-full",
         "--bh-space-3xl-16",
@@ -4134,8 +4282,8 @@
         ]
       },
       "dependencies": {
-        "class-variance-authority": "^0.7.1",
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
+        "class-variance-authority": "^0.7.1"
       },
       "parts": [
         "RadioCard"
@@ -4190,6 +4338,7 @@
         "--bh-bg-accent-purple-soft",
         "--bh-bg-always-white",
         "--bh-bg-default",
+        "--bh-bg-disabled",
         "--bh-bg-neutral-subtle",
         "--bh-bg-raised",
         "--bh-bg-raised-hover",
@@ -4204,8 +4353,6 @@
         "--bh-content-subtle",
         "--bh-icon-size-default",
         "--bh-icon-slot-size-default",
-        "--bh-icon-stroke-180",
-        "--bh-icon-stroke-200",
         "--bh-interactive-radiobutton-default",
         "--bh-opacity-disabled-media",
         "--bh-radio-card-bg",
@@ -4220,6 +4367,8 @@
         "--bh-radio-card-payment-width",
         "--bh-radio-card-width",
         "--bh-radio-control-border",
+        "--bh-radio-control-fill",
+        "--bh-radio-control-fill-width",
         "--bh-radius-full",
         "--bh-radius-md-6",
         "--bh-radius-xl-10",
@@ -4229,7 +4378,6 @@
         "--bh-space-7xl-40",
         "--bh-space-lg-10",
         "--bh-space-sm-6",
-        "--bh-space-xl-12",
         "--bh-space-xs-4",
         "--bh-space-xxs-2",
         "--bh-text-body-sm-medium-font-size",
@@ -4244,7 +4392,6 @@
         "--elevation-component-focus-ring",
         "--elevation-radio-card",
         "--elevation-radio-card-current",
-        "--elevation-radio-card-disabled",
         "--elevation-radio-card-surface",
         "--elevation-radio-control"
       ]
@@ -4344,8 +4491,8 @@
         ]
       },
       "dependencies": {
-        "class-variance-authority": "^0.7.1",
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
+        "class-variance-authority": "^0.7.1"
       },
       "parts": [
         "Pagination"
@@ -4407,7 +4554,6 @@
       "tokens": [
         "--bh-border-brand-strong",
         "--bh-content-disabled",
-        "--bh-icon-stroke-225",
         "--bh-pagination-action-gap",
         "--bh-pagination-active-bg",
         "--bh-pagination-active-border",
@@ -4470,9 +4616,9 @@
         ]
       },
       "dependencies": {
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
         "@radix-ui/react-slot": "^1.2.3",
-        "class-variance-authority": "^0.7.1",
-        "lucide-react": "^1.17.0"
+        "class-variance-authority": "^0.7.1"
       },
       "registryDependencies": [
         "kbd"
@@ -4602,6 +4748,8 @@
         "--bh-border-danger-strong",
         "--bh-border-default",
         "--bh-border-disabled",
+        "--bh-border-focus",
+        "--bh-border-input",
         "--bh-border-width-default",
         "--bh-button-gap",
         "--bh-button-gap-sm",
@@ -4653,6 +4801,7 @@
         "--bh-radius-full",
         "--bh-select-icon-size",
         "--bh-select-icon-slot-size",
+        "--bh-select-trigger-border",
         "--bh-select-trigger-padding-x",
         "--bh-select-width",
         "--bh-space-19xl-384",
@@ -4678,9 +4827,8 @@
         "--elevation-button-focus",
         "--elevation-button-raised",
         "--elevation-button-soft",
-        "--elevation-input",
-        "--elevation-input-focus-ring",
-        "--elevation-select-trigger"
+        "--elevation-component-default",
+        "--elevation-component-focus-ring"
       ]
     },
     "social-button": {
@@ -4688,9 +4836,9 @@
       "lifecycle": "deprecated",
       "since": "0.1.1",
       "dependencies": {
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
         "@radix-ui/react-slot": "^1.2.3",
-        "class-variance-authority": "^0.7.1",
-        "lucide-react": "^1.17.0"
+        "class-variance-authority": "^0.7.1"
       },
       "parts": [
         "SocialButton"
@@ -4751,8 +4899,6 @@
         "--bh-border-focus",
         "--bh-border-width-default",
         "--bh-content-default",
-        "--bh-icon-stroke-200",
-        "--bh-icon-stroke-225",
         "--bh-opacity-50",
         "--bh-social-apple-bg",
         "--bh-social-apple-border",
@@ -4838,8 +4984,8 @@
         ]
       },
       "dependencies": {
-        "class-variance-authority": "^0.7.1",
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
+        "class-variance-authority": "^0.7.1"
       },
       "registryDependencies": [
         "kbd"
@@ -4937,6 +5083,21 @@
           "type": "boolean",
           "default": false,
           "description": "Explicitly shows the semantic information affordance when no trailingIcon is supplied."
+        },
+        "clearable": {
+          "type": "boolean",
+          "default": "type === \"search\"",
+          "description": "Shows a 20px clear (x) button at the end of the field while it has a value. On by default for type=\"search\"; false hides it. Hidden when disabled or read-only."
+        },
+        "clearButtonLabel": {
+          "type": "string",
+          "default": "Clear",
+          "description": "Accessible name of the clear button; override it for localization."
+        },
+        "onClear": {
+          "type": "() => void",
+          "default": null,
+          "description": "Called after the clear button empties the field and returns focus to it. onChange fires first with an empty value, so controlled fields update."
         },
         "shortcutKeys": {
           "type": "readonly string[]",
@@ -5054,12 +5215,14 @@
         "--bh-content-muted",
         "--bh-content-subtle",
         "--bh-control-md",
-        "--bh-icon-stroke-225",
+        "--bh-focus-ring-width",
         "--bh-input-addon-padding-x",
         "--bh-input-border",
         "--bh-input-chevron-size",
         "--bh-input-content-gap",
         "--bh-input-content-padding-x",
+        "--bh-input-focus-halo",
+        "--bh-input-focus-line",
         "--bh-input-helper-gap",
         "--bh-input-icon-size",
         "--bh-input-icon-slot-size",
@@ -5071,17 +5234,20 @@
         "--bh-input-lg-padding-x",
         "--bh-input-md-height",
         "--bh-input-radius",
+        "--bh-input-rest-line",
         "--bh-input-segment-gap",
         "--bh-input-segment-label-padding-x",
         "--bh-input-segment-padding-x",
         "--bh-input-sm-height",
         "--bh-input-sm-padding-x",
+        "--bh-input-soft-line",
         "--bh-input-stepper-icon-size",
         "--bh-input-stepper-width",
         "--bh-input-tag-height",
         "--bh-input-tag-padding-x",
         "--bh-input-value-inset",
         "--bh-input-width",
+        "--bh-interactive-ghost-hover",
         "--bh-interactive-input-default",
         "--bh-interactive-input-disabled",
         "--bh-interactive-input-soft",
@@ -5089,6 +5255,8 @@
         "--bh-interactive-secondary-default",
         "--bh-interactive-secondary-disabled",
         "--bh-interactive-secondary-hover",
+        "--bh-radius-full",
+        "--bh-space-3xl-16",
         "--bh-text-body-sm-medium-font-size",
         "--bh-text-body-sm-medium-font-weight",
         "--bh-text-body-sm-medium-letter-spacing",
@@ -5107,12 +5275,9 @@
         "--bh-text-body-xs-regular-line-height",
         "--bh-z-raised",
         "--elevation-component-default",
+        "--elevation-component-focus-ring-sm",
         "--elevation-input",
-        "--elevation-input-disabled-overlay",
-        "--elevation-input-focus-overlay",
-        "--elevation-input-focus-ring",
         "--elevation-input-focus-surface",
-        "--elevation-input-overlay",
         "--elevation-input-surface"
       ]
     },
@@ -5192,9 +5357,11 @@
         "--bh-input-border",
         "--bh-input-content-padding-x",
         "--bh-input-focus-line",
+        "--bh-input-group-line",
         "--bh-input-md-height",
         "--bh-input-radius",
         "--bh-input-sm-height",
+        "--bh-input-soft-line",
         "--bh-input-value-inset",
         "--bh-input-width",
         "--bh-interactive-input-default",
@@ -5214,8 +5381,8 @@
         "--bh-text-body-sm-regular-line-height",
         "--bh-z-raised",
         "--elevation-component-default",
-        "--elevation-input",
-        "--elevation-input-focus-ring"
+        "--elevation-component-focus-ring",
+        "--elevation-input"
       ]
     },
     "label": {
@@ -5287,15 +5454,15 @@
       ]
     },
     "kbd": {
-      "description": "Keyboard key and platform-aware shortcut primitives: physical keycaps, separated chords, and compact combined hints for inputs and command rows.",
+      "description": "Keyboard keys built like shadcn/ui's Kbd: one 20px muted keycap with plain-text keys, KbdGroup for combinations, and platform-aware shortcut helpers.",
       "lifecycle": "stable",
       "since": "0.1.3",
       "dependencies": {
-        "class-variance-authority": "^0.7.1",
-        "lucide-react": "^1.17.0"
+        "class-variance-authority": "^0.7.1"
       },
       "parts": [
         "Kbd",
+        "KbdGroup",
         "KbdShortcut",
         "Shortcut"
       ],
@@ -5304,6 +5471,7 @@
           "source": "components/kbd.tsx",
           "values": [
             "Kbd",
+            "KbdGroup",
             "KbdShortcut",
             "Shortcut",
             "kbdVariants",
@@ -5330,23 +5498,22 @@
         "disabled": {
           "type": "boolean",
           "default": false,
-          "description": "Uses disabled border, surface, content, and shadow tokens and sets aria-disabled, for shortcuts of unavailable actions."
+          "description": "Uses disabled surface and content tokens and sets aria-disabled, for shortcuts of unavailable actions."
+        },
+        "size": {
+          "type": "\"sm\" | \"md\"",
+          "default": null,
+          "description": "Deprecated and ignored: Kbd has one size, 20px. Removed in 0.15.0.",
+          "deprecated": true
         }
       },
-      "sizes": [
-        "sm",
-        "md"
-      ],
-      "defaults": {
-        "sizes": "sm"
-      },
       "recommendedFor": [
-        "Single keyboard keys",
-        "Multi-key shortcuts rendered as separate, consistently spaced keycaps",
-        "Compact combined shortcut hints inside inputs and constrained action rows"
+        "Single keyboard keys, modifiers written as text (⌘ ⇧ ⌥ ⌃)",
+        "Key combinations as a KbdGroup of separate keys, with or without a + separator",
+        "Platform-aware shortcuts from a keys list with Shortcut (one chip) or KbdShortcut (one chip per key)"
       ],
       "avoidWhen": [
-        "Rebuilding shortcut badges locally instead of using Shortcut or KbdShortcut"
+        "Rebuilding keycaps or shortcut badges locally instead of using Kbd and KbdGroup"
       ],
       "rtl": {
         "inheritsDirection": false,
@@ -5362,37 +5529,43 @@
         "examples/kbd-demo.tsx"
       ],
       "tokens": [
-        "--bh-border-default",
-        "--bh-border-disabled",
         "--bh-content-disabled",
         "--bh-content-subtle",
         "--bh-font-family",
         "--bh-interactive-soft-default",
         "--bh-interactive-soft-disabled",
         "--bh-radius-md-6",
-        "--bh-radius-sm-4",
         "--bh-space-4xl-20",
-        "--bh-space-5xl-24",
-        "--bh-space-6xl-32",
-        "--bh-space-md-8",
-        "--bh-space-sm-6",
+        "--bh-space-xl-12",
         "--bh-space-xs-4",
-        "--bh-space-xxs-2",
         "--bh-text-body-2xs-medium-font-size",
         "--bh-text-body-2xs-medium-font-weight",
         "--bh-text-body-2xs-medium-letter-spacing",
         "--bh-text-body-2xs-medium-line-height",
-        "--bh-text-body-xs-medium-font-size",
-        "--bh-text-body-xs-medium-font-weight",
-        "--bh-text-body-xs-medium-letter-spacing",
-        "--bh-text-body-xs-medium-line-height",
-        "--elevation-button-soft"
+        "--bh-tooltip-fg"
       ]
     },
     "item": {
-      "description": "Composable Banhaten list item with media, content, title, description, actions, grouping, separators, three surface variants, three sizes, and RTL-safe logical layout.",
+      "description": "Composable Banhaten list row with media, header, title, description, footer and actions; three sizes (sm 52, md 70, lg 80), three surfaces, selected and disabled states, and an Item Group surface with dividers.",
       "lifecycle": "stable",
       "since": "0.2.0",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7779-2493",
+        "components": [
+          {
+            "name": "Item",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7780-3654"
+          },
+          {
+            "name": "Item Group",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7782-3072"
+          },
+          {
+            "name": "Item Media",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7779-2521"
+          }
+        ]
+      },
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "class-variance-authority": "^0.7.1"
@@ -5402,8 +5575,10 @@
         "ItemGroup",
         "ItemMedia",
         "ItemContent",
+        "ItemHeader",
         "ItemTitle",
         "ItemDescription",
+        "ItemFooter",
         "ItemActions",
         "ItemSeparator"
       ],
@@ -5415,18 +5590,21 @@
             "ItemActions",
             "ItemContent",
             "ItemDescription",
+            "ItemFooter",
             "ItemGroup",
+            "ItemHeader",
             "ItemMedia",
             "ItemSeparator",
             "ItemTitle",
+            "itemGroupVariants",
             "itemVariants"
           ]
         }
       ],
       "variants": [
         "default",
-        "muted",
-        "outline"
+        "outline",
+        "muted"
       ],
       "sizes": [
         "sm",
@@ -5444,8 +5622,10 @@
       ],
       "features": [
         "media slot",
-        "content slots",
+        "header and footer slots",
         "action slot",
+        "item group surface with dividers",
+        "selected state",
         "asChild composition",
         "disabled semantics"
       ],
@@ -5464,43 +5644,92 @@
         "examples/item-demo.tsx"
       ],
       "tokens": [
-        "--bh-bg-default",
-        "--bh-bg-neutral-default",
-        "--bh-bg-neutral-soft",
-        "--bh-bg-neutral-subtle",
+        "--bh-bg-brand-subtle",
+        "--bh-bg-muted",
+        "--bh-bg-muted-hover",
         "--bh-bg-raised",
         "--bh-bg-raised-hover",
+        "--bh-border-brand-strong",
+        "--bh-border-focus",
         "--bh-border-subtle",
         "--bh-border-width-default",
         "--bh-content-default",
         "--bh-content-disabled",
-        "--bh-content-on-color",
+        "--bh-content-muted",
         "--bh-content-subtle",
-        "--bh-interactive-ghost-hover",
         "--bh-item-actions-gap",
-        "--bh-item-content-gap",
+        "--bh-item-content-gap-current",
+        "--bh-item-footer-gap-current",
         "--bh-item-gap",
         "--bh-item-group-gap",
-        "--bh-item-icon-size",
-        "--bh-item-icon-slot-size",
-        "--bh-item-media-radius",
-        "--bh-item-media-size",
-        "--bh-item-min-height-lg",
-        "--bh-item-min-height-md",
-        "--bh-item-min-height-sm",
-        "--bh-item-padding-x",
-        "--bh-item-padding-y",
-        "--bh-item-radius",
+        "--bh-item-icon-size-current",
+        "--bh-item-lg-content-gap",
+        "--bh-item-lg-footer-gap",
+        "--bh-item-lg-icon-size",
+        "--bh-item-lg-media-gap",
+        "--bh-item-lg-media-radius",
+        "--bh-item-lg-media-size",
+        "--bh-item-lg-padding-x",
+        "--bh-item-lg-padding-y",
+        "--bh-item-lg-radius",
+        "--bh-item-md-content-gap",
+        "--bh-item-md-footer-gap",
+        "--bh-item-md-icon-size",
+        "--bh-item-md-media-gap",
+        "--bh-item-md-media-radius",
+        "--bh-item-md-media-size",
+        "--bh-item-md-padding-x",
+        "--bh-item-md-padding-y",
+        "--bh-item-md-radius",
+        "--bh-item-media-gap-current",
+        "--bh-item-media-radius-current",
+        "--bh-item-media-size-current",
+        "--bh-item-padding-x-current",
+        "--bh-item-padding-y-current",
+        "--bh-item-radius-current",
+        "--bh-item-sm-content-gap",
+        "--bh-item-sm-footer-gap",
+        "--bh-item-sm-icon-size",
+        "--bh-item-sm-media-gap",
+        "--bh-item-sm-media-radius",
+        "--bh-item-sm-media-size",
+        "--bh-item-sm-padding-x",
+        "--bh-item-sm-padding-y",
+        "--bh-item-sm-radius",
+        "--bh-item-text-font-size-current",
+        "--bh-item-text-font-weight-current",
+        "--bh-item-text-letter-spacing-current",
+        "--bh-item-text-line-height-current",
+        "--bh-item-title-font-size-current",
+        "--bh-item-title-font-weight-current",
+        "--bh-item-title-letter-spacing-current",
+        "--bh-item-title-line-height-current",
         "--bh-radius-full",
+        "--bh-text-body-2xs-medium-font-size",
+        "--bh-text-body-2xs-medium-font-weight",
+        "--bh-text-body-2xs-medium-letter-spacing",
+        "--bh-text-body-2xs-medium-line-height",
+        "--bh-text-body-2xs-regular-font-size",
+        "--bh-text-body-2xs-regular-font-weight",
+        "--bh-text-body-2xs-regular-letter-spacing",
+        "--bh-text-body-2xs-regular-line-height",
         "--bh-text-body-md-medium-font-size",
         "--bh-text-body-md-medium-font-weight",
         "--bh-text-body-md-medium-letter-spacing",
         "--bh-text-body-md-medium-line-height",
+        "--bh-text-body-md-regular-font-size",
+        "--bh-text-body-md-regular-font-weight",
+        "--bh-text-body-md-regular-letter-spacing",
+        "--bh-text-body-md-regular-line-height",
+        "--bh-text-body-sm-medium-font-size",
+        "--bh-text-body-sm-medium-font-weight",
+        "--bh-text-body-sm-medium-letter-spacing",
+        "--bh-text-body-sm-medium-line-height",
         "--bh-text-body-sm-regular-font-size",
         "--bh-text-body-sm-regular-font-weight",
         "--bh-text-body-sm-regular-letter-spacing",
         "--bh-text-body-sm-regular-line-height",
-        "--elevation-component-focus-stroke"
+        "--elevation-component-focus-ring"
       ]
     },
     "field": {
@@ -5720,10 +5949,10 @@
         ]
       },
       "dependencies": {
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
         "@radix-ui/react-popover": "^1.1.19",
         "@radix-ui/react-select": "^2.3.0",
-        "class-variance-authority": "^0.7.1",
-        "lucide-react": "^1.17.0"
+        "class-variance-authority": "^0.7.1"
       },
       "registryDependencies": [
         "tag"
@@ -6076,6 +6305,7 @@
         "--bh-bg-success-default",
         "--bh-bg-warning-default",
         "--bh-border-disabled",
+        "--bh-border-focus-danger",
         "--bh-border-input",
         "--bh-border-subtle",
         "--bh-border-width-default",
@@ -6087,15 +6317,12 @@
         "--bh-content-muted",
         "--bh-content-subtle",
         "--bh-font-weight-semibold",
-        "--bh-icon-stroke-200",
-        "--bh-icon-stroke-220",
         "--bh-interactive-checkbox-content",
         "--bh-interactive-checkbox-default",
         "--bh-opacity-60",
         "--bh-radius-full",
         "--bh-select-avatar-font-size",
         "--bh-select-check-color",
-        "--bh-select-checkbox-border",
         "--bh-select-checkbox-icon-size",
         "--bh-select-checkbox-radius",
         "--bh-select-checkbox-size",
@@ -6141,21 +6368,25 @@
         "--bh-select-trigger-border-disabled",
         "--bh-select-trigger-border-error",
         "--bh-select-trigger-border-focus",
+        "--bh-select-trigger-focus-line",
         "--bh-select-trigger-gap",
         "--bh-select-trigger-height-lg",
         "--bh-select-trigger-height-md",
         "--bh-select-trigger-height-sm",
         "--bh-select-trigger-icon-color",
+        "--bh-select-trigger-line",
         "--bh-select-trigger-padding-x",
         "--bh-select-trigger-padding-y-lg",
         "--bh-select-trigger-padding-y-md",
         "--bh-select-trigger-padding-y-sm",
         "--bh-select-trigger-radius",
+        "--bh-select-trigger-soft-line",
         "--bh-select-value-padding-inline",
         "--bh-select-width",
         "--bh-shadow-behind",
         "--bh-space-md-8",
         "--bh-space-xxxs-1",
+        "--bh-surface-ring",
         "--bh-text-body-2xs-regular-font-size",
         "--bh-text-body-2xs-regular-font-weight",
         "--bh-text-body-2xs-regular-letter-spacing",
@@ -6177,11 +6408,12 @@
         "--bh-text-body-xs-regular-letter-spacing",
         "--bh-text-body-xs-regular-line-height",
         "--bh-z-popover",
+        "--elevation-component-danger-focus-ring",
         "--elevation-component-default",
+        "--elevation-component-focus-ring",
         "--elevation-select-checkbox",
-        "--elevation-select-danger-focus-ring",
-        "--elevation-select-focus-ring",
-        "--elevation-select-menu",
+        "--elevation-select-menu-ring",
+        "--elevation-select-menu-shadow",
         "--elevation-select-trigger"
       ]
     },
@@ -6190,8 +6422,8 @@
       "lifecycle": "stable",
       "since": "0.1.3",
       "dependencies": {
-        "class-variance-authority": "^0.7.1",
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
+        "class-variance-authority": "^0.7.1"
       },
       "registryDependencies": [
         "label"
@@ -6253,12 +6485,12 @@
         "examples/native-select-demo.tsx"
       ],
       "tokens": [
+        "--bh-border-focus-danger",
         "--bh-border-width-default",
         "--bh-content-danger-default",
         "--bh-content-default",
         "--bh-content-disabled",
         "--bh-content-subtle",
-        "--bh-icon-stroke-200",
         "--bh-input-md-height",
         "--bh-input-sm-height",
         "--bh-select-field-gap",
@@ -6271,9 +6503,12 @@
         "--bh-select-trigger-border-disabled",
         "--bh-select-trigger-border-error",
         "--bh-select-trigger-border-focus",
+        "--bh-select-trigger-focus-line",
         "--bh-select-trigger-icon-color",
+        "--bh-select-trigger-line",
         "--bh-select-trigger-padding-x",
         "--bh-select-trigger-radius",
+        "--bh-select-trigger-soft-line",
         "--bh-select-value-padding-inline",
         "--bh-select-width",
         "--bh-space-3xl-16",
@@ -6288,22 +6523,20 @@
         "--bh-text-body-xs-regular-font-weight",
         "--bh-text-body-xs-regular-letter-spacing",
         "--bh-text-body-xs-regular-line-height",
+        "--elevation-component-danger-focus-ring",
         "--elevation-component-default",
-        "--elevation-select-danger-focus-ring",
-        "--elevation-select-focus-ring",
+        "--elevation-component-focus-ring",
         "--elevation-select-trigger"
       ]
     },
     "sheet": {
-      "description": "Radix Dialog-based edge panel with logical start/end placement, top and bottom placement, size variants, overlay, close control, header, body, footer, and RTL-safe layout.",
-      "lifecycle": "stable",
+      "description": "Deprecated: use Slideout instead. Removal is planned for 0.15.0. Every Sheet part forwards to the Slideout part of the same name; size default maps to md.",
+      "lifecycle": "deprecated",
       "since": "0.1.3",
-      "dependencies": {
-        "@radix-ui/react-dialog": "^1.1.16",
-        "class-variance-authority": "^0.7.1",
-        "lucide-react": "^1.17.0"
-      },
-      "registryDependencies": [],
+      "dependencies": {},
+      "registryDependencies": [
+        "slideout"
+      ],
       "parts": [
         "Sheet",
         "SheetTrigger",
@@ -6350,13 +6583,12 @@
         "lg"
       ],
       "recommendedFor": [
-        "Editing or inspecting a record beside the page without leaving it",
-        "Filters, settings, and navigation panels that slide in from an edge, including mobile menus"
+        "Existing code only, until it moves to Slideout before 0.15.0"
       ],
       "avoidWhen": [
+        "Any new edge panel; use Slideout",
         "Short confirmations; use Alert Dialog",
-        "Centered tasks that need full attention; use Modal",
-        "Panels that should stay open as part of the layout; use Resizable or a page region"
+        "Centered tasks that need full attention; use Modal"
       ],
       "features": [
         "focus trap",
@@ -6381,43 +6613,7 @@
       "examples": [
         "examples/sheet-demo.tsx"
       ],
-      "tokens": [
-        "--bh-bg-backdrop",
-        "--bh-bg-raised",
-        "--bh-border-subtle",
-        "--bh-content-default",
-        "--bh-content-subtle",
-        "--bh-icon-stroke-200",
-        "--bh-interactive-ghost-hover",
-        "--bh-radius-2xl-12",
-        "--bh-radius-full",
-        "--bh-space-12xl-128",
-        "--bh-space-16xl-256",
-        "--bh-space-17xl-288",
-        "--bh-space-3xl-16",
-        "--bh-space-4xl-20",
-        "--bh-space-5xl-24",
-        "--bh-space-6xl-32",
-        "--bh-space-8xl-48",
-        "--bh-space-9xl-64",
-        "--bh-space-lg-10",
-        "--bh-space-md-8",
-        "--bh-space-xs-4",
-        "--bh-text-body-sm-regular-font-size",
-        "--bh-text-body-sm-regular-font-weight",
-        "--bh-text-body-sm-regular-letter-spacing",
-        "--bh-text-body-sm-regular-line-height",
-        "--bh-text-heading-sm-medium-font-size",
-        "--bh-text-heading-sm-medium-font-weight",
-        "--bh-text-heading-sm-medium-letter-spacing",
-        "--bh-text-heading-sm-medium-line-height",
-        "--bh-width-lg-512",
-        "--bh-width-sm-384",
-        "--bh-width-xs-320",
-        "--bh-z-overlay",
-        "--elevation-component-default",
-        "--elevation-component-focus-ring-sm"
-      ]
+      "tokens": []
     },
     "sidebar": {
       "description": "Figma-aligned application sidebar with a tokenized 900px minimum height, staged motion between 288px expanded and 48px collapsed shells, brand and workspace headers, search and actions, default/avatar/nested/tree menu variants, badges, group actions, user footers with hover identity previews, controlled state, tooltips, logical placement, and RTL mirroring.",
@@ -6433,8 +6629,8 @@
         ]
       },
       "dependencies": {
-        "@radix-ui/react-slot": "^1.2.3",
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
+        "@radix-ui/react-slot": "^1.2.3"
       },
       "registryDependencies": [
         "tooltip"
@@ -6663,7 +6859,6 @@
         "--bh-content-on-brand",
         "--bh-content-subtle",
         "--bh-control-sm",
-        "--bh-icon-stroke-200",
         "--bh-interactive-ghost-active",
         "--bh-interactive-ghost-default",
         "--bh-interactive-ghost-hover",
@@ -6782,19 +6977,27 @@
       ]
     },
     "app-header": {
-      "description": "Workspace bar above page content with a flexible location region, a search landmark, and flush icon or text actions that keep their design footprint while exposing 40px pointer targets.",
+      "description": "The bar across the top of an app: the logo and the main sections at the start, then search, actions with counts, and the account at the end. 56px tall, with a menu button and a More slot for narrow headers.",
       "lifecycle": "stable",
       "since": "0.5.0",
       "figma": {
-        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=242-3755"
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7697-2852"
       },
       "dependencies": {
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
         "@radix-ui/react-slot": "^1.2.3"
       },
-      "registryDependencies": [],
+      "registryDependencies": [
+        "badge"
+      ],
       "parts": [
         "AppHeader",
         "AppHeaderStart",
+        "AppHeaderMenuButton",
+        "AppHeaderBrand",
+        "AppHeaderNav",
+        "AppHeaderNavItem",
+        "AppHeaderNavMore",
         "AppHeaderEnd",
         "AppHeaderSearch",
         "AppHeaderAction"
@@ -6805,17 +7008,57 @@
           "values": [
             "AppHeader",
             "AppHeaderAction",
+            "AppHeaderBrand",
             "AppHeaderEnd",
+            "AppHeaderMenuButton",
+            "AppHeaderNav",
+            "AppHeaderNavItem",
+            "AppHeaderNavMore",
             "AppHeaderSearch",
             "AppHeaderStart"
           ]
         }
       ],
       "props": {
+        "AppHeaderBrand.asChild": {
+          "type": "boolean",
+          "default": false,
+          "description": "Renders the brand styles on the child element, such as the home link. Give an image-only link an aria-label."
+        },
+        "AppHeaderNavItem.current": {
+          "type": "boolean",
+          "default": false,
+          "description": "Marks the section the reader is in with the grey pill and sets aria-current=\"page\"."
+        },
+        "AppHeaderNavItem.icon": {
+          "type": "ReactNode",
+          "default": null,
+          "description": "Icon before the label, 20px."
+        },
+        "AppHeaderNavItem.count": {
+          "type": "ReactNode",
+          "default": null,
+          "description": "Count after the label, such as requests waiting, in a neutral Badge."
+        },
+        "AppHeaderNavItem.collapse": {
+          "type": "boolean",
+          "default": false,
+          "description": "Hides the section while the header is narrower than 1024px, when the nav has an AppHeaderNavMore to list it in."
+        },
+        "AppHeaderNavItem.asChild": {
+          "type": "boolean",
+          "default": false,
+          "description": "Renders the section styles on the child element, such as a router link or a menu trigger. The child supplies its own content."
+        },
         "AppHeaderAction.icon": {
           "type": "ReactNode",
           "default": null,
-          "description": "Icon content. Without children the action is icon-only and needs aria-label; the icon occupies 24px and the pointer target is 40px."
+          "description": "Icon content, 20px. Without children the action is a 36px square and needs aria-label."
+        },
+        "AppHeaderAction.count": {
+          "type": "ReactNode",
+          "default": null,
+          "description": "A small 18px count on the icon's top corner, such as unread notifications. It is hidden from assistive technology, so say it in aria-label."
         },
         "AppHeaderAction.size": {
           "type": "\"sm\" | \"md\"",
@@ -6826,6 +7069,11 @@
           "type": "boolean",
           "default": false,
           "description": "Renders the action styles on the child element, such as a link."
+        },
+        "AppHeaderMenuButton.icon": {
+          "type": "ReactNode",
+          "default": "Menu icon",
+          "description": "Icon of the button that opens the sections on a narrow header. The button shows only while the header is narrower than 672px and needs aria-label."
         },
         "AppHeaderSearch.role": {
           "type": "string",
@@ -6841,27 +7089,30 @@
         "md"
       ],
       "features": [
-        "72px bar with 24px inline padding, a 24px item gap, and a subtle bottom border",
-        "flexible start region for Breadcrumbs or a location label in body-sm medium subtle content",
-        "Breadcrumbs inside the header render their current item in the location color",
+        "56px bar with 24px inline padding, 16px between the start and end regions, and a subtle bottom border",
+        "brand slot for the logo, with or without the product name, that can be the home link",
+        "sections as links with the current one in a grey pill, optional icons and counts",
+        "36px ghost actions with 20px icons and an optional count; actions at the very start or end line their icon up with the content edge",
+        "sections that do not fit wrap out of view and become inert instead of sliding under the tools",
         "search landmark that sizes a nested Input to 320px",
-        "flush icon actions with a 24px footprint and a 40px target",
-        "flush text actions in md and sm sizes",
+        "responds to its own width: sections marked collapse move under a More slot below 1024px, and the sections give way to a menu button below 672px",
+        "flexible start region that also takes Breadcrumbs for a sidebar workspace",
         "logical layout that mirrors in RTL"
       ],
       "recommendedFor": [
-        "The bar above page content in a sidebar workspace, holding the location trail, workspace search, notifications, help, or language",
-        "Product shells that need workspace tools aligned to the page content edge"
+        "The bar across the top of a product, holding the logo, the main sections, search, notifications and the account",
+        "The bar above page content in a sidebar workspace, holding the location trail and workspace tools"
       ],
       "avoidWhen": [
         "Page titles, descriptions, and page actions; use Page Header inside the page",
         "Marketing or public site navigation with menus; use Navigation Menu",
-        "Toolbars that act on a selection or a document; use Toolbar"
+        "Toolbars that act on a selection or a document; use Toolbar",
+        "More than about six sections; use Sidebar"
       ],
       "rtl": {
         "inheritsDirection": true,
-        "layout": "Start and End regions, the inline padding, and the reserved width of small text actions use logical properties and mirror with inherited direction.",
-        "semantics": "The root is a header element. AppHeaderSearch is a search landmark. Icon-only actions require aria-label."
+        "layout": "Start and End regions, the sections, the inline padding, the count on an action, and the reserved width of small text actions use logical properties and mirror with inherited direction.",
+        "semantics": "The root is a header element. AppHeaderNav is a navigation landmark and needs a name; the current section carries aria-current=\"page\". AppHeaderSearch is a search landmark. Icon-only actions, the menu button and an image-only brand link require aria-label."
       },
       "files": [
         {
@@ -6875,31 +7126,63 @@
       "tokens": [
         "--bh-app-header-action-bg-hover",
         "--bh-app-header-action-content",
+        "--bh-app-header-action-count-bg",
+        "--bh-app-header-action-count-content",
+        "--bh-app-header-action-count-offset-x",
+        "--bh-app-header-action-count-offset-y",
+        "--bh-app-header-action-count-padding-x",
+        "--bh-app-header-action-count-size",
         "--bh-app-header-action-hit-inset",
         "--bh-app-header-action-radius",
         "--bh-app-header-action-sm-content",
         "--bh-app-header-action-sm-min-width",
         "--bh-app-header-bg",
         "--bh-app-header-border",
+        "--bh-app-header-brand-gap",
+        "--bh-app-header-end-gap",
         "--bh-app-header-gap",
         "--bh-app-header-height",
         "--bh-app-header-icon-size",
         "--bh-app-header-location-content",
+        "--bh-app-header-nav-gap",
+        "--bh-app-header-nav-item-bg-current",
+        "--bh-app-header-nav-item-bg-hover",
+        "--bh-app-header-nav-item-content",
+        "--bh-app-header-nav-item-content-current",
+        "--bh-app-header-nav-item-gap",
+        "--bh-app-header-nav-item-padding-x",
+        "--bh-app-header-nav-item-padding-y",
+        "--bh-app-header-nav-item-radius",
         "--bh-app-header-padding-x",
         "--bh-app-header-search-width",
         "--bh-app-header-start-gap",
         "--bh-app-header-start-min-width",
+        "--bh-border-focus",
         "--bh-border-width-default",
         "--bh-breadcrumbs-current-content",
+        "--bh-breadcrumbs-current-icon",
         "--bh-content-default",
         "--bh-content-disabled",
+        "--bh-content-muted",
+        "--bh-content-subtle",
         "--bh-input-width",
+        "--bh-radius-full",
+        "--bh-space-3xl-16",
         "--bh-space-xs-4",
+        "--bh-space-xxs-2",
+        "--bh-text-body-3xs-medium-font-size",
+        "--bh-text-body-3xs-medium-font-weight",
+        "--bh-text-body-3xs-medium-letter-spacing",
+        "--bh-text-body-3xs-medium-line-height",
+        "--bh-text-body-md-semibold-font-size",
+        "--bh-text-body-md-semibold-font-weight",
+        "--bh-text-body-md-semibold-letter-spacing",
+        "--bh-text-body-md-semibold-line-height",
         "--bh-text-body-sm-medium-font-size",
         "--bh-text-body-sm-medium-font-weight",
         "--bh-text-body-sm-medium-letter-spacing",
         "--bh-text-body-sm-medium-line-height",
-        "--elevation-component-focus-stroke"
+        "--elevation-component-focus-ring"
       ]
     },
     "navigation-menu": {
@@ -6907,8 +7190,8 @@
       "lifecycle": "stable",
       "since": "0.1.3",
       "dependencies": {
-        "@radix-ui/react-navigation-menu": "^1.2.17",
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
+        "@radix-ui/react-navigation-menu": "^1.2.17"
       },
       "parts": [
         "NavigationMenu",
@@ -6965,21 +7248,37 @@
       ],
       "tokens": [
         "--bh-bg-raised",
+        "--bh-border-brand-strong",
         "--bh-border-subtle",
         "--bh-border-width-default",
+        "--bh-content-brand-default",
         "--bh-content-default",
         "--bh-content-disabled",
+        "--bh-duration-default",
+        "--bh-easing-out",
         "--bh-interactive-ghost-hover",
         "--bh-interactive-soft-default",
-        "--bh-radius-2xl-12",
+        "--bh-menu-bg",
+        "--bh-menu-gap",
+        "--bh-menu-item-content-compact-padding-y",
+        "--bh-menu-item-content-padding",
+        "--bh-menu-item-default-height",
+        "--bh-menu-item-hover-bg",
+        "--bh-menu-item-multiline-height",
+        "--bh-menu-item-multiline-width",
+        "--bh-menu-item-radius",
+        "--bh-menu-padding-y",
+        "--bh-menu-radius",
+        "--bh-menu-width",
         "--bh-radius-lg-8",
         "--bh-radius-sm-4",
-        "--bh-space-19xl-384",
         "--bh-space-3xl-16",
         "--bh-space-7xl-40",
         "--bh-space-lg-10",
+        "--bh-space-md-8",
         "--bh-space-xl-12",
         "--bh-space-xs-4",
+        "--bh-surface-ring",
         "--bh-text-body-sm-medium-font-size",
         "--bh-text-body-sm-medium-font-weight",
         "--bh-text-body-sm-medium-letter-spacing",
@@ -6989,8 +7288,9 @@
         "--bh-text-body-sm-regular-letter-spacing",
         "--bh-text-body-sm-regular-line-height",
         "--bh-z-popover",
-        "--bh-z-raised",
-        "--elevation-popover"
+        "--elevation-button-focus",
+        "--elevation-menu-ring",
+        "--elevation-menu-shadow"
       ]
     },
     "scroll-area": {
@@ -7045,10 +7345,12 @@
       ],
       "tokens": [
         "--bh-border-default",
+        "--bh-border-focus",
+        "--bh-border-width-default",
         "--bh-radius-full",
         "--bh-space-lg-10",
         "--bh-space-xxs-2",
-        "--elevation-component-focus-stroke"
+        "--elevation-component-focus-ring"
       ]
     },
     "resizable": {
@@ -7056,7 +7358,7 @@
       "lifecycle": "stable",
       "since": "0.1.3",
       "dependencies": {
-        "lucide-react": "^1.17.0",
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
         "react-resizable-panels": "^4.12.1"
       },
       "parts": [
@@ -7102,6 +7404,7 @@
       ],
       "tokens": [
         "--bh-bg-raised",
+        "--bh-border-focus",
         "--bh-border-subtle",
         "--bh-border-width-default",
         "--bh-content-muted",
@@ -7112,7 +7415,7 @@
         "--bh-space-6xl-32",
         "--bh-z-raised",
         "--elevation-button-focus",
-        "--elevation-component-focus-stroke"
+        "--elevation-component-focus-ring"
       ]
     },
     "autocomplete": {
@@ -7120,7 +7423,7 @@
       "lifecycle": "stable",
       "since": "0.1.3",
       "dependencies": {
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0"
       },
       "registryDependencies": [
         "input",
@@ -7194,7 +7497,6 @@
       "tokens": [
         "--bh-autocomplete-menu-max-height",
         "--bh-content-subtle",
-        "--bh-icon-stroke-225",
         "--bh-input-icon-size",
         "--bh-input-width",
         "--bh-select-item-hover-bg",
@@ -7237,8 +7539,8 @@
         ]
       },
       "dependencies": {
-        "class-variance-authority": "^0.7.1",
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
+        "class-variance-authority": "^0.7.1"
       },
       "registryDependencies": [
         "popover"
@@ -7497,7 +7799,6 @@
         "--bh-date-trigger-icon-size",
         "--bh-date-trigger-icon-slot-size",
         "--bh-date-trigger-width",
-        "--bh-icon-stroke-180",
         "--bh-input-content-padding-x",
         "--bh-input-value-inset",
         "--bh-interactive-ghost-hover",
@@ -7520,6 +7821,7 @@
         "--bh-space-xl-12",
         "--bh-space-xs-4",
         "--bh-space-xxs-2",
+        "--bh-surface-ring",
         "--bh-text-body-2xs-medium-font-size",
         "--bh-text-body-2xs-medium-font-weight",
         "--bh-text-body-2xs-medium-letter-spacing",
@@ -7539,11 +7841,9 @@
         "--bh-z-raised",
         "--elevation-button-focus",
         "--elevation-component-default",
-        "--elevation-component-focus-stroke",
-        "--elevation-date-month-year-list",
-        "--elevation-date-surface",
-        "--elevation-date-time-input",
-        "--elevation-input-focus-ring"
+        "--elevation-component-focus-ring",
+        "--elevation-date-surface-ring",
+        "--elevation-date-surface-shadow"
       ]
     },
     "slider": {
@@ -7704,12 +8004,16 @@
         "--bh-bg-raised",
         "--bh-bg-success-default",
         "--bh-bg-warning-default",
-        "--bh-border-width-default",
+        "--bh-border-focus",
+        "--bh-border-width-strong",
         "--bh-content-default",
         "--bh-content-disabled",
         "--bh-content-subtle",
+        "--bh-duration-default",
+        "--bh-duration-fast",
         "--bh-interactive-indicator-default",
         "--bh-opacity-0",
+        "--bh-opacity-100",
         "--bh-opacity-60",
         "--bh-radius-full",
         "--bh-radius-md-6",
@@ -7721,11 +8025,14 @@
         "--bh-scrubber-content",
         "--bh-scrubber-content-hover",
         "--bh-scrubber-disabled-opacity",
+        "--bh-scrubber-glide-duration",
+        "--bh-scrubber-glide-easing",
         "--bh-scrubber-handle-active-current",
         "--bh-scrubber-handle-bg",
         "--bh-scrubber-handle-bg-active",
         "--bh-scrubber-handle-bg-hover",
         "--bh-scrubber-handle-current",
+        "--bh-scrubber-handle-dodge-opacity",
         "--bh-scrubber-handle-height",
         "--bh-scrubber-handle-height-active",
         "--bh-scrubber-handle-height-hover",
@@ -7741,6 +8048,9 @@
         "--bh-scrubber-padding-x",
         "--bh-scrubber-radius-md",
         "--bh-scrubber-radius-sm",
+        "--bh-scrubber-tick-bg",
+        "--bh-scrubber-tick-height",
+        "--bh-scrubber-tick-width",
         "--bh-scrubber-width",
         "--bh-slider-indicator-gap",
         "--bh-slider-indicator-text-space",
@@ -7792,6 +8102,7 @@
         "--bh-stepped-slider-track-bg",
         "--bh-stepped-slider-track-height",
         "--bh-stepped-slider-width",
+        "--bh-surface-ring",
         "--bh-text-body-2xs-medium-font-size",
         "--bh-text-body-2xs-medium-font-weight",
         "--bh-text-body-2xs-medium-letter-spacing",
@@ -7809,11 +8120,12 @@
         "--bh-z-popover",
         "--bh-z-raised",
         "--elevation-component-focus-ring",
-        "--elevation-slider-thumb",
-        "--elevation-slider-thumb-focus",
-        "--elevation-slider-tooltip",
-        "--elevation-stepped-slider-thumb",
-        "--elevation-stepped-slider-thumb-focus"
+        "--elevation-slider-thumb-ring",
+        "--elevation-slider-thumb-shadow",
+        "--elevation-slider-tooltip-ring",
+        "--elevation-slider-tooltip-shadow",
+        "--elevation-stepped-slider-thumb-ring",
+        "--elevation-stepped-slider-thumb-shadow"
       ]
     },
     "progress": {
@@ -7834,8 +8146,8 @@
         ]
       },
       "dependencies": {
-        "class-variance-authority": "^0.7.1",
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
+        "class-variance-authority": "^0.7.1"
       },
       "parts": [
         "Progress"
@@ -7961,8 +8273,8 @@
       ]
     },
     "progress-slider": {
-      "description": "Start-anchored progress slider built on Radix Slider where the filled surface grows from the start edge and the grip handle stays on the trailing edge.",
-      "lifecycle": "stable",
+      "description": "Deprecated: use Scrubber from Slider instead. Removal is planned for 0.15.0. Start-anchored slider built on Radix Slider with a filled surface and a grip handle.",
+      "lifecycle": "deprecated",
       "since": "0.1.1",
       "dependencies": {
         "@radix-ui/react-slider": "^1.4.0",
@@ -7996,12 +8308,12 @@
         "disabled"
       ],
       "recommendedFor": [
-        "Media or playback positions that users can also drag, with the fill growing from the start edge",
-        "Progress values that need a draggable handle"
+        "Existing code only, until it moves to Scrubber before 0.15.0"
       ],
       "avoidWhen": [
+        "Any new adjustable value with a fill; use Scrubber from Slider",
         "Read-only progress; use Progress",
-        "Choosing a setting value; use Slider"
+        "Choosing a setting value with a round thumb; use Slider"
       ],
       "features": [
         "start-anchored fill",
@@ -8091,8 +8403,8 @@
         ]
       },
       "dependencies": {
-        "class-variance-authority": "^0.7.1",
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
+        "class-variance-authority": "^0.7.1"
       },
       "parts": [
         "Textarea"
@@ -8154,8 +8466,6 @@
         "--bh-content-subtle",
         "--bh-control-md",
         "--bh-font-weight-semibold",
-        "--bh-icon-stroke-225",
-        "--bh-icon-stroke-250",
         "--bh-interactive-input-default",
         "--bh-interactive-input-disabled",
         "--bh-interactive-secondary-default",
@@ -8183,11 +8493,15 @@
         "--bh-textarea-border",
         "--bh-textarea-close-button-size",
         "--bh-textarea-close-icon-size",
+        "--bh-textarea-disabled-line",
+        "--bh-textarea-focus-halo",
+        "--bh-textarea-focus-line",
         "--bh-textarea-focus-ring-width",
         "--bh-textarea-gap",
         "--bh-textarea-helper-icon-size",
         "--bh-textarea-icon-size",
         "--bh-textarea-inline-gap",
+        "--bh-textarea-line",
         "--bh-textarea-min-height",
         "--bh-textarea-padding",
         "--bh-textarea-radius",
@@ -8417,8 +8731,8 @@
         ]
       },
       "dependencies": {
-        "sonner": "^2.0.7",
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
+        "sonner": "^2.0.7"
       },
       "registryDependencies": [
         "button",
@@ -8489,11 +8803,11 @@
         "--bh-font-family",
         "--bh-icon-size-default",
         "--bh-icon-slot-size-default",
-        "--bh-icon-stroke-225",
         "--bh-radius-2xl-12",
         "--bh-space-3xl-16",
         "--bh-space-xl-12",
         "--bh-space-xs-4",
+        "--bh-surface-ring",
         "--bh-text-body-sm-medium-font-size",
         "--bh-text-body-sm-medium-font-weight",
         "--bh-text-body-sm-medium-letter-spacing",
@@ -8504,6 +8818,8 @@
         "--bh-text-body-sm-regular-line-height",
         "--bh-width-sm-384",
         "--elevation-05",
+        "--elevation-05-ring",
+        "--elevation-05-shadow",
         "--elevation-component-focus-ring-md"
       ]
     },
@@ -8696,13 +9012,15 @@
         "--bh-bg-accent-purple-soft",
         "--bh-bg-accent-purple-subtle",
         "--bh-bg-neutral-medium",
+        "--bh-border-focus",
+        "--bh-border-width-default",
         "--bh-content-accent-purple-strong",
         "--bh-content-default",
         "--bh-font-family",
         "--bh-radius-sm-4",
         "--bh-space-3xl-16",
         "--bh-space-xs-4",
-        "--elevation-component-focus-stroke"
+        "--elevation-component-focus-ring"
       ]
     },
     "alert": {
@@ -8719,8 +9037,8 @@
         ]
       },
       "dependencies": {
-        "class-variance-authority": "^0.7.1",
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
+        "class-variance-authority": "^0.7.1"
       },
       "registryDependencies": [
         "button"
@@ -8821,7 +9139,6 @@
         "--bh-content-warning-strong",
         "--bh-font-family",
         "--bh-font-weight-regular",
-        "--bh-icon-stroke-225",
         "--bh-radius-full",
         "--bh-space-3xl-16",
         "--bh-space-5xl-24",
@@ -8891,7 +9208,7 @@
         "composition": "Actions and dismiss controls compose Button; the input mode composes Input."
       },
       "dependencies": {
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0"
       },
       "registryDependencies": [
         "button",
@@ -8935,8 +9252,6 @@
         "--bh-font-weight-semibold",
         "--bh-icon-size-default",
         "--bh-icon-slot-size-default",
-        "--bh-icon-stroke-210",
-        "--bh-icon-stroke-225",
         "--bh-input-width",
         "--bh-radius-xl-10",
         "--bh-space-10xl-80",
@@ -8961,7 +9276,9 @@
         "--bh-text-body-md-medium-font-weight",
         "--bh-text-body-md-medium-letter-spacing",
         "--bh-text-body-md-medium-line-height",
-        "--elevation-05"
+        "--elevation-05",
+        "--elevation-05-ring",
+        "--elevation-05-shadow"
       ]
     },
     "catalog-components": {
@@ -8996,7 +9313,7 @@
         "spacing": "Catalog dividers use logical flex order and gaps, so labels and actions remain centered in either direction."
       },
       "dependencies": {
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0"
       },
       "registryDependencies": [
         "breadcrumbs",
@@ -9137,7 +9454,7 @@
         "semantics": "The root is a named navigation landmark and the final or explicitly current item exposes aria-current=\"page\"."
       },
       "dependencies": {
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0"
       },
       "parts": [
         "Breadcrumbs"
@@ -9167,9 +9484,11 @@
       ],
       "tokens": [
         "--bh-bg-raised",
+        "--bh-border-focus",
         "--bh-border-subtle",
         "--bh-border-width-default",
         "--bh-breadcrumbs-current-content",
+        "--bh-breadcrumbs-current-icon",
         "--bh-content-muted",
         "--bh-content-subtle",
         "--bh-focus-ring-width",
@@ -9177,8 +9496,6 @@
         "--bh-font-weight-medium",
         "--bh-icon-size-default",
         "--bh-icon-slot-size-default",
-        "--bh-icon-stroke-190",
-        "--bh-icon-stroke-200",
         "--bh-radius-full",
         "--bh-radius-lg-8",
         "--bh-radius-sm-4",
@@ -9196,7 +9513,7 @@
         "--bh-text-body-sm-medium-line-height",
         "--bh-text-body-sm-regular-font-size",
         "--bh-text-body-sm-regular-line-height",
-        "--elevation-component-focus-outline"
+        "--elevation-component-focus-outline-halo"
       ]
     },
     "file-upload": {
@@ -9253,7 +9570,7 @@
         "semantics": "The native file input remains the owned component's intrinsic control; status graphics are decorative in rows and named only when standalone."
       },
       "dependencies": {
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0"
       },
       "registryDependencies": [
         "button",
@@ -9465,8 +9782,8 @@
         "narrowContainers": "The toolbar wraps and the table owns local horizontal scrolling instead of overlapping controls or overflowing the page."
       },
       "dependencies": {
-        "@radix-ui/react-slot": "^1.2.3",
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
+        "@radix-ui/react-slot": "^1.2.3"
       },
       "registryDependencies": [
         "avatar",
@@ -9582,8 +9899,6 @@
         "--bh-font-weight-semibold",
         "--bh-icon-size-default",
         "--bh-icon-slot-size-default",
-        "--bh-icon-stroke-190",
-        "--bh-icon-stroke-225",
         "--bh-input-width",
         "--bh-interactive-ghost-hover",
         "--bh-opacity-0",
@@ -9649,7 +9964,7 @@
         "--bh-text-body-sm-regular-font-weight",
         "--bh-text-body-sm-regular-letter-spacing",
         "--bh-text-body-sm-regular-line-height",
-        "--elevation-component-focus-outline",
+        "--elevation-component-focus-outline-halo",
         "--elevation-component-focus-ring"
       ]
     },
@@ -9668,7 +9983,7 @@
         ]
       },
       "dependencies": {
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0"
       },
       "registryDependencies": [
         "button"
@@ -9801,7 +10116,7 @@
         "semantics": "Decorative progress geometry is hidden from assistive technology while the visible label remains readable."
       },
       "dependencies": {
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0"
       },
       "parts": [
         "OnboardingStepListItem"
@@ -9839,7 +10154,6 @@
         "--bh-font-family",
         "--bh-icon-size-default",
         "--bh-icon-slot-size-default",
-        "--bh-icon-stroke-225",
         "--bh-space-17xl-288",
         "--bh-space-2xl-14",
         "--bh-space-5xl-24",
@@ -9944,7 +10258,7 @@
         "semantics": "Every complete tab label remains available inside its trigger, every trigger owns a matching panel, and breadcrumb navigation receives a stable accessible label."
       },
       "dependencies": {
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0"
       },
       "registryDependencies": [
         "breadcrumbs",
@@ -9976,13 +10290,14 @@
         "examples/expanded/page-header-demo.tsx"
       ],
       "tokens": [
+        "--bh-border-focus",
+        "--bh-border-width-default",
         "--bh-button-label-padding-x",
         "--bh-content-brand-default",
         "--bh-content-default",
         "--bh-content-muted",
         "--bh-content-subtle",
         "--bh-font-family",
-        "--bh-icon-stroke-190",
         "--bh-page-header-comfortable-action-min-width",
         "--bh-page-header-comfortable-primary-action-min-width",
         "--bh-radius-sm-4",
@@ -10009,12 +10324,11 @@
         "--bh-text-heading-md-semibold-font-size",
         "--bh-text-heading-md-semibold-font-weight",
         "--bh-text-heading-md-semibold-line-height",
-        "--elevation-component-focus-outline"
+        "--elevation-component-focus-outline-halo"
       ]
     },
     "slideout": {
-      "description": "Expanded presentational slideout panel with desktop and mobile breakpoints, header and footer actions, slotted content, and RTL coverage. Use Sheet or Modal when overlay behavior is required.",
-      "status": "expanded",
+      "description": "Radix Dialog-based side panel matching the Figma Slideout: floating (8px from the edge, rounded) or full (flush to the edge), start, end, top and bottom placement, sm/md/lg widths, a 64px header with an optional text action and close button, a scrollable body, stacked footer actions, and RTL-safe layout.",
       "lifecycle": "stable",
       "since": "0.1.1",
       "figma": {
@@ -10026,115 +10340,132 @@
           }
         ]
       },
-      "sizes": [
-        "small",
-        "medium",
-        "large"
-      ],
-      "states": [
-        "header-action",
-        "footer-actions",
-        "without-footer",
-        "primary-only"
-      ],
-      "modes": [
-        "desktop",
-        "mobile"
-      ],
-      "recommendedFor": [
-        "Designing and previewing side panel layouts with header, body, and footer actions at desktop and mobile sizes",
-        "Static or embedded panels that are already part of the page layout"
-      ],
-      "avoidWhen": [
-        "Panels that open over the page and trap focus; use Sheet or Modal"
-      ],
-      "rtl": {
-        "inheritsDirection": true,
-        "layout": "Header, body, and footer use logical spacing and :dir(rtl), including when direction is inherited from an ancestor.",
-        "semantics": "Slideout is a presentational region named by its title, not a modal dialog. Compose Sheet or Modal for focus trapping, Escape dismissal, portals, and focus return.",
-        "composition": "Header and footer actions use the owned Button component."
+      "dependencies": {
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
+        "@radix-ui/react-dialog": "^1.1.16",
+        "class-variance-authority": "^0.7.1"
       },
       "registryDependencies": [
         "button"
       ],
-      "dependencies": {
-        "lucide-react": "^1.17.0"
-      },
       "parts": [
-        "Slideout"
+        "Slideout",
+        "SlideoutTrigger",
+        "SlideoutContent",
+        "SlideoutHeader",
+        "SlideoutTitle",
+        "SlideoutDescription",
+        "SlideoutBody",
+        "SlideoutFooter",
+        "SlideoutClose",
+        "SlideoutCloseButton",
+        "SlideoutOverlay",
+        "SlideoutPortal"
       ],
       "supportedExports": [
         {
-          "source": "components/expanded/Slideout.tsx",
+          "source": "components/slideout.tsx",
           "values": [
-            "Slideout"
+            "Slideout",
+            "SlideoutBody",
+            "SlideoutClose",
+            "SlideoutCloseButton",
+            "SlideoutContent",
+            "SlideoutDescription",
+            "SlideoutFooter",
+            "SlideoutHeader",
+            "SlideoutOverlay",
+            "SlideoutPortal",
+            "SlideoutTitle",
+            "SlideoutTrigger",
+            "slideoutContentVariants"
           ]
         }
       ],
+      "sides": [
+        "start",
+        "end",
+        "top",
+        "bottom"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "variants": [
+        "floating",
+        "full"
+      ],
+      "recommendedFor": [
+        "Editing or inspecting a record beside the page without leaving it",
+        "Filters, details, settings, and navigation panels that slide in from an edge, including mobile menus"
+      ],
+      "avoidWhen": [
+        "Short confirmations; use Alert Dialog",
+        "Centered tasks that need full attention; use Modal",
+        "Panels that should stay open as part of the layout; use Resizable or a page region"
+      ],
+      "features": [
+        "focus trap",
+        "outside dismissal",
+        "Escape dismissal",
+        "logical sides",
+        "floating and full variants",
+        "header text action",
+        "scrollable body",
+        "stacked footer actions",
+        "fills the screen below 640px"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "placement": "Use side=\"start\" and side=\"end\" for logical placement; CSS start/end edges mirror under RTL.",
+        "textDirection": "Title and description use dir=\"auto\" for Arabic and English copy.",
+        "semantics": "Radix Dialog handles modal semantics, focus trapping, dismissal, and focus return."
+      },
       "files": [
         {
-          "source": "components/expanded/slideout.css",
-          "target": "{{ui}}/expanded/slideout.css"
-        },
-        {
-          "source": "components/expanded/Slideout.tsx",
-          "target": "{{ui}}/expanded/Slideout.tsx"
+          "source": "components/slideout.tsx",
+          "target": "{{ui}}/slideout.tsx"
         }
       ],
       "examples": [
-        "examples/expanded/slideout-demo.tsx"
+        "examples/slideout-demo.tsx"
       ],
       "tokens": [
-        "--bh-bg-default",
-        "--bh-bg-dim",
-        "--bh-bg-muted",
+        "--bh-bg-backdrop",
         "--bh-bg-neutral-medium",
         "--bh-bg-raised",
-        "--bh-border-default",
-        "--bh-border-input",
         "--bh-border-subtle",
-        "--bh-content-brand-default",
         "--bh-content-default",
-        "--bh-content-link",
-        "--bh-content-on-color",
         "--bh-content-subtle",
-        "--bh-content-success-default",
-        "--bh-control-default",
-        "--bh-font-family",
-        "--bh-icon-stroke-220",
-        "--bh-interactive-ghost-hover",
         "--bh-radius-2xl-12",
         "--bh-radius-full",
-        "--bh-radius-lg-8",
         "--bh-space-12xl-128",
-        "--bh-space-19xl-384",
-        "--bh-space-2xl-14",
+        "--bh-space-16xl-256",
+        "--bh-space-17xl-288",
         "--bh-space-3xl-16",
         "--bh-space-4xl-20",
         "--bh-space-5xl-24",
-        "--bh-space-6xl-32",
-        "--bh-space-7xl-40",
+        "--bh-space-8xl-48",
         "--bh-space-9xl-64",
         "--bh-space-lg-10",
         "--bh-space-md-8",
-        "--bh-space-sm-6",
-        "--bh-space-xl-12",
-        "--bh-space-xs-4",
         "--bh-space-xxs-2",
-        "--bh-space-xxxs-1",
-        "--bh-text-body-md-regular-font-size",
-        "--bh-text-body-md-regular-letter-spacing",
-        "--bh-text-body-md-regular-line-height",
+        "--bh-text-body-sm-regular-font-size",
+        "--bh-text-body-sm-regular-font-weight",
+        "--bh-text-body-sm-regular-letter-spacing",
+        "--bh-text-body-sm-regular-line-height",
         "--bh-text-heading-sm-medium-font-size",
         "--bh-text-heading-sm-medium-font-weight",
+        "--bh-text-heading-sm-medium-letter-spacing",
         "--bh-text-heading-sm-medium-line-height",
         "--bh-text-heading-xs-medium-font-size",
         "--bh-text-heading-xs-medium-line-height",
         "--bh-width-lg-512",
         "--bh-width-sm-384",
         "--bh-width-xs-320",
-        "--elevation-component-focus-ring",
-        "--elevation-component-focus-stroke"
+        "--bh-z-overlay"
       ]
     },
     "steps": {
@@ -10219,7 +10550,7 @@
         "composition": "Step actions compose Button, and ordered progress structures preserve their semantic list order."
       },
       "dependencies": {
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0"
       },
       "registryDependencies": [
         "button"
@@ -10283,7 +10614,6 @@
         "--bh-font-weight-medium",
         "--bh-font-weight-regular",
         "--bh-font-weight-semibold",
-        "--bh-icon-stroke-300",
         "--bh-interactive-brand-default",
         "--bh-interactive-secondary-default",
         "--bh-radius-full",
@@ -10426,9 +10756,11 @@
         "--bh-bg-neutral-subtle",
         "--bh-border-default",
         "--bh-border-focus",
+        "--bh-border-strong",
         "--bh-border-width-default",
         "--bh-content-brand-default",
         "--bh-content-default",
+        "--bh-content-muted",
         "--bh-content-subtle",
         "--bh-duration-fast",
         "--bh-easing-standard",
@@ -10458,7 +10790,7 @@
         "--bh-text-body-sm-regular-letter-spacing",
         "--bh-text-body-sm-regular-line-height",
         "--elevation-button-soft",
-        "--elevation-component-focus-outline",
+        "--elevation-component-focus-outline-halo",
         "--elevation-component-focus-ring-inset"
       ]
     },
@@ -10507,7 +10839,7 @@
         "keyboard": "Horizontal timelines are focusable and own local inline scrolling in narrow containers."
       },
       "dependencies": {
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0"
       },
       "parts": [
         "Timeline",
@@ -10541,14 +10873,15 @@
         "--bh-bg-muted",
         "--bh-border-brand-strong",
         "--bh-border-default",
+        "--bh-border-focus",
         "--bh-border-subtle",
+        "--bh-border-width-default",
         "--bh-content-default",
         "--bh-content-on-brand",
         "--bh-content-subtle",
         "--bh-font-family",
         "--bh-font-weight-regular",
         "--bh-font-weight-semibold",
-        "--bh-icon-stroke-300",
         "--bh-radius-full",
         "--bh-space-3xl-16",
         "--bh-space-4xl-20",
@@ -10571,7 +10904,7 @@
         "--bh-timeline-leading-date-width",
         "--bh-timeline-narrow-width",
         "--bh-timeline-sidebar-width",
-        "--elevation-component-focus-stroke"
+        "--elevation-component-focus-ring"
       ]
     },
     "shimmer-text": {
@@ -10742,7 +11075,7 @@
         ]
       },
       "dependencies": {
-        "lucide-react": "^1.17.0",
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
         "@radix-ui/react-collapsible": "^1.1.15"
       },
       "registryDependencies": [
@@ -10823,6 +11156,8 @@
         "examples/thinking-reasoning-demo.tsx"
       ],
       "tokens": [
+        "--bh-border-focus",
+        "--bh-border-width-default",
         "--bh-content-muted",
         "--bh-content-subtle",
         "--bh-duration-fast",
@@ -10832,7 +11167,6 @@
         "--bh-easing-emphasized",
         "--bh-easing-standard",
         "--bh-font-family",
-        "--bh-icon-stroke-180",
         "--bh-opacity-0",
         "--bh-opacity-100",
         "--bh-radius-sm-4",
@@ -10850,8 +11184,8 @@
         "--bh-thinking-reasoning-fade",
         "--bh-thinking-reasoning-max-height",
         "--bh-thinking-reasoning-width",
-        "--elevation-component-focus-outline",
-        "--elevation-component-focus-stroke"
+        "--elevation-component-focus-outline-halo",
+        "--elevation-component-focus-ring"
       ]
     },
     "streaming-text": {
@@ -10979,7 +11313,7 @@
         ]
       },
       "dependencies": {
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0"
       },
       "registryDependencies": [
         "tooltip"
@@ -11051,6 +11385,7 @@
         "examples/inline-citations-demo.tsx"
       ],
       "tokens": [
+        "--bh-border-focus",
         "--bh-border-subtle",
         "--bh-border-width-default",
         "--bh-citation-mark-size",
@@ -11060,7 +11395,6 @@
         "--bh-duration-fast",
         "--bh-easing-standard",
         "--bh-font-family",
-        "--bh-icon-stroke-180",
         "--bh-interactive-soft-default",
         "--bh-interactive-soft-hover",
         "--bh-opacity-0",
@@ -11083,7 +11417,7 @@
         "--bh-text-body-sm-regular-font-weight",
         "--bh-text-body-sm-regular-letter-spacing",
         "--bh-text-body-sm-regular-line-height",
-        "--elevation-component-focus-outline"
+        "--elevation-component-focus-outline-halo"
       ]
     },
     "rolling-count": {
@@ -11150,7 +11484,7 @@
       ]
     },
     "task-list": {
-      "description": "Collapsible agent progress tracker with pending, active, and done rows, a header icon that moves from list to pie to check, and rolling counters, plus parts that compose static and folded lists.",
+      "description": "Collapsible agent progress tracker with a counter badge, a progress bar, and rows that move between pending, active, done, failed, and skipped, plus parts that compose static and folded lists.",
       "lifecycle": "stable",
       "since": "0.5.0",
       "figma": {
@@ -11163,12 +11497,15 @@
         ]
       },
       "dependencies": {
-        "lucide-react": "^1.17.0",
+        "@nine-thirty-five/material-symbols-react": "^2.7.0",
         "@radix-ui/react-collapsible": "^1.1.15"
       },
       "registryDependencies": [
+        "badge",
+        "button",
+        "progress",
         "rolling-count",
-        "shimmer-text"
+        "spinner"
       ],
       "parts": [
         "TaskList",
@@ -11193,7 +11530,7 @@
         "items": {
           "type": "readonly TaskListItem[]",
           "default": null,
-          "description": "Rows with id, label, and pending, active, or done status."
+          "description": "Rows with id, label, an optional meta shown at the end (such as how long the task took), and a pending, active, done, failed, or skipped status."
         },
         "surface": {
           "type": "\"card\" | \"well\" | \"plain\"",
@@ -11203,18 +11540,26 @@
         "labels": {
           "type": "Partial<TaskListLabels>",
           "default": "English",
-          "description": "Localized counter copy, read after the title in the toggle's name."
+          "description": "Localized copy: count for the toggle's name, progress for the badge, and retry for the button on failed rows."
         },
         "visibleCount": {
           "type": "number",
           "default": "3",
           "description": "TaskListPreview: rows shown before the rest fold behind a more control."
+        },
+        "onRetry": {
+          "type": "(item: TaskListItem) => void",
+          "default": null,
+          "description": "Shows a retry button on failed rows and receives the row it belongs to.",
+          "since": "unreleased"
         }
       },
       "states": [
         "pending",
         "active",
-        "done"
+        "done",
+        "failed",
+        "skipped"
       ],
       "variants": [
         "card",
@@ -11234,12 +11579,13 @@
         "uncontrolled state",
         "composable parts",
         "preview fold",
+        "retry",
         "reduced motion",
         "RTL"
       ],
       "rtl": {
         "inheritsDirection": true,
-        "layout": "Rows, counters, and the collapse chevron use logical placement; the active arrow icon mirrors."
+        "layout": "Rows, the counter badge, row meta, and the collapse chevron use logical placement; the progress bar fills from the reading start."
       },
       "files": [
         {
@@ -11257,44 +11603,658 @@
       "tokens": [
         "--bh-bg-raised",
         "--bh-bg-subtle",
+        "--bh-border-focus",
+        "--bh-border-width-default",
+        "--bh-content-brand-default",
+        "--bh-content-danger-default",
         "--bh-content-default",
+        "--bh-content-muted",
         "--bh-content-subtle",
         "--bh-content-success-default",
         "--bh-duration-default",
         "--bh-duration-fast",
         "--bh-duration-moderate",
         "--bh-duration-slow",
+        "--bh-easing-emphasized",
         "--bh-easing-standard",
         "--bh-font-family",
-        "--bh-icon-stroke-180",
-        "--bh-icon-stroke-200",
         "--bh-opacity-0",
         "--bh-opacity-100",
         "--bh-radius-2xl-12",
-        "--bh-radius-full",
-        "--bh-radius-lg-8",
         "--bh-radius-sm-4",
-        "--bh-space-4xl-20",
+        "--bh-space-3xl-16",
+        "--bh-space-5xl-24",
+        "--bh-space-6xl-32",
         "--bh-space-lg-10",
         "--bh-space-md-8",
         "--bh-space-sm-6",
         "--bh-space-xl-12",
         "--bh-space-xs-4",
-        "--bh-space-xxs-2",
-        "--bh-space-xxxs-1",
         "--bh-task-list-icon-size",
         "--bh-task-list-stagger",
+        "--bh-text-body-2xs-regular-font-size",
+        "--bh-text-body-2xs-regular-font-weight",
+        "--bh-text-body-sm-regular-font-size",
+        "--bh-text-body-sm-regular-font-weight",
+        "--bh-text-body-sm-regular-letter-spacing",
+        "--bh-text-body-sm-regular-line-height",
+        "--bh-text-body-sm-semibold-font-weight",
+        "--elevation-02",
+        "--elevation-02-ring",
+        "--elevation-02-shadow",
+        "--elevation-component-focus-outline-halo"
+      ]
+    },
+    "tool-button": {
+      "description": "Compact text button for a dense toolbar, such as the one inside Agent Input: the height of a small Button with tighter side padding, usable as an action, a toggle, or a menu trigger.",
+      "lifecycle": "beta",
+      "since": "unreleased",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
+        "components": [
+          {
+            "name": "Tool button",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7900-6475"
+          }
+        ]
+      },
+      "dependencies": {
+        "@nine-thirty-five/material-symbols-react": "^2.7.0"
+      },
+      "parts": [
+        "ToolButton"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/tool-button.tsx",
+          "values": [
+            "ToolButton"
+          ]
+        }
+      ],
+      "props": {
+        "icon": {
+          "type": "React.ReactNode",
+          "default": null,
+          "description": "Leading icon, drawn one content step lighter than the label."
+        },
+        "chevron": {
+          "type": "boolean",
+          "default": false,
+          "description": "Adds a trailing chevron, for a button that opens a menu."
+        },
+        "pressed": {
+          "type": "boolean",
+          "default": null,
+          "description": "Makes the button a toggle and sets its state; an on toggle takes a brand tint."
+        },
+        "onPressedChange": {
+          "type": "(pressed: boolean) => void",
+          "default": null,
+          "description": "Called with the next state when a toggle is clicked."
+        },
+        "iconOnly": {
+          "type": "boolean",
+          "default": false,
+          "description": "Hides the label visually and keeps it as the accessible name."
+        }
+      },
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "on",
+        "disabled"
+      ],
+      "recommendedFor": [
+        "Text actions inside a dense toolbar, such as Tools, Search, or the model name in Agent Input",
+        "A toggle that must show clearly whether it is on"
+      ],
+      "avoidWhen": [
+        "Actions in a form or a dialog; use Button",
+        "Page toolbars with filters and search; use Toolbar and its ToolbarButton"
+      ],
+      "features": [
+        "toggle",
+        "menu trigger",
+        "icon only",
+        "RTL"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "layout": "The icon, label, and chevron follow the reading direction through logical padding."
+      },
+      "files": [
+        {
+          "source": "components/tool-button.css",
+          "target": "{{ui}}/tool-button.css"
+        },
+        {
+          "source": "components/tool-button.tsx",
+          "target": "{{ui}}/tool-button.tsx"
+        }
+      ],
+      "examples": [
+        "examples/tool-button-demo.tsx"
+      ],
+      "tokens": [
+        "--bh-bg-brand-subtle",
+        "--bh-border-brand-strong",
+        "--bh-border-width-default",
+        "--bh-button-sm-height",
+        "--bh-content-brand-default",
+        "--bh-content-default",
+        "--bh-content-disabled",
+        "--bh-content-subtle",
+        "--bh-duration-fast",
+        "--bh-easing-standard",
+        "--bh-font-family",
+        "--bh-interactive-ghost-default",
+        "--bh-interactive-ghost-disabled",
+        "--bh-interactive-ghost-hover",
+        "--bh-interactive-ghost-pressed",
+        "--bh-radius-lg-8",
+        "--bh-space-4xl-20",
+        "--bh-space-md-8",
+        "--bh-space-sm-6",
+        "--bh-space-xs-4",
+        "--bh-space-xxs-2",
+        "--bh-text-button-font-weight",
+        "--bh-text-button-sm-font-size",
+        "--bh-text-button-sm-letter-spacing",
+        "--bh-text-button-sm-line-height",
+        "--elevation-button-focus"
+      ]
+    },
+    "model-selector": {
+      "description": "A compact trigger that names the model in use and opens a short list of models, each with a hint and a check on the chosen one.",
+      "lifecycle": "beta",
+      "since": "unreleased",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
+        "components": [
+          {
+            "name": "Model selector",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7914-6690"
+          }
+        ]
+      },
+      "dependencies": {},
+      "registryDependencies": [
+        "menu",
+        "tool-button"
+      ],
+      "parts": [
+        "ModelSelector"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/model-selector.tsx",
+          "values": [
+            "ModelSelector"
+          ]
+        }
+      ],
+      "props": {
+        "models": {
+          "type": "readonly ModelSelectorModel[]",
+          "default": null,
+          "description": "Models with id, name, and an optional hint, icon, and disabled flag."
+        },
+        "value": {
+          "type": "string",
+          "default": null,
+          "description": "Controlled model id; use defaultValue for uncontrolled usage. Falls back to the first model."
+        },
+        "onValueChange": {
+          "type": "(id: string) => void",
+          "default": null,
+          "description": "Called with the id of the picked model."
+        },
+        "label": {
+          "type": "string",
+          "default": "Model",
+          "description": "Label above the list; it also opens the trigger's accessible name."
+        },
+        "children": {
+          "type": "React.ReactNode",
+          "default": null,
+          "description": "Extra menu items under the list, after a separator, such as More models."
+        },
+        "side": {
+          "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+          "default": "top",
+          "description": "Side of the trigger the menu opens on."
+        },
+        "align": {
+          "type": "\"start\" | \"center\" | \"end\"",
+          "default": "end",
+          "description": "Where the menu lines up with the trigger."
+        }
+      },
+      "recommendedFor": [
+        "Choosing the model inside or beside an AI prompt field",
+        "A short list of two to five models, each with a one-word hint"
+      ],
+      "avoidWhen": [
+        "Long or searchable lists of models; use Autocomplete or Command",
+        "General single-choice settings; use Select"
+      ],
+      "features": [
+        "controlled state",
+        "uncontrolled state",
+        "RTL"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "layout": "The trigger and the menu rows follow the reading direction; Menu resolves keyboard direction itself."
+      },
+      "files": [
+        {
+          "source": "components/model-selector.css",
+          "target": "{{ui}}/model-selector.css"
+        },
+        {
+          "source": "components/model-selector.tsx",
+          "target": "{{ui}}/model-selector.tsx"
+        }
+      ],
+      "examples": [
+        "examples/model-selector-demo.tsx"
+      ],
+      "tokens": [
+        "--bh-menu-item-gap",
+        "--bh-menu-trailing-icon-size"
+      ]
+    },
+    "context-meter": {
+      "description": "A small ring that shows how full the chat context is, turning warning from 70% and danger from 90%, with a tooltip that states the number and an optional percentage; it becomes a button when clicked.",
+      "lifecycle": "beta",
+      "since": "unreleased",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
+        "components": [
+          {
+            "name": "Context meter",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7909-6486"
+          }
+        ]
+      },
+      "dependencies": {},
+      "registryDependencies": [
+        "tooltip"
+      ],
+      "parts": [
+        "ContextMeter"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/context-meter.tsx",
+          "values": [
+            "ContextMeter"
+          ]
+        }
+      ],
+      "props": {
+        "value": {
+          "type": "number",
+          "default": null,
+          "description": "Share of the context in use, from 0 to 100."
+        },
+        "showValue": {
+          "type": "boolean",
+          "default": false,
+          "description": "Shows the percentage next to the ring."
+        },
+        "tooltip": {
+          "type": "React.ReactNode",
+          "default": "the accessible name, unless showValue is set",
+          "description": "Text shown on hover and focus; true always shows the name, false turns it off."
+        },
+        "warningAt": {
+          "type": "number",
+          "default": "70",
+          "description": "From this value the ring turns warning."
+        },
+        "dangerAt": {
+          "type": "number",
+          "default": "90",
+          "description": "From this value the ring turns danger."
+        },
+        "label": {
+          "type": "(percent: number) => string",
+          "default": "English",
+          "description": "Accessible name, built from the rounded percentage."
+        },
+        "onClick": {
+          "type": "React.MouseEventHandler<HTMLElement>",
+          "default": null,
+          "description": "Makes the meter a button, for example the trigger of a Popover holding a Context Window."
+        }
+      },
+      "states": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "recommendedFor": [
+        "Showing how full a chat's context is, in the toolbar of Agent Input",
+        "Opening a Context Window with the breakdown"
+      ],
+      "avoidWhen": [
+        "Progress of a task or an upload; use Progress or Spinner",
+        "Plan limits that reset on a date; use Usage Card"
+      ],
+      "features": [
+        "meter semantics",
+        "tooltip",
+        "button when clicked",
+        "RTL"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "layout": "The ring fills in the reading direction and the percentage sits after it."
+      },
+      "files": [
+        {
+          "source": "components/context-meter.css",
+          "target": "{{ui}}/context-meter.css"
+        },
+        {
+          "source": "components/context-meter.tsx",
+          "target": "{{ui}}/context-meter.tsx"
+        }
+      ],
+      "examples": [
+        "examples/context-meter-demo.tsx"
+      ],
+      "tokens": [
+        "--bh-border-brand-strong",
+        "--bh-border-default",
+        "--bh-border-width-default",
+        "--bh-button-sm-height",
+        "--bh-content-brand-default",
+        "--bh-content-danger-default",
+        "--bh-content-disabled",
+        "--bh-content-subtle",
+        "--bh-content-warning-default",
+        "--bh-duration-default",
+        "--bh-duration-fast",
+        "--bh-duration-slow",
+        "--bh-easing-standard",
+        "--bh-font-family",
+        "--bh-interactive-ghost-hover",
+        "--bh-interactive-ghost-pressed",
+        "--bh-radius-lg-8",
+        "--bh-space-3xl-16",
+        "--bh-space-md-8",
+        "--bh-space-sm-6",
+        "--bh-space-xxs-2",
+        "--bh-space-xxxs-1",
+        "--bh-text-body-xs-medium-font-size",
+        "--bh-text-body-xs-medium-font-weight",
+        "--bh-text-body-xs-medium-letter-spacing",
+        "--bh-text-body-xs-medium-line-height",
+        "--elevation-button-focus"
+      ]
+    },
+    "context-window": {
+      "description": "The detail behind a Context Meter: how full the chat context is, a stacked bar and legend of what fills it, a note on when it compacts, and actions.",
+      "lifecycle": "beta",
+      "since": "unreleased",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
+        "components": [
+          {
+            "name": "Context window",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7914-6305"
+          }
+        ]
+      },
+      "dependencies": {},
+      "parts": [
+        "ContextWindow"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/context-window.tsx",
+          "values": [
+            "ContextWindow"
+          ]
+        }
+      ],
+      "props": {
+        "used": {
+          "type": "number",
+          "default": null,
+          "description": "How much of the context is in use."
+        },
+        "total": {
+          "type": "number",
+          "default": null,
+          "description": "Size of the whole context, in the same unit as used."
+        },
+        "segments": {
+          "type": "readonly ContextWindowSegment[]",
+          "default": null,
+          "description": "What fills the context: id, label, value, and an optional valueLabel and tone."
+        },
+        "summary": {
+          "type": "React.ReactNode",
+          "default": null,
+          "description": "One line under the title, such as 84k of 200k tokens used in this chat."
+        },
+        "note": {
+          "type": "React.ReactNode",
+          "default": null,
+          "description": "Small print above the actions, such as when the chat compacts on its own."
+        },
+        "actions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "description": "Buttons under the note, such as Compact now and New chat."
+        },
+        "surface": {
+          "type": "\"card\" | \"plain\"",
+          "default": "card",
+          "description": "card draws its own raised surface; plain leaves it to a Popover."
+        },
+        "labels": {
+          "type": "Partial<ContextWindowLabels>",
+          "default": "English",
+          "description": "Accessible name of the bar."
+        }
+      },
+      "variants": [
+        "card",
+        "plain"
+      ],
+      "recommendedFor": [
+        "Explaining what fills a chat's context when the person opens the Context Meter",
+        "Offering a way out, such as compacting or starting a new chat"
+      ],
+      "avoidWhen": [
+        "Plan limits that reset on a date; use Usage Card",
+        "A single progress value; use Progress"
+      ],
+      "features": [
+        "stacked bar",
+        "legend",
+        "RTL"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "layout": "The bar fills from the reading start and legend values sit at the reading end."
+      },
+      "files": [
+        {
+          "source": "components/context-window.css",
+          "target": "{{ui}}/context-window.css"
+        },
+        {
+          "source": "components/context-window.tsx",
+          "target": "{{ui}}/context-window.tsx"
+        }
+      ],
+      "examples": [
+        "examples/context-window-demo.tsx"
+      ],
+      "tokens": [
+        "--bh-bg-accent-amber-default",
+        "--bh-bg-accent-golden-default",
+        "--bh-bg-accent-purple-default",
+        "--bh-bg-accent-sky-base",
+        "--bh-bg-danger-default",
+        "--bh-bg-neutral-default",
+        "--bh-bg-neutral-soft",
+        "--bh-bg-raised",
+        "--bh-bg-success-default",
+        "--bh-border-subtle",
+        "--bh-border-width-default",
+        "--bh-content-default",
+        "--bh-content-subtle",
+        "--bh-font-family",
+        "--bh-interactive-indicator-default",
+        "--bh-radius-2xl-12",
+        "--bh-radius-full",
+        "--bh-space-18xl-320",
+        "--bh-space-3xl-16",
+        "--bh-space-md-8",
+        "--bh-space-sm-6",
+        "--bh-space-xl-12",
+        "--bh-space-xs-4",
+        "--bh-space-xxxs-1",
+        "--bh-text-body-2xs-regular-font-size",
+        "--bh-text-body-2xs-regular-font-weight",
+        "--bh-text-body-2xs-regular-letter-spacing",
+        "--bh-text-body-2xs-regular-line-height",
+        "--bh-text-body-sm-semibold-font-size",
+        "--bh-text-body-sm-semibold-font-weight",
+        "--bh-text-body-sm-semibold-letter-spacing",
+        "--bh-text-body-sm-semibold-line-height",
         "--bh-text-body-xs-medium-font-weight",
         "--bh-text-body-xs-regular-font-size",
         "--bh-text-body-xs-regular-font-weight",
         "--bh-text-body-xs-regular-letter-spacing",
         "--bh-text-body-xs-regular-line-height",
-        "--elevation-02",
-        "--elevation-component-focus-outline"
+        "--elevation-04",
+        "--elevation-04-ring",
+        "--elevation-04-shadow"
+      ]
+    },
+    "usage-card": {
+      "description": "Plan limits that reset on a date: one row per limit with a label, what has been used, a bar, and when it resets, plus a badge and a footer action.",
+      "lifecycle": "beta",
+      "since": "unreleased",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
+        "components": [
+          {
+            "name": "Usage card",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7914-6409"
+          }
+        ]
+      },
+      "dependencies": {},
+      "registryDependencies": [
+        "progress"
+      ],
+      "parts": [
+        "UsageCard"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/usage-card.tsx",
+          "values": [
+            "UsageCard"
+          ]
+        }
+      ],
+      "props": {
+        "items": {
+          "type": "readonly UsageCardItem[]",
+          "default": null,
+          "description": "Limits with id, label, value, and an optional max, valueLabel, hint, and tone."
+        },
+        "title": {
+          "type": "React.ReactNode",
+          "default": "Usage",
+          "description": "Heading of the card."
+        },
+        "badge": {
+          "type": "React.ReactNode",
+          "default": null,
+          "description": "Shown beside the title, such as a Badge naming the plan."
+        },
+        "footer": {
+          "type": "React.ReactNode",
+          "default": null,
+          "description": "Under a hairline at the bottom, such as a See plans Button."
+        }
+      },
+      "recommendedFor": [
+        "Showing how much of a plan's weekly or monthly limits is used, in an account menu or settings",
+        "Limits that reset on a date"
+      ],
+      "avoidWhen": [
+        "How full one chat's context is; use Context Meter and Context Window",
+        "Dashboards of business metrics; use Card with a chart"
+      ],
+      "features": [
+        "RTL"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "layout": "Labels start each row, values end it, and bars fill from the reading start."
+      },
+      "files": [
+        {
+          "source": "components/usage-card.css",
+          "target": "{{ui}}/usage-card.css"
+        },
+        {
+          "source": "components/usage-card.tsx",
+          "target": "{{ui}}/usage-card.tsx"
+        }
+      ],
+      "examples": [
+        "examples/usage-card-demo.tsx"
+      ],
+      "tokens": [
+        "--bh-bg-raised",
+        "--bh-border-subtle",
+        "--bh-border-width-default",
+        "--bh-content-default",
+        "--bh-content-subtle",
+        "--bh-font-family",
+        "--bh-radius-2xl-12",
+        "--bh-space-18xl-320",
+        "--bh-space-2xl-14",
+        "--bh-space-3xl-16",
+        "--bh-space-5xl-24",
+        "--bh-space-md-8",
+        "--bh-space-sm-6",
+        "--bh-space-xl-12",
+        "--bh-text-body-2xs-regular-font-size",
+        "--bh-text-body-2xs-regular-font-weight",
+        "--bh-text-body-2xs-regular-letter-spacing",
+        "--bh-text-body-2xs-regular-line-height",
+        "--bh-text-body-sm-semibold-font-size",
+        "--bh-text-body-sm-semibold-font-weight",
+        "--bh-text-body-sm-semibold-letter-spacing",
+        "--bh-text-body-sm-semibold-line-height",
+        "--bh-text-body-xs-medium-font-weight",
+        "--bh-text-body-xs-regular-font-size",
+        "--bh-text-body-xs-regular-font-weight",
+        "--bh-text-body-xs-regular-letter-spacing",
+        "--bh-text-body-xs-regular-line-height",
+        "--elevation-04",
+        "--elevation-04-ring",
+        "--elevation-04-shadow"
       ]
     },
     "agent-input": {
-      "description": "Composable AI prompt field with an auto-growing editor, slash-command skill palette, skill and attachment chips, an add menu for files, skills, and models, prompt enhancement with an optional sweeping ring, a send action, and notice strips that tuck under the frame.",
+      "description": "AI prompt composer with the text on top and one toolbar underneath: an add menu for photos and files, skills under Tools or pinned as toggles, a model selector, dictation, send or stop, attachment chips with upload states, a drop zone, a slash-command skill palette, prompt enhancement, and notice strips that tuck under the frame.",
       "lifecycle": "stable",
       "since": "0.5.0",
       "figma": {
@@ -11315,14 +12275,16 @@
         ]
       },
       "dependencies": {
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0"
       },
       "registryDependencies": [
         "button",
         "menu",
+        "model-selector",
         "shimmer-text",
         "spinner",
-        "tag"
+        "tag",
+        "tool-button"
       ],
       "parts": [
         "AgentInput",
@@ -11364,17 +12326,17 @@
         "models": {
           "type": "readonly AgentInputModel[]",
           "default": "[]",
-          "description": "Selectable models with name, description, meta, and icon."
+          "description": "Selectable models with name, hint, and icon, shown in the model selector of the toolbar."
         },
         "skills": {
           "type": "readonly AgentInputSkill[]",
           "default": "[]",
-          "description": "Skills available from the add menu and the slash palette."
+          "description": "Skills available under Tools and from the slash palette; a pinned skill is a toggle in the toolbar."
         },
         "attachments": {
           "type": "readonly AgentInputAttachment[]",
           "default": null,
-          "description": "Controlled attachment chips; omit to let the field own picked files."
+          "description": "Controlled attachment chips, each with an optional uploading or failed status; omit to let the field own picked files."
         },
         "onAttachmentsChange": {
           "type": "(attachments: AgentInputAttachment[]) => void",
@@ -11384,23 +12346,62 @@
         "labels": {
           "type": "Partial<AgentInputLabels>",
           "default": "English",
-          "description": "Localized placeholder, menu, action, and remove copy."
+          "description": "Localized placeholder, toolbar, dictation, drop zone, and remove copy."
         },
         "notices": {
           "type": "React.ReactNode",
           "default": null,
           "description": "AgentInputNotice strips stacked behind the top edge of the frame; falsy children are ignored.",
           "since": "0.8.0"
+        },
+        "streaming": {
+          "type": "boolean",
+          "default": false,
+          "description": "An answer is streaming: Send becomes Stop and Enter no longer sends.",
+          "since": "unreleased"
+        },
+        "onStop": {
+          "type": "() => void",
+          "default": null,
+          "description": "Called when the stop button is pressed while streaming.",
+          "since": "unreleased"
+        },
+        "voice": {
+          "type": "AgentInputVoice",
+          "default": null,
+          "description": "Shows the microphone and, while recording, the dictation layout with the transcript, a waveform, the elapsed time, cancel, and confirm.",
+          "since": "unreleased"
+        },
+        "toolLabels": {
+          "type": "\"auto\" | \"show\" | \"hide\"",
+          "default": "auto",
+          "description": "auto folds the Tools and pinned-skill labels to icons when the toolbar runs out of room.",
+          "since": "unreleased"
+        },
+        "toolbarStart": {
+          "type": "React.ReactNode",
+          "default": null,
+          "description": "Extra controls after the add, Tools, and pinned-skill buttons.",
+          "since": "unreleased"
+        },
+        "toolbarEnd": {
+          "type": "React.ReactNode",
+          "default": null,
+          "description": "Extra controls before voice and send, such as a ContextMeter.",
+          "since": "unreleased"
         }
       },
       "states": [
         "idle",
         "enhancing",
-        "enhanced"
+        "enhanced",
+        "streaming",
+        "recording",
+        "dragging"
       ],
       "recommendedFor": [
-        "The prompt composer of an AI chat or agent, with attachments, skills, models, and send",
-        "Notices under the composer, such as turning on notifications or a model being unavailable"
+        "The prompt composer of an AI chat or agent, with attachments, skills, a model, dictation, and send",
+        "Notices under the composer, such as a chat that is almost full or a model being unavailable"
       ],
       "avoidWhen": [
         "Plain multi-line text in a form; use Textarea",
@@ -11408,7 +12409,7 @@
       ],
       "rtl": {
         "inheritsDirection": true,
-        "layout": "The editor, chips, palette, notices, and action row use logical spacing; the add menu and slash palette open toward the logical start."
+        "layout": "The editor, chips, palette, notices, and toolbar use logical spacing; menus open toward the logical start or end of their trigger."
       },
       "files": [
         {
@@ -11441,9 +12442,14 @@
         "--bh-agent-input-palette-width",
         "--bh-agent-input-ring-duration",
         "--bh-agent-input-ring-width",
+        "--bh-bg-brand-subtle",
         "--bh-bg-muted",
         "--bh-bg-raised",
         "--bh-bg-subtle",
+        "--bh-border-brand-strong",
+        "--bh-border-danger-strong",
+        "--bh-border-default",
+        "--bh-border-focus",
         "--bh-border-subtle",
         "--bh-border-width-default",
         "--bh-button-sm-height",
@@ -11451,26 +12457,31 @@
         "--bh-content-accent-blue-default",
         "--bh-content-accent-fuchsia-default",
         "--bh-content-accent-purple-default",
+        "--bh-content-brand-default",
+        "--bh-content-danger-default",
         "--bh-content-default",
         "--bh-content-disabled",
         "--bh-content-muted",
         "--bh-content-subtle",
         "--bh-duration-default",
+        "--bh-duration-fast",
         "--bh-duration-moderate",
+        "--bh-duration-slow",
         "--bh-easing-emphasized",
+        "--bh-easing-standard",
         "--bh-font-family",
-        "--bh-icon-stroke-225",
         "--bh-menu-bg",
         "--bh-menu-item-hover-bg",
         "--bh-menu-item-radius",
         "--bh-menu-radius",
         "--bh-opacity-0",
         "--bh-opacity-100",
-        "--bh-radius-2xl-12",
+        "--bh-radius-3xl-16",
+        "--bh-radius-full",
         "--bh-radius-xs-2",
         "--bh-space-2xl-14",
+        "--bh-space-4xl-20",
         "--bh-space-6xl-32",
-        "--bh-space-lg-10",
         "--bh-space-md-8",
         "--bh-space-sm-6",
         "--bh-space-xl-12",
@@ -11479,10 +12490,14 @@
         "--bh-text-body-2xs-regular-font-size",
         "--bh-text-body-2xs-regular-font-weight",
         "--bh-text-body-2xs-regular-line-height",
-        "--bh-text-body-sm-regular-font-size",
-        "--bh-text-body-sm-regular-font-weight",
-        "--bh-text-body-sm-regular-letter-spacing",
-        "--bh-text-body-sm-regular-line-height",
+        "--bh-text-body-md-regular-font-size",
+        "--bh-text-body-md-regular-font-weight",
+        "--bh-text-body-md-regular-letter-spacing",
+        "--bh-text-body-md-regular-line-height",
+        "--bh-text-body-sm-medium-font-size",
+        "--bh-text-body-sm-medium-font-weight",
+        "--bh-text-body-sm-medium-letter-spacing",
+        "--bh-text-body-sm-medium-line-height",
         "--bh-text-body-xs-regular-font-size",
         "--bh-text-body-xs-regular-font-weight",
         "--bh-text-body-xs-regular-letter-spacing",
@@ -11493,9 +12508,10 @@
         "--bh-text-body-xs-underline-letter-spacing",
         "--bh-text-body-xs-underline-line-height",
         "--bh-z-popover",
-        "--elevation-02",
-        "--elevation-component-focus-outline",
-        "--elevation-menu"
+        "--elevation-01-shadow",
+        "--elevation-component-focus-outline-halo",
+        "--elevation-menu-ring",
+        "--elevation-menu-shadow"
       ]
     },
     "approval-card": {
@@ -11512,7 +12528,7 @@
         ]
       },
       "dependencies": {
-        "lucide-react": "^1.17.0"
+        "@nine-thirty-five/material-symbols-react": "^2.7.0"
       },
       "registryDependencies": [
         "button",
@@ -11662,7 +12678,6 @@
         "--bh-font-family",
         "--bh-icon-stroke-180",
         "--bh-icon-stroke-200",
-        "--bh-icon-stroke-250",
         "--bh-opacity-0",
         "--bh-opacity-100",
         "--bh-radius-2xl-12",
@@ -11696,7 +12711,9 @@
         "--bh-text-body-xs-regular-letter-spacing",
         "--bh-text-body-xs-regular-line-height",
         "--elevation-02",
-        "--elevation-component-focus-outline",
+        "--elevation-02-ring",
+        "--elevation-02-shadow",
+        "--elevation-component-focus-outline-halo",
         "--elevation-component-focus-ring"
       ]
     }
