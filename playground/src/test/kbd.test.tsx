@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react"
 import { expect, it } from "vitest"
 
-import { Kbd, KbdShortcut, Shortcut } from "@/components/ui/kbd"
+import { Kbd, KbdGroup, KbdShortcut, Shortcut } from "@/components/ui/kbd"
 
 it("keeps bare physical shortcuts left-to-right inside RTL content", () => {
   const { container, rerender } = render(
@@ -12,9 +12,9 @@ it("keeps bare physical shortcuts left-to-right inside RTL content", () => {
 
   const chord = container.querySelector('[data-slot="kbd"]')
   expect(chord).toHaveAttribute("dir", "ltr")
-  // ⌘ is drawn as the Command icon, with "Command" kept for screen readers.
-  expect(chord?.querySelector('[data-slot="kbd-command-icon"]')).not.toBeNull()
-  expect(chord).toHaveTextContent("Command K")
+  // Keys are plain text, ⌘ included, as in shadcn/ui.
+  expect(chord?.querySelector("svg")).toBeNull()
+  expect(chord).toHaveTextContent("⌘K")
 
   rerender(
     <div dir="rtl">
@@ -37,9 +37,7 @@ it("renders platform-aware shortcut chords as separate keycaps", () => {
     screen.getByRole("group", { name: "Command plus F" })
   ).toHaveAttribute("data-platform", "mac")
   expect(container.querySelectorAll('[data-slot="kbd"]')).toHaveLength(2)
-  expect(
-    container.querySelectorAll('[data-slot="kbd"]')[0].querySelector('[data-slot="kbd-command-icon"]')
-  ).not.toBeNull()
+  expect(container.querySelectorAll('[data-slot="kbd"]')[0]).toHaveTextContent("⌘")
 
   rerender(<KbdShortcut keys={["Mod", "F"]} platform="windows" />)
   expect(
@@ -54,21 +52,36 @@ it("renders compact shortcuts as one platform-aware chip", () => {
   )
 
   const shortcut = container.querySelector('[data-slot="shortcut"]')
-  expect(shortcut).toHaveAttribute("aria-label", "Command plus K")
   expect(shortcut).toHaveAttribute("data-platform", "mac")
-  expect(shortcut?.querySelector('[data-slot="kbd-command-icon"]')).not.toBeNull()
-  expect(shortcut).toHaveTextContent("Command K")
+  expect(shortcut?.querySelector('[aria-hidden="true"]')).toHaveTextContent("⌘K")
+  expect(screen.getByText("Command plus K")).toHaveClass("sr-only")
   expect(container.querySelectorAll('[data-slot="shortcut"]')).toHaveLength(1)
   expect(container.querySelector('[data-slot="kbd"]')).toBeNull()
 
   rerender(<Shortcut keys={["Mod", "K"]} platform="windows" />)
-  expect(container.querySelector('[data-slot="shortcut"]')).toHaveAttribute(
-    "aria-label",
-    "Ctrl plus K"
+  expect(screen.getByText("Ctrl plus K")).toHaveClass("sr-only")
+  expect(
+    container.querySelector('[data-slot="shortcut"] [aria-hidden="true"]')
+  ).toHaveTextContent("Ctrl K")
+})
+
+it("reads a labelled key from hidden text, not a prohibited aria-label", () => {
+  const { container } = render(
+    <>
+      <Kbd aria-label="Command plus K">⌘K</Kbd>
+      <Shortcut keys={["Mod", "K"]} platform="mac" />
+      <Kbd>Esc</Kbd>
+    </>
   )
-  expect(container.querySelector('[data-slot="shortcut"]')).toHaveTextContent(
-    "Ctrl K"
-  )
+
+  // A <kbd> has no role, so aria-label on it is prohibited and ignored.
+  expect(container.querySelectorAll("kbd[aria-label]")).toHaveLength(0)
+  const [labelled, , plain] = container.querySelectorAll("kbd")
+  expect(labelled.querySelector('[aria-hidden="true"]')).toHaveTextContent("⌘K")
+  expect(labelled.querySelector(".sr-only")).toHaveTextContent("Command plus K")
+  // A key without a label keeps its text as is.
+  expect(plain.children).toHaveLength(0)
+  expect(plain).toHaveTextContent("Esc")
 })
 
 it("marks disabled keys as inactive for assistive tech", () => {
@@ -82,13 +95,30 @@ it("marks disabled keys as inactive for assistive tech", () => {
   )
 
   expect(screen.getByText("Esc")).toHaveAttribute("aria-disabled", "true")
-  expect(screen.getByLabelText("Command plus K")).toHaveAttribute(
-    "aria-disabled",
-    "true"
-  )
+  expect(
+    screen.getByText("Command plus K").closest('[data-slot="shortcut"]')
+  ).toHaveAttribute("aria-disabled", "true")
   expect(
     screen.getByRole("group", { name: "Command plus F" })
   ).toHaveAttribute("aria-disabled", "true")
   expect(screen.getByText("Tab")).not.toHaveAttribute("aria-disabled")
   expect(container.querySelectorAll('[aria-disabled="true"]')).toHaveLength(5)
+})
+
+it("groups keys with KbdGroup, separators included", () => {
+  const { container } = render(
+    <div dir="rtl">
+      <KbdGroup>
+        <Kbd>Ctrl</Kbd>
+        <span>+</span>
+        <Kbd>B</Kbd>
+      </KbdGroup>
+    </div>
+  )
+
+  const group = container.querySelector('[data-slot="kbd-group"]')
+  expect(group?.tagName).toBe("KBD")
+  expect(group).toHaveAttribute("dir", "ltr")
+  expect(group?.querySelectorAll('[data-slot="kbd"]')).toHaveLength(2)
+  expect(group).toHaveTextContent("Ctrl+B")
 })

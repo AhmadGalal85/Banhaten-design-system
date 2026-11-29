@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Command as CommandPrimitive } from "cmdk"
-import { CommandIcon, SearchIcon } from "lucide-react"
+import { Search as SearchIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { cn } from "@/lib/utils"
 
@@ -43,31 +43,43 @@ type CommandFooterHintProps = React.ComponentProps<"span"> & {
 }
 
 const commandShortcutChipClassName =
-  "inline-flex h-[calc(var(--bh-space-5xl-24)+var(--bh-space-xs-4))] shrink-0 gap-[var(--bh-space-xxs-2)] [font-family:var(--bh-font-family)] items-center justify-center whitespace-nowrap rounded-[var(--bh-radius-md-6)] bg-[var(--bh-interactive-soft-default)] px-[var(--bh-space-sm-6)] py-[var(--bh-space-xxs-2)] text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-subtle)] shadow-[inset_0_0_0_var(--bh-border-width-default)_var(--bh-border-default)]"
+  "inline-flex h-[calc(var(--bh-space-5xl-24)+var(--bh-space-xs-4))] shrink-0 gap-[var(--bh-space-xxs-2)] [font-family:var(--bh-font-family)] items-center justify-center whitespace-nowrap rounded-[var(--bh-radius-md-6)] bg-[var(--bh-interactive-soft-default)] px-[var(--bh-space-sm-6)] py-[var(--bh-space-xxs-2)] text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-subtle)] outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-border-default)]"
 
 /**
- * Draws the Mac Command key (⌘) in a shortcut string as the Command icon, so
- * "⌘K" reads as a proper key glyph rather than a font character. Screen
- * readers still hear "Command". Other content passes through unchanged.
+ * cmdk keeps the selected row visible with `scrollIntoView({ block: "nearest" })`,
+ * also once on mount. The native call scrolls every scrollable ancestor, so an
+ * inline Command below the fold pulled the whole page to itself on load. Rows
+ * and group headings get this instead: scroll the list only, and let the page
+ * follow only while focus is inside the Command (keyboard navigation).
  */
-function renderShortcut(shortcut: React.ReactNode): React.ReactNode {
-  if (typeof shortcut !== "string" || !shortcut.includes("⌘")) return shortcut
+function keepScrollInsideList(node: HTMLElement | null) {
+  if (!node) return
 
-  return shortcut.split(/(⌘)/).map((part, index) =>
-    part === "⌘" ? (
-      <React.Fragment key={index}>
-        <CommandIcon
-          aria-hidden="true"
-          data-slot="command-shortcut-icon"
-          className="size-[var(--bh-space-2xl-14)] shrink-0"
-          strokeWidth="var(--bh-icon-stroke-200)"
-        />
-        <span className="sr-only">Command </span>
-      </React.Fragment>
-    ) : part ? (
-      <span key={index}>{part}</span>
-    ) : null
-  )
+  node.scrollIntoView = function scrollIntoListView(
+    arg?: boolean | ScrollIntoViewOptions
+  ) {
+    const list = this.closest<HTMLElement>("[cmdk-list]")
+    if (!list) {
+      HTMLElement.prototype.scrollIntoView.call(this, arg)
+      return
+    }
+
+    const listRect = list.getBoundingClientRect()
+    const rect = this.getBoundingClientRect()
+    if (rect.top < listRect.top) list.scrollTop -= listRect.top - rect.top
+    else if (rect.bottom > listRect.bottom)
+      list.scrollTop += rect.bottom - listRect.bottom
+
+    const root = this.closest("[cmdk-root]")
+    if (root?.contains(document.activeElement)) {
+      HTMLElement.prototype.scrollIntoView.call(this, arg)
+    }
+  }
+}
+
+function assignRef<T>(ref: React.ForwardedRef<T>, node: T | null) {
+  if (typeof ref === "function") ref(node)
+  else if (ref) ref.current = node
 }
 
 const Command = React.forwardRef<HTMLDivElement, CommandProps>(function Command(
@@ -79,7 +91,7 @@ const Command = React.forwardRef<HTMLDivElement, CommandProps>(function Command(
       data-slot="command"
       ref={ref}
       className={cn(
-        "flex w-full max-w-[var(--bh-width-2xl-672)] flex-col overflow-hidden rounded-[var(--bh-radius-3xl-16)] bg-[var(--bh-bg-raised)] text-[var(--bh-content-default)] shadow-[var(--elevation-menu)]",
+        "flex w-full max-w-[var(--bh-width-2xl-672)] flex-col overflow-hidden rounded-[var(--bh-radius-3xl-16)] bg-[var(--bh-bg-raised)] text-[var(--bh-content-default)] shadow-[var(--elevation-menu-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-menu-ring)]",
         className
       )}
       {...props}
@@ -95,22 +107,21 @@ const CommandInput = React.forwardRef<HTMLInputElement, CommandInputProps>(
     return (
       <div
         data-slot="command-input-wrapper"
-        className="flex h-[calc(var(--bh-space-8xl-48)+var(--bh-space-xl-12))] shrink-0 items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-3xl-16)]"
+        className="flex h-[var(--bh-space-8xl-48)] shrink-0 items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-3xl-16)]"
       >
         <SearchIcon
           aria-hidden="true"
-          className="size-[var(--bh-space-4xl-20)] shrink-0 text-[var(--bh-content-muted)]"
-          strokeWidth="var(--bh-icon-stroke-200)"
+          className="size-[calc(var(--bh-space-3xl-16)+var(--bh-space-xxs-2))] shrink-0 text-[var(--bh-content-muted)]"
         />
         <CommandPrimitive.Input
           data-slot="command-input"
           ref={ref}
           placeholder={placeholder}
-          // relative z-[1] paints the input after the shortcut and the list. A
+          // relative z-raised paints the input after the shortcut and the list. A
           // focused input's blinking caret is its own GPU layer, and Chrome
           // promotes content painted after it, which drops ClearType there.
           className={cn(
-            "relative z-[1] h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-start text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-default)] outline-none placeholder:text-[var(--bh-content-muted)] disabled:cursor-not-allowed disabled:text-[var(--bh-content-disabled)]",
+            "relative z-[var(--bh-z-raised)] h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-start text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-default)] outline-none placeholder:text-[var(--bh-content-muted)] disabled:cursor-not-allowed disabled:text-[var(--bh-content-disabled)]",
             className
           )}
           {...props}
@@ -120,7 +131,7 @@ const CommandInput = React.forwardRef<HTMLInputElement, CommandInputProps>(
             data-slot="command-input-shortcut"
             className={commandShortcutChipClassName}
           >
-            {renderShortcut(shortcut)}
+            {shortcut}
           </kbd>
         ) : null}
       </div>
@@ -197,10 +208,10 @@ const CommandEmpty = React.forwardRef<HTMLDivElement, CommandEmptyProps>(
           <span
             aria-hidden="true"
             data-slot="command-empty-icon"
-            className="inline-flex size-[var(--bh-space-7xl-40)] shrink-0 items-center justify-center rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-neutral-subtle)] text-[var(--bh-content-default)] shadow-[inset_0_0_0_var(--bh-border-width-default)_var(--bh-border-subtle)] [&>svg]:size-[var(--bh-space-5xl-24)]"
+            className="inline-flex size-[var(--bh-space-7xl-40)] shrink-0 items-center justify-center rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-neutral-subtle)] text-[var(--bh-content-subtle)] outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-border-subtle)] [&>svg]:size-[var(--bh-space-5xl-24)]"
           >
             {icon === true ? (
-              <SearchIcon strokeWidth="var(--bh-icon-stroke-200)" />
+              <SearchIcon />
             ) : (
               icon
             )}
@@ -225,10 +236,25 @@ const CommandEmpty = React.forwardRef<HTMLDivElement, CommandEmptyProps>(
 
 const CommandGroup = React.forwardRef<HTMLDivElement, CommandGroupProps>(
   function CommandGroup({ className, ...props }, ref) {
+    const groupRef = React.useRef<HTMLDivElement | null>(null)
+    React.useLayoutEffect(() => {
+      keepScrollInsideList(
+        groupRef.current?.querySelector<HTMLElement>("[cmdk-group-heading]") ??
+          null
+      )
+    })
+    const setGroupRef = React.useCallback(
+      (node: HTMLDivElement | null) => {
+        groupRef.current = node
+        assignRef(ref, node)
+      },
+      [ref]
+    )
+
     return (
       <CommandPrimitive.Group
         data-slot="command-group"
-        ref={ref}
+        ref={setGroupRef}
         className={cn(
           // No side or bottom padding: CommandList's 8px is the whole gap, so rows
           // sit 8px from the panel sides and the last row 8px from the bottom
@@ -248,11 +274,18 @@ const CommandItem = React.forwardRef<HTMLDivElement, CommandItemProps>(
     ref
   ) {
     const hasDescription = description != null && description !== false
+    const setItemRef = React.useCallback(
+      (node: HTMLDivElement | null) => {
+        keepScrollInsideList(node)
+        assignRef(ref, node)
+      },
+      [ref]
+    )
 
     return (
       <CommandPrimitive.Item
         data-slot="command-item"
-        ref={ref}
+        ref={setItemRef}
         className={cn(
           // Figma CommandBar Item: 6px top/bottom, 8px sides, 8px gap, no fixed
           // height, so a two-line row is 48px and a single-line icon row 44px.
@@ -317,7 +350,7 @@ function CommandShortcut({ children, className, ...props }: CommandShortcutProps
       className={cn("ms-auto", commandShortcutChipClassName, className)}
       {...props}
     >
-      {renderShortcut(children)}
+      {children}
     </span>
   )
 }

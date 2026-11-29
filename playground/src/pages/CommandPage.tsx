@@ -1,13 +1,13 @@
 import * as React from "react"
 import {
-  ArrowUpDownIcon,
-  CalendarIcon,
-  CornerDownLeftIcon,
-  FileTextIcon,
-  SettingsIcon,
-  UserIcon,
-  UsersIcon,
-} from "lucide-react"
+  CalendarToday as CalendarTodayIcon,
+  Description as DescriptionIcon,
+  Group as GroupIcon,
+  KeyboardReturn as KeyboardReturnIcon,
+  Person as PersonIcon,
+  Settings as SettingsIcon,
+  SwapVert as SwapVertIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import {
@@ -75,17 +75,21 @@ const shortcutsCode = `<Command>
   </CommandList>
 </Command>`
 
-const iconsCode = `import { CalendarIcon, SettingsIcon, UsersIcon } from "lucide-react"
+const iconsCode = `import {
+  CalendarToday as CalendarTodayIcon,
+  Group as GroupIcon,
+  Settings as SettingsIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 <Command>
   <CommandInput />
   <CommandList>
     <CommandEmpty>No results found.</CommandEmpty>
     <CommandGroup heading="Actions">
-      <CommandItem icon={<CalendarIcon />} value="request-leave">
+      <CommandItem icon={<CalendarTodayIcon />} value="request-leave">
         Request leave
       </CommandItem>
-      <CommandItem icon={<UsersIcon />} value="atrib-labs-team">
+      <CommandItem icon={<GroupIcon />} value="atrib-labs-team">
         Team members
       </CommandItem>
       <CommandItem icon={<SettingsIcon />} value="settings">
@@ -157,7 +161,10 @@ return (
   </Command>
 )`
 
-const footerCode = `import { ArrowUpDownIcon, CornerDownLeftIcon } from "lucide-react"
+const footerCode = `import {
+  KeyboardReturn as KeyboardReturnIcon,
+  SwapVert as SwapVertIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 <Command>
   <CommandInput shortcut="⌘K" />
@@ -169,8 +176,8 @@ const footerCode = `import { ArrowUpDownIcon, CornerDownLeftIcon } from "lucide-
     </CommandGroup>
   </CommandList>
   <CommandFooter>
-    <CommandFooterHint icon={<ArrowUpDownIcon />}>Navigate</CommandFooterHint>
-    <CommandFooterHint icon={<CornerDownLeftIcon />}>Open</CommandFooterHint>
+    <CommandFooterHint icon={<SwapVertIcon />}>Navigate</CommandFooterHint>
+    <CommandFooterHint icon={<KeyboardReturnIcon />}>Open</CommandFooterHint>
   </CommandFooter>
 </Command>`
 
@@ -199,16 +206,16 @@ const rtlCode = `<div dir="rtl">
     <CommandList>
       <CommandEmpty>لا توجد نتائج.</CommandEmpty>
       <CommandGroup heading="الصفحات">
-        <CommandItem icon={<UserIcon />} shortcut="⌘P" value="profile-ar">
+        <CommandItem icon={<PersonIcon />} shortcut="⌘P" value="profile-ar">
           ليلى منصور
         </CommandItem>
-        <CommandItem icon={<FileTextIcon />} shortcut="⌘D" value="docs-ar">
+        <CommandItem icon={<DescriptionIcon />} shortcut="⌘D" value="docs-ar">
           دليل الفريق
         </CommandItem>
       </CommandGroup>
       <CommandSeparator />
       <CommandGroup heading="الإجراءات">
-        <CommandItem icon={<UsersIcon />} value="members-ar">
+        <CommandItem icon={<GroupIcon />} value="members-ar">
           أعضاء الفريق
         </CommandItem>
         <CommandItem icon={<SettingsIcon />} value="settings-ar">
@@ -282,7 +289,7 @@ export function CommandPage() {
                   selection.row === "icon" ||
                   selection.row === "icon-shortcut" ||
                   selection.row === "icon-description" ? (
-                    <UserIcon data-anatomy-label="icon" />
+                    <PersonIcon data-anatomy-label="icon" />
                   ) : undefined
                 }
                 shortcut={
@@ -405,10 +412,10 @@ const commandAlternatives: DocAlternative[] = [
         <CommandList>
           <CommandEmpty>No results found.</CommandEmpty>
           <CommandGroup heading="Actions">
-            <CommandItem icon={<CalendarIcon />} value="request-leave">
+            <CommandItem icon={<CalendarTodayIcon />} value="request-leave">
               Request leave
             </CommandItem>
-            <CommandItem icon={<UsersIcon />} value="atrib-labs-team">
+            <CommandItem icon={<GroupIcon />} value="atrib-labs-team">
               Team members
             </CommandItem>
             <CommandItem icon={<SettingsIcon />} value="settings">
@@ -501,8 +508,8 @@ const commandAlternatives: DocAlternative[] = [
           </CommandGroup>
         </CommandList>
         <CommandFooter>
-          <CommandFooterHint icon={<ArrowUpDownIcon />}>Navigate</CommandFooterHint>
-          <CommandFooterHint icon={<CornerDownLeftIcon />}>Open</CommandFooterHint>
+          <CommandFooterHint icon={<SwapVertIcon />}>Navigate</CommandFooterHint>
+          <CommandFooterHint icon={<KeyboardReturnIcon />}>Open</CommandFooterHint>
         </CommandFooter>
       </Command>
     ),
@@ -524,16 +531,16 @@ const commandAlternatives: DocAlternative[] = [
           <CommandList>
             <CommandEmpty>لا توجد نتائج.</CommandEmpty>
             <CommandGroup heading="الصفحات">
-              <CommandItem icon={<UserIcon />} shortcut="⌘P" value="profile-ar">
+              <CommandItem icon={<PersonIcon />} shortcut="⌘P" value="profile-ar">
                 ليلى منصور
               </CommandItem>
-              <CommandItem icon={<FileTextIcon />} shortcut="⌘D" value="docs-ar">
+              <CommandItem icon={<DescriptionIcon />} shortcut="⌘D" value="docs-ar">
                 دليل الفريق
               </CommandItem>
             </CommandGroup>
             <CommandSeparator />
             <CommandGroup heading="الإجراءات">
-              <CommandItem icon={<UsersIcon />} value="members-ar">
+              <CommandItem icon={<GroupIcon />} value="members-ar">
                 أعضاء الفريق
               </CommandItem>
               <CommandItem icon={<SettingsIcon />} value="settings-ar">

@@ -1,8 +1,12 @@
-import { ArrowUpIcon, CommandIcon, SearchIcon } from "lucide-react"
+import {
+  ArrowUpward as ArrowUpwardIcon,
+  KeyboardCommandKey as KeyboardCommandKeyIcon,
+  Search as SearchIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import { Button } from "@/components/ui/button"
-import { Kbd, KbdShortcut, Shortcut } from "@/components/ui/kbd"
+import { Kbd, KbdGroup, KbdShortcut, Shortcut } from "@/components/ui/kbd"
 
 const baseCode = `import { Kbd } from "@/components/ui/kbd"
 
@@ -43,14 +47,6 @@ export function KbdPage() {
       anatomy={{
         options: [
           {
-            id: "size",
-            label: "Size",
-            values: [
-              { id: "sm", label: "sm" },
-              { id: "md", label: "md" },
-            ],
-          },
-          {
             id: "content",
             label: "Content",
             values: [
@@ -60,13 +56,9 @@ export function KbdPage() {
           },
         ],
         render: (selection) => (
-          <Kbd size={selection.size as "sm" | "md"}>
+          <Kbd>
             {selection.content === "icon" && (
-              <CommandIcon
-                aria-hidden="true"
-                data-anatomy-label="icon"
-                className="size-[var(--bh-space-xl-12)]"
-              />
+              <KeyboardCommandKeyIcon aria-hidden="true" data-anatomy-label="icon" />
             )}
             K
           </Kbd>
@@ -78,20 +70,6 @@ export function KbdPage() {
 }
 
 const kbdAlternatives: DocAlternative[] = [
-  {
-    id: "sizes",
-    title: "Sizes",
-    code: `<div className="flex flex-wrap items-center gap-2">
-  <Kbd size="sm">Shift</Kbd>
-  <Kbd size="md">Shift</Kbd>
-</div>`,
-    children: (
-      <div className="flex flex-wrap items-center gap-2">
-        <Kbd size="sm">Shift</Kbd>
-        <Kbd size="md">Shift</Kbd>
-      </div>
-    ),
-  },
   {
     id: "keys",
     title: "Keys",
@@ -109,36 +87,69 @@ const kbdAlternatives: DocAlternative[] = [
     ),
   },
   {
+    id: "group",
+    title: "Group",
+    code: `<div className="flex flex-wrap items-center gap-4">
+  <KbdGroup>
+    <Kbd>⌘</Kbd>
+    <Kbd>⇧</Kbd>
+    <Kbd>⌥</Kbd>
+    <Kbd>⌃</Kbd>
+  </KbdGroup>
+  <KbdGroup>
+    <Kbd>Ctrl</Kbd>
+    <span>+</span>
+    <Kbd>B</Kbd>
+  </KbdGroup>
+</div>`,
+    children: (
+      <div className="flex flex-wrap items-center gap-4">
+        <KbdGroup>
+          <Kbd>⌘</Kbd>
+          <Kbd>⇧</Kbd>
+          <Kbd>⌥</Kbd>
+          <Kbd>⌃</Kbd>
+        </KbdGroup>
+        <KbdGroup>
+          <Kbd>Ctrl</Kbd>
+          <span>+</span>
+          <Kbd>B</Kbd>
+        </KbdGroup>
+      </div>
+    ),
+  },
+  {
     id: "icons",
     title: "With icon",
-    code: `import { ArrowUpIcon, CommandIcon, SearchIcon } from "lucide-react"
+    code: `import {
+  ArrowUpward as ArrowUpwardIcon,
+  KeyboardCommandKey as KeyboardCommandKeyIcon,
+  Search as SearchIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
+// An icon without its own size class is drawn at 12px.
 <div className="flex flex-wrap items-center gap-2">
-  <Kbd>
-    <CommandIcon aria-hidden="true" className="size-[var(--bh-space-xl-12)]" />
-    <span className="sr-only">Command</span>
+  <Kbd aria-label="Command">
+    <KeyboardCommandKeyIcon aria-hidden="true" />
+  </Kbd>
+  <Kbd aria-label="Arrow up">
+    <ArrowUpwardIcon aria-hidden="true" />
   </Kbd>
   <Kbd>
-    <ArrowUpIcon aria-hidden="true" className="size-[var(--bh-space-xl-12)]" />
-    <span className="sr-only">Arrow up</span>
-  </Kbd>
-  <Kbd size="md">
-    <SearchIcon aria-hidden="true" className="size-[var(--bh-space-3xl-16)]" />
+    <SearchIcon aria-hidden="true" />
     Search
   </Kbd>
 </div>`,
     children: (
       <div className="flex flex-wrap items-center gap-2">
-        <Kbd>
-          <CommandIcon aria-hidden="true" className="size-[var(--bh-space-xl-12)]" />
-          <span className="sr-only">Command</span>
+        <Kbd aria-label="Command">
+          <KeyboardCommandKeyIcon aria-hidden="true" />
+        </Kbd>
+        <Kbd aria-label="Arrow up">
+          <ArrowUpwardIcon aria-hidden="true" />
         </Kbd>
         <Kbd>
-          <ArrowUpIcon aria-hidden="true" className="size-[var(--bh-space-xl-12)]" />
-          <span className="sr-only">Arrow up</span>
-        </Kbd>
-        <Kbd size="md">
-          <SearchIcon aria-hidden="true" className="size-[var(--bh-space-3xl-16)]" />
+          <SearchIcon aria-hidden="true" />
           Search
         </Kbd>
       </div>

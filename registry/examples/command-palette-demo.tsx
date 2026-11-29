@@ -1,21 +1,21 @@
 import * as React from "react"
 import {
-  BoxIcon,
-  CheckIcon,
-  CloudIcon,
-  EyeIcon,
-  FileTextIcon,
-  GitPullRequestIcon,
-  LayoutGridIcon,
-  MessageSquareIcon,
-  PencilIcon,
-  RefreshCcwIcon,
-  SearchIcon,
-  Settings2Icon,
-  ShieldCheckIcon,
-  WorkflowIcon,
-  XIcon,
-} from "lucide-react"
+  AccountTree as AccountTreeIcon,
+  Check as CheckIcon,
+  Close as CloseIcon,
+  Cloud as CloudIcon,
+  Description as DescriptionIcon,
+  Edit as EditIcon,
+  GridView as GridViewIcon,
+  ModeComment as ModeCommentIcon,
+  PackageTwo as PackageTwoIcon,
+  PullRequest as PullRequestIcon,
+  Search as SearchIcon,
+  Sync as SyncIcon,
+  Tune as TuneIcon,
+  VerifiedUser as VerifiedUserIcon,
+  Visibility as VisibilityIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Avatar, AvatarIcon, AvatarStatus } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -50,41 +50,41 @@ type ToolItem = {
 const popularTools: ToolItem[] = [
   {
     added: true,
-    icon: EyeIcon,
+    icon: VisibilityIcon,
     title: "View leave & payroll",
     tone: "green",
   },
   {
     description: "Send requests to Laila",
-    icon: PencilIcon,
+    icon: EditIcon,
     title: "Request & approve leave",
   },
   {
     description: "Use October payroll data",
-    icon: RefreshCcwIcon,
+    icon: SyncIcon,
     title: "Sync payroll and payslips",
   },
   {
     description: "Reply to customer tickets",
-    icon: GitPullRequestIcon,
+    icon: PullRequestIcon,
     title: "Manage support tickets",
   },
   {
     description: "Send travel costs for approval",
-    icon: WorkflowIcon,
+    icon: AccountTreeIcon,
     title: "Run expense approvals",
   },
 ]
 
 // Servers the workspace connects to.
 const serverTools: ToolItem[] = [
-  { icon: BoxIcon, title: "Delivery tracker", tone: "blue" },
+  { icon: PackageTwoIcon, title: "Delivery tracker", tone: "blue" },
   { icon: CloudIcon, title: "Online store", tone: "green" },
-  { icon: Settings2Icon, title: "Inventory", tone: "amber" },
-  { icon: MessageSquareIcon, title: "Clinic bookings", tone: "sky" },
-  { icon: WorkflowIcon, title: "Student portal", tone: "blue" },
-  { icon: FileTextIcon, title: "City Bookshop" },
-  { icon: ShieldCheckIcon, title: "Corner pharmacy" },
+  { icon: TuneIcon, title: "Inventory", tone: "amber" },
+  { icon: ModeCommentIcon, title: "Clinic bookings", tone: "sky" },
+  { icon: AccountTreeIcon, title: "Student portal", tone: "blue" },
+  { icon: DescriptionIcon, title: "City Bookshop" },
+  { icon: VerifiedUserIcon, title: "Corner pharmacy" },
   { icon: CloudIcon, title: "Calendar", tone: "sky" },
 ]
 
@@ -112,7 +112,7 @@ export function CommandPaletteDemo() {
           Add tool
         </h2>
         <Button aria-label="Close add tool" size="icon" type="button" variant="ghost">
-          <XIcon aria-hidden="true" />
+          <CloseIcon aria-hidden="true" />
         </Button>
       </ModalHeader>
 
@@ -126,9 +126,9 @@ export function CommandPaletteDemo() {
 
         <Toolbar aria-label="Tool source filters" className="overflow-x-auto" wrap>
           <ToolbarSection wrap>
-            <ToolCategory icon={Settings2Icon}>All</ToolCategory>
-            <ToolCategory icon={LayoutGridIcon}>Apps</ToolCategory>
-            <ToolCategory active icon={LayoutGridIcon}>
+            <ToolCategory icon={TuneIcon}>All</ToolCategory>
+            <ToolCategory icon={GridViewIcon}>Apps</ToolCategory>
+            <ToolCategory active icon={GridViewIcon}>
               MCP
             </ToolCategory>
           </ToolbarSection>
@@ -208,7 +208,7 @@ function ToolRow({ item }: { item: ToolItem }) {
             ].join(" ")}
             size="lg"
           >
-            <Icon aria-hidden="true" strokeWidth="var(--bh-icon-stroke-200)" />
+            <Icon aria-hidden="true" />
           </AvatarIcon>
           {item.added ? <AvatarStatus size="small" status="available" /> : null}
         </Avatar>

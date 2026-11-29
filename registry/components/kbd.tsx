@@ -1,47 +1,65 @@
 "use client"
 
 import * as React from "react"
-import { cva, type VariantProps } from "class-variance-authority"
-import { CommandIcon } from "lucide-react"
+import { cva } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 
-const kbdVariants = cva(
-  [
-    "inline-flex min-w-[var(--bh-space-5xl-24)] items-center justify-center whitespace-nowrap rounded-[var(--bh-radius-md-6)]",
-    "border border-[var(--bh-border-default)] bg-[var(--bh-interactive-soft-default)] text-[var(--bh-content-subtle)]",
-    "[font-family:var(--bh-font-family)] text-[length:var(--bh-text-body-xs-medium-font-size)] font-[var(--bh-text-body-xs-medium-font-weight)]",
-    "leading-[var(--bh-text-body-xs-medium-line-height)] tracking-[var(--bh-text-body-xs-medium-letter-spacing)] shadow-[var(--elevation-button-soft)]",
-    "data-[disabled=true]:border-[var(--bh-border-disabled)] data-[disabled=true]:bg-[var(--bh-interactive-soft-disabled)] data-[disabled=true]:text-[var(--bh-content-disabled)] data-[disabled=true]:shadow-none",
-  ],
-  {
-    variants: {
-      size: {
-        sm: "h-[var(--bh-space-5xl-24)] gap-[var(--bh-space-xxs-2)] px-[var(--bh-space-sm-6)]",
-        md: "h-[var(--bh-space-6xl-32)] gap-[var(--bh-space-xs-4)] px-[var(--bh-space-md-8)]",
-      },
-    },
-    defaultVariants: {
-      size: "sm",
-    },
-  }
-)
-
-const shortcutVariants = cva([
-  "inline-flex h-[var(--bh-space-4xl-20)] min-w-[var(--bh-space-4xl-20)] shrink-0 items-center gap-[var(--bh-space-xxs-2)] justify-center whitespace-nowrap rounded-[var(--bh-radius-sm-4)] px-[var(--bh-space-xs-4)]",
-  "border border-[var(--bh-border-default)] bg-[var(--bh-interactive-soft-default)] text-[var(--bh-content-subtle)]",
-  "[font-family:var(--bh-font-family)] text-[length:var(--bh-text-body-2xs-medium-font-size)] font-[var(--bh-text-body-2xs-medium-font-weight)]",
-  "leading-[var(--bh-text-body-2xs-medium-line-height)] tracking-[var(--bh-text-body-2xs-medium-letter-spacing)]",
-  "data-[disabled=true]:border-[var(--bh-border-disabled)] data-[disabled=true]:bg-[var(--bh-interactive-soft-disabled)] data-[disabled=true]:text-[var(--bh-content-disabled)]",
+/**
+ * One keycap, built like shadcn/ui's Kbd: a 20px muted chip with 12px medium
+ * text, no border or shadow. Keys are plain text, modifiers included (⌘ ⇧ ⌥ ⌃).
+ * An icon inside without its own size class is drawn at 12px. Inside a
+ * Tooltip the chip takes a see-through fill of the tooltip's text color.
+ */
+const kbdVariants = cva([
+  "pointer-events-none inline-flex h-[var(--bh-space-4xl-20)] w-fit min-w-[var(--bh-space-4xl-20)] shrink-0 select-none items-center justify-center gap-[var(--bh-space-xs-4)] whitespace-nowrap rounded-[var(--bh-radius-md-6)] px-[var(--bh-space-xs-4)]",
+  "bg-[var(--bh-interactive-soft-default)] text-[var(--bh-content-subtle)]",
+  "[font-family:var(--bh-font-family)] text-[length:var(--bh-text-body-2xs-medium-font-size)] font-[var(--bh-text-body-2xs-medium-font-weight)] leading-[var(--bh-text-body-2xs-medium-line-height)] tracking-[var(--bh-text-body-2xs-medium-letter-spacing)]",
+  "[&_svg:not([class*='size-'])]:size-[var(--bh-space-xl-12)] [&_svg]:shrink-0",
+  "[[data-slot=tooltip-content]_&]:bg-[color-mix(in_srgb,var(--bh-tooltip-fg)_20%,transparent)] [[data-slot=tooltip-content]_&]:text-[var(--bh-tooltip-fg)]",
+  "data-[disabled=true]:bg-[var(--bh-interactive-soft-disabled)] data-[disabled=true]:text-[var(--bh-content-disabled)]",
 ])
 
-type KbdProps = React.ComponentProps<"kbd"> &
-  VariantProps<typeof kbdVariants> & {
-    disabled?: boolean
-  }
+/** @deprecated Shortcut now uses the Kbd chip. Use `kbdVariants`; removed in 0.15.0. */
+const shortcutVariants = kbdVariants
+
+type KbdProps = React.ComponentProps<"kbd"> & {
+  disabled?: boolean
+  /** @deprecated Kbd has one size (20px). The prop is ignored and will be removed in 0.15.0. */
+  size?: "sm" | "md" | null
+}
+
+/**
+ * A plain <kbd> may not carry aria-label, and screen readers skip it there, so
+ * a label is given as hidden text and the visible key (often a symbol such as
+ * ⌘, or an icon) is hidden from screen readers instead.
+ */
+function labelledKeyContent(label: string | undefined, children: React.ReactNode) {
+  if (!label) return children
+
+  return (
+    <>
+      <span
+        aria-hidden="true"
+        className="inline-flex items-center gap-[var(--bh-space-xs-4)]"
+      >
+        {children}
+      </span>
+      <span className="sr-only">{label}</span>
+    </>
+  )
+}
 
 const Kbd = React.forwardRef<HTMLElement, KbdProps>(function Kbd(
-  { children, className, dir = "ltr", disabled = false, size, ...props },
+  {
+    "aria-label": ariaLabel,
+    children,
+    className,
+    dir = "ltr",
+    disabled = false,
+    size: _size,
+    ...props
+  },
   ref
 ) {
   return (
@@ -51,13 +69,33 @@ const Kbd = React.forwardRef<HTMLElement, KbdProps>(function Kbd(
       data-slot="kbd"
       dir={dir}
       ref={ref}
-      className={cn(kbdVariants({ size, className }))}
+      className={cn(kbdVariants(), className)}
       {...props}
     >
-      {renderKeyGlyphs(children)}
+      {labelledKeyContent(ariaLabel, children)}
     </kbd>
   )
 })
+
+type KbdGroupProps = React.ComponentProps<"kbd">
+
+/** Lays keys out in a row 4px apart. Put Kbds, and any separators such as "+", inside. */
+const KbdGroup = React.forwardRef<HTMLElement, KbdGroupProps>(
+  function KbdGroup({ className, dir = "ltr", ...props }, ref) {
+    return (
+      <kbd
+        data-slot="kbd-group"
+        dir={dir}
+        ref={ref}
+        className={cn(
+          "inline-flex items-center gap-[var(--bh-space-xs-4)]",
+          className
+        )}
+        {...props}
+      />
+    )
+  }
+)
 
 type ShortcutPlatform = "auto" | "mac" | "windows" | "linux"
 
@@ -68,6 +106,7 @@ type ShortcutProps = Omit<React.ComponentProps<"kbd">, "children"> & {
   platform?: ShortcutPlatform
 }
 
+/** A whole shortcut in one Kbd chip, for example "⌘K" or "Ctrl K". `Mod` follows the platform. */
 const Shortcut = React.forwardRef<HTMLElement, ShortcutProps>(function Shortcut(
   {
     "aria-label": ariaLabel,
@@ -96,8 +135,7 @@ const Shortcut = React.forwardRef<HTMLElement, ShortcutProps>(function Shortcut(
 
   return (
     <kbd
-      aria-label={accessibleLabel}
-      className={cn(shortcutVariants(), className)}
+      className={cn(kbdVariants(), className)}
       aria-disabled={disabled || undefined}
       data-disabled={disabled ? "true" : undefined}
       data-platform={resolvedPlatform}
@@ -106,7 +144,7 @@ const Shortcut = React.forwardRef<HTMLElement, ShortcutProps>(function Shortcut(
       ref={ref}
       {...props}
     >
-      {renderKeyGlyphs(content)}
+      {labelledKeyContent(accessibleLabel, content)}
     </kbd>
   )
 })
@@ -115,9 +153,11 @@ type KbdShortcutProps = Omit<React.ComponentProps<"span">, "children"> & {
   disabled?: boolean
   keys: readonly string[]
   platform?: ShortcutPlatform
+  /** @deprecated Kbd has one size (20px). The prop is ignored and will be removed in 0.15.0. */
   size?: KbdProps["size"]
 }
 
+/** A KbdGroup of one Kbd per key, built from a `keys` list. `Mod` follows the platform. */
 const KbdShortcut = React.forwardRef<HTMLSpanElement, KbdShortcutProps>(
   function KbdShortcut(
     {
@@ -126,7 +166,7 @@ const KbdShortcut = React.forwardRef<HTMLSpanElement, KbdShortcutProps>(
       disabled = false,
       keys,
       platform = "auto",
-      size = "sm",
+      size: _size,
       ...props
     },
     ref
@@ -156,12 +196,7 @@ const KbdShortcut = React.forwardRef<HTMLSpanElement, KbdShortcutProps>(
         {...props}
       >
         {resolvedKeys.map((key, index) => (
-          <Kbd
-            aria-hidden="true"
-            disabled={disabled}
-            key={`${key}-${index}`}
-            size={size}
-          >
+          <Kbd aria-hidden="true" disabled={disabled} key={`${key}-${index}`}>
             {key}
           </Kbd>
         ))}
@@ -211,30 +246,6 @@ function resolveShortcutKey(
   return platform === "mac" ? "⌘" : "Ctrl"
 }
 
-/**
- * Draws the Mac Command key (⌘) as the Command icon instead of a font
- * character. Screen readers still hear "Command". Other text is unchanged.
- */
-function renderKeyGlyphs(content: React.ReactNode): React.ReactNode {
-  if (typeof content !== "string" || !content.includes("⌘")) return content
-
-  return content.split(/(⌘)/).map((part, index) =>
-    part === "⌘" ? (
-      <React.Fragment key={index}>
-        <CommandIcon
-          aria-hidden="true"
-          data-slot="kbd-command-icon"
-          className="size-[var(--bh-space-xl-12)] shrink-0"
-          strokeWidth="var(--bh-icon-stroke-200)"
-        />
-        <span className="sr-only">Command </span>
-      </React.Fragment>
-    ) : part ? (
-      <span key={index}>{part}</span>
-    ) : null
-  )
-}
-
 function readableShortcutKey(key: string) {
   if (key === "⌘") return "Command"
   if (key === "⌥") return "Option"
@@ -267,8 +278,16 @@ function readableShortcutText(value: string) {
     .trim()
 }
 
-export { Kbd, KbdShortcut, Shortcut, kbdVariants, shortcutVariants }
+export {
+  Kbd,
+  KbdGroup,
+  KbdShortcut,
+  Shortcut,
+  kbdVariants,
+  shortcutVariants,
+}
 export type {
+  KbdGroupProps,
   KbdProps,
   KbdShortcutProps,
   ShortcutPlatform,

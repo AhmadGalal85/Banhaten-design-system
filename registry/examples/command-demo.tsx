@@ -1,10 +1,10 @@
 import {
-  ArrowUpDownIcon,
-  CornerDownLeftIcon,
-  FileTextIcon,
-  SettingsIcon,
-  UserIcon,
-} from "lucide-react"
+  Description as DescriptionIcon,
+  KeyboardReturn as KeyboardReturnIcon,
+  Person as PersonIcon,
+  Settings as SettingsIcon,
+  SwapVert as SwapVertIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import {
   Command,
@@ -32,7 +32,7 @@ export function CommandDemo() {
         <CommandGroup heading="Pages">
           <CommandItem
             description="People & HR lead"
-            icon={<UserIcon />}
+            icon={<PersonIcon />}
             shortcut="⌘P"
             value="laila-mansour"
           >
@@ -40,7 +40,7 @@ export function CommandDemo() {
           </CommandItem>
           <CommandItem
             description="Leave, payroll, and office hours"
-            icon={<FileTextIcon />}
+            icon={<DescriptionIcon />}
             shortcut="⌘D"
             value="atrib-labs-handbook"
           >
@@ -55,8 +55,8 @@ export function CommandDemo() {
         </CommandGroup>
       </CommandList>
       <CommandFooter>
-        <CommandFooterHint icon={<ArrowUpDownIcon />}>Navigate</CommandFooterHint>
-        <CommandFooterHint icon={<CornerDownLeftIcon />}>Open</CommandFooterHint>
+        <CommandFooterHint icon={<SwapVertIcon />}>Navigate</CommandFooterHint>
+        <CommandFooterHint icon={<KeyboardReturnIcon />}>Open</CommandFooterHint>
       </CommandFooter>
     </Command>
   )

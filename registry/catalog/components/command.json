@@ -12,8 +12,8 @@
     ]
   },
   "dependencies": {
-    "cmdk": "^1.1.1",
-    "lucide-react": "^1.17.0"
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
+    "cmdk": "^1.1.1"
   },
   "parts": [
     "Command",
@@ -139,7 +139,6 @@
     "--bh-content-subtle",
     "--bh-font-family",
     "--bh-icon-size-default",
-    "--bh-icon-stroke-200",
     "--bh-interactive-ghost-hover",
     "--bh-interactive-soft-default",
     "--bh-radius-3xl-16",
@@ -160,6 +159,7 @@
     "--bh-space-xl-12",
     "--bh-space-xs-4",
     "--bh-space-xxs-2",
+    "--bh-surface-ring",
     "--bh-text-body-2xs-regular-font-size",
     "--bh-text-body-2xs-regular-font-weight",
     "--bh-text-body-2xs-regular-letter-spacing",
@@ -181,6 +181,8 @@
     "--bh-text-body-xs-medium-letter-spacing",
     "--bh-text-body-xs-medium-line-height",
     "--bh-width-2xl-672",
-    "--elevation-menu"
+    "--bh-z-raised",
+    "--elevation-menu-ring",
+    "--elevation-menu-shadow"
   ]
 }
