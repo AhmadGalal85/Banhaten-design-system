@@ -1,0 +1,16 @@
+/* While the landing stage cycles looks, colors and corners ease between them
+   instead of snapping. Only while cycling: once someone points at the stage,
+   every component gets its own transitions back. */
+.bh-home-stage[data-cycling="true"],
+.bh-home-stage[data-cycling="true"] * {
+  transition-property: background-color, border-color, outline-color, color, fill, stroke, border-radius;
+  transition-duration: 320ms;
+  transition-timing-function: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bh-home-stage[data-cycling="true"],
+  .bh-home-stage[data-cycling="true"] * {
+    transition: none;
+  }
+}

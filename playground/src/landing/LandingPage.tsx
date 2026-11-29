@@ -1,5 +1,5 @@
 import * as React from "react"
-import { LayoutGridIcon } from "lucide-react"
+import { GridView as GridViewIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Badge } from "@/components/ui/badge"
 import { DirectionProvider } from "@/hooks/use-direction"
@@ -62,7 +62,7 @@ function Hero() {
   return (
     <div dir={dir} className="grid max-w-[720px] gap-[var(--bh-space-4xl-20)]">
       <Badge color="neutral" badgeStyle="outline" type="leading-icon" className="justify-self-start">
-        <LayoutGridIcon aria-hidden="true" />
+        <GridViewIcon aria-hidden="true" />
         {t("Component gallery", "معرض المكونات")}
       </Badge>
       <h1 className="font-[var(--bh-text-heading-2xl-medium-font-weight)] text-[length:var(--bh-text-heading-lg-semibold-font-size)] leading-[var(--bh-text-heading-lg-semibold-line-height)] tracking-[var(--bh-text-heading-lg-semibold-letter-spacing)] text-[var(--bh-content-default)] md:text-[length:var(--bh-text-heading-2xl-medium-font-size)] md:leading-[var(--bh-text-heading-2xl-medium-line-height)] md:tracking-[var(--bh-text-heading-2xl-medium-letter-spacing)]">

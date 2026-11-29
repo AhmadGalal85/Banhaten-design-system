@@ -1,5 +1,12 @@
 import * as React from "react"
-import { BellIcon, HardDriveIcon, MessagesSquareIcon, SendIcon, SparklesIcon, TypeIcon } from "lucide-react"
+import {
+  Forum as ForumIcon,
+  HardDrive as HardDriveIcon,
+  Notifications as NotificationsIcon,
+  Send as SendIcon,
+  StarsTwo as StarsTwoIcon,
+  Title as TitleIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
@@ -25,7 +32,7 @@ export function SettingsSection() {
   )
 }
 
-function MessagesWidget() {
+export function MessagesWidget() {
   const { t } = useLanguage()
   const [draft, setDraft] = React.useState("")
   const [sent, setSent] = React.useState<string[]>([])
@@ -45,7 +52,7 @@ function MessagesWidget() {
   const bubble = "max-w-[85%] rounded-[var(--bh-radius-2xl-12)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-md-8)] bh-text-body-sm-regular [overflow-wrap:anywhere]"
 
   return (
-    <Widget icon={MessagesSquareIcon} hue="blue" title={t("Design review", "مراجعة التصميم")} description={t("Laila and you", "ليلى وأنت")}>
+    <Widget icon={ForumIcon} hue="blue" title={t("Design review", "مراجعة التصميم")} description={t("Laila and you", "ليلى وأنت")}>
       <div ref={threadRef} role="log" aria-label={t("Conversation", "المحادثة")} className="grid max-h-[240px] content-start gap-[var(--bh-space-md-8)] overflow-y-auto">
         <div className="flex items-end gap-[var(--bh-space-md-8)]">
           <Avatar size="xs"><AvatarImage src={castPortrait("Laila")} alt="" /><AvatarFallback>{t("L", "ل")}</AvatarFallback></Avatar>
@@ -73,7 +80,7 @@ function MessagesWidget() {
   )
 }
 
-function NotificationsWidget() {
+export function NotificationsWidget() {
   const { t, n } = useLanguage()
   const [values, setValues] = React.useState([true, false, true])
   const options = [
@@ -84,7 +91,7 @@ function NotificationsWidget() {
   const enabled = values.filter(Boolean).length
 
   return (
-    <Widget icon={BellIcon} hue="amber" title={t("Notifications", "الإشعارات")} description={t("Less noise, more focus.", "ضجيج أقل وتركيز أكثر.")}>
+    <Widget icon={NotificationsIcon} hue="amber" title={t("Notifications", "الإشعارات")} description={t("Less noise, more focus.", "ضجيج أقل وتركيز أكثر.")}>
       <div className="grid gap-[var(--bh-space-3xl-16)]">
         {options.map((option, index) => (
           <React.Fragment key={index}>
@@ -108,14 +115,14 @@ function NotificationsWidget() {
   )
 }
 
-function ReadingWidget() {
+export function ReadingWidget() {
   const { t, n } = useLanguage()
   const [density, setDensity] = React.useState("comfortable")
   const [size, setSize] = React.useState(17)
   const sizeLabel = t(`${n(size)} px`, `${n(size)} بكسل`)
 
   return (
-    <Widget icon={TypeIcon} hue="lime" title={t("Reading comfort", "راحة القراءة")} description={t("Tune text to your eyes.", "اضبط النص بما يريح عينيك.")}>
+    <Widget icon={TitleIcon} hue="lime" title={t("Reading comfort", "راحة القراءة")} description={t("Tune text to your eyes.", "اضبط النص بما يريح عينيك.")}>
       <div className="grid gap-[var(--bh-space-sm-6)]">
         <span className="bh-text-body-sm-medium text-[var(--bh-content-default)]">{t("Density", "الكثافة")}</span>
         <SegmentedControl aria-label={t("Density", "الكثافة")} density="compact" className="w-full" value={density} onValueChange={(value) => { if (typeof value === "string" && value) setDensity(value) }}>
@@ -143,7 +150,7 @@ function ReadingWidget() {
   )
 }
 
-function StorageWidget() {
+export function StorageWidget() {
   const { t, n } = useLanguage()
   const [cleared, setCleared] = React.useState(false)
   const gb = (value: number) => t(`${n(value)} GB`, `${n(value)} غ.ب`)
@@ -169,7 +176,7 @@ function StorageWidget() {
       </div>
       <div className="mt-auto grid gap-[var(--bh-space-md-8)]">
         <Button variant="outline" disabled={cleared} onClick={() => setCleared(true)}>
-          <SparklesIcon aria-hidden="true" />
+          <StarsTwoIcon aria-hidden="true" />
           {cleared ? t("Cache cleared", "تم مسح الذاكرة المؤقتة") : t("Clear cache", "مسح الذاكرة المؤقتة")}
         </Button>
         <DemoStatus className="text-center">{cleared ? t(`${gb(2.5)} freed in this preview`, `تحرير ${gb(2.5)} في هذه المعاينة`) : t("Illustrative storage", "مساحة توضيحية")}</DemoStatus>

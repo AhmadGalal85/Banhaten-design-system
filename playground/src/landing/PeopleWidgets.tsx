@@ -1,5 +1,13 @@
 import * as React from "react"
-import { CheckIcon, MailIcon, PartyPopperIcon, PieChartIcon, PlusIcon, UserPlusIcon, UsersIcon } from "lucide-react"
+import {
+  Add as AddIcon,
+  Celebration as CelebrationIcon,
+  Check as CheckIcon,
+  Group as GroupIcon,
+  Mail as MailIcon,
+  PersonAdd as PersonAddIcon,
+  PieChart as PieChartIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage, AvatarStatus } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -24,7 +32,7 @@ export function PeopleSection() {
   )
 }
 
-function ProfileWidget() {
+export function ProfileWidget() {
   const { t, n } = useLanguage()
   const [following, setFollowing] = React.useState(false)
   const name = t("Zeina Farouk", "زينة فاروق")
@@ -58,7 +66,7 @@ function ProfileWidget() {
       </dl>
       <div className="mt-auto grid grid-cols-[minmax(0,1fr)_auto] gap-[var(--bh-space-md-8)]">
         <Button variant={following ? "outline" : "default"} aria-pressed={following} onClick={() => setFollowing(!following)}>
-          {following ? <CheckIcon aria-hidden="true" /> : <PlusIcon aria-hidden="true" />}
+          {following ? <CheckIcon aria-hidden="true" /> : <AddIcon aria-hidden="true" />}
           {following ? t("Following", "تتابعها") : t("Follow", "متابعة")}
         </Button>
         <Button variant="outline" size="icon" aria-label={t("Message Zeina", "راسل زينة")}><MailIcon aria-hidden="true" /></Button>
@@ -67,7 +75,7 @@ function ProfileWidget() {
   )
 }
 
-function TeamWidget() {
+export function TeamWidget() {
   const { t, n } = useLanguage()
   const [invited, setInvited] = React.useState(false)
   const members = [
@@ -78,11 +86,11 @@ function TeamWidget() {
   ]
 
   return (
-    <Widget icon={UsersIcon} hue="blue" title={t("Product team", "فريق المنتج")} description={t(`${n(members.length)} people · Banha office`, `${n(members.length)} أشخاص · مكتب بنها`)}>
-      <ItemGroup aria-label={t("Team members", "أعضاء الفريق")} className="-mx-[var(--bh-space-md-8)]">
+    <Widget icon={GroupIcon} hue="blue" title={t("Product team", "فريق المنتج")} description={t(`${n(members.length)} people · Banha office`, `${n(members.length)} أشخاص · مكتب بنها`)}>
+      <ItemGroup aria-label={t("Team members", "أعضاء الفريق")} className="-mx-[var(--bh-space-md-8)]" variant="plain">
         {members.map((member) => (
-          <Item key={member.name} role="listitem" size="sm" className="bg-[var(--bh-bg-raised)] hover:bg-[var(--bh-bg-raised-hover)]">
-            <ItemMedia variant="avatar">
+          <Item key={member.name} role="listitem" className="bg-[var(--bh-bg-raised)] hover:bg-[var(--bh-bg-raised-hover)]">
+            <ItemMedia variant="default">
               <Avatar size="md"><AvatarImage src={member.src} alt="" /><AvatarFallback>{member.name.slice(0, 1)}</AvatarFallback></Avatar>
             </ItemMedia>
             <ItemContent>
@@ -95,7 +103,7 @@ function TeamWidget() {
       </ItemGroup>
       <div className="mt-auto grid gap-[var(--bh-space-md-8)]">
         <Button variant="outline" disabled={invited} onClick={() => setInvited(true)}>
-          {invited ? <CheckIcon aria-hidden="true" /> : <UserPlusIcon aria-hidden="true" />}
+          {invited ? <CheckIcon aria-hidden="true" /> : <PersonAddIcon aria-hidden="true" />}
           {invited ? t("Invite sent", "أُرسلت الدعوة") : t("Invite teammate", "دعوة زميل")}
         </Button>
         <DemoStatus className="text-center">{invited ? t("Seif joined this preview.", "انضم سيف إلى هذه المعاينة.") : t("Demo only · nothing is sent", "تجربة فقط · لا يُرسل شيء")}</DemoStatus>
@@ -104,7 +112,7 @@ function TeamWidget() {
   )
 }
 
-function WelcomeWidget() {
+export function WelcomeWidget() {
   const { t, n } = useLanguage()
   const [sent, setSent] = React.useState(false)
   // Wesam, Salma, Seif and Farida: no other widget on the page shows them as long-standing teammates.
@@ -112,7 +120,7 @@ function WelcomeWidget() {
 
   return (
     <Widget
-      icon={PartyPopperIcon}
+      icon={CelebrationIcon}
       hue="purple"
       title={t("New this month", "انضموا هذا الشهر")}
       description={t("Say hello to the people who joined.", "رحّب بمن انضم إلينا.")}
@@ -129,7 +137,7 @@ function WelcomeWidget() {
       </div>
       <div className="mt-auto grid gap-[var(--bh-space-md-8)]">
         <Button variant={sent ? "outline" : "default"} aria-pressed={sent} onClick={() => setSent(!sent)}>
-          {sent ? <CheckIcon aria-hidden="true" /> : <PartyPopperIcon aria-hidden="true" />}
+          {sent ? <CheckIcon aria-hidden="true" /> : <CelebrationIcon aria-hidden="true" />}
           {sent ? t("Welcome sent", "أُرسل الترحيب") : t("Send a welcome", "أرسل ترحيباً")}
         </Button>
         <DemoStatus className="text-center">{t("Demo only · nothing is sent", "تجربة فقط · لا يُرسل شيء")}</DemoStatus>
@@ -138,7 +146,7 @@ function WelcomeWidget() {
   )
 }
 
-function HeadcountWidget() {
+export function HeadcountWidget() {
   const { t, n } = useLanguage()
   const teams = [
     { label: t("Engineering", "الهندسة"), value: 64 },

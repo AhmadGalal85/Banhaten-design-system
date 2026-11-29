@@ -1,5 +1,11 @@
 import * as React from "react"
-import { ArrowUpRightIcon, CheckIcon, CrownIcon, ReceiptIcon, WalletIcon } from "lucide-react"
+import {
+  AccountBalanceWallet as AccountBalanceWalletIcon,
+  ArrowOutward as ArrowOutwardIcon,
+  Check as CheckIcon,
+  Crown as CrownIcon,
+  Receipt as ReceiptIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -25,7 +31,7 @@ const payroll = {
   quarter: { current: [9050, 10200, 10580, 12130], previous: [8420, 9510, 10030, 11630] },
 }
 
-function PayrollWidget() {
+export function PayrollWidget() {
   const { t, egp, locale } = useLanguage()
   const [period, setPeriod] = React.useState<"month" | "quarter">("month")
   const series = payroll[period]
@@ -43,7 +49,7 @@ function PayrollWidget() {
 
   return (
     <Widget
-      icon={WalletIcon}
+      icon={AccountBalanceWalletIcon}
       hue="purple"
       title={t("Payroll", "الرواتب")}
       description={t("Gross pay, all departments", "إجمالي الأجور لكل الأقسام")}
@@ -58,7 +64,7 @@ function PayrollWidget() {
       <div className="flex flex-wrap items-end gap-x-[var(--bh-space-xl-12)] gap-y-[var(--bh-space-xs-4)]" aria-live="polite">
         <strong className="bh-text-heading-xl-medium tabular-nums text-[var(--bh-content-default)]">{egp(latest)}</strong>
         <span className="flex items-center gap-[var(--bh-space-md-8)] pb-[var(--bh-space-xs-4)] bh-text-body-sm-regular text-[var(--bh-content-muted)]">
-          <Badge color="green" badgeStyle="light" type="leading-icon" size="xs"><ArrowUpRightIcon aria-hidden="true" data-rtl-flip="true" />{growth}</Badge>
+          <Badge color="green" badgeStyle="light" type="leading-icon" size="xs"><ArrowOutwardIcon aria-hidden="true" data-rtl-flip="true" />{growth}</Badge>
           {period === "month" ? t("vs. November last year", "مقارنة بنوفمبر الماضي") : t("vs. Q4 last year", "مقارنة بالربع الرابع الماضي")}
         </span>
       </div>
@@ -71,7 +77,7 @@ function PayrollWidget() {
   )
 }
 
-function ExpenseWidget() {
+export function ExpenseWidget() {
   const { t, egp } = useLanguage()
   const [amount, setAmount] = React.useState("")
   const [category, setCategory] = React.useState("travel")
@@ -127,7 +133,7 @@ function ExpenseWidget() {
   )
 }
 
-function PlanWidget() {
+export function PlanWidget() {
   const { t, egp } = useLanguage()
   const [billing, setBilling] = React.useState<"monthly" | "yearly">("yearly")
   const [chosen, setChosen] = React.useState(false)

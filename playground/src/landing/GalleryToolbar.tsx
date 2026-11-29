@@ -1,4 +1,8 @@
-import { ArrowUpRightIcon, MoonIcon, SunIcon } from "lucide-react"
+import {
+  ArrowOutward as ArrowOutwardIcon,
+  DarkMode as DarkModeIcon,
+  LightMode as LightModeIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { AppHeader, AppHeaderEnd, AppHeaderStart } from "@/components/ui/app-header"
 import { Button } from "@/components/ui/button"
@@ -66,10 +70,10 @@ export function GalleryToolbar({ direction, theme, brand, radius, onDirectionCha
 
         <AppHeaderEnd className="ms-auto lg:ms-0">
           <Button variant="ghost" size="icon-md" aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"} onClick={() => onThemeChange(theme === "light" ? "dark" : "light")}>
-            {theme === "light" ? <MoonIcon aria-hidden="true" /> : <SunIcon aria-hidden="true" />}
+            {theme === "light" ? <DarkModeIcon aria-hidden="true" /> : <LightModeIcon aria-hidden="true" />}
           </Button>
           <Button asChild variant="outline" size="md">
-            <a href="#overview">Docs<ArrowUpRightIcon aria-hidden="true" /></a>
+            <a href="#overview">Docs<ArrowOutwardIcon aria-hidden="true" /></a>
           </Button>
         </AppHeaderEnd>
       </AppHeader>

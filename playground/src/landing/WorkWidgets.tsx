@@ -1,5 +1,12 @@
 import * as React from "react"
-import { CalendarCheckIcon, CalendarDaysIcon, CheckIcon, ListChecksIcon, PalmtreeIcon, ZapIcon } from "lucide-react"
+import {
+  BeachAccess as BeachAccessIcon,
+  Bolt as BoltIcon,
+  CalendarMonth as CalendarMonthIcon,
+  Check as CheckIcon,
+  Checklist as ChecklistIcon,
+  EventAvailable as EventAvailableIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -22,14 +29,14 @@ export function WorkSection() {
   )
 }
 
-function LeaveWidget() {
+export function LeaveWidget() {
   const { t, n } = useLanguage()
   const [days, setDays] = React.useState("2")
   const [requested, setRequested] = React.useState(false)
   const used = 9 + (requested ? Number(days) : 0)
 
   return (
-    <Widget icon={PalmtreeIcon} hue="green" title={t("Annual leave", "الإجازة السنوية")} description={t("2026 balance", "رصيد ٢٠٢٦")}>
+    <Widget icon={BeachAccessIcon} hue="green" title={t("Annual leave", "الإجازة السنوية")} description={t("2026 balance", "رصيد ٢٠٢٦")}>
       <Metric value={t(`${n(30 - used)} days`, `${n(30 - used)} يوماً`)} label={t("left to take this year", "متبقية هذا العام")} />
       <Progress value={used} max={30} size="sm" tone="green" labelPosition="none" aria-label={t("Leave used", "الإجازة المستخدمة")} getValueLabel={(value) => t(`${n(value)} of ${n(30)} days used`, `${n(value)} من ${n(30)} يوماً مستخدمة`)} />
       <div className="grid gap-[var(--bh-space-md-8)]">
@@ -49,7 +56,7 @@ function LeaveWidget() {
   )
 }
 
-function MeetingWidget() {
+export function MeetingWidget() {
   const { t, n } = useLanguage()
   const [day, setDay] = React.useState(1)
   const [time, setTime] = React.useState("11:30")
@@ -65,7 +72,7 @@ function MeetingWidget() {
   const times = ["10:00", "11:30", "14:00"]
 
   return (
-    <Widget icon={CalendarDaysIcon} hue="sky" title={t("Book a 1:1", "احجز لقاءً فردياً")} description={t("30 min · Cairo time", "٣٠ دقيقة · بتوقيت القاهرة")}>
+    <Widget icon={CalendarMonthIcon} hue="sky" title={t("Book a 1:1", "احجز لقاءً فردياً")} description={t("30 min · Cairo time", "٣٠ دقيقة · بتوقيت القاهرة")}>
       <div role="group" aria-label={t("Choose a day", "اختر يوماً")} className="grid grid-cols-5 gap-[var(--bh-space-xs-4)]">
         {days.map((item, index) => (
           <Button
@@ -86,7 +93,7 @@ function MeetingWidget() {
       </SegmentedControl>
       <div className="mt-auto grid gap-[var(--bh-space-md-8)]">
         <Button variant={booked ? "outline" : "default"} onClick={() => setBooked(true)}>
-          {booked ? <CalendarCheckIcon aria-hidden="true" /> : null}
+          {booked ? <EventAvailableIcon aria-hidden="true" /> : null}
           {booked ? t("Booked", "تم الحجز") : t("Confirm time", "تأكيد الموعد")}
         </Button>
         <DemoStatus className="text-center">
@@ -97,7 +104,7 @@ function MeetingWidget() {
   )
 }
 
-function ChecklistWidget() {
+export function ChecklistWidget() {
   const { t, n } = useLanguage()
   const id = React.useId()
   const tasks = [
@@ -111,7 +118,7 @@ function ChecklistWidget() {
 
   return (
     <Widget
-      icon={ListChecksIcon}
+      icon={ChecklistIcon}
       hue="amber"
       title={t("First week", "الأسبوع الأول")}
       description={t("Onboarding checklist", "قائمة الانضمام")}
@@ -137,7 +144,7 @@ function ChecklistWidget() {
   )
 }
 
-function ActivityWidget() {
+export function ActivityWidget() {
   const { t } = useLanguage()
   const items = [
     { src: castPortrait("Laila"), name: t("Laila", "ليلى"), text: t("approved your leave request", "وافقت على طلب إجازتك"), time: t("10 min ago", "قبل ١٠ دقائق") },
@@ -147,7 +154,7 @@ function ActivityWidget() {
   ]
 
   return (
-    <Widget icon={ZapIcon} hue="fuchsia" title={t("Activity", "النشاط")} description={t("Across your teams today", "في فرقك اليوم")}>
+    <Widget icon={BoltIcon} hue="fuchsia" title={t("Activity", "النشاط")} description={t("Across your teams today", "في فرقك اليوم")}>
       <ol className="grid gap-[var(--bh-space-3xl-16)]">
         {items.map((item, index) => (
           <li key={index} className="flex items-start gap-[var(--bh-space-xl-12)]">
