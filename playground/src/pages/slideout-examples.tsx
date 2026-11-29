@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
-import { Building2Icon } from "lucide-react"
+import { Apartment as ApartmentIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
-import { castPortrait, portraits } from "../../lib/portraits"
+import { castPortrait, portraits } from "../lib/portraits"
 import {
   AttributeCard,
   AttributeItem,
@@ -23,8 +23,8 @@ type SlideoutSlotExampleProps = {
 }
 
 // Every slot is built from library components; these classes only lay them out and set type.
-const slotClassName =
-  "ds-slideout-slot grid gap-[var(--bh-space-5xl-24)] p-[var(--bh-space-4xl-20)]"
+// SlideoutBody owns the 20px padding, as in Figma, so the slot adds none.
+const slotClassName = "grid w-full min-w-0 gap-[var(--bh-space-5xl-24)]"
 
 // Figma's slot sections are 20px-padded bordered cards with no drop shadow (the lowest elevation).
 const sectionCardClassName = "grid gap-[var(--bh-space-4xl-20)] p-[var(--bh-space-4xl-20)]"
@@ -152,20 +152,20 @@ export function SlideoutFiltersExample({ dir = "ltr" }: SlideoutSlotExampleProps
         <CheckboxField defaultChecked label={text.statuses[1]} />
         <CheckboxField label={text.statuses[2]} />
       </FilterSection>
-      <Divider />
+      <Divider className="w-full" />
       <FilterSection title={text.date}>
         <RadioField label={text.dates[0]} name={radioName} />
         <RadioField label={text.dates[1]} name={radioName} />
         <RadioField defaultChecked label={text.dates[2]} name={radioName} />
         <RadioField label={text.dates[3]} name={radioName} />
       </FilterSection>
-      <Divider />
+      <Divider className="w-full" />
       <FilterSection title={text.client}>
         <CheckboxField label={text.clients[0]} />
         <CheckboxField defaultChecked label={text.clients[1]} />
         <CheckboxField label={text.clients[2]} />
       </FilterSection>
-      <Divider />
+      <Divider className="w-full" />
       <FilterSection title={text.assigned}>
         {text.names.map((name, index) => (
           <CheckboxField
@@ -428,7 +428,7 @@ export function SlideoutPaymentFormExample({ dir = "ltr" }: SlideoutSlotExampleP
       <section className="flex flex-wrap items-center gap-[var(--bh-space-3xl-16)]">
         <Avatar aria-hidden="true" shape="rounded" size="3xl">
           <AvatarFallback>
-            <Building2Icon aria-hidden="true" />
+            <ApartmentIcon aria-hidden="true" className="size-[var(--bh-space-5xl-24)]" />
           </AvatarFallback>
         </Avatar>
         <div className="grid min-w-0 flex-1 gap-[var(--bh-space-xs-4)]">
@@ -487,6 +487,6 @@ function FilterSection({ children, title }: { children: ReactNode; title: string
 
 // Two photos from the shared image library for the media post.
 const feedImages = [
-  new URL("../../assets/images/nature-03.jpg", import.meta.url).href,
-  new URL("../../assets/images/nature-07.jpg", import.meta.url).href,
+  new URL("../assets/images/nature-03.jpg", import.meta.url).href,
+  new URL("../assets/images/nature-07.jpg", import.meta.url).href,
 ]

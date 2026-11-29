@@ -67,7 +67,7 @@ export function SheetPage() {
     <ComponentDocPage
       componentId="sheet"
       title="Sheet"
-      description="A panel that slides in from the edge of the screen."
+      description="Deprecated: Sheet is now Slideout, with the same parts. Sheet will be removed in 0.15.0."
       base={{
         children: (
           <Sheet>

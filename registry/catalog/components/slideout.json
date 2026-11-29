@@ -1,6 +1,5 @@
 {
-  "description": "Expanded presentational slideout panel with desktop and mobile breakpoints, header and footer actions, slotted content, and RTL coverage. Use Sheet or Modal when overlay behavior is required.",
-  "status": "expanded",
+  "description": "Radix Dialog-based side panel matching the Figma Slideout: floating (8px from the edge, rounded) or full (flush to the edge), start, end, top and bottom placement, sm/md/lg widths, a 64px header with an optional text action and close button, a scrollable body, stacked footer actions, and RTL-safe layout.",
   "lifecycle": "stable",
   "since": "0.1.1",
   "figma": {
@@ -12,114 +11,131 @@
       }
     ]
   },
-  "sizes": [
-    "small",
-    "medium",
-    "large"
-  ],
-  "states": [
-    "header-action",
-    "footer-actions",
-    "without-footer",
-    "primary-only"
-  ],
-  "modes": [
-    "desktop",
-    "mobile"
-  ],
-  "recommendedFor": [
-    "Designing and previewing side panel layouts with header, body, and footer actions at desktop and mobile sizes",
-    "Static or embedded panels that are already part of the page layout"
-  ],
-  "avoidWhen": [
-    "Panels that open over the page and trap focus; use Sheet or Modal"
-  ],
-  "rtl": {
-    "inheritsDirection": true,
-    "layout": "Header, body, and footer use logical spacing and :dir(rtl), including when direction is inherited from an ancestor.",
-    "semantics": "Slideout is a presentational region named by its title, not a modal dialog. Compose Sheet or Modal for focus trapping, Escape dismissal, portals, and focus return.",
-    "composition": "Header and footer actions use the owned Button component."
+  "dependencies": {
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
+    "@radix-ui/react-dialog": "^1.1.16",
+    "class-variance-authority": "^0.7.1"
   },
   "registryDependencies": [
     "button"
   ],
-  "dependencies": {
-    "lucide-react": "^1.17.0"
-  },
   "parts": [
-    "Slideout"
+    "Slideout",
+    "SlideoutTrigger",
+    "SlideoutContent",
+    "SlideoutHeader",
+    "SlideoutTitle",
+    "SlideoutDescription",
+    "SlideoutBody",
+    "SlideoutFooter",
+    "SlideoutClose",
+    "SlideoutCloseButton",
+    "SlideoutOverlay",
+    "SlideoutPortal"
   ],
   "supportedExports": [
     {
-      "source": "components/expanded/Slideout.tsx",
+      "source": "components/slideout.tsx",
       "values": [
-        "Slideout"
+        "Slideout",
+        "SlideoutBody",
+        "SlideoutClose",
+        "SlideoutCloseButton",
+        "SlideoutContent",
+        "SlideoutDescription",
+        "SlideoutFooter",
+        "SlideoutHeader",
+        "SlideoutOverlay",
+        "SlideoutPortal",
+        "SlideoutTitle",
+        "SlideoutTrigger",
+        "slideoutContentVariants"
       ]
     }
   ],
+  "sides": [
+    "start",
+    "end",
+    "top",
+    "bottom"
+  ],
+  "sizes": [
+    "sm",
+    "md",
+    "lg"
+  ],
+  "variants": [
+    "floating",
+    "full"
+  ],
+  "recommendedFor": [
+    "Editing or inspecting a record beside the page without leaving it",
+    "Filters, details, settings, and navigation panels that slide in from an edge, including mobile menus"
+  ],
+  "avoidWhen": [
+    "Short confirmations; use Alert Dialog",
+    "Centered tasks that need full attention; use Modal",
+    "Panels that should stay open as part of the layout; use Resizable or a page region"
+  ],
+  "features": [
+    "focus trap",
+    "outside dismissal",
+    "Escape dismissal",
+    "logical sides",
+    "floating and full variants",
+    "header text action",
+    "scrollable body",
+    "stacked footer actions",
+    "fills the screen below 640px"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "placement": "Use side=\"start\" and side=\"end\" for logical placement; CSS start/end edges mirror under RTL.",
+    "textDirection": "Title and description use dir=\"auto\" for Arabic and English copy.",
+    "semantics": "Radix Dialog handles modal semantics, focus trapping, dismissal, and focus return."
+  },
   "files": [
     {
-      "source": "components/expanded/slideout.css",
-      "target": "{{ui}}/expanded/slideout.css"
-    },
-    {
-      "source": "components/expanded/Slideout.tsx",
-      "target": "{{ui}}/expanded/Slideout.tsx"
+      "source": "components/slideout.tsx",
+      "target": "{{ui}}/slideout.tsx"
     }
   ],
   "examples": [
-    "examples/expanded/slideout-demo.tsx"
+    "examples/slideout-demo.tsx"
   ],
   "tokens": [
-    "--bh-bg-default",
-    "--bh-bg-dim",
-    "--bh-bg-muted",
+    "--bh-bg-backdrop",
     "--bh-bg-neutral-medium",
     "--bh-bg-raised",
-    "--bh-border-default",
-    "--bh-border-input",
     "--bh-border-subtle",
-    "--bh-content-brand-default",
     "--bh-content-default",
-    "--bh-content-link",
-    "--bh-content-on-color",
     "--bh-content-subtle",
-    "--bh-content-success-default",
-    "--bh-control-default",
-    "--bh-font-family",
-    "--bh-icon-stroke-220",
-    "--bh-interactive-ghost-hover",
     "--bh-radius-2xl-12",
     "--bh-radius-full",
-    "--bh-radius-lg-8",
     "--bh-space-12xl-128",
-    "--bh-space-19xl-384",
-    "--bh-space-2xl-14",
+    "--bh-space-16xl-256",
+    "--bh-space-17xl-288",
     "--bh-space-3xl-16",
     "--bh-space-4xl-20",
     "--bh-space-5xl-24",
-    "--bh-space-6xl-32",
-    "--bh-space-7xl-40",
+    "--bh-space-8xl-48",
     "--bh-space-9xl-64",
     "--bh-space-lg-10",
     "--bh-space-md-8",
-    "--bh-space-sm-6",
-    "--bh-space-xl-12",
-    "--bh-space-xs-4",
     "--bh-space-xxs-2",
-    "--bh-space-xxxs-1",
-    "--bh-text-body-md-regular-font-size",
-    "--bh-text-body-md-regular-letter-spacing",
-    "--bh-text-body-md-regular-line-height",
+    "--bh-text-body-sm-regular-font-size",
+    "--bh-text-body-sm-regular-font-weight",
+    "--bh-text-body-sm-regular-letter-spacing",
+    "--bh-text-body-sm-regular-line-height",
     "--bh-text-heading-sm-medium-font-size",
     "--bh-text-heading-sm-medium-font-weight",
+    "--bh-text-heading-sm-medium-letter-spacing",
     "--bh-text-heading-sm-medium-line-height",
     "--bh-text-heading-xs-medium-font-size",
     "--bh-text-heading-xs-medium-line-height",
     "--bh-width-lg-512",
     "--bh-width-sm-384",
     "--bh-width-xs-320",
-    "--elevation-component-focus-ring",
-    "--elevation-component-focus-stroke"
+    "--bh-z-overlay"
   ]
 }

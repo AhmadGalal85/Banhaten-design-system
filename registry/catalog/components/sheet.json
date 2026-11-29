@@ -1,13 +1,11 @@
 {
-  "description": "Radix Dialog-based edge panel with logical start/end placement, top and bottom placement, size variants, overlay, close control, header, body, footer, and RTL-safe layout.",
-  "lifecycle": "stable",
+  "description": "Deprecated: use Slideout instead. Removal is planned for 0.15.0. Every Sheet part forwards to the Slideout part of the same name; size default maps to md.",
+  "lifecycle": "deprecated",
   "since": "0.1.3",
-  "dependencies": {
-    "@radix-ui/react-dialog": "^1.1.16",
-    "class-variance-authority": "^0.7.1",
-    "lucide-react": "^1.17.0"
-  },
-  "registryDependencies": [],
+  "dependencies": {},
+  "registryDependencies": [
+    "slideout"
+  ],
   "parts": [
     "Sheet",
     "SheetTrigger",
@@ -54,13 +52,12 @@
     "lg"
   ],
   "recommendedFor": [
-    "Editing or inspecting a record beside the page without leaving it",
-    "Filters, settings, and navigation panels that slide in from an edge, including mobile menus"
+    "Existing code only, until it moves to Slideout before 0.15.0"
   ],
   "avoidWhen": [
+    "Any new edge panel; use Slideout",
     "Short confirmations; use Alert Dialog",
-    "Centered tasks that need full attention; use Modal",
-    "Panels that should stay open as part of the layout; use Resizable or a page region"
+    "Centered tasks that need full attention; use Modal"
   ],
   "features": [
     "focus trap",
@@ -85,41 +82,5 @@
   "examples": [
     "examples/sheet-demo.tsx"
   ],
-  "tokens": [
-    "--bh-bg-backdrop",
-    "--bh-bg-raised",
-    "--bh-border-subtle",
-    "--bh-content-default",
-    "--bh-content-subtle",
-    "--bh-icon-stroke-200",
-    "--bh-interactive-ghost-hover",
-    "--bh-radius-2xl-12",
-    "--bh-radius-full",
-    "--bh-space-12xl-128",
-    "--bh-space-16xl-256",
-    "--bh-space-17xl-288",
-    "--bh-space-3xl-16",
-    "--bh-space-4xl-20",
-    "--bh-space-5xl-24",
-    "--bh-space-6xl-32",
-    "--bh-space-8xl-48",
-    "--bh-space-9xl-64",
-    "--bh-space-lg-10",
-    "--bh-space-md-8",
-    "--bh-space-xs-4",
-    "--bh-text-body-sm-regular-font-size",
-    "--bh-text-body-sm-regular-font-weight",
-    "--bh-text-body-sm-regular-letter-spacing",
-    "--bh-text-body-sm-regular-line-height",
-    "--bh-text-heading-sm-medium-font-size",
-    "--bh-text-heading-sm-medium-font-weight",
-    "--bh-text-heading-sm-medium-letter-spacing",
-    "--bh-text-heading-sm-medium-line-height",
-    "--bh-width-lg-512",
-    "--bh-width-sm-384",
-    "--bh-width-xs-320",
-    "--bh-z-overlay",
-    "--elevation-component-default",
-    "--elevation-component-focus-ring-sm"
-  ]
+  "tokens": []
 }
