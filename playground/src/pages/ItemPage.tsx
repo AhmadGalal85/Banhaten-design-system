@@ -1,36 +1,64 @@
+import * as React from "react"
 import {
-  ChevronRightIcon,
-  FileTextIcon,
-  FolderIcon,
-  ShieldIcon,
-  UserIcon,
-} from "lucide-react"
+  ChevronRight as ChevronRightIcon,
+  Cloud as CloudIcon,
+  ContentCopy as ContentCopyIcon,
+  CreditCard as CreditCardIcon,
+  Delete as DeleteIcon,
+  Description as DescriptionIcon,
+  Download as DownloadIcon,
+  Group as GroupIcon,
+  Language as LanguageIcon,
+  Lock as LockIcon,
+  Logout as LogoutIcon,
+  Mail as MailIcon,
+  MoreVert as MoreVertIcon,
+  Person as PersonIcon,
+  ReceiptLong as ReceiptLongIcon,
+  RocketLaunch as RocketLaunchIcon,
+  Settings as SettingsIcon,
+  Shield as ShieldIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { castPortrait } from "../lib/portraits"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import {
   Item,
   ItemActions,
   ItemContent,
   ItemDescription,
+  ItemFooter,
   ItemGroup,
+  ItemHeader,
   ItemMedia,
-  ItemSeparator,
   ItemTitle,
 } from "@/components/ui/item"
+import { Progress } from "@/components/ui/progress"
+import { Radio } from "@/components/ui/radio-group"
+import { Toggle } from "@/components/ui/toggle"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 
 // Rendered through the shared shell, which appends RegistryComponentDocs
 // (installation, usage, composition, API reference, RTL, live variants).
+// The examples follow the Figma Item page (Item · Examples board).
 
-const mennaPortrait = castPortrait("Menna")
-const natureImageUrl = new URL("../assets/images/nature-04.jpg", import.meta.url).href
+const portrait = {
+  menna: castPortrait("Menna"),
+  malek: castPortrait("Malek"),
+  laila: castPortrait("Laila"),
+  zeina: castPortrait("Zeina"),
+  salma: castPortrait("Salma"),
+  naguib: castPortrait("Naguib"),
+  seif: castPortrait("Seif"),
+}
 
 const itemSurfaces = [
   { id: "default", label: "Default" },
-  { id: "muted", label: "Muted" },
   { id: "outline", label: "Outline" },
+  { id: "muted", label: "Muted" },
 ] as const
 
 const itemSizes = [
@@ -39,28 +67,27 @@ const itemSizes = [
   { id: "lg", label: "lg" },
 ] as const
 
-const captionClass = "text-sm text-[var(--bh-content-subtle)]"
+const wrap = "grid w-full max-w-[var(--bh-width-md-448)] gap-[var(--bh-space-md-8)]"
+const chevronClass = "text-[var(--bh-content-muted)]"
 
-const baseCode = `import { FileTextIcon } from "lucide-react"
+const baseCode = `import { RocketLaunch as RocketLaunchIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
-import {
-  Item,
-  ItemContent,
-  ItemDescription,
-  ItemMedia,
-  ItemTitle,
-} from "@/components/ui/item"
+import { Toggle } from "@/components/ui/toggle"
+import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item"
 
 export function ItemBase() {
   return (
-    <Item>
+    <Item variant="outline">
       <ItemMedia>
-        <FileTextIcon aria-hidden="true" />
+        <RocketLaunchIcon />
       </ItemMedia>
       <ItemContent>
-        <ItemTitle>Launch checklist</ItemTitle>
-        <ItemDescription>Updated five minutes ago</ItemDescription>
+        <ItemTitle>Deploy notifications</ItemTitle>
+        <ItemDescription>Tell me when a build reaches production.</ItemDescription>
       </ItemContent>
+      <ItemActions>
+        <Toggle aria-label="Deploy notifications" defaultChecked />
+      </ItemActions>
     </Item>
   )
 }`
@@ -70,52 +97,41 @@ export function ItemPage() {
     <ComponentDocPage
       componentId="item"
       title="Item"
-      description="A flexible row for lists, settings, search results and files."
+      description="A row for lists, settings, people, files and choices."
       base={{
         children: (
-          <div className="w-full max-w-md">
-            <Item>
+          <div className={wrap}>
+            <Item variant="outline">
               <ItemMedia>
-                <FileTextIcon aria-hidden="true" />
+                <RocketLaunchIcon />
               </ItemMedia>
               <ItemContent>
-                <ItemTitle>Launch checklist</ItemTitle>
-                <ItemDescription>Updated five minutes ago</ItemDescription>
+                <ItemTitle>Deploy notifications</ItemTitle>
+                <ItemDescription>Tell me when a build reaches production.</ItemDescription>
               </ItemContent>
+              <ItemActions>
+                <Toggle aria-label="Deploy notifications" defaultChecked />
+              </ItemActions>
             </Item>
           </div>
         ),
         code: baseCode,
         description:
-          "The default row: icon media, title, and description at the md size on a transparent surface. Every alternative below varies one axis of this same row.",
+          "An md row: a 20px icon on the title line, a 14/20 title and description, and a Toggle. With two lines of text it is 70px tall.",
       }}
       anatomy={{
         description:
-          "Rows are the three sizes and the min-height token behind each one. Scrub the surface variant, and add the media slot to see how the 40px media box changes the measured height, gap, and icon column.",
+          "sm, md and lg rows are 52, 70 and 80px tall with two lines of text. Padding, radius, text and icon size all change with the size; the media sits on the title line.",
         options: [
-          {
-            id: "size",
-            label: "Size",
-            values: itemSizes.map((size) => ({
-              id: size.id,
-              label: size.label,
-            })),
-          },
-          {
-            id: "variant",
-            label: "Variant",
-            values: itemSurfaces.map((surface) => ({
-              id: surface.id,
-              label: surface.label,
-            })),
-          },
+          { id: "size", label: "Size", values: itemSizes.map((size) => ({ id: size.id, label: size.label })) },
+          { id: "variant", label: "Variant", values: itemSurfaces.map((surface) => ({ id: surface.id, label: surface.label })) },
           {
             id: "media",
             label: "Media",
             values: [
-              { id: "none", label: "none" },
               { id: "icon", label: "icon" },
-              { id: "avatar", label: "avatar" },
+              { id: "tile", label: "tile" },
+              { id: "none", label: "none" },
             ],
           },
         ],
@@ -125,20 +141,17 @@ export function ItemPage() {
             variant={selection.variant as "default" | "muted" | "outline"}
           >
             {selection.media !== "none" && (
-              <ItemMedia
-                data-anatomy-label="icon"
-                variant={selection.media as "avatar" | "icon"}
-              >
-                {selection.media === "avatar" ? (
-                  <UserIcon aria-hidden="true" />
-                ) : (
-                  <FileTextIcon aria-hidden="true" />
-                )}
+              <ItemMedia data-anatomy-label="media" variant={selection.media as "icon" | "tile"}>
+                <RocketLaunchIcon />
               </ItemMedia>
             )}
             <ItemContent>
-              <ItemTitle>Item</ItemTitle>
+              <ItemTitle>Deploy notifications</ItemTitle>
+              <ItemDescription>Tell me when a build reaches production.</ItemDescription>
             </ItemContent>
+            <ItemActions>
+              <ChevronRightIcon className={chevronClass} data-rtl-flip="true" />
+            </ItemActions>
           </Item>
         ),
       }}
@@ -147,536 +160,696 @@ export function ItemPage() {
   )
 }
 
+function SettingsExample() {
+  return (
+    <ItemGroup aria-label="Notifications" className="w-full max-w-[var(--bh-width-md-448)]">
+      <Item role="listitem">
+        <ItemMedia><RocketLaunchIcon /></ItemMedia>
+        <ItemContent>
+          <ItemTitle>Deploy notifications</ItemTitle>
+          <ItemDescription>Tell me when a build reaches production.</ItemDescription>
+        </ItemContent>
+        <ItemActions><Toggle aria-label="Deploy notifications" defaultChecked /></ItemActions>
+      </Item>
+      <Item role="listitem">
+        <ItemMedia><MailIcon /></ItemMedia>
+        <ItemContent>
+          <ItemTitle>Weekly digest</ItemTitle>
+          <ItemDescription>A short summary every Sunday morning.</ItemDescription>
+        </ItemContent>
+        <ItemActions><Toggle aria-label="Weekly digest" /></ItemActions>
+      </Item>
+      <Item role="listitem">
+        <ItemMedia><LockIcon /></ItemMedia>
+        <ItemContent>
+          <ItemTitle>Sign-in alerts</ItemTitle>
+          <ItemDescription>Required by your workspace admin.</ItemDescription>
+        </ItemContent>
+        <ItemActions><Toggle aria-label="Sign-in alerts" defaultChecked disabled /></ItemActions>
+      </Item>
+    </ItemGroup>
+  )
+}
+
+function ChooseOneExample() {
+  const [plan, setPlan] = React.useState("pro")
+  const plans = [
+    { id: "free", title: "Free", description: "For one person, up to 3 projects.", price: "EGP 0" },
+    { id: "pro", title: "Pro", description: "Unlimited projects and history.", price: "EGP 450 / month" },
+    { id: "team", title: "Team", description: "Shared workspace and admin roles.", price: "EGP 1,200 / month" },
+  ]
+
+  return (
+    <div aria-label="Plan" className={wrap} role="radiogroup">
+      {plans.map((option) => (
+        <Item asChild key={option.id} selected={plan === option.id} variant="outline">
+          <label>
+            <ItemMedia variant="default">
+              <Radio checked={plan === option.id} name="item-plan" onChange={() => setPlan(option.id)} value={option.id} />
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>{option.title}</ItemTitle>
+              <ItemDescription>{option.description}</ItemDescription>
+            </ItemContent>
+            <ItemActions className="text-[var(--bh-content-default)]">{option.price}</ItemActions>
+          </label>
+        </Item>
+      ))}
+    </div>
+  )
+}
+
 const itemAlternatives: DocAlternative[] = [
   {
-    id: "variants",
-    title: "Variants",
-    code: `<div className="grid w-full max-w-md gap-4">
-  {[
-    { id: "default", label: "Default" },
-    { id: "muted", label: "Muted" },
-    { id: "outline", label: "Outline" },
-  ].map((surface) => (
-    <div key={surface.id} className="grid gap-2">
-      <p className="text-sm text-[var(--bh-content-subtle)]">{surface.label}</p>
-      <Item variant={surface.id}>
-        <ItemMedia>
-          <FileTextIcon aria-hidden="true" />
+    id: "settings",
+    title: "Settings with switches",
+    code: `<ItemGroup aria-label="Notifications">
+  <Item role="listitem">
+    <ItemMedia><RocketLaunchIcon /></ItemMedia>
+    <ItemContent>
+      <ItemTitle>Deploy notifications</ItemTitle>
+      <ItemDescription>Tell me when a build reaches production.</ItemDescription>
+    </ItemContent>
+    <ItemActions><Toggle aria-label="Deploy notifications" defaultChecked /></ItemActions>
+  </Item>
+  <Item role="listitem">
+    <ItemMedia><MailIcon /></ItemMedia>
+    <ItemContent>
+      <ItemTitle>Weekly digest</ItemTitle>
+      <ItemDescription>A short summary every Sunday morning.</ItemDescription>
+    </ItemContent>
+    <ItemActions><Toggle aria-label="Weekly digest" /></ItemActions>
+  </Item>
+  <Item role="listitem">
+    <ItemMedia><LockIcon /></ItemMedia>
+    <ItemContent>
+      <ItemTitle>Sign-in alerts</ItemTitle>
+      <ItemDescription>Required by your workspace admin.</ItemDescription>
+    </ItemContent>
+    <ItemActions><Toggle aria-label="Sign-in alerts" defaultChecked disabled /></ItemActions>
+  </Item>
+</ItemGroup>`,
+    children: <SettingsExample />,
+  },
+  {
+    id: "navigation",
+    title: "Navigation",
+    code: `<ItemGroup aria-label="Settings">
+  <Item asChild>
+    <a href="#billing">
+      <ItemMedia><CreditCardIcon /></ItemMedia>
+      <ItemContent>
+        <ItemTitle>Billing</ItemTitle>
+        <ItemDescription>Pro plan, renews 12 March</ItemDescription>
+      </ItemContent>
+      <ItemActions><ChevronRightIcon data-rtl-flip="true" /></ItemActions>
+    </a>
+  </Item>
+  <Item asChild>
+    <a href="#security">
+      <ItemMedia><ShieldIcon /></ItemMedia>
+      <ItemContent>
+        <ItemTitle>Security</ItemTitle>
+        <ItemDescription>Password and two-step sign in</ItemDescription>
+      </ItemContent>
+      <ItemActions>
+        <Badge badgeStyle="light" color="danger">2FA off</Badge>
+        <ChevronRightIcon data-rtl-flip="true" />
+      </ItemActions>
+    </a>
+  </Item>
+  <Item asChild>
+    <a href="#team">
+      <ItemMedia><GroupIcon /></ItemMedia>
+      <ItemContent>
+        <ItemTitle>Team</ItemTitle>
+        <ItemDescription>Menna, Malek and 6 others</ItemDescription>
+      </ItemContent>
+      <ItemActions>8 members<ChevronRightIcon data-rtl-flip="true" /></ItemActions>
+    </a>
+  </Item>
+</ItemGroup>`,
+    children: (
+      <ItemGroup aria-label="Settings" className="w-full max-w-[var(--bh-width-md-448)]">
+        <Item asChild>
+          <a href="#billing">
+            <ItemMedia><CreditCardIcon /></ItemMedia>
+            <ItemContent>
+              <ItemTitle>Billing</ItemTitle>
+              <ItemDescription>Pro plan, renews 12 March</ItemDescription>
+            </ItemContent>
+            <ItemActions><ChevronRightIcon className={chevronClass} data-rtl-flip="true" /></ItemActions>
+          </a>
+        </Item>
+        <Item asChild>
+          <a href="#security">
+            <ItemMedia><ShieldIcon /></ItemMedia>
+            <ItemContent>
+              <ItemTitle>Security</ItemTitle>
+              <ItemDescription>Password and two-step sign in</ItemDescription>
+            </ItemContent>
+            <ItemActions>
+              <Badge badgeStyle="light" color="danger">2FA off</Badge>
+              <ChevronRightIcon className={chevronClass} data-rtl-flip="true" />
+            </ItemActions>
+          </a>
+        </Item>
+        <Item asChild>
+          <a href="#team">
+            <ItemMedia><GroupIcon /></ItemMedia>
+            <ItemContent>
+              <ItemTitle>Team</ItemTitle>
+              <ItemDescription>Menna, Malek and 6 others</ItemDescription>
+            </ItemContent>
+            <ItemActions>8 members<ChevronRightIcon className={chevronClass} data-rtl-flip="true" /></ItemActions>
+          </a>
+        </Item>
+      </ItemGroup>
+    ),
+  },
+  {
+    id: "title-only",
+    title: "Title only",
+    code: `<ItemGroup aria-label="Account" size="sm">
+  <Item asChild>
+    <a href="#profile">
+      <ItemMedia><PersonIcon /></ItemMedia>
+      <ItemContent><ItemTitle>Profile</ItemTitle></ItemContent>
+      <ItemActions><ChevronRightIcon data-rtl-flip="true" /></ItemActions>
+    </a>
+  </Item>
+  <Item asChild>
+    <a href="#language">
+      <ItemMedia><LanguageIcon /></ItemMedia>
+      <ItemContent><ItemTitle>Language</ItemTitle></ItemContent>
+      <ItemActions>English<ChevronRightIcon data-rtl-flip="true" /></ItemActions>
+    </a>
+  </Item>
+  <Item asChild>
+    <button type="button">
+      <ItemMedia className="text-[var(--bh-content-danger-default)]"><LogoutIcon /></ItemMedia>
+      <ItemContent><ItemTitle className="text-[var(--bh-content-danger-default)]">Log out</ItemTitle></ItemContent>
+    </button>
+  </Item>
+</ItemGroup>`,
+    children: (
+      <ItemGroup aria-label="Account" className="w-full max-w-[var(--bh-width-md-448)]" size="sm">
+        <Item asChild>
+          <a href="#profile">
+            <ItemMedia><PersonIcon /></ItemMedia>
+            <ItemContent><ItemTitle>Profile</ItemTitle></ItemContent>
+            <ItemActions><ChevronRightIcon className={chevronClass} data-rtl-flip="true" /></ItemActions>
+          </a>
+        </Item>
+        <Item asChild>
+          <a href="#language">
+            <ItemMedia><LanguageIcon /></ItemMedia>
+            <ItemContent><ItemTitle>Language</ItemTitle></ItemContent>
+            <ItemActions>English<ChevronRightIcon className={chevronClass} data-rtl-flip="true" /></ItemActions>
+          </a>
+        </Item>
+        <Item asChild>
+          <button type="button">
+            <ItemMedia className="text-[var(--bh-content-danger-default)]"><LogoutIcon /></ItemMedia>
+            <ItemContent><ItemTitle className="text-[var(--bh-content-danger-default)]">Log out</ItemTitle></ItemContent>
+          </button>
+        </Item>
+      </ItemGroup>
+    ),
+  },
+  {
+    id: "people",
+    title: "People",
+    code: `<Item variant="outline">
+  <ItemMedia variant="default">
+    <Avatar size="xl"><AvatarImage alt="" src="/avatars/avatar-02.jpg" /><AvatarFallback>MH</AvatarFallback></Avatar>
+  </ItemMedia>
+  <ItemContent>
+    <ItemTitle>Menna Hassan</ItemTitle>
+    <ItemDescription>menna@atriblabs.com</ItemDescription>
+  </ItemContent>
+  <ItemActions><Badge badgeStyle="light" color="purple">Owner</Badge></ItemActions>
+</Item>
+<Item variant="outline">
+  <ItemMedia variant="default">
+    <Avatar size="xl"><AvatarImage alt="" src="/avatars/avatar-04.jpg" /><AvatarFallback>LM</AvatarFallback></Avatar>
+  </ItemMedia>
+  <ItemContent>
+    <ItemTitle>Laila Mansour</ItemTitle>
+    <ItemDescription>Invited 2 days ago</ItemDescription>
+  </ItemContent>
+  <ItemActions>
+    <Badge badgeStyle="light" color="amber">Pending</Badge>
+    <Button size="sm" variant="outline">Resend</Button>
+  </ItemActions>
+</Item>`,
+    children: (
+      <div className={wrap}>
+        <Item variant="outline">
+          <ItemMedia variant="default">
+            <Avatar size="xl"><AvatarImage alt="" src={portrait.menna} /><AvatarFallback>MH</AvatarFallback></Avatar>
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle>Menna Hassan</ItemTitle>
+            <ItemDescription>menna@atriblabs.com</ItemDescription>
+          </ItemContent>
+          <ItemActions><Badge badgeStyle="light" color="purple">Owner</Badge></ItemActions>
+        </Item>
+        <Item variant="outline">
+          <ItemMedia variant="default">
+            <Avatar size="xl"><AvatarImage alt="" src={portrait.malek} /><AvatarFallback>MA</AvatarFallback></Avatar>
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle>Malek Adel</ItemTitle>
+            <ItemDescription>malek@atriblabs.com</ItemDescription>
+          </ItemContent>
+          <ItemActions>
+            <Badge badgeStyle="light">Member</Badge>
+            <Button aria-label="More for Malek Adel" size="icon-sm" variant="ghost"><MoreVertIcon /></Button>
+          </ItemActions>
+        </Item>
+        <Item variant="outline">
+          <ItemMedia variant="default">
+            <Avatar size="xl"><AvatarImage alt="" src={portrait.laila} /><AvatarFallback>LM</AvatarFallback></Avatar>
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle>Laila Mansour</ItemTitle>
+            <ItemDescription>Invited 2 days ago</ItemDescription>
+          </ItemContent>
+          <ItemActions>
+            <Badge badgeStyle="light" color="amber">Pending</Badge>
+            <Button size="sm" variant="outline">Resend</Button>
+          </ItemActions>
+        </Item>
+      </div>
+    ),
+  },
+  {
+    id: "files",
+    title: "Files",
+    code: `<Item variant="outline">
+  <ItemMedia variant="tile"><DescriptionIcon /></ItemMedia>
+  <ItemContent>
+    <ItemTitle>Q3 report.pdf</ItemTitle>
+    <ItemDescription>2.4 MB · Today</ItemDescription>
+  </ItemContent>
+  <ItemActions>
+    <Button aria-label="Download Q3 report.pdf" size="icon-sm" variant="ghost"><DownloadIcon /></Button>
+    <Button aria-label="More for Q3 report.pdf" size="icon-sm" variant="ghost"><MoreVertIcon /></Button>
+  </ItemActions>
+</Item>
+<Item variant="outline">
+  <ItemMedia variant="tile"><DescriptionIcon /></ItemMedia>
+  <ItemContent>
+    <ItemTitle>Contract draft.docx</ItemTitle>
+    <ItemDescription>Uploading · 1.2 of 2 MB</ItemDescription>
+    <ItemFooter className="block"><Progress aria-label="Contract draft.docx upload" showIndicator={false} size="sm" value={60} /></ItemFooter>
+  </ItemContent>
+</Item>`,
+    children: (
+      <div className={wrap}>
+        <Item variant="outline">
+          <ItemMedia variant="tile"><DescriptionIcon /></ItemMedia>
+          <ItemContent>
+            <ItemTitle>Q3 report.pdf</ItemTitle>
+            <ItemDescription>2.4 MB · Today</ItemDescription>
+          </ItemContent>
+          <ItemActions>
+            <Button aria-label="Download Q3 report.pdf" size="icon-sm" variant="ghost"><DownloadIcon /></Button>
+            <Button aria-label="More for Q3 report.pdf" size="icon-sm" variant="ghost"><MoreVertIcon /></Button>
+          </ItemActions>
+        </Item>
+        <Item variant="outline">
+          <ItemMedia variant="tile"><DescriptionIcon /></ItemMedia>
+          <ItemContent>
+            <ItemTitle>Contract draft.docx</ItemTitle>
+            <ItemDescription>Uploading · 1.2 of 2 MB</ItemDescription>
+            <ItemFooter className="block"><Progress aria-label="Contract draft.docx upload" showIndicator={false} size="sm" value={60} /></ItemFooter>
+          </ItemContent>
+        </Item>
+      </div>
+    ),
+  },
+  {
+    id: "choose-one",
+    title: "Choose one",
+    code: `const [plan, setPlan] = React.useState("pro")
+
+<div aria-label="Plan" role="radiogroup">
+  {plans.map((option) => (
+    <Item asChild key={option.id} selected={plan === option.id} variant="outline">
+      <label>
+        <ItemMedia variant="default">
+          <Radio checked={plan === option.id} name="plan" onChange={() => setPlan(option.id)} value={option.id} />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Launch checklist</ItemTitle>
-          <ItemDescription>Updated five minutes ago</ItemDescription>
+          <ItemTitle>{option.title}</ItemTitle>
+          <ItemDescription>{option.description}</ItemDescription>
         </ItemContent>
-      </Item>
-    </div>
+        <ItemActions className="text-[var(--bh-content-default)]">{option.price}</ItemActions>
+      </label>
+    </Item>
   ))}
 </div>`,
+    children: <ChooseOneExample />,
+  },
+  {
+    id: "checkbox-list",
+    title: "Checkbox list",
+    code: `<ItemGroup aria-label="Notify me by">
+  <Item asChild>
+    <label>
+      <ItemMedia variant="default"><Checkbox defaultChecked /></ItemMedia>
+      <ItemContent>
+        <ItemTitle>Email</ItemTitle>
+        <ItemDescription>Receipts and invoices</ItemDescription>
+      </ItemContent>
+    </label>
+  </Item>
+  <Item asChild>
+    <label>
+      <ItemMedia variant="default"><Checkbox /></ItemMedia>
+      <ItemContent>
+        <ItemTitle>SMS</ItemTitle>
+        <ItemDescription>Only sign-in codes</ItemDescription>
+      </ItemContent>
+    </label>
+  </Item>
+</ItemGroup>`,
     children: (
-      <div className="grid w-full max-w-md gap-4">
-        {itemSurfaces.map((surface) => (
-          <div key={surface.id} className="grid gap-2">
-            <p className={captionClass}>{surface.label}</p>
-            <Item variant={surface.id}>
-              <ItemMedia>
-                <FileTextIcon aria-hidden="true" />
-              </ItemMedia>
-              <ItemContent>
-                <ItemTitle>Launch checklist</ItemTitle>
-                <ItemDescription>Updated five minutes ago</ItemDescription>
-              </ItemContent>
-            </Item>
-          </div>
-        ))}
+      <ItemGroup aria-label="Notify me by" className="w-full max-w-[var(--bh-width-md-448)]">
+        <Item asChild>
+          <label>
+            <ItemMedia variant="default"><Checkbox defaultChecked /></ItemMedia>
+            <ItemContent>
+              <ItemTitle>Email</ItemTitle>
+              <ItemDescription>Receipts and invoices</ItemDescription>
+            </ItemContent>
+          </label>
+        </Item>
+        <Item asChild>
+          <label>
+            <ItemMedia variant="default"><Checkbox /></ItemMedia>
+            <ItemContent>
+              <ItemTitle>SMS</ItemTitle>
+              <ItemDescription>Only sign-in codes</ItemDescription>
+            </ItemContent>
+          </label>
+        </Item>
+      </ItemGroup>
+    ),
+  },
+  {
+    id: "actions",
+    title: "Primary and secondary actions",
+    code: `<Item variant="outline">
+  <ItemMedia variant="default">
+    <Avatar size="xl"><AvatarImage alt="" src="/avatars/avatar-08.jpg" /><AvatarFallback>ZF</AvatarFallback></Avatar>
+  </ItemMedia>
+  <ItemContent>
+    <ItemTitle>Marketing team invite</ItemTitle>
+    <ItemDescription>From Zeina Farouk</ItemDescription>
+  </ItemContent>
+  <ItemActions>
+    <Button size="sm" variant="outline">Decline</Button>
+    <Button size="sm">Accept</Button>
+  </ItemActions>
+</Item>
+<Item variant="outline">
+  <ItemMedia variant="tile"><ReceiptLongIcon /></ItemMedia>
+  <ItemContent>
+    <ItemTitle>Invoice #1042</ItemTitle>
+    <ItemDescription>EGP 2,400 · due 15 March</ItemDescription>
+  </ItemContent>
+  <ItemActions>
+    <Button size="sm">Pay now</Button>
+    <Button aria-label="More for invoice #1042" size="icon-sm" variant="ghost"><MoreVertIcon /></Button>
+  </ItemActions>
+</Item>
+<Item variant="outline">
+  <ItemMedia variant="tile"><ShieldIcon /></ItemMedia>
+  <ItemContent>
+    <ItemTitle>SSL certificate</ItemTitle>
+    <ItemDescription>
+      Expires in 9 days. <Button inline size="md" variant="link">Renew</Button>
+    </ItemDescription>
+  </ItemContent>
+  <ItemActions>
+    <Button aria-label="Copy certificate ID" size="icon-sm" variant="ghost"><ContentCopyIcon /></Button>
+    <Button aria-label="Delete certificate" size="icon-sm" variant="ghost"><DeleteIcon /></Button>
+  </ItemActions>
+</Item>`,
+    description:
+      "A link inside the description is one Link Button size smaller than the row: xs in sm rows, sm (size=\"md\") in md rows and md in lg rows, so the row keeps its height.",
+    children: (
+      <div className={wrap}>
+        <Item variant="outline">
+          <ItemMedia variant="default">
+            <Avatar size="xl"><AvatarImage alt="" src={portrait.zeina} /><AvatarFallback>ZF</AvatarFallback></Avatar>
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle>Marketing team invite</ItemTitle>
+            <ItemDescription>From Zeina Farouk</ItemDescription>
+          </ItemContent>
+          <ItemActions>
+            <Button size="sm" variant="outline">Decline</Button>
+            <Button size="sm">Accept</Button>
+          </ItemActions>
+        </Item>
+        <Item variant="outline">
+          <ItemMedia variant="tile"><ReceiptLongIcon /></ItemMedia>
+          <ItemContent>
+            <ItemTitle>Invoice #1042</ItemTitle>
+            <ItemDescription>EGP 2,400 · due 15 March</ItemDescription>
+          </ItemContent>
+          <ItemActions>
+            <Button size="sm">Pay now</Button>
+            <Button aria-label="More for invoice #1042" size="icon-sm" variant="ghost"><MoreVertIcon /></Button>
+          </ItemActions>
+        </Item>
+        <Item variant="outline">
+          <ItemMedia variant="tile"><ShieldIcon /></ItemMedia>
+          <ItemContent>
+            <ItemTitle>SSL certificate</ItemTitle>
+            <ItemDescription>
+              Expires in 9 days. <Button inline size="md" variant="link">Renew</Button>
+            </ItemDescription>
+          </ItemContent>
+          <ItemActions>
+            <Button aria-label="Copy certificate ID" size="icon-sm" variant="ghost"><ContentCopyIcon /></Button>
+            <Button aria-label="Delete certificate" size="icon-sm" variant="ghost"><DeleteIcon /></Button>
+          </ItemActions>
+        </Item>
+      </div>
+    ),
+  },
+  {
+    id: "activity",
+    title: "Activity feed",
+    code: `<ItemGroup aria-label="Activity" dividers={false}>
+  <Item role="listitem">
+    <ItemMedia variant="default">
+      <Avatar size="xl"><AvatarImage alt="" src="/avatars/avatar-06.jpg" /><AvatarFallback>SN</AvatarFallback></Avatar>
+    </ItemMedia>
+    <ItemContent>
+      <ItemTitle>Salma commented on Q3 report</ItemTitle>
+      <ItemDescription>Numbers look good, sending it today.</ItemDescription>
+    </ItemContent>
+    <ItemActions>2m<Badge badgeStyle="light" color="blue" type="dot">New</Badge></ItemActions>
+  </Item>
+  …
+</ItemGroup>`,
+    children: (
+      <ItemGroup aria-label="Activity" className="w-full max-w-[var(--bh-width-md-448)]" dividers={false}>
+        <Item role="listitem">
+          <ItemMedia variant="default">
+            <Avatar size="xl"><AvatarImage alt="" src={portrait.salma} /><AvatarFallback>SN</AvatarFallback></Avatar>
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle>Salma commented on Q3 report</ItemTitle>
+            <ItemDescription>Numbers look good, sending it today.</ItemDescription>
+          </ItemContent>
+          <ItemActions>2m<Badge badgeStyle="light" color="blue" type="dot">New</Badge></ItemActions>
+        </Item>
+        <Item role="listitem">
+          <ItemMedia variant="default">
+            <Avatar size="xl"><AvatarImage alt="" src={portrait.naguib} /><AvatarFallback>NF</AvatarFallback></Avatar>
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle>Naguib approved your leave</ItemTitle>
+            <ItemDescription>Thu 12 to Sun 15 March</ItemDescription>
+          </ItemContent>
+          <ItemActions>1h</ItemActions>
+        </Item>
+        <Item role="listitem">
+          <ItemMedia variant="default">
+            <Avatar size="xl"><AvatarImage alt="" src={portrait.seif} /><AvatarFallback>SM</AvatarFallback></Avatar>
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle>Seif deployed API server</ItemTitle>
+            <ItemDescription>Production · v2.14</ItemDescription>
+          </ItemContent>
+          <ItemActions>Yesterday</ItemActions>
+        </Item>
+      </ItemGroup>
+    ),
+  },
+  {
+    id: "header-footer",
+    title: "Header and footer",
+    code: `<Item variant="outline">
+  <ItemMedia variant="tile"><CloudIcon /></ItemMedia>
+  <ItemContent>
+    <ItemTitle>Storage</ItemTitle>
+    <ItemDescription>18.4 of 50 GB used</ItemDescription>
+    <ItemFooter className="block"><Progress aria-label="Storage used" showIndicator={false} size="sm" value={37} /></ItemFooter>
+  </ItemContent>
+  <ItemActions><Button size="sm" variant="outline">Upgrade</Button></ItemActions>
+</Item>
+<Item variant="outline">
+  <ItemMedia variant="tile"><DescriptionIcon /></ItemMedia>
+  <ItemContent>
+    <ItemHeader>Due Thursday</ItemHeader>
+    <ItemTitle>Approve March payroll</ItemTitle>
+    <ItemDescription>Laila sent it for review.</ItemDescription>
+    <ItemFooter>
+      <Button size="sm">Approve</Button>
+      <Button size="sm" variant="ghost">View</Button>
+    </ItemFooter>
+  </ItemContent>
+</Item>`,
+    children: (
+      <div className={wrap}>
+        <Item variant="outline">
+          <ItemMedia variant="tile"><CloudIcon /></ItemMedia>
+          <ItemContent>
+            <ItemTitle>Storage</ItemTitle>
+            <ItemDescription>18.4 of 50 GB used</ItemDescription>
+            <ItemFooter className="block"><Progress aria-label="Storage used" showIndicator={false} size="sm" value={37} /></ItemFooter>
+          </ItemContent>
+          <ItemActions><Button size="sm" variant="outline">Upgrade</Button></ItemActions>
+        </Item>
+        <Item variant="outline">
+          <ItemMedia variant="tile"><DescriptionIcon /></ItemMedia>
+          <ItemContent>
+            <ItemHeader>Due Thursday</ItemHeader>
+            <ItemTitle>Approve March payroll</ItemTitle>
+            <ItemDescription>Laila sent it for review.</ItemDescription>
+            <ItemFooter>
+              <Button size="sm">Approve</Button>
+              <Button size="sm" variant="ghost">View</Button>
+            </ItemFooter>
+          </ItemContent>
+        </Item>
       </div>
     ),
   },
   {
     id: "sizes",
     title: "Sizes",
-    code: `<div className="grid w-full max-w-md gap-4">
-  {["sm", "md", "lg"].map((size) => (
-    <div key={size} className="grid gap-2">
-      <p className="text-sm text-[var(--bh-content-subtle)]">{size}</p>
-      <Item size={size} variant="outline">
-        <ItemMedia>
-          <FileTextIcon aria-hidden="true" />
-        </ItemMedia>
-        <ItemContent>
-          <ItemTitle>Launch checklist</ItemTitle>
-        </ItemContent>
-      </Item>
-    </div>
-  ))}
-</div>`,
+    code: `<Item size="sm" variant="outline">
+  <ItemMedia><RocketLaunchIcon /></ItemMedia>
+  <ItemContent>
+    <ItemTitle>Deploy notifications</ItemTitle>
+    <ItemDescription>Tell me when a build reaches production.</ItemDescription>
+  </ItemContent>
+  <ItemActions><Toggle aria-label="Deploy notifications" defaultChecked size="sm" /></ItemActions>
+</Item>
+<Item size="md" variant="outline">…<Toggle size="md" /></Item>
+<Item size="lg" variant="outline">…<Toggle size="md" /></Item>`,
+    description: "sm 52, md 70 and lg 80px with two lines. Use Toggle sm in sm rows and md in md and lg rows.",
     children: (
-      <div className="grid w-full max-w-md gap-4">
+      <div className={wrap}>
         {itemSizes.map((size) => (
-          <div key={size.id} className="grid gap-2">
-            <p className={captionClass}>{size.label}</p>
-            <Item size={size.id} variant="outline">
-              <ItemMedia>
-                <FileTextIcon aria-hidden="true" />
-              </ItemMedia>
-              <ItemContent>
-                <ItemTitle>Launch checklist</ItemTitle>
-              </ItemContent>
-            </Item>
-          </div>
+          <Item key={size.id} size={size.id} variant="outline">
+            <ItemMedia><RocketLaunchIcon /></ItemMedia>
+            <ItemContent>
+              <ItemTitle>Deploy notifications</ItemTitle>
+              <ItemDescription>Tell me when a build reaches production.</ItemDescription>
+            </ItemContent>
+            <ItemActions>
+              <Toggle aria-label={`Deploy notifications, ${size.label}`} defaultChecked size={size.id === "sm" ? "sm" : "md"} />
+            </ItemActions>
+          </Item>
         ))}
       </div>
     ),
   },
   {
-    id: "media",
-    title: "With icon",
-    code: `<Item variant="outline">
-  <ItemMedia variant="icon">
-    <FolderIcon aria-hidden="true" />
-  </ItemMedia>
-  <ItemContent>
-    <ItemTitle>Brand assets</ItemTitle>
-    <ItemDescription>24 files, updated yesterday</ItemDescription>
-  </ItemContent>
-</Item>`,
+    id: "variants",
+    title: "Surfaces and states",
+    code: `<Item>…</Item>
+<Item variant="outline">…</Item>
+<Item variant="muted">…</Item>
+<Item selected variant="outline">…</Item>
+<Item disabled variant="outline">…</Item>`,
+    description:
+      "Default has no fill, for rows inside a card or Item Group. Rows that are links, buttons or labels take a hover fill.",
     children: (
-      <div className="w-full max-w-md">
-        <Item variant="outline">
-          <ItemMedia variant="icon">
-            <FolderIcon aria-hidden="true" />
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>Brand assets</ItemTitle>
-            <ItemDescription>24 files, updated yesterday</ItemDescription>
-          </ItemContent>
-        </Item>
-      </div>
-    ),
-  },
-  {
-    id: "avatar",
-    title: "With avatar",
-    code: `<Item variant="outline">
-  <ItemMedia variant="avatar">
-    <img alt="" src="/avatars/avatar-02.jpg" />
-  </ItemMedia>
-  <ItemContent>
-    <ItemTitle>Menna Hassan</ItemTitle>
-    <ItemDescription>Engineering manager</ItemDescription>
-  </ItemContent>
-</Item>`,
-    children: (
-      <div className="w-full max-w-md">
-        <Item variant="outline">
-          <ItemMedia variant="avatar">
-            <img alt="" src={mennaPortrait} />
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>Menna Hassan</ItemTitle>
-            <ItemDescription>Engineering manager</ItemDescription>
-          </ItemContent>
-        </Item>
-      </div>
-    ),
-  },
-  {
-    id: "image",
-    title: "With image",
-    code: `const natureImageUrl = new URL("../assets/images/nature-04.jpg", import.meta.url).href
-
-<Item variant="outline">
-  <ItemMedia variant="image">
-    <img alt="" src={natureImageUrl} />
-  </ItemMedia>
-  <ItemContent>
-    <ItemTitle>Nile corniche walk</ItemTitle>
-    <ItemDescription>Saturday, 7:00 AM</ItemDescription>
-  </ItemContent>
-</Item>`,
-    children: (
-      <div className="w-full max-w-md">
-        <Item variant="outline">
-          <ItemMedia variant="image">
-            <img alt="" src={natureImageUrl} />
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>Nile corniche walk</ItemTitle>
-            <ItemDescription>Saturday, 7:00 AM</ItemDescription>
-          </ItemContent>
-        </Item>
-      </div>
-    ),
-  },
-  {
-    id: "content",
-    title: "Title only",
-    code: `<Item variant="outline">
-  <ItemMedia>
-    <FileTextIcon aria-hidden="true" />
-  </ItemMedia>
-  <ItemContent>
-    <ItemTitle>Launch checklist</ItemTitle>
-  </ItemContent>
-</Item>`,
-    children: (
-      <div className="w-full max-w-md">
-        <Item variant="outline">
-          <ItemMedia>
-            <FileTextIcon aria-hidden="true" />
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>Launch checklist</ItemTitle>
-          </ItemContent>
-        </Item>
-      </div>
-    ),
-  },
-  {
-    id: "long-text",
-    title: "Long text",
-    code: `<Item variant="outline">
-  <ItemMedia>
-    <FileTextIcon aria-hidden="true" />
-  </ItemMedia>
-  <ItemContent>
-    <ItemTitle>Weekend market opening checklist</ItemTitle>
-    <ItemDescription>
-      Each stall opens from the same printed list, from fruit crates to
-      price boards.
-    </ItemDescription>
-  </ItemContent>
-</Item>`,
-    children: (
-      <div className="w-full max-w-md">
-        <Item variant="outline">
-          <ItemMedia>
-            <FileTextIcon aria-hidden="true" />
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>Weekend market opening checklist</ItemTitle>
-            <ItemDescription>
-              Each stall opens from the same printed list, from fruit crates to
-              price boards.
-            </ItemDescription>
-          </ItemContent>
-        </Item>
-      </div>
-    ),
-  },
-  {
-    id: "actions",
-    title: "With actions",
-    code: `<ItemGroup aria-label="Shared folders" className="w-full max-w-md">
-  <Item role="listitem" variant="outline">
-    <ItemMedia>
-      <FolderIcon aria-hidden="true" />
-    </ItemMedia>
-    <ItemContent>
-      <ItemTitle>Design tokens</ItemTitle>
-      <ItemDescription>12 files, updated today</ItemDescription>
-    </ItemContent>
-    <ItemActions>
-      <Badge badgeStyle="light" color="green">
-        Synced
-      </Badge>
-      <Button aria-label="Open Design tokens" size="icon-md" variant="ghost">
-        <ChevronRightIcon aria-hidden="true" data-rtl-flip="true" />
-      </Button>
-    </ItemActions>
-  </Item>
-  <Item role="listitem" variant="outline">
-    <ItemMedia>
-      <ShieldIcon aria-hidden="true" />
-    </ItemMedia>
-    <ItemContent>
-      <ItemTitle>Access policy</ItemTitle>
-      <ItemDescription>Two reviewers required</ItemDescription>
-    </ItemContent>
-    <ItemActions>
-      <Button size="md" variant="ghost">
-        Rename
-      </Button>
-      <Button size="md" variant="outline">
-        Share
-      </Button>
-    </ItemActions>
-  </Item>
-</ItemGroup>`,
-    children: (
-      <ItemGroup aria-label="Shared folders" className="w-full max-w-md">
-        <Item role="listitem" variant="outline">
-          <ItemMedia>
-            <FolderIcon aria-hidden="true" />
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>Design tokens</ItemTitle>
-            <ItemDescription>12 files, updated today</ItemDescription>
-          </ItemContent>
-          <ItemActions>
-            <Badge badgeStyle="light" color="green">
-              Synced
-            </Badge>
-            <Button aria-label="Open Design tokens" size="icon-md" variant="ghost">
-              <ChevronRightIcon aria-hidden="true" data-rtl-flip="true" />
-            </Button>
-          </ItemActions>
-        </Item>
-        <Item role="listitem" variant="outline">
-          <ItemMedia>
-            <ShieldIcon aria-hidden="true" />
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>Access policy</ItemTitle>
-            <ItemDescription>Two reviewers required</ItemDescription>
-          </ItemContent>
-          <ItemActions>
-            <Button size="md" variant="ghost">
-              Rename
-            </Button>
-            <Button size="md" variant="outline">
-              Share
-            </Button>
-          </ItemActions>
-        </Item>
-      </ItemGroup>
-    ),
-  },
-  {
-    id: "grouping",
-    title: "Group with separators",
-    code: `<ItemGroup aria-label="Recent documents" className="w-full max-w-md">
-  <Item role="listitem">
-    <ItemMedia>
-      <FileTextIcon aria-hidden="true" />
-    </ItemMedia>
-    <ItemContent>
-      <ItemTitle>Launch checklist</ItemTitle>
-      <ItemDescription>Updated five minutes ago</ItemDescription>
-    </ItemContent>
-  </Item>
-  <ItemSeparator />
-  <Item role="listitem">
-    <ItemMedia>
-      <FolderIcon aria-hidden="true" />
-    </ItemMedia>
-    <ItemContent>
-      <ItemTitle>Brand assets</ItemTitle>
-      <ItemDescription>Updated yesterday</ItemDescription>
-    </ItemContent>
-  </Item>
-  <ItemSeparator />
-  <Item role="listitem">
-    <ItemMedia>
-      <ShieldIcon aria-hidden="true" />
-    </ItemMedia>
-    <ItemContent>
-      <ItemTitle>Access policy</ItemTitle>
-      <ItemDescription>Updated last week</ItemDescription>
-    </ItemContent>
-  </Item>
-</ItemGroup>`,
-    children: (
-      <ItemGroup aria-label="Recent documents" className="w-full max-w-md">
-        <Item role="listitem">
-          <ItemMedia>
-            <FileTextIcon aria-hidden="true" />
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>Launch checklist</ItemTitle>
-            <ItemDescription>Updated five minutes ago</ItemDescription>
-          </ItemContent>
-        </Item>
-        <ItemSeparator />
-        <Item role="listitem">
-          <ItemMedia>
-            <FolderIcon aria-hidden="true" />
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>Brand assets</ItemTitle>
-            <ItemDescription>Updated yesterday</ItemDescription>
-          </ItemContent>
-        </Item>
-        <ItemSeparator />
-        <Item role="listitem">
-          <ItemMedia>
-            <ShieldIcon aria-hidden="true" />
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>Access policy</ItemTitle>
-            <ItemDescription>Updated last week</ItemDescription>
-          </ItemContent>
-        </Item>
-      </ItemGroup>
-    ),
-  },
-  {
-    id: "as-child",
-    title: "As a link",
-    code: `<Item asChild variant="outline">
-  <a href="#item">
-    <ItemMedia>
-      <FileTextIcon aria-hidden="true" />
-    </ItemMedia>
-    <ItemContent>
-      <ItemTitle>Launch checklist</ItemTitle>
-      <ItemDescription>Updated five minutes ago</ItemDescription>
-    </ItemContent>
-    <ItemActions>
-      <ChevronRightIcon
-        aria-hidden="true"
-        data-rtl-flip="true"
-        className="size-[var(--bh-item-icon-size)] text-[var(--bh-content-subtle)]"
-      />
-    </ItemActions>
-  </a>
-</Item>`,
-    children: (
-      <div className="w-full max-w-md">
-        <Item asChild variant="outline">
-          <a href="#item">
-            <ItemMedia>
-              <FileTextIcon aria-hidden="true" />
-            </ItemMedia>
+      <div className={wrap}>
+        {[
+          { title: "Default", description: "No fill", variant: "default" as const },
+          { title: "Outline", description: "Raised surface with a subtle line", variant: "outline" as const },
+          { title: "Muted", description: "Muted surface, no line", variant: "muted" as const },
+          { title: "Selected", description: "Brand fill and line", variant: "outline" as const, selected: true },
+          { title: "Disabled", description: "Disabled text and icon", variant: "outline" as const, disabled: true },
+        ].map((row) => (
+          <Item disabled={row.disabled} key={row.title} selected={row.selected} variant={row.variant}>
+            <ItemMedia><SettingsIcon /></ItemMedia>
             <ItemContent>
-              <ItemTitle>Launch checklist</ItemTitle>
-              <ItemDescription>Updated five minutes ago</ItemDescription>
+              <ItemTitle>{row.title}</ItemTitle>
+              <ItemDescription>{row.description}</ItemDescription>
             </ItemContent>
-            <ItemActions>
-              <ChevronRightIcon
-                aria-hidden="true"
-                data-rtl-flip="true"
-                className="size-[var(--bh-item-icon-size)] text-[var(--bh-content-subtle)]"
-              />
-            </ItemActions>
-          </a>
-        </Item>
-      </div>
-    ),
-  },
-  {
-    id: "as-button",
-    title: "As a button",
-    code: `<Item asChild variant="muted">
-  <button type="button">
-    <ItemMedia variant="avatar">
-      <img alt="" src="/avatars/avatar-02.jpg" />
-    </ItemMedia>
-    <ItemContent>
-      <ItemTitle>Switch account</ItemTitle>
-      <ItemDescription>menna@banhaten.com</ItemDescription>
-    </ItemContent>
-  </button>
-</Item>`,
-    children: (
-      <div className="w-full max-w-md">
-        <Item asChild variant="muted">
-          <button type="button">
-            <ItemMedia variant="avatar">
-              <img alt="" src={mennaPortrait} />
-            </ItemMedia>
-            <ItemContent>
-              <ItemTitle>Switch account</ItemTitle>
-              <ItemDescription>menna@banhaten.com</ItemDescription>
-            </ItemContent>
-          </button>
-        </Item>
-      </div>
-    ),
-  },
-  {
-    id: "disabled",
-    title: "Disabled",
-    code: `<Item disabled variant="outline">
-  <ItemMedia>
-    <ShieldIcon aria-hidden="true" />
-  </ItemMedia>
-  <ItemContent>
-    <ItemTitle>Single sign-on</ItemTitle>
-    <ItemDescription>Available on the business plan</ItemDescription>
-  </ItemContent>
-  <ItemActions>
-    <Badge badgeStyle="outline">Locked</Badge>
-  </ItemActions>
-</Item>`,
-    children: (
-      <div className="w-full max-w-md">
-        <Item disabled variant="outline">
-          <ItemMedia>
-            <ShieldIcon aria-hidden="true" />
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>Single sign-on</ItemTitle>
-            <ItemDescription>Available on the business plan</ItemDescription>
-          </ItemContent>
-          <ItemActions>
-            <Badge badgeStyle="outline">Locked</Badge>
-          </ItemActions>
-        </Item>
+          </Item>
+        ))}
       </div>
     ),
   },
   {
     id: "rtl",
     title: "Right to left",
-    code: `<div dir="rtl" className="w-full max-w-md">
-  <ItemGroup aria-label="المستندات الأخيرة">
-    <Item role="listitem" variant="outline">
-      <ItemMedia>
-        <FileTextIcon aria-hidden="true" />
-      </ItemMedia>
+    code: `<div dir="rtl">
+  <ItemGroup aria-label="الإعدادات">
+    <Item role="listitem">
+      <ItemMedia><RocketLaunchIcon /></ItemMedia>
       <ItemContent>
-        <ItemTitle>خطة الإطلاق</ItemTitle>
-        <ItemDescription>تم التحديث منذ خمس دقائق</ItemDescription>
+        <ItemTitle>إشعارات النشر</ItemTitle>
+        <ItemDescription>أخبرني عندما يصل الإصدار إلى الإنتاج.</ItemDescription>
       </ItemContent>
-      <ItemActions>
-        <Badge badgeStyle="light" color="green" dir="rtl">
-          متزامن
-        </Badge>
-        <Button aria-label="فتح خطة الإطلاق" size="icon-md" variant="ghost">
-          <ChevronRightIcon aria-hidden="true" data-rtl-flip="true" />
-        </Button>
-      </ItemActions>
+      <ItemActions><Toggle aria-label="إشعارات النشر" defaultChecked /></ItemActions>
     </Item>
-    <ItemSeparator />
-    <Item role="listitem" variant="muted">
-      <ItemMedia variant="avatar">
-        <img alt="" src="/avatars/avatar-02.jpg" />
-      </ItemMedia>
-      <ItemContent>
-        <ItemTitle>منة حسن</ItemTitle>
-        <ItemDescription>مديرة الهندسة</ItemDescription>
-      </ItemContent>
+    <Item asChild>
+      <a href="#team">
+        <ItemMedia><GroupIcon /></ItemMedia>
+        <ItemContent>
+          <ItemTitle>الفريق</ItemTitle>
+          <ItemDescription>منة ومالك و6 آخرون</ItemDescription>
+        </ItemContent>
+        <ItemActions>8 أعضاء<ChevronRightIcon data-rtl-flip="true" /></ItemActions>
+      </a>
     </Item>
   </ItemGroup>
 </div>`,
     children: (
-      <div dir="rtl" className="w-full max-w-md">
-        <ItemGroup aria-label="المستندات الأخيرة">
-          <Item role="listitem" variant="outline">
-            <ItemMedia>
-              <FileTextIcon aria-hidden="true" />
-            </ItemMedia>
+      <div className="w-full max-w-[var(--bh-width-md-448)]" dir="rtl">
+        <ItemGroup aria-label="الإعدادات">
+          <Item role="listitem">
+            <ItemMedia><RocketLaunchIcon /></ItemMedia>
             <ItemContent>
-              <ItemTitle>خطة الإطلاق</ItemTitle>
-              <ItemDescription>تم التحديث منذ خمس دقائق</ItemDescription>
+              <ItemTitle>إشعارات النشر</ItemTitle>
+              <ItemDescription>أخبرني عندما يصل الإصدار إلى الإنتاج.</ItemDescription>
             </ItemContent>
-            <ItemActions>
-              <Badge badgeStyle="light" color="green" dir="rtl">
-                متزامن
-              </Badge>
-              <Button aria-label="فتح خطة الإطلاق" size="icon-md" variant="ghost">
-                <ChevronRightIcon aria-hidden="true" data-rtl-flip="true" />
-              </Button>
-            </ItemActions>
+            <ItemActions><Toggle aria-label="إشعارات النشر" defaultChecked /></ItemActions>
           </Item>
-          <ItemSeparator />
-          <Item role="listitem" variant="muted">
-            <ItemMedia variant="avatar">
-              <img alt="" src={mennaPortrait} />
-            </ItemMedia>
-            <ItemContent>
-              <ItemTitle>منة حسن</ItemTitle>
-              <ItemDescription>مديرة الهندسة</ItemDescription>
-            </ItemContent>
+          <Item asChild>
+            <a href="#team">
+              <ItemMedia><GroupIcon /></ItemMedia>
+              <ItemContent>
+                <ItemTitle>الفريق</ItemTitle>
+                <ItemDescription>منة ومالك و6 آخرون</ItemDescription>
+              </ItemContent>
+              <ItemActions>8 أعضاء<ChevronRightIcon className={chevronClass} data-rtl-flip="true" /></ItemActions>
+            </a>
           </Item>
         </ItemGroup>
       </div>
