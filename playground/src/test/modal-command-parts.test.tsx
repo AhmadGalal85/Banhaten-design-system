@@ -1,5 +1,8 @@
 import { render, screen } from "@testing-library/react"
-import { ArrowUpDownIcon, CornerDownLeftIcon } from "lucide-react"
+import {
+  KeyboardReturn as KeyboardReturnIcon,
+  SwapVert as SwapVertIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 import { describe, expect, it } from "vitest"
 
 import {
@@ -22,13 +25,24 @@ import {
 } from "@/components/ui/modal"
 
 describe("Modal featured icon header", () => {
-  it("keeps the inline header by default", () => {
+  it("keeps the inline header and shows no icon by default", () => {
     render(<Modal description="Body" open showFooter={false} title="Title" />)
 
     const header = document.querySelector('[data-slot="modal-header"]')
     expect(header).toHaveAttribute("data-layout", "inline")
-    expect(header?.querySelector('[data-slot="modal-header-icon"]')).not.toBeNull()
+    expect(header?.querySelector('[data-slot="modal-header-icon"]')).toBeNull()
     expect(document.querySelector('[data-slot="modal-featured-icon"]')).toBeNull()
+  })
+
+  it("puts the icon above the title, never beside it, when showIcon is set", () => {
+    render(<Modal description="Body" open showFooter={false} showIcon title="Title" />)
+
+    const header = document.querySelector('[data-slot="modal-header"]')
+    expect(header).toHaveAttribute("data-layout", "stacked")
+    expect(header?.querySelector('[data-slot="modal-header-icon"]')).toBeNull()
+    const icon = header?.querySelector('[data-slot="modal-featured-icon"]')
+    expect(icon).not.toBeNull()
+    expect(header?.firstElementChild).toBe(icon)
   })
 
   it("renders a 48px status-tinted featured icon above the title when stacked", () => {
@@ -39,6 +53,7 @@ describe("Modal featured icon header", () => {
         iconTone="success"
         open
         showFooter={false}
+        showIcon
         title="Workspace updated"
       />
     )
@@ -79,7 +94,7 @@ describe("Modal featured icon header", () => {
     expect(header?.firstElementChild).toBe(icon)
   })
 
-  it("matches the Alert Dialog: no icon by default, tinted footer with an Secondary Cancel", () => {
+  it("matches the Alert Dialog: no icon by default, tinted footer, Outline Cancel next to Soft Danger", () => {
     render(<ConfirmModal confirmLabel="Delete project" open title="Delete project?" />)
 
     expect(screen.getByRole("alertdialog")).toHaveAttribute("data-align", "start")
@@ -88,10 +103,10 @@ describe("Modal featured icon header", () => {
     expect(footer).toHaveAttribute("data-appearance", "tinted")
     expect(footer?.className).toContain("flex-col-reverse")
     expect(screen.getByRole("button", { name: "Cancel" }).className).toContain(
-      "bg-[var(--bh-interactive-secondary-default)]"
+      "bg-[var(--bh-interactive-outlined-default)]"
     )
-    expect(screen.getByRole("button", { name: "Cancel" }).className).not.toContain(
-      "bg-[var(--bh-interactive-soft-default)]"
+    expect(screen.getByRole("button", { name: "Delete project" }).className).toContain(
+      "bg-[var(--bh-interactive-danger-soft-default)]"
     )
   })
 
@@ -156,8 +171,8 @@ describe("Command footer and empty state", () => {
         <CommandInput />
         <CommandList />
         <CommandFooter>
-          <CommandFooterHint icon={<ArrowUpDownIcon />}>Navigate</CommandFooterHint>
-          <CommandFooterHint icon={<CornerDownLeftIcon />}>Open</CommandFooterHint>
+          <CommandFooterHint icon={<SwapVertIcon />}>Navigate</CommandFooterHint>
+          <CommandFooterHint icon={<KeyboardReturnIcon />}>Open</CommandFooterHint>
         </CommandFooter>
       </Command>
     )

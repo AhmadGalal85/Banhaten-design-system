@@ -1,5 +1,5 @@
 import * as React from "react"
-import { InfoIcon } from "lucide-react"
+import { Info as InfoIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -503,26 +503,26 @@ const alertDialogAlternatives: DocAlternative[] = [
     ),
   },
   {
-    id: "soft-action",
-    title: "Soft action",
+    id: "solid-action",
+    title: "Solid danger action",
     code: `<AlertDialog>
   <AlertDialogTrigger asChild>
     <Button size="md" variant="soft">
-      Clear history
+      Delete account
     </Button>
   </AlertDialogTrigger>
   <AlertDialogContent>
     <AlertDialogHeader>
-      <AlertDialogTitle>Clear search history?</AlertDialogTitle>
+      <AlertDialogTitle>Delete your account?</AlertDialogTitle>
     </AlertDialogHeader>
     <AlertDialogBody>
       <AlertDialogDescription>
-        Your recent searches are removed from this device.
+        Your profile, projects and files are removed for good.
       </AlertDialogDescription>
     </AlertDialogBody>
     <AlertDialogFooter>
-      <AlertDialogCancel>Cancel</AlertDialogCancel>
-      <AlertDialogAction variant="soft-danger">Clear history</AlertDialogAction>
+      <AlertDialogCancel variant="secondary">Cancel</AlertDialogCancel>
+      <AlertDialogAction variant="danger">Delete account</AlertDialogAction>
     </AlertDialogFooter>
   </AlertDialogContent>
 </AlertDialog>`,
@@ -530,21 +530,21 @@ const alertDialogAlternatives: DocAlternative[] = [
       <AlertDialog>
         <AlertDialogTrigger asChild>
           <Button size="md" variant="soft">
-            Clear history
+            Delete account
           </Button>
         </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Clear search history?</AlertDialogTitle>
+            <AlertDialogTitle>Delete your account?</AlertDialogTitle>
           </AlertDialogHeader>
           <AlertDialogBody>
             <AlertDialogDescription>
-              Your recent searches are removed from this device.
+              Your profile, projects and files are removed for good.
             </AlertDialogDescription>
           </AlertDialogBody>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction variant="soft-danger">Clear history</AlertDialogAction>
+            <AlertDialogCancel variant="secondary">Cancel</AlertDialogCancel>
+            <AlertDialogAction variant="danger">Delete account</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

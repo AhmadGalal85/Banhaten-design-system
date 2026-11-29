@@ -12,8 +12,8 @@
     ]
   },
   "dependencies": {
-    "sonner": "^2.0.7",
-    "lucide-react": "^1.17.0"
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
+    "sonner": "^2.0.7"
   },
   "registryDependencies": [
     "button",
@@ -84,11 +84,11 @@
     "--bh-font-family",
     "--bh-icon-size-default",
     "--bh-icon-slot-size-default",
-    "--bh-icon-stroke-225",
     "--bh-radius-2xl-12",
     "--bh-space-3xl-16",
     "--bh-space-xl-12",
     "--bh-space-xs-4",
+    "--bh-surface-ring",
     "--bh-text-body-sm-medium-font-size",
     "--bh-text-body-sm-medium-font-weight",
     "--bh-text-body-sm-medium-letter-spacing",
@@ -99,6 +99,8 @@
     "--bh-text-body-sm-regular-line-height",
     "--bh-width-sm-384",
     "--elevation-05",
+    "--elevation-05-ring",
+    "--elevation-05-shadow",
     "--elevation-component-focus-ring-md"
   ]
 }

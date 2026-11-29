@@ -3,7 +3,12 @@
 import * as React from "react"
 import * as DialogPrimitive from "@radix-ui/react-dialog"
 import { cva, type VariantProps } from "class-variance-authority"
-import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, XIcon } from "lucide-react"
+import {
+  CheckCircle as CheckCircleIcon,
+  Close as CloseIcon,
+  Info as InfoIcon,
+  Warning as WarningIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import {
   AlertDialog,
@@ -55,8 +60,9 @@ type ConfirmModalMessages = {
 }
 
 const modalSurfaceBaseClassName = [
-  "flex max-h-[calc(100vh-(var(--bh-space-8xl-48)*2))] w-[var(--bh-modal-width)] max-w-[var(--bh-layout-floating-max)] flex-col overflow-hidden bh-fill-children rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-raised)] text-[var(--bh-content-default)] shadow-[var(--elevation-modal)] outline-none",
-  "[--bh-modal-border:var(--bh-border-subtle)] [--elevation-modal:var(--elevation-06)]",
+  "flex max-h-[calc(100vh-(var(--bh-space-8xl-48)*2))] w-[var(--bh-modal-width)] max-w-[var(--bh-layout-floating-max)] flex-col overflow-hidden bh-fill-children rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-raised)] text-[var(--bh-content-default)] shadow-[var(--elevation-modal-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-modal-ring)]",
+  // The 1px outer ring is an outline (snapped to whole device pixels), not the ring inside --elevation-06.
+  "[--bh-modal-border:var(--bh-border-subtle)] [--elevation-modal:var(--elevation-06)] [--elevation-modal-shadow:var(--elevation-06-shadow)] [--elevation-modal-ring:var(--elevation-06-ring)]",
 ]
 
 const modalSizeVariants = {
@@ -96,12 +102,12 @@ const modalContentVariants = cva(
   }
 )
 
+// Figma _Modal Header "Simple": a plain 24px icon beside the title, no circle.
+// The tinted circle belongs to the 48px ModalFeaturedIcon.
 const modalHeaderIconIntentClassNames: Record<ModalIntent, string> = {
   default: "text-[var(--bh-content-subtle)]",
-  danger:
-    "rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-danger-subtle)] text-[var(--bh-content-danger-default)]",
-  warning:
-    "rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-warning-subtle)] text-[var(--bh-content-warning-default)]",
+  danger: "text-[var(--bh-content-danger-default)]",
+  warning: "text-[var(--bh-content-warning-default)]",
 }
 
 const modalHeaderLayoutClassNames: Record<ModalHeaderLayout, string> = {
@@ -153,7 +159,7 @@ type ModalOverlayProps = React.ComponentPropsWithoutRef<
 type ModalSurfaceProps = React.ComponentProps<"section"> &
   VariantProps<typeof modalSurfaceVariants>
 type ModalHeaderProps = React.ComponentProps<"header"> & {
-  /** `inline` (default) puts a 24px icon beside the title; `stacked` and `centered` put a ModalFeaturedIcon above it. */
+  /** `inline` (default) is the title row with no icon; `stacked` and `centered` put a ModalFeaturedIcon above the title. */
   layout?: ModalHeaderLayout
 }
 type ModalBodyProps = React.ComponentProps<"div">
@@ -192,9 +198,13 @@ type ModalProps = Omit<ModalRootProps, "children"> &
     footer?: React.ReactNode
     /** Footer arrangement for the built-in footer. Defaults to `basic`. */
     footerLayout?: ModalFooterLayout
-    /** Header arrangement. `stacked` and `centered` show a 48px featured icon above the title. */
+    /**
+     * Header arrangement. `inline` (default) is the title row; with `showIcon`
+     * it becomes `stacked`, because the icon always sits above the title.
+     * `centered` centers the icon and title.
+     */
     headerLayout?: ModalHeaderLayout
-    /** Custom header glyph, used inline or inside the featured icon. */
+    /** Custom glyph for the featured icon. Shown with `showIcon`. */
     icon?: React.ReactNode
     /** Featured icon color for the stacked and centered headers. Defaults to `default` (ConfirmModal: its intent). */
     iconTone?: ModalFeaturedIconTone
@@ -222,6 +232,7 @@ type ModalProps = Omit<ModalRootProps, "children"> &
     showCloseButton?: boolean
     showDivider?: boolean
     showFooter?: boolean
+    /** Show the 48px featured icon above the title. Defaults to `false`. */
     showIcon?: boolean
     title: React.ReactNode
   }
@@ -434,10 +445,9 @@ const ModalCloseButtonSurface = React.forwardRef<
       {...props}
     >
       {children ?? (
-        <XIcon
+        <CloseIcon
           aria-hidden="true"
           className="size-[var(--bh-space-5xl-24)]"
-          strokeWidth="var(--bh-icon-stroke-200)"
         />
       )}
     </button>
@@ -506,6 +516,10 @@ const ModalFooter = React.forwardRef<HTMLElement, ModalFooterProps>(function Mod
   )
 })
 
+/**
+ * The older 24px icon beside the title. Modal now puts its icon above the
+ * title: prefer `ModalFeaturedIcon` in a `stacked` or `centered` header.
+ */
 function ModalHeaderIcon({
   children,
   className,
@@ -518,15 +532,13 @@ function ModalHeaderIcon({
       data-intent={intent}
       data-slot="modal-header-icon"
       className={cn(
-        "inline-flex size-[var(--bh-space-5xl-24)] shrink-0 items-center justify-center",
+        "inline-flex size-[var(--bh-space-5xl-24)] shrink-0 items-center justify-center [&>svg]:size-[var(--bh-space-5xl-24)]",
         modalHeaderIconIntentClassNames[intent],
         className
       )}
       {...props}
     >
-      {children ?? (
-        <InfoIcon className="size-[var(--bh-space-3xl-16)]" strokeWidth="var(--bh-icon-stroke-200)" />
-      )}
+      {children ?? <InfoIcon />}
     </span>
   )
 }
@@ -555,11 +567,11 @@ function ModalFeaturedIcon({
 }
 
 function getFeaturedIconGlyph(tone: ModalFeaturedIconTone) {
-  if (tone === "success") return <CircleCheckIcon strokeWidth="var(--bh-icon-stroke-200)" />
+  if (tone === "success") return <CheckCircleIcon />
   if (tone === "warning" || tone === "danger") {
-    return <TriangleAlertIcon strokeWidth="var(--bh-icon-stroke-200)" />
+    return <WarningIcon />
   }
-  return <InfoIcon strokeWidth="var(--bh-icon-stroke-200)" />
+  return <InfoIcon />
 }
 
 const ModalCloseButton = React.forwardRef<HTMLButtonElement, ModalCloseButtonProps>(
@@ -675,7 +687,7 @@ function Modal({
   showCloseButton = true,
   showDivider = true,
   showFooter = true,
-  showIcon = true,
+  showIcon = false,
   size = "sm",
   title,
   ...props
@@ -694,6 +706,10 @@ function Modal({
   const resolvedSecondaryAction =
     secondaryActionLabel ?? messages.secondaryActionLabel
   const resolvedCloseLabel = closeLabel ?? messages.closeLabel
+  // The icon always sits above the title, never beside it, so an icon on the
+  // default `inline` header switches it to `stacked`.
+  const resolvedHeaderLayout =
+    showIcon && headerLayout === "inline" ? "stacked" : headerLayout
   const {
     children: secondaryActionChildren,
     onClick: secondaryActionOnClick,
@@ -742,13 +758,9 @@ function Modal({
         className={className}
         {...props}
       >
-        <ModalHeader layout={headerLayout}>
+        <ModalHeader layout={resolvedHeaderLayout}>
           {showIcon ? (
-            headerLayout === "inline" ? (
-              <ModalHeaderIcon>{icon}</ModalHeaderIcon>
-            ) : (
-              <ModalFeaturedIcon tone={iconTone}>{icon}</ModalFeaturedIcon>
-            )
+            <ModalFeaturedIcon tone={iconTone}>{icon}</ModalFeaturedIcon>
           ) : null}
           <ModalTitle>{resolvedTitle}</ModalTitle>
           {showCloseButton ? <ModalCloseButton label={resolvedCloseLabel} /> : null}
@@ -846,19 +858,25 @@ function ConfirmModal({
     confirmLoadingLabel ?? messages.confirmLoadingLabel
   const resolvedCloseLabel = closeLabel ?? messages.closeLabel
   const {
-    children: cancelButtonChildren,
-    onClick: cancelButtonOnClick,
-    // Secondary on the tinted footer, Soft on the plain one, as in Alert Dialog.
-    variant: cancelButtonVariant = footerAppearance === "tinted" ? "secondary" : "soft",
-    ...cancelActionProps
-  } = cancelButtonProps ?? {}
-  const {
     children: confirmButtonChildren,
     disabled: confirmButtonDisabled,
     onClick: confirmButtonOnClick,
     variant: confirmButtonVariant = confirmVariant ?? getConfirmActionVariant(intent),
     ...confirmActionProps
   } = confirmButtonProps ?? {}
+  const {
+    children: cancelButtonChildren,
+    onClick: cancelButtonOnClick,
+    // Cancel matches the weight of the confirm: Outline next to the flat Soft
+    // Danger button; otherwise Secondary on the tinted footer and Soft on the
+    // plain one, as in Alert Dialog.
+    variant: cancelButtonVariant = confirmButtonVariant === "soft-danger"
+      ? "outline"
+      : footerAppearance === "tinted"
+        ? "secondary"
+        : "soft",
+    ...cancelActionProps
+  } = cancelButtonProps ?? {}
   const isConfirmDisabled = confirmDisabled || confirmLoading || confirmButtonDisabled
 
   const handleOpenAutoFocus: NonNullable<
@@ -1019,13 +1037,15 @@ const confirmFooterLayoutClassNames: Record<ModalFooterLayout, string> = {
 }
 
 /**
- * The Figma Modal footer has two confirm treatments, primary and danger, so a
- * warning confirm uses the primary button; its warning icon carries the tone.
+ * A danger confirm uses the Soft Danger button, red text on a light red fill,
+ * so a delete reads as serious without a solid red block. Warning and default
+ * confirms use the primary button; the warning icon carries the tone. Pass
+ * `confirmVariant="danger"` for the solid red button.
  */
 function getConfirmActionVariant(
   intent: ModalIntent
 ): ModalActionButtonProps["variant"] {
-  return intent === "danger" ? "danger" : "default"
+  return intent === "danger" ? "soft-danger" : "default"
 }
 
 export {

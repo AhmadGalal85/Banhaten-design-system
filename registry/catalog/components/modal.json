@@ -12,9 +12,9 @@
     ]
   },
   "dependencies": {
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
     "@radix-ui/react-dialog": "^1.1.16",
-    "class-variance-authority": "^0.7.1",
-    "lucide-react": "^1.17.0"
+    "class-variance-authority": "^0.7.1"
   },
   "registryDependencies": [
     "alert-dialog",
@@ -135,7 +135,7 @@
     }
   ],
   "features": [
-    "featured icon header: 48px status-tinted circle above the title (headerLayout stacked or centered, iconTone)",
+    "no icon by default; showIcon adds a 48px status-tinted featured icon above the title (iconTone, headerLayout centered to center it)",
     "footer layouts from Figma: basic, stretch, vertical, center (ModalFooter layout / footerLayout)",
     "Footer layouts through ModalFooter layout or Modal footerLayout: basic, stretch, vertical, center.",
     "ConfirmModal built from Alert Dialog parts: no icon by default, icon above the title, tinted or plain footer (footerAppearance), stacks on narrow dialogs"
@@ -173,7 +173,6 @@
     "--bh-content-subtle",
     "--bh-content-success-default",
     "--bh-content-warning-default",
-    "--bh-icon-stroke-200",
     "--bh-interactive-ghost-hover",
     "--bh-layout-floating-max",
     "--bh-modal-action-label-padding-x",
@@ -193,6 +192,7 @@
     "--bh-space-none",
     "--bh-space-sm-6",
     "--bh-space-xl-12",
+    "--bh-surface-ring",
     "--bh-text-body-md-regular-font-size",
     "--bh-text-body-md-regular-font-weight",
     "--bh-text-body-md-regular-letter-spacing",
@@ -210,7 +210,11 @@
     "--bh-width-xl-576",
     "--bh-z-overlay",
     "--elevation-06",
+    "--elevation-06-ring",
+    "--elevation-06-shadow",
     "--elevation-component-focus-ring-sm",
-    "--elevation-modal"
+    "--elevation-modal",
+    "--elevation-modal-ring",
+    "--elevation-modal-shadow"
   ]
 }

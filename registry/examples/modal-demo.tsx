@@ -14,7 +14,6 @@ import {
   ModalFeaturedIcon,
   ModalFooter,
   ModalHeader,
-  ModalHeaderIcon,
   ModalRoot,
   ModalTitle,
   ModalTrigger,
@@ -34,7 +33,6 @@ export function ModalDemo() {
         </ModalTrigger>
         <ModalContent size="md">
           <ModalHeader>
-            <ModalHeaderIcon />
             <ModalTitle>Discard leave request?</ModalTitle>
             <ModalCloseButton />
           </ModalHeader>
@@ -67,7 +65,7 @@ export function ModalDemo() {
           </ModalHeader>
           <ModalBody>
             <ModalDescription>
-              Laila will review your leave for 24–25 November.
+              Laila will review your leave for 24–25 November. We’ll let you know as soon as she approves it.
             </ModalDescription>
           </ModalBody>
           <ModalFooter layout="stretch">

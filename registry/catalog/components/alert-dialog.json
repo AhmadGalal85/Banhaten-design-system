@@ -3,9 +3,9 @@
   "lifecycle": "stable",
   "since": "0.1.3",
   "dependencies": {
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
     "@radix-ui/react-alert-dialog": "^1.1.18",
-    "class-variance-authority": "^0.7.1",
-    "lucide-react": "^1.17.0"
+    "class-variance-authority": "^0.7.1"
   },
   "registryDependencies": [
     "button"
@@ -106,7 +106,6 @@
     "--bh-content-default",
     "--bh-content-subtle",
     "--bh-content-warning-default",
-    "--bh-icon-stroke-200",
     "--bh-interactive-secondary-default",
     "--bh-layout-floating-max",
     "--bh-radius-2xl-12",
@@ -116,6 +115,7 @@
     "--bh-space-8xl-48",
     "--bh-space-md-8",
     "--bh-space-none",
+    "--bh-surface-ring",
     "--bh-text-body-md-regular-font-size",
     "--bh-text-body-md-regular-font-weight",
     "--bh-text-body-md-regular-letter-spacing",
@@ -129,6 +129,10 @@
     "--bh-width-xl-576",
     "--bh-z-overlay",
     "--elevation-06",
-    "--elevation-modal"
+    "--elevation-06-ring",
+    "--elevation-06-shadow",
+    "--elevation-modal",
+    "--elevation-modal-ring",
+    "--elevation-modal-shadow"
   ]
 }

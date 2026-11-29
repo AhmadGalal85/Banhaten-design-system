@@ -3,7 +3,7 @@
 import * as React from "react"
 import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog"
 import { cva, type VariantProps } from "class-variance-authority"
-import { TriangleAlertIcon } from "lucide-react"
+import { Warning as WarningIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Button, type ButtonProps } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -19,14 +19,29 @@ type AlertDialogSize = "sm" | "md" | "lg" | "default"
 const AlertDialogIntentContext = React.createContext<AlertDialogIntent>("danger")
 
 /**
- * The Figma footer has two confirm treatments, primary and danger, so a
- * warning confirm uses the primary button; its warning icon carries the tone.
+ * A danger action uses the Soft Danger button, red text on a light red fill.
+ * Warning and default actions use the primary button; the warning icon carries
+ * the tone. Pass `variant="danger"` to the action for the solid red button.
  * ConfirmModal follows the same rule.
  */
 function getAlertDialogActionVariant(
   intent: AlertDialogIntent
 ): ButtonProps["variant"] {
-  return intent === "danger" ? "danger" : "default"
+  return intent === "danger" ? "soft-danger" : "default"
+}
+
+/**
+ * Cancel matches the weight of the action. Next to the flat Soft Danger action
+ * it is a flat Outline button; next to a solid primary action it is Secondary
+ * on the tinted band and Soft on a white footer. A dialog that sets its action
+ * to the solid `danger` button should pass `variant="secondary"` to Cancel.
+ */
+function getAlertDialogCancelVariant(
+  intent: AlertDialogIntent,
+  footerAppearance: AlertDialogFooterAppearance | undefined
+): ButtonProps["variant"] {
+  if (intent === "danger") return "outline"
+  return footerAppearance === "tinted" ? "secondary" : "soft"
 }
 
 type AlertDialogAlign = "start" | "center"
@@ -45,8 +60,9 @@ const alertDialogContentVariants = cva(
   [
     "group/alert-dialog @container/alert-dialog fixed left-1/2 top-1/2 z-[var(--bh-z-overlay)] flex max-h-[calc(100vh-(var(--bh-space-8xl-48)*2))] w-[var(--bh-alert-dialog-width)]",
     "max-w-[var(--bh-layout-floating-max)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden bh-fill-children",
-    "rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-raised)] text-[var(--bh-content-default)] shadow-[var(--elevation-modal)] outline-none",
-    "[--bh-alert-dialog-border:var(--bh-border-subtle)] [--elevation-modal:var(--elevation-06)]",
+    "rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-raised)] text-[var(--bh-content-default)] shadow-[var(--elevation-modal-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-modal-ring)]",
+    // The 1px outer ring is an outline (snapped to whole device pixels), not the ring inside --elevation-06.
+    "[--bh-alert-dialog-border:var(--bh-border-subtle)] [--elevation-modal:var(--elevation-06)] [--elevation-modal-shadow:var(--elevation-06-shadow)] [--elevation-modal-ring:var(--elevation-06-ring)]",
   ],
   {
     variants: {
@@ -96,7 +112,7 @@ type AlertDialogContentProps = React.ComponentPropsWithoutRef<
     align?: AlertDialogAlign
     /**
      * Sets the icon color and the action button together: `danger` gives a
-     * danger button, `default` and `warning` the primary button. An `intent`
+     * Soft Danger button, `default` and `warning` the primary button. An `intent`
      * on `AlertDialogIcon` or a `variant` on `AlertDialogAction` still wins.
      * Defaults to `danger`.
      */
@@ -108,7 +124,8 @@ type AlertDialogBodyProps = React.ComponentProps<"div">
 type AlertDialogFooterProps = React.ComponentProps<"footer"> & {
   /**
    * `tinted` (default) is a light gray band with a line above it and an
-   * Secondary Cancel. `plain` is white with the line and a Soft Cancel.
+   * Secondary Cancel. `plain` is white with the line and a Soft Cancel. With
+   * the danger intent, Cancel is Outline on either footer.
    */
   appearance?: AlertDialogFooterAppearance
 }
@@ -301,7 +318,7 @@ function AlertDialogIcon({
       )}
       {...props}
     >
-      {children ?? <TriangleAlertIcon strokeWidth="var(--bh-icon-stroke-200)" />}
+      {children ?? <WarningIcon />}
     </span>
   )
 }
@@ -333,7 +350,8 @@ const AlertDialogCancel = React.forwardRef<
   ref
 ) {
   const footerAppearance = React.useContext(AlertDialogFooterContext)
-  const resolvedVariant = variant ?? (footerAppearance === "tinted" ? "secondary" : "soft")
+  const intent = React.useContext(AlertDialogIntentContext)
+  const resolvedVariant = variant ?? getAlertDialogCancelVariant(intent, footerAppearance)
 
   return (
     <AlertDialogPrimitive.Cancel asChild>

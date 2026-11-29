@@ -15,7 +15,6 @@ import {
   ModalFooter,
   ModalFooterCheckbox,
   ModalHeader,
-  ModalHeaderIcon,
   ModalRoot,
   ModalSurface,
   ModalTitle,
@@ -70,7 +69,7 @@ export function ModalPage({
         children: <ModalPreviewSurface size="md" />,
         code: baseCode,
         description:
-          "The default modal shell rendered inline for documentation: header icon, title, close affordance, message, divider, checkbox, and two Button actions. Every alternative below varies one axis of this same surface.",
+          "The default modal shell rendered inline for documentation: title, close affordance, message, divider, checkbox, and two Button actions. It has no icon; an optional icon sits above the title. Every alternative below varies one axis of this same surface.",
       }}
       alternatives={modalAlternatives}
     />
@@ -127,7 +126,7 @@ function WithoutDividerExample() {
         Update leave policy
       </Button>
       <Modal
-        description="This will update the leave policy for everyone at Atrib Labs."
+        description="Everyone at Banha Labs gets 21 days of leave a year, and unused days now carry over until March. We’ll email the team about the change."
         onOpenChange={setOpen}
         open={open}
         primaryActionLabel="Update"
@@ -149,35 +148,13 @@ function WithoutCheckboxExample() {
         Leave the team
       </Button>
       <Modal
-        description="You will lose access to the team’s projects and files."
+        description="You’ll lose access to the team’s projects, files and chats right away. A team admin can add you back at any time."
         onOpenChange={setOpen}
         open={open}
         primaryActionLabel="Leave team"
         secondaryActionLabel="Stay"
         showCheckbox={false}
         title="Leave the Design team?"
-      />
-    </>
-  )
-}
-
-function WithoutIconExample() {
-  const [open, setOpen] = React.useState(false)
-
-  return (
-    <>
-      <Button onClick={() => setOpen(true)} variant="outline">
-        Rename project
-      </Button>
-      <Modal
-        description="Give this project a new name. Everyone on it will see the change."
-        onOpenChange={setOpen}
-        open={open}
-        primaryActionLabel="Rename"
-        secondaryActionLabel="Cancel"
-        showIcon={false}
-        size="md"
-        title="Rename project"
       />
     </>
   )
@@ -192,14 +169,14 @@ function StackedHeaderExample() {
         Send request
       </Button>
       <Modal
-        description="Laila will review your leave for 24–25 November."
-        headerLayout="stacked"
+        description="Laila will review your leave for 24–25 November. We’ll let you know as soon as she approves it."
         iconTone="success"
         onOpenChange={setOpen}
         open={open}
         primaryActionLabel="Done"
         secondaryActionLabel="View request"
         showCheckbox={false}
+        showIcon
         title="Leave request sent"
       />
     </>
@@ -215,7 +192,7 @@ function CenteredHeaderExample() {
         Turn on reminders
       </Button>
       <Modal
-        description="We’ll text you a day before every booking."
+        description="We’ll text you a day before every booking, so you have time to change or cancel it."
         headerLayout="centered"
         iconTone="brand"
         onOpenChange={setOpen}
@@ -223,6 +200,7 @@ function CenteredHeaderExample() {
         primaryActionLabel="Turn on"
         secondaryActionLabel="Not now"
         showCheckbox={false}
+        showIcon
         title="Get booking reminders"
       />
     </>
@@ -248,7 +226,7 @@ function FooterLayoutsExample() {
         </Button>
       ))}
       <Modal
-        description="Your card ends in 4242. You can change it any time in Billing."
+        description="We’ll charge EGP 250 to your card ending in 4242 today. You can change your payment method any time in Billing."
         footerLayout={layout}
         onOpenChange={setOpen}
         open={open}
@@ -272,7 +250,7 @@ function FooterActionsExample() {
       </Button>
       <p className="text-sm text-[var(--bh-content-subtle)]">{status}</p>
       <Modal
-        description="Leave the parcel at the pharmacy next door if nobody answers."
+        description="The courier will leave the parcel at the pharmacy next door if nobody answers the door."
         onOpenChange={setOpen}
         onPrimaryAction={() => setStatus("Note saved.")}
         onSecondaryAction={() => setStatus("Kept the old note.")}
@@ -295,7 +273,7 @@ function CustomFooterExample() {
         View approval
       </Button>
       <Modal
-        description="Laila approved your leave for 24–25 November. Enjoy your time off."
+        description="Laila approved your leave for 24–25 November. It’s on the team calendar now, so enjoy your time off."
         footer={
           <ModalFooter layout="center">
             <ModalActions>
@@ -327,11 +305,10 @@ function CustomContentExample() {
         primaryActionLabel="Create"
         secondaryActionLabel="Cancel"
         showCheckbox={false}
-        showIcon={false}
         title="New project"
       >
         <div className="grid w-full gap-4">
-          <ModalDescription>Projects keep files and tasks in one place.</ModalDescription>
+          <ModalDescription>Projects keep your files, tasks and people in one place. You can rename it or invite your team later.</ModalDescription>
           <Input label="Project name" placeholder="Website redesign" />
         </div>
       </Modal>
@@ -349,7 +326,7 @@ function ConfirmExample() {
       </Button>
       <ConfirmModal
         confirmLabel="Delete project"
-        description="This cannot be undone. The project and its reports will be deleted."
+        description="This deletes the project with all its reports, files and comments for everyone on the team. You can’t undo this."
         intent="danger"
         onOpenChange={setOpen}
         open={open}
@@ -365,19 +342,19 @@ const confirmIntents = [
     id: "default",
     label: "Archive project",
     title: "Archive project?",
-    description: "You can restore it from the archive any time.",
+    description: "The project moves to the archive and stops showing in your list. You can restore it from the archive any time.",
   },
   {
     id: "warning",
     label: "Reset balances",
     title: "Reset leave balances?",
-    description: "Everyone goes back to 21 days of leave.",
+    description: "Everyone’s leave balance goes back to 21 days for the new year. Requests already approved stay as they are.",
   },
   {
     id: "danger",
     label: "Delete project",
     title: "Delete project?",
-    description: "This cannot be undone.",
+    description: "This deletes the project with all its files and comments for everyone. You can’t undo this.",
   },
 ] as const
 
@@ -426,7 +403,7 @@ function LoadingExample() {
         confirmLabel="Cancel booking"
         confirmLoading={loading}
         confirmLoadingLabel="Cancelling"
-        description="We’ll refund EGP 250 to your card within 5 days."
+        description="We’ll refund EGP 250 to your card within 5 days, and the clinic will give your 3:00 pm slot to someone else."
         intent="warning"
         onConfirm={() => {
           setLoading(true)
@@ -456,7 +433,7 @@ function RtlExample() {
       </Button>
       <Modal
         checkboxLabel="لا تُظهر هذا مجددًا"
-        description="لم يُرسل طلبك ليومي 24 و25 نوفمبر بعد. إذا أغلقت الآن فستفقده."
+        description="لم يُرسل طلبك ليومي 24 و25 نوفمبر بعد. إذا أغلقت الآن فستفقده، وستحتاج إلى تعبئة الطلب وإرساله من جديد."
         dir="rtl"
         messages={arabicModalMessages}
         onOpenChange={(next) => {
@@ -471,7 +448,7 @@ function RtlExample() {
       <ConfirmModal
         cancelLabel="إلغاء"
         confirmLabel="تأكيد"
-        description="يعود رصيد الإجازات للجميع إلى 21 يومًا. راجع التفاصيل قبل التأكيد."
+        description="يعود رصيد الإجازات للجميع إلى 21 يومًا. راجع التفاصيل قبل التأكيد، فلا يمكن التراجع عن ذلك بعد تنفيذه."
         dir="rtl"
         intent="danger"
         onOpenChange={(next) => {
@@ -540,7 +517,7 @@ return (
       Update leave policy
     </Button>
     <Modal
-      description="This will update the leave policy for everyone at Atrib Labs."
+      description="Everyone at Banha Labs gets 21 days of leave a year, and unused days now carry over until March. We’ll email the team about the change."
       onOpenChange={setOpen}
       open={open}
       primaryActionLabel="Update"
@@ -564,7 +541,7 @@ return (
       Leave the team
     </Button>
     <Modal
-      description="You will lose access to the team’s projects and files."
+      description="You’ll lose access to the team’s projects, files and chats right away. A team admin can add you back at any time."
       onOpenChange={setOpen}
       open={open}
       primaryActionLabel="Leave team"
@@ -577,32 +554,8 @@ return (
     children: <WithoutCheckboxExample />,
   },
   {
-    id: "no-icon",
-    title: "Without icon",
-    code: `const [open, setOpen] = React.useState(false)
-
-return (
-  <>
-    <Button onClick={() => setOpen(true)} variant="outline">
-      Rename project
-    </Button>
-    <Modal
-      description="Give this project a new name. Everyone on it will see the change."
-      onOpenChange={setOpen}
-      open={open}
-      primaryActionLabel="Rename"
-      secondaryActionLabel="Cancel"
-      showIcon={false}
-      size="md"
-      title="Rename project"
-    />
-  </>
-)`,
-    children: <WithoutIconExample />,
-  },
-  {
     id: "featured-icon",
-    title: "Featured icon",
+    title: "With icon",
     code: `const [open, setOpen] = React.useState(false)
 
 return (
@@ -611,14 +564,14 @@ return (
       Send request
     </Button>
     <Modal
-      description="Laila will review your leave for 24–25 November."
-      headerLayout="stacked"
+      description="Laila will review your leave for 24–25 November. We’ll let you know as soon as she approves it."
       iconTone="success"
       onOpenChange={setOpen}
       open={open}
       primaryActionLabel="Done"
       secondaryActionLabel="View request"
       showCheckbox={false}
+      showIcon
       title="Leave request sent"
     />
   </>
@@ -636,7 +589,7 @@ return (
       Turn on reminders
     </Button>
     <Modal
-      description="We’ll text you a day before every booking."
+      description="We’ll text you a day before every booking, so you have time to change or cancel it."
       headerLayout="centered"
       iconTone="brand"
       onOpenChange={setOpen}
@@ -644,6 +597,7 @@ return (
       primaryActionLabel="Turn on"
       secondaryActionLabel="Not now"
       showCheckbox={false}
+      showIcon
       title="Get booking reminders"
     />
   </>
@@ -671,7 +625,7 @@ return (
       </Button>
     ))}
     <Modal
-      description="Your card ends in 4242. You can change it any time in Billing."
+      description="We’ll charge EGP 250 to your card ending in 4242 today. You can change your payment method any time in Billing."
       footerLayout={layout}
       onOpenChange={setOpen}
       open={open}
@@ -697,7 +651,7 @@ return (
     </Button>
     <p className="text-sm text-[var(--bh-content-subtle)]">{status}</p>
     <Modal
-      description="Leave the parcel at the pharmacy next door if nobody answers."
+      description="The courier will leave the parcel at the pharmacy next door if nobody answers the door."
       onOpenChange={setOpen}
       onPrimaryAction={() => setStatus("Note saved.")}
       onSecondaryAction={() => setStatus("Kept the old note.")}
@@ -722,7 +676,7 @@ return (
       View approval
     </Button>
     <Modal
-      description="Laila approved your leave for 24–25 November. Enjoy your time off."
+      description="Laila approved your leave for 24–25 November. It’s on the team calendar now, so enjoy your time off."
       footer={
         <ModalFooter layout="center">
           <ModalActions>
@@ -756,11 +710,10 @@ return (
       primaryActionLabel="Create"
       secondaryActionLabel="Cancel"
       showCheckbox={false}
-      showIcon={false}
       title="New project"
     >
       <div className="grid w-full gap-4">
-        <ModalDescription>Projects keep files and tasks in one place.</ModalDescription>
+        <ModalDescription>Projects keep your files, tasks and people in one place. You can rename it or invite your team later.</ModalDescription>
         <Input label="Project name" placeholder="Website redesign" />
       </div>
     </Modal>
@@ -780,7 +733,7 @@ return (
     </Button>
     <ConfirmModal
       confirmLabel="Delete project"
-      description="This cannot be undone. The project and its reports will be deleted."
+      description="This deletes the project with all its reports, files and comments for everyone on the team. You can’t undo this."
       intent="danger"
       onOpenChange={setOpen}
       open={open}
@@ -799,19 +752,19 @@ return (
     id: "default",
     label: "Archive project",
     title: "Archive project?",
-    description: "You can restore it from the archive any time.",
+    description: "The project moves to the archive and stops showing in your list. You can restore it from the archive any time.",
   },
   {
     id: "warning",
     label: "Reset balances",
     title: "Reset leave balances?",
-    description: "Everyone goes back to 21 days of leave.",
+    description: "Everyone’s leave balance goes back to 21 days for the new year. Requests already approved stay as they are.",
   },
   {
     id: "danger",
     label: "Delete project",
     title: "Delete project?",
-    description: "This cannot be undone.",
+    description: "This deletes the project with all its files and comments for everyone. You can’t undo this.",
   },
 ] as const
 
@@ -861,7 +814,7 @@ return (
       confirmLabel="Cancel booking"
       confirmLoading={loading}
       confirmLoadingLabel="Cancelling"
-      description="We’ll refund EGP 250 to your card within 5 days."
+      description="We’ll refund EGP 250 to your card within 5 days, and the clinic will give your 3:00 pm slot to someone else."
       intent="warning"
       onConfirm={() => {
         setLoading(true)
@@ -895,7 +848,7 @@ return (
     </Button>
     <Modal
       checkboxLabel="لا تُظهر هذا مجددًا"
-      description="لم يُرسل طلبك ليومي 24 و25 نوفمبر بعد. إذا أغلقت الآن فستفقده."
+      description="لم يُرسل طلبك ليومي 24 و25 نوفمبر بعد. إذا أغلقت الآن فستفقده، وستحتاج إلى تعبئة الطلب وإرساله من جديد."
       dir="rtl"
       messages={arabicModalMessages}
       onOpenChange={(next) => {
@@ -910,7 +863,7 @@ return (
     <ConfirmModal
       cancelLabel="إلغاء"
       confirmLabel="تأكيد"
-      description="يعود رصيد الإجازات للجميع إلى 21 يومًا. راجع التفاصيل قبل التأكيد."
+      description="يعود رصيد الإجازات للجميع إلى 21 يومًا. راجع التفاصيل قبل التأكيد، فلا يمكن التراجع عن ذلك بعد تنفيذه."
       dir="rtl"
       intent="danger"
       onOpenChange={(next) => {
@@ -940,7 +893,7 @@ function ModalPreviewSurface({
   secondaryActionLabel,
   showCheckbox = true,
   showDivider = true,
-  showIcon = true,
+  showIcon = false,
   singleAction = false,
   size = "sm",
   title,
@@ -980,14 +933,8 @@ function ModalPreviewSurface({
   return (
     <ModalRoot open modal={false}>
     <ModalSurface dir={dir} size={size}>
-      <ModalHeader layout={headerLayout}>
-        {showIcon ? (
-          headerLayout === "inline" ? (
-            <ModalHeaderIcon />
-          ) : (
-            <ModalFeaturedIcon tone={iconTone} />
-          )
-        ) : null}
+      <ModalHeader layout={showIcon && headerLayout === "inline" ? "stacked" : headerLayout}>
+        {showIcon ? <ModalFeaturedIcon tone={iconTone} /> : null}
         {/* h3 keeps the docs page outline: page h1, sections h2, examples h3. */}
         <ModalTitle asChild>
           <h3>{resolvedTitle}</h3>

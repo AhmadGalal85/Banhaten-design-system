@@ -18,9 +18,11 @@ import {
 import { ConfirmModal } from "@/components/ui/modal"
 
 const dangerFill = "bg-[var(--bh-interactive-danger-default)]"
+const softDangerFill = "bg-[var(--bh-interactive-danger-soft-default)]"
 const primaryFill = "bg-[var(--bh-interactive-brand-default)]"
 const secondaryFill = "bg-[var(--bh-interactive-secondary-default)]"
 const softFill = "bg-[var(--bh-interactive-soft-default)]"
+const outlineFill = "bg-[var(--bh-interactive-outlined-default)]"
 
 function renderAlertDialog({
   actionVariant,
@@ -94,13 +96,16 @@ describe("AlertDialog", () => {
 
     expect(screen.getByRole("alertdialog")).toHaveAttribute("data-intent", "danger")
     expect(screen.getByTestId("icon")).toHaveAttribute("data-intent", "danger")
-    expect(screen.getByRole("button", { name: "Delete project" })).toHaveClass(dangerFill)
+    // A delete uses the Soft Danger button, not the solid red one.
+    const action = screen.getByRole("button", { name: "Delete project" })
+    expect(action).toHaveClass(softDangerFill)
+    expect(action).not.toHaveClass(dangerFill)
   })
 
   it.each([
     ["warning", primaryFill],
     ["default", primaryFill],
-    ["danger", dangerFill],
+    ["danger", softDangerFill],
   ] as const)("intent %s on the content sets the icon and the action", (intent, fill) => {
     renderAlertDialog({ contentProps: { intent } })
 
@@ -171,8 +176,15 @@ describe("AlertDialog", () => {
     )
   })
 
+  it("gives a danger dialog an Outline Cancel next to the Soft Danger action", () => {
+    renderAlertDialog()
+    const cancel = screen.getByRole("button", { name: "Keep project" })
+    expect(cancel).toHaveClass(outlineFill)
+    expect(cancel).not.toHaveClass(secondaryFill)
+  })
+
   it("gives a tinted footer an Secondary Cancel and a plain footer a Soft Cancel", () => {
-    const { unmount } = renderAlertDialog()
+    const { unmount } = renderAlertDialog({ contentProps: { intent: "default" } })
     expect(screen.getByTestId("footer")).toHaveAttribute("data-appearance", "tinted")
     expect(screen.getByTestId("footer")).toHaveClass("bg-[var(--bh-bg-raised-subtle)]", "p-[var(--bh-space-3xl-16)]", "[--bh-interactive-secondary-default:var(--bh-bg-raised)]")
     expect(screen.getByRole("button", { name: "Keep project" })).toHaveClass(secondaryFill)
@@ -180,7 +192,7 @@ describe("AlertDialog", () => {
 
     render(
       <AlertDialog defaultOpen>
-        <AlertDialogContent>
+        <AlertDialogContent intent="default">
           <AlertDialogTitle>Sign out of all devices?</AlertDialogTitle>
           <AlertDialogDescription>You'll need to sign in again.</AlertDialogDescription>
           <AlertDialogFooter appearance="plain" data-testid="plain-footer">

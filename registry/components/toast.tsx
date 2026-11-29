@@ -2,11 +2,11 @@
 
 import * as React from "react"
 import {
-  CircleAlertIcon,
-  CircleCheckIcon,
-  InfoIcon,
-  TriangleAlertIcon,
-} from "lucide-react"
+  CheckCircle as CheckCircleIcon,
+  Error as ErrorIcon,
+  Info as InfoIcon,
+  Warning as WarningIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 import {
   Toaster as SonnerToaster,
   toast as sonnerToast,
@@ -89,19 +89,19 @@ function ToastIntentIcon({ intent }: { intent: ToastIntent }) {
   const iconClassName = "size-[var(--bh-icon-size-default)]"
 
   if (intent === "success") {
-    return <CircleCheckIcon aria-hidden="true" className={iconClassName} strokeWidth="var(--bh-icon-stroke-225)" />
+    return <CheckCircleIcon aria-hidden="true" className={iconClassName} />
   }
 
   if (intent === "warning") {
-    return <TriangleAlertIcon aria-hidden="true" className={iconClassName} strokeWidth="var(--bh-icon-stroke-225)" />
+    return <WarningIcon aria-hidden="true" className={iconClassName} />
   }
 
   if (intent === "danger") {
-    return <CircleAlertIcon aria-hidden="true" className={iconClassName} strokeWidth="var(--bh-icon-stroke-225)" />
+    return <ErrorIcon aria-hidden="true" className={iconClassName} />
   }
 
   if (intent === "info") {
-    return <InfoIcon aria-hidden="true" className={iconClassName} strokeWidth="var(--bh-icon-stroke-225)" />
+    return <InfoIcon aria-hidden="true" className={iconClassName} />
   }
 
   if (intent === "loading") {
@@ -153,7 +153,8 @@ function ToastCard({
       data-intent={intent}
       data-slot="toast"
       className={cn(
-        "flex w-full min-w-0 items-start gap-[var(--bh-space-xl-12)] rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-raised)] p-[var(--bh-space-3xl-16)] text-start text-[var(--bh-content-default)] shadow-[var(--elevation-05)] [font-family:var(--bh-font-family)]",
+        "flex w-full min-w-0 items-start gap-[var(--bh-space-xl-12)] rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-raised)] p-[var(--bh-space-3xl-16)] text-start text-[var(--bh-content-default)] shadow-[var(--elevation-05-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-05-ring)] [font-family:var(--bh-font-family)]",
+        // The 1px outer ring is an outline (snapped to whole device pixels), not the ring inside --elevation-05.
         // Sharp text: a toast sits on its own GPU layer, and Chrome keeps ClearType there only when
         // the text is on an opaque background that covers it, so the children repeat the surface.
         "bh-fill-children",
