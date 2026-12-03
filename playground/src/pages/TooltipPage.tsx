@@ -14,37 +14,17 @@ import {
   type TooltipContentProps,
 } from "@/components/ui/tooltip"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
+import { PinnedStage, usePinnedStage } from "./shared/pinned-stage"
 import type { Direction } from "./shared/inspector"
 import { tooltipPointerPositions } from "./shared/specs"
 
 // Rendered through the shared shell, which appends RegistryComponentDocs
 // (installation, usage, composition, API reference, RTL, live variants).
 
-// The docs examples keep their tooltips open. Portalled to the page, they would
-// float over the sticky header and flip sides as the trigger nears a viewport
-// edge while you scroll. Each example instead renders inside a PinnedStage:
-// the stage is the tooltips' containing block (contain: layout) and portal
-// target, so they scroll and layer with their card, and collision flipping is
-// off so each keeps the side the example sets. The On hover example keeps the
-// real overlay behaviour.
-const PinnedStageContext = React.createContext<HTMLElement | null | undefined>(
-  undefined
-)
-
-function PinnedStage({ children }: { children: React.ReactNode }) {
-  const [stage, setStage] = React.useState<HTMLDivElement | null>(null)
-
-  return (
-    <div ref={setStage} className="relative w-full [contain:layout]">
-      <PinnedStageContext.Provider value={stage}>
-        {children}
-      </PinnedStageContext.Provider>
-    </div>
-  )
-}
-
+// Open examples render inside a PinnedStage (see shared/pinned-stage.tsx); the
+// On hover example keeps the real overlay behaviour.
 function TooltipContent(props: TooltipContentProps) {
-  const stage = React.useContext(PinnedStageContext)
+  const stage = usePinnedStage()
 
   // Outside a stage (On hover) this is the normal overlay.
   if (stage === undefined) return <OverlayTooltipContent {...props} />
