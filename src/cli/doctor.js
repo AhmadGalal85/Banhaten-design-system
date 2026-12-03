@@ -282,6 +282,21 @@ async function inspectSourceFile(projectRoot, filePath, diagnostics) {
           })
         )
       }
+
+      // size="icon" reads like "the icon button" but is the 40px lg square, a step taller than the
+      // 36px md fields and buttons beside it.
+      if (/\bsize\s*=\s*(?:["']icon["']|\{\s*["']icon["']\s*\})/.test(tagSource)) {
+        diagnostics.push(
+          diagnostic({
+            code: "ambiguous-icon-button-size",
+            file,
+            line,
+            message: `${tagName} uses size="icon", the 40px (lg) square, not the 36px md default.`,
+            recommendation: "Use size=\"icon-md\" beside md controls, the same icon-* step as the row's other controls, or size=\"icon-lg\" when 40px is intended.",
+            severity: "warning",
+          })
+        )
+      }
     }
 
     if (tagName === "Input") {

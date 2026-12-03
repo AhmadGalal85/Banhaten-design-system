@@ -61,7 +61,7 @@ export function ButtonDemo() {
         <Button size="icon-md" aria-label="Add item">
           <AddIcon />
         </Button>
-        <Button size="icon" aria-label="Add item">
+        <Button size="icon-lg" aria-label="Add item">
           <AddIcon />
         </Button>
         <Button size="icon-xl" aria-label="Add item">
@@ -70,7 +70,7 @@ export function ButtonDemo() {
         <Button size="icon-2xl" aria-label="Add item">
           <AddIcon />
         </Button>
-        <Button shape="pill" size="icon" aria-label="Add item">
+        <Button shape="pill" size="icon-lg" aria-label="Add item">
           <AddIcon />
         </Button>
       </div>

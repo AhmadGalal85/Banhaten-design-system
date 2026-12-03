@@ -111,7 +111,7 @@ export function CommandPaletteDemo() {
         <h2 className="min-w-0 flex-1 text-start text-[length:var(--bh-text-heading-sm-semibold-font-size)] font-[var(--bh-text-heading-sm-semibold-font-weight)] leading-[var(--bh-text-heading-sm-semibold-line-height)] tracking-[var(--bh-text-heading-sm-semibold-letter-spacing)] text-[var(--bh-content-default)]">
           Add tool
         </h2>
-        <Button aria-label="Close add tool" size="icon" type="button" variant="ghost">
+        <Button aria-label="Close add tool" size="icon-lg" type="button" variant="ghost">
           <CloseIcon aria-hidden="true" />
         </Button>
       </ModalHeader>

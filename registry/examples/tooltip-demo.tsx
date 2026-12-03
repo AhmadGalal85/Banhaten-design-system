@@ -25,7 +25,7 @@ export function TooltipDemo() {
         <div className="flex flex-wrap items-center gap-[var(--bh-space-6xl-32)]">
           <Tooltip defaultOpen>
             <TooltipTrigger asChild>
-              <Button size="icon" variant="secondary" aria-label="More information">
+              <Button size="icon-lg" variant="secondary" aria-label="More information">
                 <InfoIcon />
               </Button>
             </TooltipTrigger>
@@ -36,7 +36,7 @@ export function TooltipDemo() {
 
           <Tooltip defaultOpen>
             <TooltipTrigger asChild>
-              <Button size="icon" variant="outline" aria-label="Settings help">
+              <Button size="icon-lg" variant="outline" aria-label="Settings help">
                 <SettingsIcon />
               </Button>
             </TooltipTrigger>
@@ -47,7 +47,7 @@ export function TooltipDemo() {
 
           <Tooltip defaultOpen>
             <TooltipTrigger asChild>
-              <Button size="icon" variant="ghost-primary" aria-label="No pointer help">
+              <Button size="icon-lg" variant="ghost-primary" aria-label="No pointer help">
                 <InfoIcon />
               </Button>
             </TooltipTrigger>
@@ -89,7 +89,7 @@ export function TooltipDemo() {
         <div dir="rtl" className="flex flex-wrap items-center gap-[var(--bh-space-6xl-32)]">
           <Tooltip defaultOpen>
             <TooltipTrigger asChild>
-              <Button size="icon" variant="secondary" aria-label={rtlLabel}>
+              <Button size="icon-lg" variant="secondary" aria-label={rtlLabel}>
                 <InfoIcon />
               </Button>
             </TooltipTrigger>

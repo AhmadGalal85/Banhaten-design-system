@@ -44,6 +44,7 @@ try {
     <>
       <Input hasLeadingIcon hasInformationIcon shortcut="K" className="h-8 px-2" />
       <Button variant="warning">Review</Button>
+      <Button size="icon" aria-label="Add">+</Button>
       <select><option>Everything</option></select>
       <input type="date" />
     </>
@@ -60,6 +61,7 @@ try {
     adoptionReport.diagnostics.map((item) => item.code)
   )
   for (const code of [
+    "ambiguous-icon-button-size",
     "ambiguous-input-information-icon",
     "ambiguous-input-leading-icon",
     "legacy-input-shortcut",
@@ -75,7 +77,7 @@ try {
   const textReport = (await runCliFrom(tempRoot, "doctor")).stdout
   assert.match(textReport, /Banhaten doctor/)
   assert.match(textReport, /WARNING raw-control-geometry/)
-  assert.match(textReport, /0 errors, 7 warnings, 0 info\./)
+  assert.match(textReport, /0 errors, 8 warnings, 0 info\./)
 
   await runCliFrom(tempRoot, "add", "button")
   const buttonPath = path.join(
