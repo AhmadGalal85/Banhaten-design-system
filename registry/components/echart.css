@@ -1,7 +1,6 @@
 .bh-echart {
   position: relative;
   width: 100%;
-  height: var(--bh-space-17xl-288);
   min-width: 0;
   color: var(--bh-content-default);
   font-family: var(--bh-font-family);

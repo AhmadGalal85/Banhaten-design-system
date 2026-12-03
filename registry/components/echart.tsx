@@ -152,7 +152,8 @@ export function EChart({ className, option, label, description, onReady, ...prop
       aria-label={label}
       aria-describedby={description ? descriptionId : undefined}
       data-slot="echart"
-      className={cn("bh-echart", className)}
+      // Default height as a utility so a caller's h-* class replaces it (unlayered CSS would win over it).
+      className={cn("bh-echart h-[var(--bh-space-17xl-288)]", className)}
       {...props}
     >
       <div ref={viewportRef} className="bh-echart__viewport" aria-hidden="true" />
