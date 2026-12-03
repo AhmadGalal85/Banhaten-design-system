@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url"
 import { defineConfig } from "vitest/config"
 
 import { agentDocsPlugin } from "./scripts/agent-docs.mjs"
+import { splitMaterialIconsPlugin } from "./scripts/split-material-icons.mjs"
 
 const root = path.dirname(fileURLToPath(import.meta.url))
 const registryRoot = path.resolve(root, "../registry")
@@ -41,7 +42,16 @@ const packageEntryAliases = [
 ] as const
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), agentDocsPlugin()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    agentDocsPlugin(),
+    // Build only: one module per Material Symbols icon, so icons ship with the
+    // pages that use them instead of all landing in the initial bundle.
+    splitMaterialIconsPlugin({
+      distRoot: path.resolve(root, "node_modules/@nine-thirty-five/material-symbols-react/dist"),
+    }),
+  ],
   build: {
     // Keep font subsets out of the initial CSS so browsers fetch only what they use.
     assetsInlineLimit: (filePath) => /\.woff2?$/.test(filePath) ? false : undefined,
