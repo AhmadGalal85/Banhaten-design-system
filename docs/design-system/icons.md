@@ -4,13 +4,13 @@ The interactive icon explorer is available in the app under the `Icons` section.
 
 ## Decision
 
-Banhaten uses Google Material Symbols in the Rounded style at weight 400. Lucide was the first choice and was replaced on 2026-11-23.
+Banhaten uses Google Material Symbols in the Rounded style at weight 500. Lucide was the first choice and was replaced on 2026-11-23. The weight moved from 400 to 500 on 2026-12-02: the glyphs are drawn for 24px and our default icon is 20px, so at 400 the strokes thinned and, at 150% screen scaling, blurred, especially in the lighter icon colour. Import from `/rounded/500` (outline) and `/rounded/500/filled`.
 
 Components import the icons as React components from `@nine-thirty-five/material-symbols-react`:
 
 ```tsx
-import { Search as SearchIcon } from "@nine-thirty-five/material-symbols-react/rounded"
-import { CheckCircle as CheckCircleFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/filled"
+import { Search as SearchIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { CheckCircle as CheckCircleFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
 ```
 
 - Import each icon under its Material name plus `Icon` (`Close as CloseIcon`), so it cannot clash with a component such as `Menu`, `Tag` or `Table`. Filled glyphs end in `FilledIcon`.
