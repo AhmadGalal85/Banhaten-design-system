@@ -152,6 +152,15 @@ const approvedScriptTimings = [
   "TICK_MS", // approval-card: the auto-approve countdown counts real seconds
 ];
 
+// Artwork whose colors are the picture itself: third-party payment marks and
+// the fictional company logos. Like an image file, their fills stay fixed in
+// every theme, so no token can own them. Only raw colors are excused, and only
+// in these files; their sizes still resolve through tokens.
+const artworkColorFiles = new Set([
+  "registry/components/company-logo.tsx",
+  "registry/components/payment-icon.tsx",
+]);
+
 // ---------------------------------------------------------------------------
 // Checks
 // ---------------------------------------------------------------------------
@@ -160,6 +169,7 @@ const checks = [
   {
     label: "raw color literal",
     pattern: /#[0-9A-Fa-f]{3,8}\b|\b(?:rgb|rgba|hsl|hsla)\(/,
+    allowFile: (relativePath) => artworkColorFiles.has(relativePath),
   },
   {
     label: "raw length or duration",
@@ -348,6 +358,7 @@ for (const scope of scopes) {
 
       for (const check of checks) {
         if (check.scopes && !check.scopes.includes(scope.name)) continue;
+        if (check.allowFile?.(relativePath.split(path.sep).join("/"))) continue;
         if (check.allowLine?.(line)) continue;
         if (check.pattern.test(line)) {
           failures.push(`${location}: ${check.label}: ${line.trim()}`);
