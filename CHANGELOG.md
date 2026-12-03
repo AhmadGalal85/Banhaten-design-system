@@ -26,6 +26,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 - `DataChart` and `EChart` honour a height class: `className="h-[240px]"` used to be ignored and every chart rendered 288px tall, because the default height lived in unlayered CSS. The 288px default is now a utility class that a caller's `h-*` replaces.
 - `Accordion` `default` and `bordered` variants draw their 1px row dividers again. tailwind-merge read the item's border color class as a border width and dropped the width class, so the dividers were 0px.
+- `Popover` and `HoverCard` arrows join the surface cleanly. The arrow was an SVG triangle with a 10% `--bh-popover-border` stroke on all three sides, so a darker line crossed the joint, its edges were darker than the body's 6% ring, and it cast no shadow. It is now a square turned 45deg on the surface's fill with the surface's ring, cut along the edge: 12px wide and 6px deep (`--bh-popover-arrow-depth` is now half of `--bh-popover-arrow-width`). It carries no drop shadow, because a shadow's offset turns with the square and fell up and sideways, a gray smudge around the tip. The gap from the tip to the trigger stays 8px. The `Tooltip` pointer drops its drop shadow for the same reason and keeps the ring.
 - `Progress` at 0% no longer paints a dot at the start of the track; the fill keeps its round-cap minimum width only above 0.
 - `TabsTrigger` puts an icon on the label line (20px, 4px from the text, like the Figma Tab Item) instead of stacking it above the text.
 

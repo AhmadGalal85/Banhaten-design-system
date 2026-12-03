@@ -31,7 +31,7 @@ const tooltipContentVariants = cva(
   [
     "z-[var(--bh-z-overlay)] overflow-visible bg-[var(--bh-tooltip-bg)] text-[var(--bh-tooltip-fg)] shadow-[var(--bh-tooltip-elevation-shadow)] bh-shadow-behind [--bh-shadow-behind:var(--bh-tooltip-elevation-shadow)] bh-surface-ring [--bh-surface-ring:var(--bh-tooltip-ring)]",
     // The body ring is an outline (snapped to whole device pixels) on the ::before layer that bh-shadow-behind adds in
-    // the popper; the pointer (z raised) paints over it where they meet. The pointer keeps --bh-tooltip-elevation.
+    // the popper; the pointer (z raised) paints over it where they meet. The pointer draws the ring only, no drop shadow.
     "font-[var(--bh-font-family)] tracking-[var(--bh-text-base-letter-spacing)]",
   ],
   {
@@ -310,7 +310,7 @@ function TooltipPointer({
       )}
     >
       {/* A square turned 45deg and cut along the surface edge. It takes the
-          surface's own fill and elevation, so its outline is the same ring as
+          surface's fill and ring, so its outline is the same ring as
           the body in every color mode and theme. */}
       <span
         data-slot="tooltip-pointer-shape"
@@ -319,7 +319,7 @@ function TooltipPointer({
           pointerClip[side]
         )}
       >
-        <span className="absolute left-1/2 top-1/2 size-[calc(var(--bh-tooltip-pointer-width)*0.7071)] -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[var(--bh-tooltip-bg)] shadow-[var(--bh-tooltip-elevation)]" />
+        <span className="absolute left-1/2 top-1/2 size-[calc(var(--bh-tooltip-pointer-width)*0.7071)] -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[var(--bh-tooltip-bg)] shadow-[0_0_0_var(--bh-border-width-default)_var(--bh-tooltip-ring)]" />
       </span>
     </span>
   )

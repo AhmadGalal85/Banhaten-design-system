@@ -163,16 +163,54 @@ const HoverCardContent = React.forwardRef<
         {...props}
       >
         {showArrow ? (
-          <HoverCardPrimitive.Arrow
-            className="h-[var(--bh-popover-arrow-depth)] w-[var(--bh-popover-arrow-width)] fill-[var(--bh-popover-bg)] stroke-[var(--bh-popover-border)]"
-            data-slot="hover-card-arrow"
-          />
+          <HoverCardPrimitive.Arrow asChild>
+            <HoverCardArrowShape data-slot="hover-card-arrow" />
+          </HoverCardPrimitive.Arrow>
         ) : null}
         {children}
       </HoverCardPrimitive.Content>
     </HoverCardPortal>
   )
 })
+
+type HoverCardArrowShapeProps = React.ComponentPropsWithoutRef<"span"> & {
+  // Radix's Arrow passes SVG attributes through asChild; a span has no use for them.
+  height?: number
+  preserveAspectRatio?: string
+  viewBox?: string
+  width?: number
+}
+
+// Same arrow as Popover: a square turned 45deg and cut along the surface edge,
+// on the surface's fill and ring (no drop shadow, which would turn with it).
+const HoverCardArrowShape = React.forwardRef<HTMLSpanElement, HoverCardArrowShapeProps>(
+  function HoverCardArrowShape(
+    {
+      className,
+      height: _height,
+      preserveAspectRatio: _preserveAspectRatio,
+      viewBox: _viewBox,
+      width: _width,
+      ...props
+    },
+    ref
+  ) {
+    return (
+      <span
+        aria-hidden="true"
+        ref={ref}
+        className={cn(
+          "pointer-events-none relative block h-[var(--bh-popover-arrow-depth)] w-[var(--bh-popover-arrow-width)]",
+          "[clip-path:polygon(-100%_0,200%_0,200%_400%,-100%_400%)]",
+          className
+        )}
+        {...props}
+      >
+        <span className="absolute left-1/2 top-0 size-[calc(var(--bh-popover-arrow-width)*0.7071)] -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[var(--bh-popover-bg)] shadow-[0_0_0_var(--bh-border-width-default)_var(--elevation-popover-ring)]" />
+      </span>
+    )
+  }
+)
 
 /** Media (an Avatar), the heading and an optional trailing Badge in one row. */
 function HoverCardHeader({ className, ...props }: HoverCardHeaderProps) {

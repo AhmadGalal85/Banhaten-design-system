@@ -105,6 +105,7 @@
     "examples/popover-demo.tsx"
   ],
   "tokens": [
+    "--bh-border-width-default",
     "--bh-content-default",
     "--bh-content-disabled",
     "--bh-content-subtle",
@@ -115,7 +116,6 @@
     "--bh-popover-arrow-width",
     "--bh-popover-bg",
     "--bh-popover-body-gap",
-    "--bh-popover-border",
     "--bh-popover-close-icon-size",
     "--bh-popover-close-size",
     "--bh-popover-content-gap",

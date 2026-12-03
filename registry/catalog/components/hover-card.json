@@ -81,6 +81,7 @@
     "examples/hover-card-demo.tsx"
   ],
   "tokens": [
+    "--bh-border-width-default",
     "--bh-content-default",
     "--bh-content-muted",
     "--bh-content-subtle",
@@ -88,7 +89,6 @@
     "--bh-popover-arrow-depth",
     "--bh-popover-arrow-width",
     "--bh-popover-bg",
-    "--bh-popover-border",
     "--bh-popover-lg-width",
     "--bh-popover-max-width",
     "--bh-popover-md-width",

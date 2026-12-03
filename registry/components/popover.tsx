@@ -247,16 +247,57 @@ const PopoverContent = React.forwardRef<
         {...props}
       >
         {showArrow ? (
-          <PopoverPrimitive.Arrow
-            className="h-[var(--bh-popover-arrow-depth)] w-[var(--bh-popover-arrow-width)] fill-[var(--bh-popover-bg)] stroke-[var(--bh-popover-border)]"
-            data-slot="popover-arrow"
-          />
+          <PopoverPrimitive.Arrow asChild>
+            <PopoverArrowShape data-slot="popover-arrow" />
+          </PopoverPrimitive.Arrow>
         ) : null}
         {children}
       </PopoverPrimitive.Content>
     </PopoverPrimitive.Portal>
   )
 })
+
+type PopoverArrowShapeProps = React.ComponentPropsWithoutRef<"span"> & {
+  // Radix's Arrow passes SVG attributes through asChild; a span has no use for them.
+  height?: number
+  preserveAspectRatio?: string
+  viewBox?: string
+  width?: number
+}
+
+// A square turned 45deg and cut along the surface edge, drawn pointing down
+// (Radix turns it for the other sides). It takes the surface's fill and ring,
+// and paints over the body's ring where they meet: no line across the joint.
+// No drop shadow: a shadow's offset turns with the square, so it would fall up
+// or sideways instead of down; the body's shadow already sits under the tip.
+const PopoverArrowShape = React.forwardRef<HTMLSpanElement, PopoverArrowShapeProps>(
+  function PopoverArrowShape(
+    {
+      className,
+      height: _height,
+      preserveAspectRatio: _preserveAspectRatio,
+      viewBox: _viewBox,
+      width: _width,
+      ...props
+    },
+    ref
+  ) {
+    return (
+      <span
+        aria-hidden="true"
+        ref={ref}
+        className={cn(
+          "pointer-events-none relative block h-[var(--bh-popover-arrow-depth)] w-[var(--bh-popover-arrow-width)]",
+          "[clip-path:polygon(-100%_0,200%_0,200%_400%,-100%_400%)]",
+          className
+        )}
+        {...props}
+      >
+        <span className="absolute left-1/2 top-0 size-[calc(var(--bh-popover-arrow-width)*0.7071)] -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[var(--bh-popover-bg)] shadow-[0_0_0_var(--bh-border-width-default)_var(--elevation-popover-ring)]" />
+      </span>
+    )
+  }
+)
 
 function PopoverHeader({ className, ...props }: PopoverHeaderProps) {
   return <div data-slot="popover-header" className={cn("flex min-w-0 items-start justify-between gap-[var(--bh-popover-header-gap)]", className)} {...props} />

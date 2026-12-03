@@ -1015,7 +1015,7 @@
   --bh-opacity-tag-muted: var(--bh-opacity-70);
   --bh-page-header-comfortable-action-min-width: calc(var(--bh-space-12xl-128) + var(--bh-space-6xl-32));
   --bh-page-header-comfortable-primary-action-min-width: calc(var(--bh-space-12xl-128) + var(--bh-space-8xl-48));
-  --bh-popover-arrow-depth: var(--bh-space-md-8);
+  --bh-popover-arrow-depth: calc(var(--bh-popover-arrow-width) / 2);
   --bh-popover-arrow-inline-offset: var(--bh-space-xl-12);
   --bh-popover-arrow-offset: calc(var(--bh-popover-arrow-depth) * -1);
   --bh-popover-arrow-overlap: var(--bh-border-width-default);

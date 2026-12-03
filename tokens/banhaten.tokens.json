@@ -10136,8 +10136,8 @@
         "value": "458px"
       },
       "--bh-popover-arrow-depth": {
-        "type": "alias",
-        "value": "var(--bh-space-md-8)"
+        "type": "string",
+        "value": "calc(var(--bh-popover-arrow-width) / 2)"
       },
       "--bh-popover-arrow-inline-offset": {
         "type": "alias",
