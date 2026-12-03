@@ -5,6 +5,7 @@ import path from "node:path"
 
 import {
   runCliFailureFrom,
+  runCliFrom,
   snapshotDirectory,
   writeMinimalProject,
 } from "./cli-test-helpers.mjs"
@@ -61,11 +62,6 @@ try {
       error: /unexpected argument "unexpected" for command "version"/,
     },
     {
-      name: "extra-docs-argument",
-      args: ["docs", "button", "alert"],
-      error: /unexpected argument "alert" for command "docs"/,
-    },
-    {
       name: "end-of-options-bypass",
       args: ["init", "--", "--cwdd"],
       error: /unexpected argument "--cwdd" for command "init"/,
@@ -102,6 +98,19 @@ try {
     assert.match(result.stderr, testCase.error)
     assert.deepEqual(await snapshotDirectory(projectRoot), before)
   }
+
+  // docs takes several names and prints each page, so an agent needs one call, not a loop.
+  const multiDocs = (await runCliFrom(tempRoot, "docs", "button", "alert")).stdout
+  assert.match(multiDocs, /^button \[/m)
+  assert.match(multiDocs, /^alert \[/m)
+  const multiJson = JSON.parse((await runCliFrom(tempRoot, "docs", "button", "alert", "--json")).stdout)
+  assert.deepEqual(multiJson.map((entry) => entry.name), ["button", "alert"])
+
+  // One unknown name (here a file name) still prints the known pages, then fails with a hint.
+  const partial = await runCliFailureFrom(tempRoot, "docs", "button", "table-elements", "alert")
+  assert.match(partial.stdout, /^button \[/m)
+  assert.match(partial.stdout, /^alert \[/m)
+  assert.match(partial.stderr, /unknown component "table-elements" \(did you mean "table"\?\)/)
 
   const decoyRoot = path.join(tempRoot, "cwd-typo-decoy")
   const intendedRoot = path.join(tempRoot, "cwd-typo-intended")

@@ -121,17 +121,44 @@ export async function readComponentDocs(registry, packageRoot, name) {
   }
 }
 
+// `banhaten docs input select date-picker` prints each page in turn, so an agent reads several
+// components in one call instead of looping over the command.
+// One unknown name doesn't cost the other pages: the known ones print, then the command fails
+// naming the unknown ones (with a "did you mean" when the name is a file of another component).
 export async function showComponentDocs(registry, packageRoot, positionals, runtimeOptions) {
-  const [name] = positionals
-  const result = await readComponentDocs(registry, packageRoot, name)
-  const { docsPath, content } = result
-
-  if (runtimeOptions.json) {
-    writeJson(result)
+  if (positionals.length <= 1) {
+    const result = await readComponentDocs(registry, packageRoot, positionals[0])
+    if (runtimeOptions.json) writeJson(result)
+    else if (!runtimeOptions.silent) printComponentDocs(result)
     return
   }
 
-  if (runtimeOptions.silent) return
+  const results = []
+  const unknown = []
+  for (const name of positionals) {
+    if (registry.components[name]) results.push(await readComponentDocs(registry, packageRoot, name))
+    else unknown.push(name)
+  }
+
+  if (runtimeOptions.json) {
+    writeJson(results)
+  } else if (!runtimeOptions.silent) {
+    results.forEach((result, index) => {
+      if (index > 0) console.log("\n---\n")
+      printComponentDocs(result)
+    })
+  }
+
+  if (unknown.length > 0) {
+    throw new Error(
+      `unknown component${unknown.length > 1 ? "s" : ""} ${unknown.map((name) => unknownComponentText(registry, name)).join(", ")}. ` +
+        "The other pages were printed. Run `banhaten list`."
+    )
+  }
+}
+
+function printComponentDocs(result) {
+  const { name, docsPath, content } = result
 
   console.log(`${name} [${result.stability}]: ${result.description}`)
   console.log(`Lifecycle: ${result.lifecycle}${result.since ? `, since ${result.since}` : ""}`)
@@ -205,10 +232,18 @@ function getComponentOrThrow(registry, name) {
 
   const component = registry.components[name]
   if (!component) {
-    throw new Error(`unknown component "${name}". Run \`banhaten list\`.`)
+    throw new Error(`unknown component ${unknownComponentText(registry, name)}. Run \`banhaten list\`.`)
   }
 
   return component
+}
+
+// `"table-elements" (did you mean "table"?)` when the name is one of a component's file names.
+function unknownComponentText(registry, name) {
+  const owner = Object.entries(registry.components).find(([, component]) =>
+    (component.files || []).some((file) => path.basename(file.source).replace(/\.[^.]+$/, "") === name)
+  )
+  return owner ? `"${name}" (did you mean "${owner[0]}"?)` : `"${name}"`
 }
 
 export function getComponentDocPath(name) {

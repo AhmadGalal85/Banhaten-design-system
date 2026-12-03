@@ -5,7 +5,7 @@ This project uses the Banhaten design system. Treat the installed component API 
 ## Before changing UI
 
 1. Run `npx banhaten search <need>` to find the intended component.
-2. Run `npx banhaten docs <component>` to inspect explicit defaults, recommended uses, avoid rules, and recipes.
+2. Run `npx banhaten docs <component> [<component> ...]` to inspect explicit defaults, recommended uses, avoid rules, and recipes. Pass every component you need in one call, such as `npx banhaten docs input select date-picker`.
 3. Run `npx banhaten view <component>` before wrapping or extending its internals.
 4. Prefer the documented golden recipe when the screen resembles a collection filter bar or results toolbar.
 

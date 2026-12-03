@@ -27,7 +27,7 @@ const COMMAND_SCHEMAS = {
   }),
   docs: commandSchema({
     minPositionals: 1,
-    maxPositionals: 1,
+    maxPositionals: Number.POSITIVE_INFINITY,
     options: ["json"],
   }),
   doctor: commandSchema({
