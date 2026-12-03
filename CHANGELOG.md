@@ -12,6 +12,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 - `DataChart` and `EChart` honour a height class: `className="h-[240px]"` used to be ignored and every chart rendered 288px tall, because the default height lived in unlayered CSS. The 288px default is now a utility class that a caller's `h-*` replaces.
 - `Accordion` `default` and `bordered` variants draw their 1px row dividers again. tailwind-merge read the item's border color class as a border width and dropped the width class, so the dividers were 0px.
+- `Progress` at 0% no longer paints a dot at the start of the track; the fill keeps its round-cap minimum width only above 0.
 
 ## 0.14.0 - 2026-11-30
 

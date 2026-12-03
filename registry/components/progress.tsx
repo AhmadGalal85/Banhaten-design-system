@@ -374,11 +374,14 @@ function ProgressTrack({
       role="progressbar"
       className={progressTrackVariants({ size })}
     >
-      <span
-        data-slot="progress-fill"
-        className={progressFillVariants({ tone })}
-        style={{ inlineSize: `${percent}%` }}
-      />
+      {/* The fill keeps a round-cap minimum width, so at 0% it is left out instead of showing a dot. */}
+      {percent > 0 ? (
+        <span
+          data-slot="progress-fill"
+          className={progressFillVariants({ tone })}
+          style={{ inlineSize: `${percent}%` }}
+        />
+      ) : null}
     </div>
   )
 }
