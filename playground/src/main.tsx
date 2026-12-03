@@ -7,6 +7,7 @@ import "./index.css"
 const LandingPage = React.lazy(() => import("./landing/LandingPage"))
 const HomePage = React.lazy(() => import("./landing/HomePage"))
 const CraftPage = React.lazy(() => import("./craft/CraftPage"))
+const RevealPage = React.lazy(() => import("./reveal/RevealPage"))
 const ExampleViewPage =React.lazy(() => import("./app/examples/view"))
 const CoversPage = React.lazy(() => import("./covers/CoversPage"))
 const CoverViewPage = React.lazy(() => import("./covers/CoverView"))
@@ -50,6 +51,13 @@ function Root() {
     return (
       <React.Suspense fallback={<div role="status" className="p-8">Loading Banhaten…</div>}>
         <CraftPage />
+      </React.Suspense>
+    )
+  }
+  if (hash === "#reveal") {
+    return (
+      <React.Suspense fallback={<div role="status" className="p-8">Loading Banhaten…</div>}>
+        <RevealPage />
       </React.Suspense>
     )
   }
