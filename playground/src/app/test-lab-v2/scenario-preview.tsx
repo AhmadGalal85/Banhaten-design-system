@@ -278,7 +278,7 @@ function DemoSelect({
 
   return (
     <Select
-      className="[--bh-select-width:100%]"
+      className="w-full"
       density="compact"
       hasLabel={!micro}
       label={!micro ? label : undefined}
@@ -364,7 +364,7 @@ function PayoutDemo({ disabled, error, micro, size }: DemoProps) {
           </div>
           {size === "canvas" ? (
             <Textarea
-              className="[--bh-textarea-width:100%]"
+              className="w-full"
               disabled={disabled}
               hasError={error}
               hasHelperText
@@ -581,7 +581,7 @@ function InvestmentDemo({ disabled, error, micro, size }: DemoProps) {
       <div className={cn("grid", micro ? "gap-2" : "gap-3", size === "canvas" && "mx-auto max-w-xl")}>
         <Input
           aria-label="Investment amount"
-          className="[--bh-input-width:100%]"
+          className="w-full"
           defaultValue="$250.00"
           density="compact"
           disabled={disabled}
@@ -615,7 +615,7 @@ function TransferDemo({ disabled, error, micro, size }: DemoProps) {
         {!micro ? <DemoSelect disabled={disabled} error={error} label="From" micro={false} options={["Primary balance · $12,480", "Savings · $6,200"]} /> : null}
         <Input
           aria-label="Transfer amount"
-          className="[--bh-input-width:100%]"
+          className="w-full"
           defaultValue="$1,000"
           density="compact"
           disabled={disabled}
@@ -644,7 +644,7 @@ function BankDemo({ disabled, error, micro, size }: DemoProps) {
       <div className={cn("grid", micro ? "gap-2" : "gap-3", size === "canvas" && "mx-auto max-w-xl")}>
         <Input
           aria-label="Search institutions"
-          className="[--bh-input-width:100%]"
+          className="w-full"
           density="compact"
           disabled={disabled}
           hasLabel={!micro}
@@ -798,7 +798,7 @@ function CommandDemo({ disabled, micro, size }: DemoProps) {
     <DemoShell icon={KeyboardCommandKeyIcon} micro={micro} size={size} title="Quick actions">
       <div className={cn("mx-auto overflow-hidden rounded-lg border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] shadow-[var(--elevation-04)]", size === "canvas" ? "max-w-xl" : "w-full")}>
         <div className="border-b border-[var(--bh-border-subtle)] p-2">
-          <Input aria-label="Search commands" className="[--bh-input-width:100%]" density="compact" disabled={disabled} kind="shortcut" leadingIcon={<SearchIcon />} placeholder="Search commands" shortcutKeys={["Mod", "K"]} variant="soft" />
+          <Input aria-label="Search commands" className="w-full" density="compact" disabled={disabled} kind="shortcut" leadingIcon={<SearchIcon />} placeholder="Search commands" shortcutKeys={["Mod", "K"]} variant="soft" />
         </div>
         <div className="p-1.5">
           {actions.slice(0, micro ? 2 : 3).map(([Icon, label, shortcut], index) => (
@@ -815,7 +815,7 @@ function FiltersDemo({ disabled, error, micro, size }: DemoProps) {
     <DemoShell icon={SearchIcon} micro={micro} size={size} title="Filter transactions">
       <div className={cn("grid", micro ? "gap-2" : "gap-3", size === "canvas" && "mx-auto max-w-3xl")}>
         <div className={cn("grid gap-2", micro ? "grid-cols-1" : "grid-cols-[minmax(0,1fr)_10rem]")}>
-          <Input aria-label="Search transactions" className="[--bh-input-width:100%]" density="compact" disabled={disabled} leadingIcon={<SearchIcon />} placeholder="Search transactions" state={error ? "error" : disabled ? "disabled" : "default"} />
+          <Input aria-label="Search transactions" className="w-full" density="compact" disabled={disabled} leadingIcon={<SearchIcon />} placeholder="Search transactions" state={error ? "error" : disabled ? "disabled" : "default"} />
           {!micro ? <DemoSelect disabled={disabled} error={error} label="Status" micro options={["All statuses", "Completed", "Pending"]} /> : null}
         </div>
         <div className="flex flex-wrap items-center gap-1.5">

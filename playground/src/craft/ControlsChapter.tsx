@@ -95,7 +95,7 @@ export function ControlsChapter() {
             <Button size={`icon-${size}`} variant="outline" aria-label="Filters"><TuneIcon aria-hidden="true" /></Button>
           </div>
           <div data-craft-control="Input" className="flex">
-            <Input aria-label="Email" placeholder="name@banhalabs.com" size={size} className="[--bh-input-width:var(--bh-space-15xl-224)]" />
+            <Input aria-label="Email" placeholder="name@banhalabs.com" size={size} className="w-[var(--bh-space-15xl-224)]" />
           </div>
           <div data-craft-control="Select" className="flex">
             <Select

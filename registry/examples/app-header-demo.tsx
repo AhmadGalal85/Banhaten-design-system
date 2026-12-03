@@ -61,7 +61,7 @@ export function AppHeaderDemo() {
       <AppHeaderEnd>
         <Select
           aria-label="Account"
-          className="[--bh-select-width:var(--bh-space-14xl-192)] @max-4xl/app-header:hidden"
+          className="w-[var(--bh-space-14xl-192)] @max-4xl/app-header:hidden"
           hasHelperText={false}
           hasLabel={false}
           value="Account 9282013"

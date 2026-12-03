@@ -1754,7 +1754,7 @@ export function ComponentMatrixPage() {
             <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(18rem,1.4fr)_repeat(4,minmax(10rem,0.7fr))]">
               <Input
                 aria-label="Search component matrix"
-                className="[--bh-input-width:100%] sm:col-span-2 xl:col-span-1"
+                className="w-full sm:col-span-2 xl:col-span-1"
                 controlClassName="text-sm"
                 hasHelperText={false}
                 hasInformationIcon={false}
@@ -2046,7 +2046,7 @@ function FilterSelect({
 
   return (
     <Select
-      className="[--bh-select-width:100%]"
+      className="w-full"
       hasHelperText={false}
       hasLeadingIcon={false}
       hasTrailingIcon={false}

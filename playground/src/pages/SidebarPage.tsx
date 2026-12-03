@@ -893,7 +893,7 @@ function SearchExample() {
             <SidebarHeaderBrand brand="Banhaten" logo={<BrandLogo />} searchAction={false} />
             <Input
               aria-label="Search navigation"
-              className="w-full [--bh-input-width:100%]"
+              className="w-full"
               hasLabel={false}
               kind="shortcut"
               leadingIcon={<SearchIcon aria-hidden="true" />}
@@ -932,7 +932,7 @@ const searchCode = shellCode(`<SidebarProvider>
       />
       <Input
         aria-label="Search navigation"
-        className="w-full [--bh-input-width:100%]"
+        className="w-full"
         hasLabel={false}
         kind="shortcut"
         leadingIcon={<SearchIcon aria-hidden="true" />}

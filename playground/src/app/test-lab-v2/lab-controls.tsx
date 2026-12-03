@@ -33,7 +33,7 @@ export function LabSelect<T extends string>({
 
   return (
     <Select
-      className={cn("[--bh-select-width:100%]", className)}
+      className={cn("w-full", className)}
       density="compact"
       expandIcon={<KeyboardArrowDownIcon />}
       hasLabel={Boolean(label)}

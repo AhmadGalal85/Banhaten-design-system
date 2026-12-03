@@ -127,7 +127,7 @@ export function SearchCard() {
         placeholder={label}
         leadingIcon={<SearchIcon aria-hidden="true" />}
         shortcutKeys={["Mod", "K"]}
-        className="[--bh-input-width:100%]"
+        className="w-full"
       />
       <div className="grid gap-[var(--bh-space-md-8)]">
         <p className="bh-text-body-xs-regular text-[var(--bh-content-muted)]">{t("Recent", "الأحدث")}</p>

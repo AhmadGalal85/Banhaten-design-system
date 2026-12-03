@@ -157,7 +157,7 @@ export function FormTile() {
   const { t } = useLanguage()
   return (
     <Tile label={t("Sign up", "التسجيل")}>
-      <Input label={t("Email", "البريد الإلكتروني")} placeholder="name@banhaten.com" className="[--bh-input-width:100%]" />
+      <Input label={t("Email", "البريد الإلكتروني")} placeholder="name@banhaten.com" className="w-full" />
       <NativeSelect
         label={t("City", "المدينة")}
         defaultValue="banha"

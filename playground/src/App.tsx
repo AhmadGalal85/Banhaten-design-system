@@ -215,7 +215,7 @@ export function App() {
           <aside className="docs-sidebar-scroll border-b border-border bg-background px-4 py-4 lg:sticky lg:top-14 lg:z-10 lg:h-[calc(100vh-3.5rem)] lg:overflow-y-auto lg:border-b-0 lg:border-e lg:px-6 lg:py-5">
             <Input
               aria-label="Search documentation"
-              className="mb-4 [--bh-input-width:100%]"
+              className="mb-4 w-full"
               hasHelperText={false}
               hasLabel={false}
               leadingIcon={<SearchIcon aria-hidden="true" />}
@@ -685,7 +685,7 @@ function FontSelect<T extends string>({
 
   return (
     <Select
-      className="min-w-0 [--bh-select-width:100%]"
+      className="min-w-0 w-full"
       dir={dir}
       hasHelperText={false}
       hasInformationIcon={false}

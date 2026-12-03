@@ -885,7 +885,7 @@ export function ColorsPage({ activeMode }: { activeMode: Theme; tokens?: Record<
         <div className="flex flex-wrap items-center gap-3">
           <Input
             aria-label="Search tokens"
-            className="min-w-[min(100%,18rem)] flex-1 [--bh-input-width:100%]"
+            className="min-w-[min(100%,18rem)] flex-1 w-full"
             controlClassName="text-sm"
             hasHelperText={false}
             hasInformationIcon={false}

@@ -29,6 +29,7 @@ export function ControlDensityContractDemo() {
           </p>
           <div className="flex min-w-0 flex-wrap items-center gap-[var(--bh-space-xl-12)]">
             <Input
+              className="w-[var(--bh-space-18xl-320)]"
               density={density}
               hasHelperText={false}
               hasLabel={false}
@@ -36,10 +37,12 @@ export function ControlDensityContractDemo() {
             />
             <Select
               aria-label={`${density} density select`}
+              className="w-[var(--bh-space-18xl-320)]"
               density={density}
               value="Select"
             />
             <DatePicker
+              className="w-[var(--bh-width-3xs-256)]"
               density={density}
               placeholder="Date"
               triggerProps={{ "aria-label": `${density} date` }}

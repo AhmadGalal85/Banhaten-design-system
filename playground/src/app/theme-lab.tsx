@@ -377,7 +377,7 @@ function FormKit() {
     <KitSection title="Inputs">
       <div className="grid gap-3">
         <Input
-          className="[--bh-input-width:100%]"
+          className="w-full"
           defaultValue="Theme audit"
           hasLabel
           label="Input"
@@ -385,7 +385,7 @@ function FormKit() {
           size="sm"
         />
         <Select
-          className="[--bh-select-width:100%]"
+          className="w-full"
           hasLeadingIcon={false}
           label="Select"
           size="sm"
@@ -394,7 +394,7 @@ function FormKit() {
         />
       </div>
       <Textarea
-        className="[--bh-textarea-width:100%]"
+        className="w-full"
         bodyText="Scoped values stay local to this cell."
         hasLabel
         label="Textarea"

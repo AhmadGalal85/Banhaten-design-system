@@ -374,7 +374,7 @@ const filterCode = `<div className="flex min-h-112 w-full items-start justify-ce
       </PopoverHeader>
       <PopoverBody>
         <Input
-          className="[--bh-input-width:100%]"
+          className="w-full"
           hasInformationIcon={false}
           leadingIcon={<SearchIcon aria-hidden="true" />}
           placeholder="Search shipments"
@@ -393,7 +393,7 @@ const filterCode = `<div className="flex min-h-112 w-full items-start justify-ce
         </div>
         <Select
           aria-label="Date range"
-          className="[--bh-select-width:100%]"
+          className="w-full"
           expandIcon={<KeyboardArrowDownIcon aria-hidden="true" />}
           hasLabel={false}
           leadingIcon={<NotificationsIcon aria-hidden="true" />}
@@ -431,7 +431,7 @@ const settingsCode = `<div className="flex min-h-112 w-full items-start justify-
         <ToggleField controlPosition="end" defaultChecked label="Delivery reminders" />
         <ToggleField controlPosition="end" label="Dark mode" />
         <Select
-          className="[--bh-select-width:100%]"
+          className="w-full"
           expandIcon={<KeyboardArrowDownIcon aria-hidden="true" />}
           hasLabel
           label="Language"
@@ -1128,7 +1128,7 @@ function FilterContent() {
       </PopoverHeader>
       <PopoverBody>
         <Input
-          className="[--bh-input-width:100%]"
+          className="w-full"
           hasInformationIcon={false}
           leadingIcon={<SearchIcon aria-hidden="true" />}
           placeholder="Search shipments"
@@ -1147,7 +1147,7 @@ function FilterContent() {
         </div>
         <Select
           aria-label="Date range"
-          className="[--bh-select-width:100%]"
+          className="w-full"
           expandIcon={<KeyboardArrowDownIcon aria-hidden="true" />}
           hasLabel={false}
           leadingIcon={<NotificationsIcon aria-hidden="true" />}
@@ -1180,7 +1180,7 @@ function SettingsContent() {
         <ToggleField controlPosition="end" defaultChecked label="Delivery reminders" />
         <ToggleField controlPosition="end" label="Dark mode" />
         <Select
-          className="[--bh-select-width:100%]"
+          className="w-full"
           expandIcon={<KeyboardArrowDownIcon aria-hidden="true" />}
           hasLabel
           label="Language"

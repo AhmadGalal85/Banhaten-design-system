@@ -122,7 +122,7 @@ export function InspectorView({
           </div>
           <Input
             aria-label="Search inspector scenarios"
-            className="mt-3 [--bh-input-width:100%]"
+            className="mt-3 w-full"
             density="compact"
             leadingIcon={<SearchIcon />}
             onChange={(event) => setSearch(event.target.value)}

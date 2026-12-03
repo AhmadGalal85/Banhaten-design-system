@@ -86,7 +86,7 @@ export function NavigatorView({
         <div className="flex flex-wrap items-center gap-2.5">
           <Input
             aria-label="Search scenarios"
-            className="min-w-[16rem] flex-1 [--bh-input-width:100%] xl:max-w-md"
+            className="min-w-[16rem] flex-1 w-full xl:max-w-md"
             density="compact"
             kind="shortcut"
             leadingIcon={<SearchIcon />}
