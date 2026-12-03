@@ -98,7 +98,7 @@ Select now renders only its expand chevron when optional trigger-icon props are 
 
 ## Sizing rule
 
-Select is `320px` wide by default (`--bh-select-width`), the width of the library Select frame. In a form grid or form card, make each field fill its column: pass `className="w-full"`, or set `--bh-select-width: 100%` on the field. Keep the default for a field that stands on its own.
+Select fills its container, like every Banhaten form field, so it lines up with the Inputs and Textareas in the same form. Where the container sizes to its content (a flex row, a popover) Select is `320px` (`--bh-select-width`, the width of the library Select frame). Pass a width class such as `className="w-44"` to fix it in a filter row. The menu matches the trigger width.
 
 ## Token Contract
 

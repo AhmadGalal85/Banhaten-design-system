@@ -316,7 +316,7 @@ const InputOTP = React.forwardRef<HTMLInputElement, InputOTPProps>(
         role="group"
         className={cn(
           inputRoot(),
-          "[--bh-input-width:var(--bh-input-otp-width)]",
+          "w-[var(--bh-input-otp-width)]",
           className
         )}
       >

@@ -44,6 +44,8 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 Textarea uses Banhaten field surface, text, label, helper, error, tag, spacing, border, radius, disabled, and focus tokens.
 
+Textarea fills its container, like every Banhaten form field; where the container sizes to its content it is `320px` (`--bh-textarea-width`). Give it a width class such as `className="w-80"` to fix it.
+
 ## RTL
 
 Textarea uses `text-start`, inherited direction, and logical field layout. Labels, helper text, and tag chips mirror without physical left/right styling.

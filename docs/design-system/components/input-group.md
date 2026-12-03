@@ -47,7 +47,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 ## Token Contract
 
-Input Group reuses Banhaten input width, height, radius, border, shadow, typography, and focus tokens. `InputGroupInput` starts its text 12px from the edge (`--bh-input-content-padding-x` plus `--bh-input-value-inset`) and ends it 8px before the next part, matching Input.
+Input Group fills its container, like every Banhaten form field; where the container sizes to its content it is `320px` (`--bh-input-width`). Give it a width class such as `className="w-80"` to fix it. It reuses Banhaten input height, radius, border, shadow, typography, and focus tokens. `InputGroupInput` starts its text 12px from the edge (`--bh-input-content-padding-x` plus `--bh-input-value-inset`) and ends it 8px before the next part, matching Input.
 
 ## RTL
 

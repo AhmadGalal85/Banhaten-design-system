@@ -426,7 +426,7 @@ const Autocomplete = React.forwardRef<HTMLDivElement, AutocompleteProps>(
             state={visualState}
             value={query}
             variant={variant}
-            className={cn("[--bh-input-width:100%]", inputClassName)}
+            className={cn("w-full", inputClassName)}
             {...inputProps}
             onChange={handleInputChange}
             onClick={handleInputClick}

@@ -114,7 +114,7 @@ Input no longer adds the default at-sign or information icon when their props ar
 
 Use Input without a `size` or `density` override in standard product UI. The inherited default is `md` (36px), and it is the expected treatment for forms, search, filters, and verification flows. Use `density="compact"` only when the surrounding context is genuinely constrained, such as a dense desktop table or a compact toolbar, and apply the same semantic density to the other controls in that row. Do not reduce inputs merely to make a preview or card composition fit.
 
-Input is `320px` wide by default (`--bh-input-width`), the width of the library Input frame. In a form grid or form card, make each field fill its column: pass `className="w-full"`, or set `--bh-input-width: 100%` on the field. Keep the default for a field that stands on its own.
+Input fills its container, like every Banhaten form field, so fields in a form card, a grid column or a `flex-col` stack line up with the full-width button below them. Where the container sizes to its content (a flex row, a popover) Input is `320px` (`--bh-input-width`, the width of the library Input frame) and shrinks when the row runs out of room. Pass `className="flex-1"` to let a search field take the free space in a row, or a width class such as `className="w-64"` to fix it.
 
 ## Token Contract
 

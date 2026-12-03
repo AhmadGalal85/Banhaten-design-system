@@ -43,7 +43,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 ## Token Contract
 
-Native Select reuses Banhaten select width, label, helper, trigger, border, focus, icon, and validation tokens. The value starts 12px from the edge (`--bh-select-trigger-padding-x` plus `--bh-select-value-padding-inline`), like Select and Input.
+Native Select fills its container, like every Banhaten form field; where the container sizes to its content it is `320px` (`--bh-select-width`). Give it a width class such as `className="w-44"` to fix it. It reuses Banhaten select label, helper, trigger, border, focus, icon, and validation tokens. The value starts 12px from the edge (`--bh-select-trigger-padding-x` plus `--bh-select-value-padding-inline`), like Select and Input.
 
 ## RTL
 

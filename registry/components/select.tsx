@@ -26,7 +26,7 @@ type SelectSelectionType = "default" | "checkbox"
 type SelectTriggerType = "default" | "multi-select" | "tags"
 
 const selectRoot = cva(
-  "relative grid w-[var(--bh-select-width)] max-w-full gap-[var(--bh-select-field-gap)]"
+  "relative grid min-w-0 max-w-full [contain:inline-size] [contain-intrinsic-inline-size:var(--bh-select-width)] gap-[var(--bh-select-field-gap)]"
 )
 
 const selectTrigger = cva(

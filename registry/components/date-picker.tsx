@@ -215,7 +215,7 @@ const calendarSurface = cva(
 
 const pickerTrigger = cva(
   [
-    "group/date-trigger relative flex w-[var(--bh-date-trigger-width)] max-w-full items-center rounded-[var(--bh-radius-lg-8)]",
+    "group/date-trigger relative flex w-full max-w-full items-center rounded-[var(--bh-radius-lg-8)]",
     "bg-[var(--bh-interactive-input-default)] text-start",
     // The 1px line is an inset outline, not an inset box-shadow: browsers snap outlines to whole device pixels,
     // so the line is one even pixel all round at 125–175% screen scaling. The shadow keeps the drop and the halo.
@@ -620,7 +620,7 @@ function DatePicker({
       data-open={isOpen ? "true" : "false"}
       data-slot="date-picker"
       dir={dir}
-      className={cn("relative w-[var(--bh-date-picker-width)] max-w-full", className)}
+      className={cn("relative min-w-0 max-w-full [contain:inline-size] [contain-intrinsic-inline-size:var(--bh-date-picker-width)]", className)}
       {...props}
     >
       <PopoverTrigger asChild className="focus-visible:shadow-[var(--elevation-component-focus-ring)]">
@@ -737,7 +737,7 @@ function DateRangePicker({
       data-slot="date-range-picker"
       data-type={type}
       dir={dir}
-      className={cn("relative w-[var(--bh-date-picker-width)] max-w-full", className)}
+      className={cn("relative min-w-0 max-w-full [contain:inline-size] [contain-intrinsic-inline-size:var(--bh-date-picker-width)]", className)}
       {...props}
     >
       <PopoverTrigger asChild className="focus-visible:shadow-[var(--elevation-component-focus-ring)]">

@@ -283,7 +283,6 @@
     "--bh-date-trigger-height",
     "--bh-date-trigger-icon-size",
     "--bh-date-trigger-icon-slot-size",
-    "--bh-date-trigger-width",
     "--bh-input-content-padding-x",
     "--bh-input-value-inset",
     "--bh-interactive-ghost-hover",

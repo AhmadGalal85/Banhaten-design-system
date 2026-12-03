@@ -252,7 +252,7 @@ function AppHeaderSearch({
       data-slot="app-header-search"
       role={role}
       className={cn(
-        "flex w-[var(--bh-app-header-search-width)] min-w-0 max-w-full shrink items-center [--bh-input-width:100%]",
+        "flex w-[var(--bh-app-header-search-width)] min-w-0 max-w-full shrink items-center [&>[data-slot=input-root]]:flex-1",
         className
       )}
       {...props}

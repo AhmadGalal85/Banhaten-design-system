@@ -43,7 +43,7 @@ type NativeSelectProps = Omit<
   }
 
 const nativeSelectRootVariants = cva(
-  "grid w-[var(--bh-select-width)] max-w-full gap-[var(--bh-select-field-gap)]"
+  "grid min-w-0 max-w-full [contain:inline-size] [contain-intrinsic-inline-size:var(--bh-select-width)] gap-[var(--bh-select-field-gap)]"
 )
 
 const nativeSelectControlVariants = cva(

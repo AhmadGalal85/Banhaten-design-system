@@ -49,7 +49,7 @@ type TextareaProps = Omit<
 }
 
 const textareaRoot = cva(
-  "grid w-[var(--bh-textarea-width)] max-w-full gap-[var(--bh-textarea-gap)]"
+  "grid min-w-0 max-w-full [contain:inline-size] [contain-intrinsic-inline-size:var(--bh-textarea-width)] gap-[var(--bh-textarea-gap)]"
 )
 
 const textareaSurface = cva(

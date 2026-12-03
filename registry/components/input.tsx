@@ -114,7 +114,10 @@ type InputCommonProps = InputNativeProps & {
 
 type InputProps = InputCommonProps & (InputKindSpecificProps | InputDynamicKindProps)
 
-const inputRoot = cva("grid w-[var(--bh-input-width)] max-w-full")
+// Fields fill a block, grid or column container. Where the container sizes to its content (a flex row,
+// a popover, an inline-grid cell), inline-size containment makes the field count as --bh-input-width
+// (320px) wide instead of shrinking to its placeholder. A fixed width is a class: className="w-80".
+const inputRoot = cva("grid min-w-0 max-w-full [contain:inline-size] [contain-intrinsic-inline-size:var(--bh-input-width)]")
 
 const inputSurface = cva(
   [
