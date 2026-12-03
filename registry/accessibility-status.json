@@ -334,6 +334,10 @@
       "keyboard": [],
       "semantics": [
         {
+          "file": "playground/src/test/attribute-label-icon.test.tsx",
+          "test": "renders a decorative 16px muted icon before the label text"
+        },
+        {
           "file": "playground/src/test/attribute-option-a.test.tsx",
           "test": "puts the title, description and action in one header row"
         },
@@ -608,6 +612,20 @@
       ],
       "rtl": []
     },
+    "company-logo": {
+      "keyboard": [],
+      "semantics": [
+        {
+          "file": "playground/src/test/company-logo.test.tsx",
+          "test": "becomes a named img when it gets an aria-label"
+        },
+        {
+          "file": "playground/src/test/company-logo.test.tsx",
+          "test": "is decorative by default and draws the neutral placeholder"
+        }
+      ],
+      "rtl": []
+    },
     "context-menu": {
       "keyboard": [],
       "semantics": [],
@@ -762,6 +780,20 @@
     "empty-state": {
       "keyboard": [],
       "semantics": [],
+      "rtl": []
+    },
+    "featured-icon": {
+      "keyboard": [],
+      "semantics": [
+        {
+          "file": "playground/src/test/featured-icon.test.tsx",
+          "test": "becomes a named img when it gets an aria-label"
+        },
+        {
+          "file": "playground/src/test/featured-icon.test.tsx",
+          "test": "is decorative by default with its defaults on data attributes"
+        }
+      ],
       "rtl": []
     },
     "field": {
@@ -1214,6 +1246,24 @@
       "semantics": [],
       "rtl": []
     },
+    "payment-icon": {
+      "keyboard": [],
+      "semantics": [
+        {
+          "file": "playground/src/test/payment-icon.test.tsx",
+          "test": "drops its name and role when hidden with aria-hidden"
+        },
+        {
+          "file": "playground/src/test/payment-icon.test.tsx",
+          "test": "is a named img by default"
+        },
+        {
+          "file": "playground/src/test/payment-icon.test.tsx",
+          "test": "takes a custom aria-label"
+        }
+      ],
+      "rtl": []
+    },
     "popover": {
       "keyboard": [
         {
@@ -1237,6 +1287,14 @@
         {
           "file": "playground/src/test/overlay-behavior.test.tsx",
           "test": "dismisses popovers on Escape and restores focus to the trigger"
+        },
+        {
+          "file": "playground/src/test/tooltip-popover-parts.test.tsx",
+          "test": "popover arrow is a decorative shape with no stroked svg"
+        },
+        {
+          "file": "playground/src/test/tooltip-popover-parts.test.tsx",
+          "test": "popover icon sits beside a heading that holds title and description"
         }
       ],
       "rtl": [
@@ -1539,6 +1597,16 @@
       "semantics": [],
       "rtl": []
     },
+    "status-dot": {
+      "keyboard": [],
+      "semantics": [
+        {
+          "file": "playground/src/test/status-dot.test.tsx",
+          "test": "is decorative and defaults to a small success dot"
+        }
+      ],
+      "rtl": []
+    },
     "steps": {
       "keyboard": [],
       "semantics": [],
@@ -1828,6 +1896,10 @@
         {
           "file": "playground/e2e/tooltip-shortcut-direction.spec.ts",
           "test": "keeps a tooltip shortcut in physical order inside RTL content"
+        },
+        {
+          "file": "playground/src/test/tooltip-popover-parts.test.tsx",
+          "test": "large tooltip renders a decorative icon before the text"
         }
       ],
       "rtl": [

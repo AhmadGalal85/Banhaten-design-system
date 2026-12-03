@@ -3,6 +3,13 @@
   "components": {
     "accordion": [
       {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "`Accordion` `default` and `bordered` variants draw their 1px row dividers again. tailwind-merge read the item's border color class as a border width and dropped the width class, so the dividers were 0px.",
+        "details": []
+      },
+      {
         "version": "0.12.0",
         "date": "2026-11-17",
         "type": "Added",
@@ -267,6 +274,13 @@
       }
     ],
     "attribute": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "**Attribute**: `AttributeItem` and `AttributeLabel` take an `icon`, a 16px icon before the label in `--bh-content-muted` (one step lighter than the label) with 6px before the text. It is decorative (`aria-hidden`). The Figma library's Attributes Item base 1.2 has the matching `Leading icon?` and `Icon` properties.",
+        "details": []
+      },
       {
         "version": "0.14.0",
         "date": "2026-11-30",
@@ -610,6 +624,13 @@
     ],
     "chart": [
       {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "`DataChart` and `EChart` honour a height class: `className=\"h-[240px]\"` used to be ignored and every chart rendered 288px tall, because the default height lived in unlayered CSS. The 288px default is now a utility class that a caller's `h-*` replaces.",
+        "details": []
+      },
+      {
         "version": "0.13.0",
         "date": "2026-11-19",
         "type": "Fixed",
@@ -761,6 +782,15 @@
         "details": []
       }
     ],
+    "company-logo": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`CompanyLogo` (beta): ten fictional company marks (`logo01` to `logo11`, no `logo06`) and a neutral building placeholder (`default`) in five sizes from 16 to 40px, for vendors, customers and workspaces in demos and templates. It is decorative unless it gets an `aria-label`. It matches the Company Icon Placeholder component on the Figma Assets page.",
+        "details": []
+      }
+    ],
     "context-menu": [
       {
         "version": "0.12.0",
@@ -885,6 +915,15 @@
         "date": "2026-11-17",
         "type": "Migration",
         "text": "Empty State actions are 36px. Pass `size: \"default\"` to keep 40px buttons.",
+        "details": []
+      }
+    ],
+    "featured-icon": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`FeaturedIcon` (beta): an icon on a tinted tile for cards, steps, notices and empty states, from the Featured Icon component on the Figma Assets page. `variant` is `circle-light` (the default), `square-white`, `solid-circle` or `solid-square`; `color` is `default`, `brand`, `success`, `info`, `warning` or `danger`; `size` is `sm` (32), `lg` (48) or `xl` (60). It is decorative unless it gets an `aria-label`.",
         "details": []
       }
     ],
@@ -1212,6 +1251,13 @@
     "onboarding-step": [],
     "page-header": [
       {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "Page Header has no block padding in either size. The default size used to add 20px above and below the header (16px under 640px); now it hugs its content like `size=\"comfortable\"`, and the page layout sets the space around it, about 24px above and 16 to 24px below. The Figma library's Page Header matches.",
+        "details": []
+      },
+      {
         "version": "0.14.0",
         "date": "2026-11-30",
         "type": "Changed",
@@ -1268,8 +1314,53 @@
         "details": []
       }
     ],
-    "popover": [],
+    "payment-icon": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`PaymentIcon` (beta): Visa, Mastercard, American Express, Apple Pay, PayPal and a generic card on a card-shaped tile, `sm` 34×24, `md` 46×32 or `lg` 58×40. It is a named image by default (\"Visa\"); pass `aria-hidden` when text beside it names the method. It matches the Payment Icon component on the Figma Assets page.",
+        "details": []
+      }
+    ],
+    "popover": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "**Popover**: `PopoverIcon`, a decorative 20px icon beside the heading (`--bh-popover-icon-size`), and `PopoverHeading`, which wraps the title and description, 2px apart, so they fill the row between the icon and the close button. The Popover page shows `PopoverBody` holding other parts: a checklist, a progress bar with a count and a Cancel link, and a usage estimate with a small bar chart.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "`PopoverDescription`, the Tooltip support text and the small Tooltip label wrap with `text-wrap: pretty`, so a wrapped paragraph never ends on a single word. Browsers without it (Firefox) wrap as before.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "`Popover` and `HoverCard` arrows join the surface cleanly. The arrow was an SVG triangle with a 10% `--bh-popover-border` stroke on all three sides, so a darker line crossed the joint, its edges were darker than the body's 6% ring, and it cast no shadow. It is now a square turned 45deg on the surface's fill with the surface's ring, cut along the edge: 12px wide and 6px deep (`--bh-popover-arrow-depth` is now half of `--bh-popover-arrow-width`). It carries no drop shadow, because a shadow's offset turns with the square and fell up and sideways, a gray smudge around the tip. The gap from the tip to the trigger stays 8px. The `Tooltip` pointer drops its drop shadow for the same reason and keeps the ring.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "`PopoverContent` takes a `container`, the element the popover is portalled into (default `document.body`), as Radix's portal does. The Popover docs keep their open examples in their cards this way, so they no longer lag a frame behind their trigger and shake while the page scrolls.",
+        "details": []
+      }
+    ],
     "progress": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "`Progress` at 0% no longer paints a dot at the start of the track; the fill keeps its round-cap minimum width only above 0.",
+        "details": []
+      },
       {
         "version": "0.13.0",
         "date": "2026-11-19",
@@ -1452,6 +1543,13 @@
       }
     ],
     "sidebar": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "`SidebarMenuSubButton` shows its guide line by default: a 1px subtle line beside each Level 2 row and a short brand dash beside the active one, the `level2-line` look that used to need `showLine`. Pass `showLine={false}` for the plain Level 2 row. The Figma library's Level 2 Sidebar items use the matching \"Level2 - Line\" variant.",
+        "details": []
+      },
       {
         "version": "0.12.0",
         "date": "2026-11-17",
@@ -1650,6 +1748,15 @@
       }
     ],
     "spinner": [],
+    "status-dot": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`StatusDot` (beta): a 6, 8 or 10px status dot centered in a 16, 20 or 24px slot (`size` `sm`, `md`, `lg`) so it lines up with icons, in ten `color`s from the status and accent backgrounds. It is always decorative; the label beside it says the status. It matches the Dot component on the Figma Assets page.",
+        "details": []
+      }
+    ],
     "steps": [
       {
         "version": "0.12.0",
@@ -1661,6 +1768,20 @@
     ],
     "streaming-text": [],
     "table": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`Table` and `DataTable` take `framed` (default `true`). `framed={false}` drops the table's own border and radius so it sits flush inside a Card or panel that already draws the edge, with no nested outline.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`Table` and `DataTable` take `minWidth`, the width in px before the table scrolls sideways (default 960). `minWidth={0}` lets a few columns fit a narrow card or side panel.",
+        "details": []
+      },
       {
         "version": "0.12.0",
         "date": "2026-11-17",
@@ -1722,6 +1843,13 @@
       }
     ],
     "tabs": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "`TabsTrigger` puts an icon on the label line (20px, 4px from the text, like the Figma Tab Item) instead of stacking it above the text.",
+        "details": []
+      },
       {
         "version": "0.14.0",
         "date": "2026-11-30",
@@ -1883,6 +2011,13 @@
       }
     ],
     "tooltip": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`TooltipContent` takes an `icon` for the large size: a decorative 16px icon before the title (`--bh-tooltip-icon-size`), on-color in the dark style and subtle in the default style. Pass a status color class on the icon for a warning or a lock.",
+        "details": []
+      },
       {
         "version": "0.14.0",
         "date": "2026-11-30",

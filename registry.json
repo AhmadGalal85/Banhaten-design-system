@@ -129,6 +129,46 @@
       ]
     },
     {
+      "name": "company-logo",
+      "type": "registry:component",
+      "title": "Company Logo",
+      "description": "Ten fictional company marks and a neutral building placeholder, for lists of vendors, customers, and workspaces in demos and empty data.",
+      "author": "Ahmad Galal",
+      "registryDependencies": [
+        "base"
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "files": [
+        {
+          "path": "registry/components/company-logo.tsx",
+          "type": "registry:component",
+          "target": "@ui/company-logo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "payment-icon",
+      "type": "registry:component",
+      "title": "Payment Icon",
+      "description": "Card network and wallet marks (Visa, Mastercard, American Express, Apple Pay, PayPal, and a generic card) on a card-shaped tile with a hairline edge.",
+      "author": "Ahmad Galal",
+      "registryDependencies": [
+        "base"
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "files": [
+        {
+          "path": "registry/components/payment-icon.tsx",
+          "type": "registry:component",
+          "target": "@ui/payment-icon.tsx"
+        }
+      ]
+    },
+    {
       "name": "badge",
       "type": "registry:component",
       "title": "Badge",
@@ -146,6 +186,46 @@
           "path": "registry/components/badge.tsx",
           "type": "registry:component",
           "target": "@ui/badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "featured-icon",
+      "type": "registry:component",
+      "title": "Featured Icon",
+      "description": "An icon on a tinted circle or square tile that marks the subject of a card, step, notice, or empty state, in six colors and three sizes.",
+      "author": "Ahmad Galal",
+      "registryDependencies": [
+        "base"
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "files": [
+        {
+          "path": "registry/components/featured-icon.tsx",
+          "type": "registry:component",
+          "target": "@ui/featured-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-dot",
+      "type": "registry:component",
+      "title": "Status Dot",
+      "description": "A small colored dot centered in a 16, 20, or 24px slot so it lines up with icons, for a status that a label beside it names.",
+      "author": "Ahmad Galal",
+      "registryDependencies": [
+        "base"
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "files": [
+        {
+          "path": "registry/components/status-dot.tsx",
+          "type": "registry:component",
+          "target": "@ui/status-dot.tsx"
         }
       ]
     },
