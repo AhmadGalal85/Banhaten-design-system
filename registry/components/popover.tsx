@@ -79,6 +79,8 @@ type PopoverContentProps = Omit<
     side?: PopoverSide
   }
 type PopoverHeaderProps = React.ComponentProps<"div">
+type PopoverHeadingProps = React.ComponentProps<"div">
+type PopoverIconProps = React.ComponentProps<"span">
 type PopoverBodyProps = React.ComponentProps<"div">
 type PopoverTitleProps = React.ComponentProps<"h3">
 type PopoverDescriptionProps = React.ComponentProps<"p">
@@ -309,6 +311,24 @@ function PopoverHeader({ className, ...props }: PopoverHeaderProps) {
   return <div data-slot="popover-header" className={cn("flex min-w-0 items-start justify-between gap-[var(--bh-popover-header-gap)]", className)} {...props} />
 }
 
+function PopoverHeading({ className, ...props }: PopoverHeadingProps) {
+  return <div data-slot="popover-heading" className={cn("grid min-w-0 flex-1 gap-[var(--bh-space-xxs-2)]", className)} {...props} />
+}
+
+function PopoverIcon({ className, ...props }: PopoverIconProps) {
+  return (
+    <span
+      aria-hidden="true"
+      data-slot="popover-icon"
+      className={cn(
+        "flex h-[var(--bh-text-body-sm-medium-line-height)] shrink-0 items-center text-[var(--bh-content-subtle)] [&_svg]:size-[var(--bh-popover-icon-size)] [&_svg]:shrink-0",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
 function PopoverBody({ className, ...props }: PopoverBodyProps) {
   return <div data-slot="popover-body" className={cn("grid min-w-0 gap-[var(--bh-popover-body-gap)]", className)} {...props} />
 }
@@ -362,6 +382,8 @@ export {
   PopoverDescription,
   PopoverFooter,
   PopoverHeader,
+  PopoverHeading,
+  PopoverIcon,
   PopoverRoot,
   PopoverTitle,
   PopoverTrigger,
@@ -376,6 +398,8 @@ export type {
   PopoverDescriptionProps,
   PopoverFooterProps,
   PopoverHeaderProps,
+  PopoverHeadingProps,
+  PopoverIconProps,
   PopoverOffset,
   PopoverProps,
   PopoverSide,

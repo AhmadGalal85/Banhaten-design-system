@@ -1,5 +1,7 @@
 import * as React from "react"
+import { Bar, BarChart, Cell } from "recharts"
 import {
+  Call as CallIcon,
   ChevronRight as ChevronRightIcon,
   Delete as DeleteIcon,
   Download as DownloadIcon,
@@ -8,18 +10,22 @@ import {
   MoreVert as MoreVertIcon,
   Notifications as NotificationsIcon,
   Print as PrintIcon,
+  ProgressActivity as ProgressActivityIcon,
   Search as SearchIcon,
   Settings as SettingsIcon,
   Share as ShareIcon,
+  TrendingUp as TrendingUpIcon,
   Tune as TuneIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+  Warning as WarningIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import { PinnedStage, usePinnedStage } from "./shared/pinned-stage"
 import { Badge } from "@/components/ui/badge"
 import { CardSurface } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Checkbox } from "@/components/ui/checkbox"
+import { ChartContainer } from "@/components/ui/chart"
+import { Checkbox, CheckboxField } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import {
   MenuItem,
@@ -37,9 +43,12 @@ import {
   PopoverDescription,
   PopoverFooter,
   PopoverHeader,
+  PopoverHeading,
+  PopoverIcon,
   PopoverTitle,
   PopoverTrigger,
 } from "@/components/ui/popover"
+import { Progress } from "@/components/ui/progress"
 import { Select } from "@/components/ui/select"
 import { ToggleField } from "@/components/ui/toggle"
 import { cn } from "@/lib/utils"
@@ -500,6 +509,116 @@ const actionsCode = `<div className="flex min-h-80 w-full items-start justify-ce
     </PopoverContent>
   </Popover>
 </div>`
+
+const iconActionCode = `<Popover defaultOpen>
+  <PopoverTrigger asChild>
+    <Button aria-label="Call settings" size="icon-md" variant="secondary">
+      <CallIcon aria-hidden="true" />
+    </Button>
+  </PopoverTrigger>
+  <PopoverContent align="center" side="top" size="sm">
+    <PopoverHeader>
+      <PopoverIcon className="text-[var(--bh-content-warning-default)]">
+        <WarningIcon />
+      </PopoverIcon>
+      <PopoverHeading>
+        <PopoverTitle>Calls are recorded</PopoverTitle>
+        <PopoverDescription>
+          Anyone on the team can play them back.
+        </PopoverDescription>
+      </PopoverHeading>
+    </PopoverHeader>
+    <PopoverBody>
+      <Button className="w-full" size="sm" variant="secondary">
+        Recording settings
+      </Button>
+    </PopoverBody>
+  </PopoverContent>
+</Popover>`
+
+const checklistCode = `<Popover defaultOpen>
+  <PopoverTrigger asChild>
+    <Button aria-label="Reminders" size="icon-md" variant="secondary">
+      <NotificationsIcon aria-hidden="true" />
+    </Button>
+  </PopoverTrigger>
+  <PopoverContent align="center" side="top" size="sm">
+    <PopoverHeader>
+      <PopoverHeading>
+        <PopoverTitle>Remind 3 people?</PopoverTitle>
+        <PopoverDescription>They get a text the evening before the shift.</PopoverDescription>
+      </PopoverHeading>
+    </PopoverHeader>
+    <PopoverBody>
+      <CheckboxField defaultChecked label="Laila Mansour" />
+      <CheckboxField defaultChecked label="Malek Adel" />
+      <CheckboxField defaultChecked label="Salma Nabil" />
+    </PopoverBody>
+    <PopoverFooter>
+      <Button size="sm" variant="ghost">Not now</Button>
+      <Button size="sm">Send</Button>
+    </PopoverFooter>
+  </PopoverContent>
+</Popover>`
+
+const progressCode = `<Popover defaultOpen>
+  <PopoverTrigger asChild>
+    <Button size="sm">Send to all</Button>
+  </PopoverTrigger>
+  <PopoverContent align="center" side="top" size="sm">
+    <PopoverHeader>
+      <PopoverIcon>
+        <ProgressActivityIcon className="motion-safe:animate-spin" />
+      </PopoverIcon>
+      <PopoverHeading>
+        <PopoverTitle>Sending texts</PopoverTitle>
+      </PopoverHeading>
+    </PopoverHeader>
+    <PopoverBody>
+      <Progress aria-label="Texts sent" max={64} showIndicator={false} size="sm" value={41} />
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-xs text-[var(--bh-content-subtle)]">41 of 64 sent</span>
+        <Button inline size="sm" variant="link">Cancel</Button>
+      </div>
+    </PopoverBody>
+  </PopoverContent>
+</Popover>`
+
+const usageCode = `const usage = [6, 8, 10, 12, 15, 18, 22, 27, 32, 37, 42, 46, 48, 46, 41, 35, 29, 23, 18, 14, 11, 8, 6, 4]
+
+<Popover defaultOpen>
+  <PopoverTrigger asChild>
+    <Button aria-label="Usage this month" size="icon-md" variant="secondary">
+      <TrendingUpIcon aria-hidden="true" />
+    </Button>
+  </PopoverTrigger>
+  <PopoverContent align="center" side="top" size="sm">
+    <PopoverHeader>
+      <PopoverHeading>
+        <PopoverTitle>Estimate this month</PopoverTitle>
+      </PopoverHeading>
+    </PopoverHeader>
+    <PopoverBody>
+      <p className="m-0 text-[length:var(--bh-text-heading-lg-semibold-font-size)] font-[var(--bh-text-heading-lg-semibold-font-weight)] leading-[var(--bh-text-heading-lg-semibold-line-height)]">
+        EGP 160–205
+      </p>
+      <ChartContainer aria-hidden="true" className="h-[var(--bh-space-8xl-48)]">
+        <BarChart barCategoryGap={1} data={usage.map((texts, day) => ({ day, texts }))} margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
+          <Bar dataKey="texts" isAnimationActive={false} radius={[2, 2, 0, 0]}>
+            {usage.map((_, day) => (
+              <Cell key={day} fill={day >= 9 && day <= 15 ? "var(--bh-chart-categorical-1)" : "var(--bh-bg-neutral-soft)"} />
+            ))}
+          </Bar>
+        </BarChart>
+      </ChartContainer>
+      <div className="flex items-center justify-between gap-2 text-xs">
+        <span className="text-[var(--bh-content-subtle)]">Spent so far</span>
+        <span className="font-medium">EGP 124 of 200</span>
+      </div>
+      <Button className="w-full" size="sm" variant="secondary">View usage</Button>
+    </PopoverBody>
+  </PopoverContent>
+</Popover>`
 
 const rtlCode = `<div className="flex min-h-56 w-full items-center justify-start">
   <div dir="ltr">
@@ -993,6 +1112,80 @@ const popoverAlternatives: DocAlternative[] = [
     ),
   },
   {
+    id: "icon-action",
+    title: "Icon and action",
+    code: iconActionCode,
+    children: (
+      <div className="flex min-h-80 w-full items-end justify-center">
+        <Popover defaultOpen>
+          <PopoverTrigger asChild>
+            <Button aria-label="Call settings" size="icon-md" variant="secondary">
+              <CallIcon aria-hidden="true" />
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent align="center" side="top" size="sm">
+            <IconActionContent />
+          </PopoverContent>
+        </Popover>
+      </div>
+    ),
+  },
+  {
+    id: "checklist",
+    title: "Checklist",
+    code: checklistCode,
+    children: (
+      <div className="flex min-h-96 w-full items-end justify-center">
+        <Popover defaultOpen>
+          <PopoverTrigger asChild>
+            <Button aria-label="Reminders" size="icon-md" variant="secondary">
+              <NotificationsIcon aria-hidden="true" />
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent align="center" side="top" size="sm">
+            <ChecklistContent />
+          </PopoverContent>
+        </Popover>
+      </div>
+    ),
+  },
+  {
+    id: "progress",
+    title: "Progress",
+    code: progressCode,
+    children: (
+      <div className="flex min-h-56 w-full items-end justify-center">
+        <Popover defaultOpen>
+          <PopoverTrigger asChild>
+            <Button size="sm">Send to all</Button>
+          </PopoverTrigger>
+          <PopoverContent align="center" side="top" size="sm">
+            <ProgressContent />
+          </PopoverContent>
+        </Popover>
+      </div>
+    ),
+  },
+  {
+    id: "usage",
+    title: "Usage estimate",
+    code: usageCode,
+    children: (
+      <div className="flex min-h-96 w-full items-end justify-center">
+        <Popover defaultOpen>
+          <PopoverTrigger asChild>
+            <Button aria-label="Usage this month" size="icon-md" variant="secondary">
+              <TrendingUpIcon aria-hidden="true" />
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent align="center" side="top" size="sm">
+            <UsageContent />
+          </PopoverContent>
+        </Popover>
+      </div>
+    ),
+  },
+  {
     id: "rtl",
     title: "Right to left",
     code: rtlCode,
@@ -1218,6 +1411,119 @@ function SettingsContent() {
         <Button className="justify-between" size="md" variant="ghost">
           Preferences
           <ChevronRightIcon aria-hidden="true" data-rtl-flip="true" />
+        </Button>
+      </PopoverBody>
+    </>
+  )
+}
+
+const usageByDay = [6, 8, 10, 12, 15, 18, 22, 27, 32, 37, 42, 46, 48, 46, 41, 35, 29, 23, 18, 14, 11, 8, 6, 4]
+
+function IconActionContent() {
+  return (
+    <>
+      <PopoverHeader>
+        <PopoverIcon className="text-[var(--bh-content-warning-default)]">
+          <WarningIcon />
+        </PopoverIcon>
+        <PopoverHeading>
+          <PopoverTitle>Calls are recorded</PopoverTitle>
+          <PopoverDescription>
+            Anyone on the team can play them back.
+          </PopoverDescription>
+        </PopoverHeading>
+      </PopoverHeader>
+      <PopoverBody>
+        <Button className="w-full" size="sm" variant="secondary">
+          Recording settings
+        </Button>
+      </PopoverBody>
+    </>
+  )
+}
+
+function ChecklistContent() {
+  return (
+    <>
+      <PopoverHeader>
+        <PopoverHeading>
+          <PopoverTitle>Remind 3 people?</PopoverTitle>
+          <PopoverDescription>They get a text the evening before the shift.</PopoverDescription>
+        </PopoverHeading>
+      </PopoverHeader>
+      <PopoverBody>
+        <CheckboxField defaultChecked label="Laila Mansour" />
+        <CheckboxField defaultChecked label="Malek Adel" />
+        <CheckboxField defaultChecked label="Salma Nabil" />
+      </PopoverBody>
+      <PopoverFooter>
+        <Button size="sm" variant="ghost">
+          Not now
+        </Button>
+        <Button size="sm">Send</Button>
+      </PopoverFooter>
+    </>
+  )
+}
+
+function ProgressContent() {
+  return (
+    <>
+      <PopoverHeader>
+        <PopoverIcon>
+          <ProgressActivityIcon className="motion-safe:animate-spin" />
+        </PopoverIcon>
+        <PopoverHeading>
+          <PopoverTitle>Sending texts</PopoverTitle>
+        </PopoverHeading>
+      </PopoverHeader>
+      <PopoverBody>
+        <Progress aria-label="Texts sent" max={64} showIndicator={false} size="sm" value={41} />
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs text-[var(--bh-content-subtle)]">41 of 64 sent</span>
+          <Button inline size="sm" variant="link">
+            Cancel
+          </Button>
+        </div>
+      </PopoverBody>
+    </>
+  )
+}
+
+function UsageContent() {
+  return (
+    <>
+      <PopoverHeader>
+        <PopoverHeading>
+          <PopoverTitle>Estimate this month</PopoverTitle>
+        </PopoverHeading>
+      </PopoverHeader>
+      <PopoverBody>
+        <p className="m-0 text-[length:var(--bh-text-heading-lg-semibold-font-size)] font-[var(--bh-text-heading-lg-semibold-font-weight)] leading-[var(--bh-text-heading-lg-semibold-line-height)] text-[var(--bh-content-default)]">
+          EGP 160–205
+        </p>
+        <ChartContainer aria-hidden="true" className="h-[var(--bh-space-8xl-48)]">
+          <BarChart
+            barCategoryGap={1}
+            data={usageByDay.map((texts, day) => ({ day, texts }))}
+            margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
+          >
+            <Bar dataKey="texts" isAnimationActive={false} radius={[2, 2, 0, 0]}>
+              {usageByDay.map((_, day) => (
+                <Cell
+                  key={day}
+                  fill={day >= 9 && day <= 15 ? "var(--bh-chart-categorical-1)" : "var(--bh-bg-neutral-soft)"}
+                />
+              ))}
+            </Bar>
+          </BarChart>
+        </ChartContainer>
+        <div className="flex items-center justify-between gap-2 text-xs">
+          <span className="text-[var(--bh-content-subtle)]">Spent so far</span>
+          <span className="font-medium text-[var(--bh-content-default)]">EGP 124 of 200</span>
+        </div>
+        <Button className="w-full" size="sm" variant="secondary">
+          View usage
         </Button>
       </PopoverBody>
     </>

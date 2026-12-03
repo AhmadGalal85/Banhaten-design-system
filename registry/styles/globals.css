@@ -1026,6 +1026,7 @@
   --bh-popover-content-gap: var(--bh-space-lg-10);
   --bh-popover-footer-gap: var(--bh-space-md-8);
   --bh-popover-header-gap: var(--bh-space-md-8);
+  --bh-popover-icon-size: var(--bh-space-4xl-20);
   --bh-popover-lg-width: var(--bh-space-19xl-384);
   --bh-popover-max-width: calc(100vw - var(--bh-space-6xl-32));
   --bh-popover-md-width: var(--bh-space-17xl-288);
