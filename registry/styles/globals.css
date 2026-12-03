@@ -1467,6 +1467,7 @@
   --bh-timeline-sidebar-width: 240px;
   --bh-tooltip-close-icon-size: var(--bh-space-xl-12);
   --bh-tooltip-close-size: var(--bh-space-3xl-16);
+  --bh-tooltip-icon-size: var(--bh-space-3xl-16);
   --bh-tooltip-lg-padding: var(--bh-space-xl-12);
   --bh-tooltip-lg-radius: var(--bh-radius-lg-8);
   --bh-tooltip-lg-width: var(--bh-space-18xl-320);

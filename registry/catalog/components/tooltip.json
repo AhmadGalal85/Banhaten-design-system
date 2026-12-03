@@ -133,6 +133,8 @@
     "--bh-tooltip-elevation",
     "--bh-tooltip-elevation-shadow",
     "--bh-tooltip-fg",
+    "--bh-tooltip-icon-fg",
+    "--bh-tooltip-icon-size",
     "--bh-tooltip-lg-padding",
     "--bh-tooltip-lg-radius",
     "--bh-tooltip-lg-width",

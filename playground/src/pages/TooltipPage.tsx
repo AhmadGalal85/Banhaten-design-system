@@ -2,6 +2,7 @@ import * as React from "react"
 import {
   ContentCopy as ContentCopyIcon,
   Info as InfoIcon,
+  Lock as LockIcon,
   Settings as SettingsIcon,
 } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
@@ -316,6 +317,26 @@ const multilineCode = `<TooltipProvider delayDuration={0}>
   </Tooltip>
 </TooltipProvider>`
 
+const iconCode = `import { Lock as LockIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+
+<TooltipProvider delayDuration={0}>
+  <Tooltip>
+    <TooltipTrigger asChild>
+      <Button variant="secondary">Export</Button>
+    </TooltipTrigger>
+    <TooltipContent
+      icon={<LockIcon className="text-[var(--bh-content-warning-default)]" />}
+      pointerPosition="bottom-center"
+      showCloseButton={false}
+      side="top"
+      size="lg"
+      supportText="Ask Laila for access to download this report."
+    >
+      Only admins can export
+    </TooltipContent>
+  </Tooltip>
+</TooltipProvider>`
+
 export function TooltipPage({
   direction,
   tokens,
@@ -447,6 +468,34 @@ const tooltipAlternatives: DocAlternative[] = [
               </TooltipTrigger>
               <TooltipContent forceMount pointerPosition="bottom-center" showShortcut={false}>
                 Texts go out from your business number, so every reply lands in the shared inbox.
+              </TooltipContent>
+            </Tooltip>
+          </div>
+        </TooltipProvider>
+      </PinnedStage>
+    ),
+  },
+  {
+    id: "with-icon",
+    title: "With icon",
+    code: iconCode,
+    children: (
+      <PinnedStage>
+        <TooltipProvider delayDuration={0}>
+          <div className="grid w-full place-items-center pt-24">
+            <Tooltip open>
+              <TooltipTrigger asChild>
+                <Button variant="secondary">Export</Button>
+              </TooltipTrigger>
+              <TooltipContent
+                forceMount
+                icon={<LockIcon className="text-[var(--bh-content-warning-default)]" />}
+                pointerPosition="bottom-center"
+                showCloseButton={false}
+                size="lg"
+                supportText="Ask Laila for access to download this report."
+              >
+                Only admins can export
               </TooltipContent>
             </Tooltip>
           </div>

@@ -9,6 +9,10 @@
       "type": "alias",
       "value": "var(--bh-space-3xl-16)"
     },
+    "--bh-tooltip-icon-size": {
+      "type": "alias",
+      "value": "var(--bh-space-3xl-16)"
+    },
     "--bh-tooltip-lg-padding": {
       "type": "alias",
       "value": "var(--bh-space-xl-12)"

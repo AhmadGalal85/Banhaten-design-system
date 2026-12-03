@@ -38,9 +38,9 @@ const tooltipContentVariants = cva(
     variants: {
       variant: {
         dark:
-          "[--bh-tooltip-bg:var(--bh-bg-always-dark)] [--bh-tooltip-close-fg:var(--bh-content-on-color)] [--bh-tooltip-fg:var(--bh-content-on-color)] [--bh-tooltip-elevation:none] [--bh-tooltip-elevation-shadow:none] [--bh-tooltip-ring:transparent] [--bh-tooltip-shortcut-bg:var(--bh-bg-neutral-soft)] [--bh-tooltip-shortcut-border:var(--bh-border-inverse-subtle)]",
+          "[--bh-tooltip-bg:var(--bh-bg-always-dark)] [--bh-tooltip-close-fg:var(--bh-content-on-color)] [--bh-tooltip-fg:var(--bh-content-on-color)] [--bh-tooltip-icon-fg:var(--bh-content-on-color)] [--bh-tooltip-elevation:none] [--bh-tooltip-elevation-shadow:none] [--bh-tooltip-ring:transparent] [--bh-tooltip-shortcut-bg:var(--bh-bg-neutral-soft)] [--bh-tooltip-shortcut-border:var(--bh-border-inverse-subtle)]",
         default:
-          "[--bh-tooltip-bg:var(--bh-bg-raised)] [--bh-tooltip-close-fg:var(--bh-content-subtle)] [--bh-tooltip-fg:var(--bh-content-default)] [--bh-tooltip-elevation:var(--elevation-04)] [--bh-tooltip-elevation-shadow:var(--elevation-04-shadow)] [--bh-tooltip-ring:var(--elevation-04-ring)] [--bh-tooltip-shortcut-bg:var(--bh-bg-neutral-subtle)] [--bh-tooltip-shortcut-border:var(--bh-border-subtle)]",
+          "[--bh-tooltip-bg:var(--bh-bg-raised)] [--bh-tooltip-close-fg:var(--bh-content-subtle)] [--bh-tooltip-fg:var(--bh-content-default)] [--bh-tooltip-icon-fg:var(--bh-content-subtle)] [--bh-tooltip-elevation:var(--elevation-04)] [--bh-tooltip-elevation-shadow:var(--elevation-04-shadow)] [--bh-tooltip-ring:var(--elevation-04-ring)] [--bh-tooltip-shortcut-bg:var(--bh-bg-neutral-subtle)] [--bh-tooltip-shortcut-border:var(--bh-border-subtle)]",
       },
       size: {
         sm:
@@ -66,6 +66,8 @@ type TooltipContentProps = Omit<
     container?: React.ComponentPropsWithoutRef<
       typeof TooltipPrimitive.Portal
     >["container"]
+    /** Leading icon beside the title. Large size only; decorative. */
+    icon?: React.ReactNode
     onCloseClick?: React.MouseEventHandler<HTMLButtonElement>
     pointerPosition?: TooltipPointerPosition
     shortcut?: React.ReactNode
@@ -97,6 +99,7 @@ const TooltipContent = React.forwardRef<
     closeLabel,
     container,
     collisionPadding = TOOLTIP_COLLISION_PADDING_PX,
+    icon,
     onCloseClick,
     pointerPosition = "top-left",
     shortcut,
@@ -156,6 +159,7 @@ const TooltipContent = React.forwardRef<
         {resolvedSize === "lg" ? (
           <TooltipLargeContent
             closeLabel={closeLabel}
+            icon={icon}
             onCloseClick={onCloseClick}
             showCloseButton={shouldShowCloseButton}
             supportText={renderedSupportText}
@@ -205,18 +209,29 @@ function TooltipSmallContent({
 function TooltipLargeContent({
   children,
   closeLabel,
+  icon,
   onCloseClick,
   showCloseButton,
   supportText,
 }: {
   children: React.ReactNode
   closeLabel?: string
+  icon?: React.ReactNode
   onCloseClick?: React.MouseEventHandler<HTMLButtonElement>
   showCloseButton: boolean
   supportText?: React.ReactNode
 }) {
   return (
     <>
+      {hasRenderableContent(icon) ? (
+        <span
+          aria-hidden="true"
+          data-slot="tooltip-icon"
+          className="flex h-[var(--bh-text-body-sm-medium-line-height)] shrink-0 items-center text-[var(--bh-tooltip-icon-fg)] [&_svg]:size-[var(--bh-tooltip-icon-size)] [&_svg]:shrink-0"
+        >
+          {icon}
+        </span>
+      ) : null}
       <span
         data-slot="tooltip-text"
         className="flex min-w-0 flex-1 flex-col items-start gap-[var(--bh-space-xs-4)] text-start rtl:items-end rtl:text-right"
