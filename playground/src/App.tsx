@@ -165,7 +165,8 @@ export function App() {
               className="size-8 shrink-0 rounded-md"
               src={banhatenLogoUrl}
             />
-            <span className="min-w-0">
+            {/* Below 640px only the logo shows, so the bar fits a 324px phone; the name stays for screen readers. */}
+            <span className="min-w-0 max-sm:sr-only">
               <span className="block truncate text-sm font-semibold tracking-normal">
                 Banhaten
               </span>
@@ -430,7 +431,8 @@ function DisplaySettingsMenu({
           setOpen((value) => !value)
         }}
       >
-        <span className="min-w-0 px-1">Customize</span>
+        {/* The button keeps its aria-label; below 640px the swatch and chevron carry it visually. */}
+        <span className="min-w-0 px-1 max-sm:hidden">Customize</span>
         <span
           aria-hidden="true"
           className="size-3 shrink-0 rounded-full border border-border"
