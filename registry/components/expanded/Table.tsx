@@ -98,6 +98,10 @@ export type TableItem =
 export type TableProps<Row extends TableRowBase> = {
   columns: TableColumn<Row>[];
   dir?: TableDirection;
+  /** false drops the table's own border and radius so it sits flush inside a card that already draws one. */
+  framed?: boolean;
+  /** Minimum table width in px before it scrolls sideways (default 960; 0 lets it fit a narrow card). */
+  minWidth?: number;
   onSelectedRowIdsChange?: (rowIds: string[]) => void;
   onSortChange?: (sort: TableSortState) => void;
   rows: Row[];
@@ -195,6 +199,8 @@ function cx(...classes: Array<string | false | undefined>) {
 export function Table<Row extends TableRowBase>({
   columns,
   dir,
+  framed = true,
+  minWidth,
   onSelectedRowIdsChange,
   onSortChange,
   rows,
@@ -221,8 +227,16 @@ export function Table<Row extends TableRowBase>({
   return (
     <div
       aria-label="Scrollable table"
-      className={`ds-table-wrap ds-table-wrap--${size}`}
+      className={`ds-table-wrap ds-table-wrap--${size}${framed ? "" : " ds-table-wrap--flush"}`}
       dir={dir}
+      style={
+        minWidth === undefined
+          ? undefined
+          : ({
+              "--bh-table-min-width": `${minWidth}px`,
+              "--bh-table-comfortable-min-width": `${minWidth}px`,
+            } as CSSProperties)
+      }
       tabIndex={0}
     >
       <table className="ds-table">
@@ -348,6 +362,8 @@ export function DataTable<Row extends TableRowBase>({
   dir,
   emptyState,
   error = false,
+  framed = true,
+  minWidth,
   filters = [],
   getRowSearchText,
   labels: labelOverrides,
@@ -509,6 +525,8 @@ export function DataTable<Row extends TableRowBase>({
         <Table
           columns={columns}
           dir={dir}
+          framed={framed}
+          minWidth={minWidth}
           onSelectedRowIdsChange={onSelectedRowIdsChange}
           onSortChange={handleSortChange}
           rows={state ? [] : displayedRows}

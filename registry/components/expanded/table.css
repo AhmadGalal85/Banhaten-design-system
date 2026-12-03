@@ -151,6 +151,12 @@
   outline: none;
 }
 
+/* Flush: the surrounding card draws the edge, so the table drops its own (no nested outline). */
+.ds-table-wrap--flush {
+  border-width: 0;
+  border-radius: 0;
+}
+
 /* The wrap draws a real 1px border, so focus recolors it and adds the halo; an inset line would leave the
    border showing as a gap between the two. */
 .ds-table-wrap:focus-visible {

@@ -103,6 +103,14 @@ const exampleColumns = [
 ];
 ```
 
+`Table` and `DataTable` draw their own 1px border and radius. Inside a Card or panel that already draws an edge, pass `framed={false}` so the table sits flush with no nested outline: it drops the border and radius (`.ds-table-wrap--flush`) and keeps everything else. `DataTable` passes `framed` to its table. A table also keeps a 960px minimum width and scrolls sideways below it; in a narrow card or side panel pass `minWidth={0}` (or any width) so a few columns fit.
+
+```tsx
+<Card>
+  <Table columns={columns} framed={false} rows={rows} />
+</Card>
+```
+
 RTL tables reverse the visual column order and align cell content to the end. The selection cell moves to the far right, and the action cell moves to the far left. The row data order should not change. An `avatarText` name and caption each resolve their own content direction, so an opposing script truncates at its actual end without changing the avatar layout.
 
 ## Sizing
@@ -526,7 +534,12 @@ The table layout inherits document direction and uses logical spacing. Within `a
 <!-- recent-changes:start -->
 ## Recent changes
 
-Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 8; the [changelog](../../../CHANGELOG.md) has the rest.
+Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 10; the [changelog](../../../CHANGELOG.md) has the rest.
+
+### Next release
+
+- **Added:** `Table` and `DataTable` take `framed` (default `true`). `framed={false}` drops the table's own border and radius so it sits flush inside a Card or panel that already draws the edge, with no nested outline.
+- **Added:** `Table` and `DataTable` take `minWidth`, the width in px before the table scrolls sideways (default 960). `minWidth={0}` lets a few columns fit a narrow card or side panel.
 
 ### 0.12.0 (2026-11-17)
 
@@ -539,8 +552,6 @@ Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 
 ### 0.6.0 (2026-10-28)
 
 - **Added:** Table `size="comfortable"` follows Table item 1.2: 44px headers in body-sm medium on the table-header fill, 64px rows with 8px cells and body-md text, no row dividers, and a 12px radius. `sm` and `lg` are unchanged.
-- **Added:** `TableCellText` gives owned `TableCell`s the same line + subline content, with `caption`, a `leading` icon or avatar 6px before the text, and `tone` and `weight` for the label. Long labels and captions end in an ellipsis inside the cell. Table tokens `--bh-table-caption-content` and `--bh-table-cell-text-gap`.
-- **Added:** `TableCellLink`, a flush text action for a cell label that opens a record. It keeps the cell text style, underlines on hover and focus, and draws its focus ring outside the clipped text. It renders a button, or its child with `asChild`. Table now lists `@radix-ui/react-slot` as a direct dependency.
 <!-- recent-changes:end -->
 
 <!-- registry-contract:start -->
@@ -557,6 +568,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `parts` | `Table`, `DataTable`, `DataTableSurface`, `TableContainer`, `TableRoot`, `TableHeader`, `TableBody`, `TableRowElement`, `TableHead`, `TableCell`, `TableCellText`, `TableCellLink` |
 | `registryDependencies` | `avatar`, `badge`, `button`, `checkbox`, `pagination`, `progress`, `spinner`, `tag`, `toggle`, `toolbar` |
 | `props.Table.size` | `"sm" \| "lg" \| "comfortable"; default "sm"; sm and lg are 48px and 56px rows; sm and lg both use body-sm text, as in the Table item 1.2 sm and lg cells; lg rows are taller. Every size has 44px headers in body-sm medium on the table-header fill. comfortable follows Table item 1.2: 64px rows with 12px cells and body-sm text, no row rules, and a 12px radius.` |
+| `props.Table.framed` | `boolean; default true; false drops the table's own 1px border and radius so it sits flush inside a Card or panel that already draws the edge, with no nested outline. DataTable passes it to its Table.; since unreleased` |
+| `props.Table.minWidth` | `number; default 960; Width in px before the table scrolls sideways. 0 lets a few columns fit a narrow card or side panel. DataTable passes it to its Table.; since unreleased` |
 | `props.TableItem.caption` | `string; default null; Second line under the label on text, avatarText, brandLogoText, payment and image items (Table item 1.2 hasCaption): body-2xs in content/subtle with no gap. Use it in lg or comfortable rows; the two lines fill 40px of a 56px row. Search matches captions; sorting uses the label.; since 0.6.0` |
 | `props.TableRoot.size` | `"comfortable"; default null; Applies the comfortable spec to TableHead and TableCell. Without a size the owned elements stay unstyled.` |
 | `props.TableContainer` | `div; default null; Frame for the owned elements: 12px radius, default background, and a 1px subtle border drawn inside the edge. The table scrolls horizontally inside it.` |
