@@ -56,6 +56,26 @@ export default defineConfig({
   assert.match(initResult.stdout, /updated tsconfig\.app\.json/)
   assert.match(initResult.stdout, /updated vite\.config\.ts/)
 
+  // init points coding agents at the usage rules: AGENTS.md for most agents, CLAUDE.md imports the file.
+  assert.match(initResult.stdout, /wrote AGENTS\.md/)
+  assert.match(initResult.stdout, /wrote CLAUDE\.md/)
+  assert.match(await fs.readFile(path.join(tempRoot, "AGENTS.md"), "utf8"), /`\.banhaten\/USAGE\.md`/)
+  assert.match(await fs.readFile(path.join(tempRoot, "CLAUDE.md"), "utf8"), /^@\.banhaten\/USAGE\.md$/m)
+
+  const pointerRoot = path.join(tempRoot, "..", `${path.basename(tempRoot)}-pointer`)
+  await fs.mkdir(pointerRoot, { recursive: true })
+  for (const file of ["package.json", "tsconfig.json", "tsconfig.app.json", "vite.config.ts"]) {
+    await fs.copyFile(path.join(tempRoot, file), path.join(pointerRoot, file)).catch(() => {})
+  }
+  await fs.writeFile(path.join(pointerRoot, "CLAUDE.md"), "# Team notes\n\nUse pnpm.\n")
+  await runCli("init", "--cwd", pointerRoot, "--force")
+  const existingClaude = await fs.readFile(path.join(pointerRoot, "CLAUDE.md"), "utf8")
+  assert.match(existingClaude, /^# Team notes\n\nUse pnpm\.\n\n## Banhaten design system\n/)
+  const secondInit = await runCli("init", "--cwd", pointerRoot, "--force")
+  assert.match(secondInit.stdout, /kept CLAUDE\.md/)
+  assert.equal(await fs.readFile(path.join(pointerRoot, "CLAUDE.md"), "utf8"), existingClaude)
+  await fs.rm(pointerRoot, { recursive: true, force: true })
+
   const tsconfigSource = await fs.readFile(
     path.join(tempRoot, "tsconfig.app.json"),
     "utf8"

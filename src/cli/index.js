@@ -275,7 +275,8 @@ async function initProject(flags) {
     ...(await writeProjectSchemaFiles(cwd, { dryRun, force })),
     ...(await writeBaseFiles(installPlan, managedOptions)),
     ...(await writeGlobalCss(installPlan, managedOptions)),
-    ...(await writeAliasConfig(installPlan, { dryRun, force }))
+    ...(await writeAliasConfig(installPlan, { dryRun, force })),
+    ...(await writeAgentPointers(cwd, { dryRun }))
   )
 
   const packageResult = await updatePackageJson(
@@ -817,6 +818,45 @@ async function writeProjectSchemaFiles(cwd, options) {
     writes.push(`${status} ${relative(cwd, targetPath)}`)
   }
 
+  return writes
+}
+
+// Coding agents only follow .banhaten/USAGE.md when something points them at it. AGENTS.md is read by
+// most agents; CLAUDE.md imports the file with Claude Code's @path syntax. An existing file keeps its
+// content and gains the pointer at the end; a file that already mentions USAGE.md is left alone.
+const AGENT_POINTERS = [
+  {
+    file: "AGENTS.md",
+    section:
+      "## Banhaten design system\n\n" +
+      "This project's UI uses the Banhaten design system. Before changing UI, read `.banhaten/USAGE.md`: " +
+      "it says which component to use for each need, the size and density rules, and the checks to run " +
+      "before finishing (`npx banhaten doctor`).\n",
+  },
+  {
+    file: "CLAUDE.md",
+    section:
+      "## Banhaten design system\n\n" +
+      "Before changing UI, follow the Banhaten rules:\n\n@.banhaten/USAGE.md\n",
+  },
+]
+
+async function writeAgentPointers(cwd, options) {
+  const writes = []
+  for (const pointer of AGENT_POINTERS) {
+    const targetPath = path.join(cwd, pointer.file)
+    const current = await readFileForUpdate(targetPath)
+    const text = current === null ? "" : current.toString("utf8")
+    if (text.includes(".banhaten/USAGE.md")) {
+      writes.push(`${options.dryRun ? "would keep" : "kept"} ${pointer.file}`)
+      continue
+    }
+    const eol = text.includes("\r\n") ? "\r\n" : "\n"
+    const section = pointer.section.replace(/\n/g, eol)
+    const separator = text === "" ? "" : text.endsWith(eol + eol) ? "" : text.endsWith(eol) ? eol : eol + eol
+    const status = await writeFile(targetPath, `${text}${separator}${section}`, options)
+    writes.push(`${status} ${pointer.file}`)
+  }
   return writes
 }
 

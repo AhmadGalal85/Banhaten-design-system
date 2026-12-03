@@ -6,6 +6,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ### Added
 
+- CLI: `banhaten init` points coding agents at the usage rules. It adds a short Banhaten section to `AGENTS.md` and an `@.banhaten/USAGE.md` import to `CLAUDE.md`, creating either file if it is missing and leaving one that already mentions `.banhaten/USAGE.md` alone. Without a pointer, agents never read the rules.
 - **Attribute**: `AttributeItem` and `AttributeLabel` take an `icon`, a 16px icon before the label in `--bh-content-muted` (one step lighter than the label) with 6px before the text. It is decorative (`aria-hidden`). The Figma library's Attributes Item base 1.2 has the matching `Leading icon?` and `Icon` properties.
 - `FeaturedIcon` (beta): an icon on a tinted tile for cards, steps, notices and empty states, from the Featured Icon component on the Figma Assets page. `variant` is `circle-light` (the default), `square-white`, `solid-circle` or `solid-square`; `color` is `default`, `brand`, `success`, `info`, `warning` or `danger`; `size` is `sm` (32), `lg` (48) or `xl` (60). It is decorative unless it gets an `aria-label`.
 - `StatusDot` (beta): a 6, 8 or 10px status dot centered in a 16, 20 or 24px slot (`size` `sm`, `md`, `lg`) so it lines up with icons, in ten `color`s from the status and accent backgrounds. It is always decorative; the label beside it says the status. It matches the Dot component on the Figma Assets page.
