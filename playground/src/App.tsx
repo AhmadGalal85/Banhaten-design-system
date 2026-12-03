@@ -177,6 +177,10 @@ export function App() {
             Gallery
           </a>
 
+          <a className="hidden sm:inline -mx-0.5 rounded-sm px-0.5 text-sm text-muted-foreground hover:text-foreground outline-none focus-visible:outline-solid focus-visible:outline-[length:var(--bh-border-width-default)] focus-visible:outline-offset-0 focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-outline-halo)]" href="#examples">
+            Examples
+          </a>
+
           <DisplaySettingsMenu
             activeBrandTheme={activeBrandTheme}
             arabicFont={arabicFont}
