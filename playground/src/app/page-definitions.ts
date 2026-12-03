@@ -451,6 +451,15 @@ export const staticPageDefinitions = [
     label: "Featured Icon",
   },
   {
+    aliases: ["card-brand", "payment-method", "card-network"],
+    group: "Components",
+    href: "#payment-icon",
+    icon: TagIcon,
+    id: "payment-icon",
+    kind: "component",
+    label: "Payment Icon",
+  },
+  {
     aliases: ["dot", "presence-dot", "status-indicator"],
     group: "Components",
     href: "#status-dot",

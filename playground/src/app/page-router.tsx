@@ -23,6 +23,7 @@ const AvatarComponentPage = lazyPage(() => import("../pages/AvatarPage"), (modul
 const BadgeComponentPage = lazyPage(() => import("../pages/BadgePage"), (module) => module.BadgePage)
 const CompanyLogoComponentPage = lazyPage(() => import("../pages/CompanyLogoPage"), (module) => module.CompanyLogoPage)
 const FeaturedIconComponentPage = lazyPage(() => import("../pages/FeaturedIconPage"), (module) => module.FeaturedIconPage)
+const PaymentIconComponentPage = lazyPage(() => import("../pages/PaymentIconPage"), (module) => module.PaymentIconPage)
 const StatusDotComponentPage = lazyPage(() => import("../pages/StatusDotPage"), (module) => module.StatusDotPage)
 const ButtonComponentPage = lazyPage(() => import("../pages/ButtonPage"), (module) => module.ButtonPage)
 const ButtonGroupComponentPage = lazyPage(() => import("../pages/ButtonGroupPage"), (module) => module.ButtonGroupPage)
@@ -263,6 +264,7 @@ const staticPageRoutes = {
   badge: ({ tokens }) => <BadgeComponentPage tokens={tokens} />,
   "company-logo": () => <CompanyLogoComponentPage />,
   "featured-icon": () => <FeaturedIconComponentPage />,
+  "payment-icon": () => <PaymentIconComponentPage />,
   "status-dot": () => <StatusDotComponentPage />,
   tag: ({ direction, tokens }) => (
     <TagComponentPage direction={direction} tokens={tokens} />

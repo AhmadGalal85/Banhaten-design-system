@@ -1,0 +1,92 @@
+{
+  "description": "Card network and wallet marks (Visa, Mastercard, American Express, Apple Pay, PayPal, and a generic card) on a card-shaped tile with a hairline edge.",
+  "lifecycle": "beta",
+  "since": "unreleased",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-9550",
+    "components": [
+      {
+        "name": "Payment Icon",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=168-1872"
+      }
+    ]
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1"
+  },
+  "parts": [
+    "PaymentIcon"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/payment-icon.tsx",
+      "values": [
+        "PaymentIcon",
+        "paymentIconVariants"
+      ]
+    }
+  ],
+  "props": {
+    "type": {
+      "type": "\"default\" | \"visa\" | \"mastercard\" | \"amex\" | \"apple-pay\" | \"paypal\"",
+      "default": "default",
+      "description": "Which mark to draw. default is a generic card on a gray tile."
+    },
+    "size": {
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "md",
+      "description": "34×24, 46×32, or 58×40px."
+    },
+    "aria-label": {
+      "type": "string",
+      "default": null,
+      "description": "Replaces the default name. The icon is a named img by default (\"Visa\", \"Mastercard\", \"American Express\", \"Apple Pay\", \"PayPal\", \"Card\"); pass aria-hidden when text beside it already names the method."
+    }
+  },
+  "types": [
+    "default",
+    "visa",
+    "mastercard",
+    "amex",
+    "apple-pay",
+    "paypal"
+  ],
+  "sizes": [
+    "sm",
+    "md",
+    "lg"
+  ],
+  "defaults": {
+    "types": "default",
+    "sizes": "md"
+  },
+  "recommendedFor": [
+    "The payment method in billing settings, checkout summaries, invoices, and table rows",
+    "Accepted card networks under a payment form"
+  ],
+  "avoidWhen": [
+    "Card number or card form fields; the icon only shows the network",
+    "A company or workspace; use Company Logo"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "Marks are artwork and never mirror; they sit at the start of the card details in either direction."
+  },
+  "files": [
+    {
+      "source": "components/payment-icon.tsx",
+      "target": "{{ui}}/payment-icon.tsx"
+    }
+  ],
+  "examples": [
+    "examples/payment-icon-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-space-5xl-24",
+    "--bh-space-6xl-32",
+    "--bh-space-7xl-40",
+    "--bh-space-8xl-48",
+    "--bh-space-lg-10",
+    "--bh-space-xxs-2"
+  ]
+}
