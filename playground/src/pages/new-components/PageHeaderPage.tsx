@@ -365,7 +365,7 @@ export default function PageHeaderPage() {
       }}
       anatomy={{
         description:
-          "The header is a block-direction stack, so height and block padding are the measured axes. Width is pinned to a token so the reading stays stable.",
+          "The header is a block-direction stack, so height is the measured axis. Width is pinned to a token so the reading stays stable.",
         measureSelector: ".ds-page-header",
         options: [
           {

@@ -47,9 +47,9 @@ export type PageHeaderProps = {
   metaInfo?: string;
   /**
    * `comfortable` is the page heading inside an app shell whose header already
-   * carries the breadcrumbs: no block padding, 8px between title and
-   * description, 12px between actions, 40px action Buttons, and no icon or tabs
-   * unless you pass them.
+   * carries the breadcrumbs: 8px between title and description, 12px between
+   * actions, 40px action Buttons, and no icon or tabs unless you pass them.
+   * Neither size has block padding; the page layout spaces the header.
    */
   size?: PageHeaderSize;
   tabs?: PageHeaderTabs | false;

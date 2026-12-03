@@ -57,7 +57,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 `size="comfortable"` is the page heading inside an app shell whose header already carries the breadcrumbs. This is the `Page heading` frame in the ATS360 product files.
 
-- **Spacing:** no block padding; the title and description sit `8px` apart, and actions sit `24px` from the copy and `12px` from each other.
+- **Spacing:** the title and description sit `8px` apart, and actions sit `24px` from the copy and `12px` from each other.
 - **Action data** render as `40px` (`density="comfortable"`) secondary Buttons.
 - **Action widths:** Buttons in the actions keep a minimum width of `160px`, or `176px` for primary Buttons. Longer labels grow past it, and icon-only Buttons keep their own size.
 - **Icon and tabs** appear only when you pass them.
@@ -104,7 +104,7 @@ The component consumes Banhaten semantic tokens and component aliases. Do not ha
 
 ## Pixel Rules
 
-- Header root is vertically padded by `20px`; `comfortable` has no padding.
+- Header root has no block padding in either size: it hugs its content, and the page layout sets the space above and below it.
 - Breadcrumbs use `14px / 20px` (body-sm); the description uses `15px / 24px` (body-md).
 - Title uses `24px / 28px` at weight `600`.
 - Meta text uses `12px / 16px`.
@@ -158,6 +158,10 @@ The header layout inherits document direction and uses logical spacing. The titl
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
+### Next release
+
+- **Changed:** Page Header has no block padding in either size. The default size used to add 20px above and below the header (16px under 640px); now it hugs its content like `size="comfortable"`, and the page layout sets the space around it, about 24px above and 16 to 24px below. The Figma library's Page Header matches.
+
 ### 0.14.0 (2026-11-30)
 
 - **Changed:** Page Header stacks its actions below 768px and compacts below 640px, matching the shared breakpoints. It used one-off 820px and 560px breakpoints. The deprecated `--bh-expanded-breakpoint-xs|sm|md|lg` and `--bh-catalog-showcase-breakpoint-*` variables now point at the matching `--bh-breakpoint-*` token; use those instead.
@@ -188,7 +192,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `supportedExports` | `components/expanded/PageHeader.tsx: PageHeader` |
 | `parts` | `PageHeader` |
 | `registryDependencies` | `breadcrumbs`, `button`, `tabs` |
-| `props.PageHeader.size` | `"default" \| "comfortable"; default "default"; comfortable is the page heading inside an app shell whose header carries the breadcrumbs: no block padding, 8px between title and description, 24px between copy and actions, 12px between actions, 40px action Buttons with a 160px minimum width (176px for primary), and no icon or tabs unless passed.` |
+| `props.PageHeader.size` | `"default" \| "comfortable"; default "default"; comfortable is the page heading inside an app shell whose header carries the breadcrumbs: 8px between title and description, 24px between copy and actions, 12px between actions, 40px action Buttons with a 160px minimum width (176px for primary), and no icon or tabs unless passed.` |
 | `props.PageHeader.actions` | `PageHeaderAction[] \| ReactNode \| false; default "[]"; Action data renders secondary Buttons at the header density; pass your own nodes for primary actions or other controls.` |
 | `props.PageHeader.description` | `ReactNode; default null; Inline description content under the title, in body-md and content/subtle.` |
 | `props.PageHeader.children` | `ReactNode; default null; Supporting content under the description, such as status badges, in a wrapping row with 8px gaps.` |
@@ -197,5 +201,5 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `modes` | `breadcrumbs`, `metadata`, `description`, `actions`, `tabs` |
 | `sizes` | `default`, `comfortable` |
 | `states` | `default`, `without-icon`, `without-actions`, `without-tabs` |
-| `tokens` | `--bh-border-focus`, `--bh-border-width-default`, `--bh-button-label-padding-x`, `--bh-content-brand-default`, `--bh-content-default`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-font-family`, `--bh-page-header-comfortable-action-min-width`, `--bh-page-header-comfortable-primary-action-min-width`, `--bh-radius-sm-4`, `--bh-space-2xl-14`, `--bh-space-3xl-16`, `--bh-space-4xl-20`, `--bh-space-5xl-24`, `--bh-space-7xl-40`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-text-body-2xs-regular-font-size`, `--bh-text-body-2xs-regular-font-weight`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-md-regular-font-size`, `--bh-text-body-md-regular-font-weight`, `--bh-text-body-md-regular-letter-spacing`, `--bh-text-body-md-regular-line-height`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-line-height`, `--bh-text-heading-md-semibold-font-size`, `--bh-text-heading-md-semibold-font-weight`, `--bh-text-heading-md-semibold-line-height`, `--elevation-component-focus-outline-halo` |
+| `tokens` | `--bh-border-focus`, `--bh-border-width-default`, `--bh-button-label-padding-x`, `--bh-content-brand-default`, `--bh-content-default`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-font-family`, `--bh-page-header-comfortable-action-min-width`, `--bh-page-header-comfortable-primary-action-min-width`, `--bh-radius-sm-4`, `--bh-space-2xl-14`, `--bh-space-3xl-16`, `--bh-space-5xl-24`, `--bh-space-7xl-40`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-text-body-2xs-regular-font-size`, `--bh-text-body-2xs-regular-font-weight`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-md-regular-font-size`, `--bh-text-body-md-regular-font-weight`, `--bh-text-body-md-regular-letter-spacing`, `--bh-text-body-md-regular-line-height`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-line-height`, `--bh-text-heading-md-semibold-font-size`, `--bh-text-heading-md-semibold-font-weight`, `--bh-text-heading-md-semibold-line-height`, `--elevation-component-focus-outline-halo` |
 <!-- registry-contract:end -->

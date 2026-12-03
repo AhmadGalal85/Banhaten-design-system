@@ -10,7 +10,6 @@
   --page-header-space-2xl: var(--bh-space-2xl-14);
   --page-header-space-xl: var(--bh-space-xl-12);
   --page-header-space-3xl: var(--bh-space-3xl-16);
-  --page-header-space-4xl: var(--bh-space-4xl-20);
   --page-header-space-5xl: var(--bh-space-5xl-24);
   --page-header-space-7xl: var(--bh-space-7xl-40);
 
@@ -20,7 +19,6 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--page-header-space-3xl);
-  padding-block: var(--page-header-space-4xl);
   color: var(--page-header-content-default);
   font-family: var(--bh-font-family);
   letter-spacing: var(--bh-text-body-md-regular-letter-spacing);
@@ -196,12 +194,8 @@
   gap: var(--page-header-space-md);
 }
 
-/* Comfortable: the page heading inside an app shell (ATS360 frames). The shell header holds the breadcrumbs,
-   so the heading has no block padding; title and description sit md apart and actions xl apart. */
-.ds-page-header--comfortable {
-  padding-block: 0;
-}
-
+/* Comfortable: the page heading inside an app shell (ATS360 frames). The shell header holds the breadcrumbs;
+   title and description sit md apart and actions xl apart. */
 .ds-page-header--comfortable .ds-page-header__topline {
   gap: var(--page-header-space-5xl);
 }
@@ -271,7 +265,6 @@
 @media (max-width: 639.98px) {
   .ds-page-header {
     gap: var(--page-header-space-2xl);
-    padding-block: var(--page-header-space-3xl);
   }
 
   .ds-page-header__breadcrumbs ol {
