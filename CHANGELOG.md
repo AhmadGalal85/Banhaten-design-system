@@ -8,6 +8,10 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 - Icons use Material Symbols Rounded at weight 500 instead of 400: every component, example and template imports from `@nine-thirty-five/material-symbols-react/rounded/500` (and `/rounded/500/filled`). The glyphs are drawn for 24px; at our 20px default the 400 strokes came out thin and, at 150% screen scaling, blurred, worst in the lighter icon colour beside text. Code you copied from earlier examples keeps working with `/rounded`, but mixing the two weights on one screen will look uneven.
 
+### Fixed
+
+- `Accordion` `default` and `bordered` variants draw their 1px row dividers again. tailwind-merge read the item's border color class as a border width and dropped the width class, so the dividers were 0px.
+
 ## 0.14.0 - 2026-11-30
 
 ### Added

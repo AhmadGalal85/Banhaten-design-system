@@ -104,6 +104,10 @@ Open the live component page or run `npx banhaten docs accordion` to inspect sou
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
+### Next release
+
+- **Fixed:** `Accordion` `default` and `bordered` variants draw their 1px row dividers again. tailwind-merge read the item's border color class as a border width and dropped the width class, so the dividers were 0px.
+
 ### 0.12.0 (2026-11-17)
 
 - **Added:** Accordion triggers take `icon` and `badge`, and `variant="boxed"` is an alias for `cards`.

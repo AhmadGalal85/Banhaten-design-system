@@ -13,9 +13,9 @@ const accordionVariants = cva("w-full", {
   variants: {
     variant: {
       default:
-        "[&>[data-slot=accordion-item]]:border-b-[var(--bh-space-xxxs-1)] [&>[data-slot=accordion-item]]:border-[var(--bh-border-subtle)] [&>[data-slot=accordion-item]:last-child]:border-b-0",
+        "[&>[data-slot=accordion-item]]:border-b-[length:var(--bh-space-xxxs-1)] [&>[data-slot=accordion-item]]:border-[color:var(--bh-border-subtle)] [&>[data-slot=accordion-item]:last-child]:border-b-0",
       bordered:
-        "rounded-[var(--bh-radius-md-6)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] [&>[data-slot=accordion-item]]:border-b-[var(--bh-space-xxxs-1)] [&>[data-slot=accordion-item]]:border-[var(--bh-border-subtle)] [&>[data-slot=accordion-item]:last-child]:border-b-0",
+        "rounded-[var(--bh-radius-md-6)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] [&>[data-slot=accordion-item]]:border-b-[length:var(--bh-space-xxxs-1)] [&>[data-slot=accordion-item]]:border-[color:var(--bh-border-subtle)] [&>[data-slot=accordion-item]:last-child]:border-b-0",
       cards:
         "flex flex-col gap-[var(--bh-space-md-8)] [&>[data-slot=accordion-item]]:rounded-[var(--bh-radius-xl-10)] [&>[data-slot=accordion-item]]:bg-[var(--bh-bg-default)] [&>[data-slot=accordion-item]]:outline-solid [&>[data-slot=accordion-item]]:outline-[length:var(--bh-border-width-default)] [&>[data-slot=accordion-item]]:outline-offset-[calc(var(--bh-border-width-default)*-1)] [&>[data-slot=accordion-item]]:outline-[color:var(--bh-border-subtle)] [&>[data-slot=accordion-item]]:shadow-[var(--elevation-accordion-item)]",
       /** Figma style name for `cards`. */
