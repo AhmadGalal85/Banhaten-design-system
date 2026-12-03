@@ -327,7 +327,7 @@ const headerFooterCode = `<div className="flex min-h-80 w-full items-start justi
     </PopoverTrigger>
     <PopoverContent align="center" size="md">
       <PopoverHeader>
-        <div className="grid min-w-0 gap-1">
+        <div className="grid min-w-0 gap-0.5">
           <PopoverTitle>Parcel details</PopoverTitle>
           <PopoverDescription>
             Documents for Malek, arriving tomorrow.
@@ -367,7 +367,7 @@ const filterCode = `<div className="flex min-h-112 w-full items-start justify-ce
     </PopoverTrigger>
     <PopoverContent align="center" size="md">
       <PopoverHeader>
-        <div className="grid min-w-0 gap-1">
+        <div className="grid min-w-0 gap-0.5">
           <PopoverTitle>Status</PopoverTitle>
           <PopoverDescription>Narrow the shipment list.</PopoverDescription>
         </div>
@@ -421,7 +421,7 @@ const settingsCode = `<div className="flex min-h-112 w-full items-start justify-
     </PopoverTrigger>
     <PopoverContent align="center" size="md">
       <PopoverHeader>
-        <div className="grid min-w-0 gap-1">
+        <div className="grid min-w-0 gap-0.5">
           <PopoverTitle>Settings</PopoverTitle>
           <PopoverDescription>Choose which alerts you get.</PopoverDescription>
         </div>
@@ -512,7 +512,7 @@ const rtlCode = `<div className="flex min-h-56 w-full items-center justify-start
       </PopoverTrigger>
       <PopoverContent align="start" dir="rtl" side="right" size="md">
         <PopoverHeader>
-          <div className="grid min-w-0 gap-1">
+          <div className="grid min-w-0 gap-0.5">
             <PopoverTitle>نقطة الاستلام</PopoverTitle>
             <PopoverDescription>
               استلم طردك من 9:00 ص إلى 5:00 م، من الأحد إلى الخميس.
@@ -1008,7 +1008,7 @@ const popoverAlternatives: DocAlternative[] = [
             </PopoverTrigger>
             <PopoverContent align="start" dir="rtl" side="right" size="md">
               <PopoverHeader>
-                <div className="grid min-w-0 gap-1">
+                <div className="grid min-w-0 gap-0.5">
                   <PopoverTitle>{rtlTitle}</PopoverTitle>
                   <PopoverDescription>{rtlDescription}</PopoverDescription>
                 </div>
@@ -1115,7 +1115,7 @@ function DetailsContent() {
   return (
     <>
       <PopoverHeader>
-        <div className="grid min-w-0 gap-1">
+        <div className="grid min-w-0 gap-0.5">
           <PopoverTitle>Parcel details</PopoverTitle>
           <PopoverDescription>
             Documents for Malek, arriving tomorrow.
@@ -1148,7 +1148,7 @@ function FilterContent() {
   return (
     <>
       <PopoverHeader>
-        <div className="grid min-w-0 gap-1">
+        <div className="grid min-w-0 gap-0.5">
           <PopoverTitle>Status</PopoverTitle>
           <PopoverDescription>Narrow the shipment list.</PopoverDescription>
         </div>
@@ -1197,7 +1197,7 @@ function SettingsContent() {
   return (
     <>
       <PopoverHeader>
-        <div className="grid min-w-0 gap-1">
+        <div className="grid min-w-0 gap-0.5">
           <PopoverTitle>Settings</PopoverTitle>
           <PopoverDescription>Choose which alerts you get.</PopoverDescription>
         </div>

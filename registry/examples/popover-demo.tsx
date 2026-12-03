@@ -304,7 +304,7 @@ export function PopoverDemo() {
               </PopoverTrigger>
               <PopoverContent align="start" dir="rtl" side="right" size="md">
                 <PopoverHeader>
-                  <div className="grid min-w-0 gap-[var(--bh-space-xs-4)]">
+                  <div className="grid min-w-0 gap-[var(--bh-space-xxs-2)]">
                     <PopoverTitle>{rtlTitle}</PopoverTitle>
                     <PopoverDescription>{rtlDescription}</PopoverDescription>
                   </div>
@@ -391,7 +391,7 @@ function LargeContent() {
   return (
     <>
       <PopoverHeader>
-        <div className="grid min-w-0 gap-[var(--bh-space-xs-4)]">
+        <div className="grid min-w-0 gap-[var(--bh-space-xxs-2)]">
           <PopoverTitle>Parcel details</PopoverTitle>
           <PopoverDescription>
             Documents for Malek, arriving tomorrow.
@@ -424,7 +424,7 @@ function FilterContent() {
   return (
     <>
       <PopoverHeader>
-        <div className="grid min-w-0 gap-[var(--bh-space-xs-4)]">
+        <div className="grid min-w-0 gap-[var(--bh-space-xxs-2)]">
           <PopoverTitle>Status</PopoverTitle>
           <PopoverDescription>Narrow the shipment list.</PopoverDescription>
         </div>
@@ -473,7 +473,7 @@ function SettingsContent() {
   return (
     <>
       <PopoverHeader>
-        <div className="grid min-w-0 gap-[var(--bh-space-xs-4)]">
+        <div className="grid min-w-0 gap-[var(--bh-space-xxs-2)]">
           <PopoverTitle>Settings</PopoverTitle>
           <PopoverDescription>Choose which alerts you get.</PopoverDescription>
         </div>

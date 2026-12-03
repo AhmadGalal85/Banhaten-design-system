@@ -26,6 +26,9 @@ const popoverContentVariants = cva(
     "rounded-[var(--bh-popover-radius)] bg-[var(--bh-popover-bg)] p-[var(--bh-popover-padding)]",
     "text-start text-[var(--bh-content-default)] shadow-[var(--elevation-popover-shadow)] bh-shadow-behind [--bh-shadow-behind:var(--elevation-popover-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-popover-ring)]",
     "font-[var(--bh-font-family)] tracking-[var(--bh-text-base-letter-spacing)]",
+    // A description right under its title is one group: 2px apart, as in
+    // PopoverHeading and the Figma Heading frame, not the 10px between sections.
+    "[&>[data-slot=popover-title]+[data-slot=popover-description]]:mt-[calc(var(--bh-space-xxs-2)-var(--bh-popover-content-gap))]",
     "data-[state=open]:animate-in data-[state=closed]:animate-out",
   ],
   {
