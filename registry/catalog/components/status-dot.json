@@ -1,0 +1,103 @@
+{
+  "description": "A small colored dot centered in a 16, 20, or 24px slot so it lines up with icons, for a status that a label beside it names.",
+  "lifecycle": "beta",
+  "since": "unreleased",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-9550",
+    "components": [
+      {
+        "name": "Dot",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=188-64133"
+      }
+    ]
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1"
+  },
+  "parts": [
+    "StatusDot"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/status-dot.tsx",
+      "values": [
+        "StatusDot",
+        "statusDotVariants"
+      ]
+    }
+  ],
+  "props": {
+    "color": {
+      "type": "\"success\" | \"blue\" | \"warning\" | \"danger\" | \"sky\" | \"gray\" | \"purple\" | \"rose\" | \"pink\" | \"golden\"",
+      "default": "success",
+      "description": "The dot's fill, from the status and accent backgrounds."
+    },
+    "size": {
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "sm",
+      "description": "6, 8, or 10px dots in 16, 20, or 24px slots, to sit beside 16, 20, or 24px icons."
+    }
+  },
+  "colors": [
+    "success",
+    "blue",
+    "warning",
+    "danger",
+    "sky",
+    "gray",
+    "purple",
+    "rose",
+    "pink",
+    "golden"
+  ],
+  "sizes": [
+    "sm",
+    "md",
+    "lg"
+  ],
+  "defaults": {
+    "colors": "success",
+    "sizes": "sm"
+  },
+  "recommendedFor": [
+    "A status before its label in a list, table cell, or menu row, such as Online or Paused",
+    "A legend key in a chart or a stats card"
+  ],
+  "avoidWhen": [
+    "The only signal of a status; always say the status in text",
+    "A status on an avatar; use Avatar's status",
+    "A status that needs a background; use Badge with a dot"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "The dot is symmetric and sits at the start of the label in either direction."
+  },
+  "files": [
+    {
+      "source": "components/status-dot.tsx",
+      "target": "{{ui}}/status-dot.tsx"
+    }
+  ],
+  "examples": [
+    "examples/status-dot-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-bg-accent-blue-default",
+    "--bh-bg-accent-fuchsia-default",
+    "--bh-bg-accent-golden-default",
+    "--bh-bg-accent-purple-default",
+    "--bh-bg-accent-rose-default",
+    "--bh-bg-accent-sky-base",
+    "--bh-bg-danger-default",
+    "--bh-bg-neutral-medium",
+    "--bh-bg-success-default",
+    "--bh-bg-warning-default",
+    "--bh-radius-full",
+    "--bh-space-3xl-16",
+    "--bh-space-4xl-20",
+    "--bh-space-5xl-24",
+    "--bh-space-lg-10",
+    "--bh-space-md-8",
+    "--bh-space-sm-6"
+  ]
+}

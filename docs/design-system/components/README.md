@@ -68,6 +68,7 @@ Design-system components use semantic props and tokens. Appearance presets may c
 - [Skeleton](./skeleton.md): token-built loading placeholders for text, avatars, actions, forms, cards, lists, tables, shimmer motion, and RTL surfaces.
 - [Social Button](./social-button.md): deprecated, removal planned for 0.15.0; use Button with the provider's logo.
 - [Spinner](./spinner.md): compact steady and dynamic loading spinners with inherited color and tokenized sizing.
+- [Status Dot](./status-dot.md): a small colored dot in an icon-sized slot, before a label that says the status.
 - [Steps](./steps.md): horizontal and vertical progress indicators with icon or number markers, item-level slots/actions, and RTL support.
 - [Table](./table.md): composable table and data-table workflow with selectable rows, sortable headers, search, filters, pagination, row states, RTL support, and reusable cell item variants.
 - [Tabs](./tabs.md): Radix Tabs-backed local navigation with underline, segmented, and rounded treatments across LTR and RTL.

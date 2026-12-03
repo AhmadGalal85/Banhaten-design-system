@@ -442,6 +442,15 @@ export const staticPageDefinitions = [
     label: "Featured Icon",
   },
   {
+    aliases: ["dot", "presence-dot", "status-indicator"],
+    group: "Components",
+    href: "#status-dot",
+    icon: RadioButtonCheckedIcon,
+    id: "status-dot",
+    kind: "component",
+    label: "Status Dot",
+  },
+  {
     group: "Patterns",
     href: "#banner",
     icon: VerifiedIcon,

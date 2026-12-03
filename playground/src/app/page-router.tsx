@@ -22,6 +22,7 @@ const AttributeComponentPage = lazyPage(() => import("../pages/AttributePage"), 
 const AvatarComponentPage = lazyPage(() => import("../pages/AvatarPage"), (module) => module.AvatarPage)
 const BadgeComponentPage = lazyPage(() => import("../pages/BadgePage"), (module) => module.BadgePage)
 const FeaturedIconComponentPage = lazyPage(() => import("../pages/FeaturedIconPage"), (module) => module.FeaturedIconPage)
+const StatusDotComponentPage = lazyPage(() => import("../pages/StatusDotPage"), (module) => module.StatusDotPage)
 const ButtonComponentPage = lazyPage(() => import("../pages/ButtonPage"), (module) => module.ButtonPage)
 const ButtonGroupComponentPage = lazyPage(() => import("../pages/ButtonGroupPage"), (module) => module.ButtonGroupPage)
 const AppHeaderComponentPage = lazyPage(() => import("../pages/AppHeaderPage"), (module) => module.AppHeaderPage)
@@ -260,6 +261,7 @@ const staticPageRoutes = {
   toast: () => <ToastComponentPage />,
   badge: ({ tokens }) => <BadgeComponentPage tokens={tokens} />,
   "featured-icon": () => <FeaturedIconComponentPage />,
+  "status-dot": () => <StatusDotComponentPage />,
   tag: ({ direction, tokens }) => (
     <TagComponentPage direction={direction} tokens={tokens} />
   ),
