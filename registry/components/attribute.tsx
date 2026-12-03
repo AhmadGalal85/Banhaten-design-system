@@ -160,7 +160,7 @@ function usesInlineCells(context: AttributeContextValue, layout?: AttributeLayou
 }
 
 const attributeLabelVariants = cva(
-  ["flex min-w-0 items-center break-words text-[var(--bh-content-subtle)]"],
+  ["flex min-w-0 items-center gap-[var(--bh-space-sm-6)] break-words text-[var(--bh-content-subtle)]"],
   {
     variants: {
       // Labels and values are both body-sm regular (Figma _Attributes Content type); the label is content/subtle and the value content/default.
@@ -374,6 +374,8 @@ type AttributeItemProps = Omit<React.ComponentProps<"div">, "children"> &
     children?: React.ReactNode
     /** Read out in place of the em dash when the value is empty. */
     emptyLabel?: string
+    /** A 16px icon before the label, one step lighter than the label text. Decorative. */
+    icon?: React.ReactNode
     label: React.ReactNode
     labelClassName?: string
     truncate?: boolean
@@ -400,6 +402,7 @@ const AttributeItem = React.forwardRef<HTMLDivElement, AttributeItemProps>(
     divided,
     emptyLabel = "Not set",
     fullSpan = false,
+    icon,
     label,
     labelClassName,
     layout,
@@ -435,6 +438,7 @@ const AttributeItem = React.forwardRef<HTMLDivElement, AttributeItemProps>(
       >
         <AttributeLabel
           className={labelClassName}
+          icon={icon}
           layout={selectedLayout}
           size={selectedDensity === "comfortable" ? "sm" : undefined}
           truncate={truncate}
@@ -471,12 +475,14 @@ const AttributeItem = React.forwardRef<HTMLDivElement, AttributeItemProps>(
 
 type AttributeLabelProps = React.ComponentProps<"dt"> &
   VariantProps<typeof attributeLabelVariants> & {
+    /** A 16px icon before the label, one step lighter than the label text. Decorative. */
+    icon?: React.ReactNode
     /** The row's layout. AttributeItem passes it; it defaults to the list's. */
     layout?: AttributeLayout
   }
 
 const AttributeLabel = React.forwardRef<HTMLElement, AttributeLabelProps>(
-  function AttributeLabel({ children, className, layout, size, truncate, ...props }, ref) {
+  function AttributeLabel({ children, className, icon, layout, size, truncate, ...props }, ref) {
     const context = React.useContext(AttributeContext)
     const selectedSize = size ?? (context.density === "comfortable" ? "sm" : "default")
     const inlineCells = usesInlineCells(context, layout)
@@ -491,6 +497,15 @@ const AttributeLabel = React.forwardRef<HTMLElement, AttributeLabelProps>(
         )}
         {...props}
       >
+        {icon ? (
+          <span
+            aria-hidden="true"
+            data-slot="attribute-label-icon"
+            className="flex shrink-0 text-[var(--bh-content-muted)] [&_svg]:size-[var(--bh-space-3xl-16)] [&_svg]:shrink-0"
+          >
+            {icon}
+          </span>
+        ) : null}
         {renderAttributeText(
           children,
           "attribute-label-text",

@@ -4,6 +4,10 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ## Unreleased
 
+### Added
+
+- **Attribute**: `AttributeItem` and `AttributeLabel` take an `icon`, a 16px icon before the label in `--bh-content-muted` (one step lighter than the label) with 6px before the text. It is decorative (`aria-hidden`). The Figma library's Attributes Item base 1.2 has the matching `Leading icon?` and `Icon` properties.
+
 ### Changed
 
 - Icons use Material Symbols Rounded at weight 500 instead of 400: every component, example and template imports from `@nine-thirty-five/material-symbols-react/rounded/500` (and `/rounded/500/filled`). The glyphs are drawn for 24px; at our 20px default the 400 strokes came out thin and, at 150% screen scaling, blurred, worst in the lighter icon colour beside text. Code you copied from earlier examples keeps working with `/rounded`, but mixing the two weights on one screen will look uneven.

@@ -47,6 +47,11 @@
       "default": "Not set",
       "description": "An empty value shows an em dash in content/muted; this is what screen readers hear instead.",
       "since": "0.14.0"
+    },
+    "AttributeItem.icon": {
+      "type": "ReactNode",
+      "default": "none",
+      "description": "A 16px icon before the label, in content/muted (one step lighter than the label) with 6px before the text. Decorative: hidden from screen readers. AttributeLabel takes the same prop."
     }
   },
   "parts": [
