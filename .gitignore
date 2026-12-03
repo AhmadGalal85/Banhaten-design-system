@@ -22,3 +22,9 @@ output/
 
 # Visual baseline base cards are captured locally on each machine.
 playground/e2e/__screenshots__/*-base-card.png
+
+# Chrome writes debug.log into whatever folder it starts in.
+debug.log
+
+# One-off helper scripts from the Figma page 75 rebuild; kept locally, not shipped.
+scripts/figma-page-75/
