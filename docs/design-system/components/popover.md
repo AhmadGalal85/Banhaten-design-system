@@ -92,7 +92,7 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 | --- | --- | --- |
 | Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
 | Keyboard | Tested, 2 tests | `playground/e2e/components.spec.ts` (1), `playground/src/test/overlay-behavior.test.tsx` (1) |
-| Roles, names and states | Tested, 3 tests | `playground/e2e/components.spec.ts` (1), `playground/src/test/overlay-behavior.test.tsx` (2) |
+| Roles, names and states | Tested, 5 tests | `playground/e2e/components.spec.ts` (1), `playground/src/test/overlay-behavior.test.tsx` (2), `playground/src/test/tooltip-popover-parts.test.tsx` (2) |
 | Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. Plus `playground/e2e/components.spec.ts` (1). |
 | Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
 <!-- accessibility-status:end -->
