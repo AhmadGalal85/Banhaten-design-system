@@ -8,6 +8,8 @@ const LandingPage = React.lazy(() => import("./landing/LandingPage"))
 const HomePage = React.lazy(() => import("./landing/HomePage"))
 const CraftPage = React.lazy(() => import("./craft/CraftPage"))
 const ExampleViewPage =React.lazy(() => import("./app/examples/view"))
+const CoversPage = React.lazy(() => import("./covers/CoversPage"))
+const CoverViewPage = React.lazy(() => import("./covers/CoverView"))
 
 function subscribeToRoute(onChange: () => void) {
   window.addEventListener("hashchange", onChange)
@@ -27,6 +29,20 @@ function Root() {
     return (
       <React.Suspense fallback={<div role="status" className="p-8">Loading Banhaten…</div>}>
         <ExampleViewPage hash={hash} />
+      </React.Suspense>
+    )
+  }
+  if (hash === "#covers") {
+    return (
+      <React.Suspense fallback={<div role="status" className="p-8">Loading Banhaten…</div>}>
+        <CoversPage />
+      </React.Suspense>
+    )
+  }
+  if (hash.startsWith("#cover-view/")) {
+    return (
+      <React.Suspense fallback={<div role="status" className="p-8">Loading Banhaten…</div>}>
+        <CoverViewPage hash={hash} />
       </React.Suspense>
     )
   }
