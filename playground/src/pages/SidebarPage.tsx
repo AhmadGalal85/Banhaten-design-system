@@ -177,15 +177,15 @@ function WorkspaceNavigationSidebar({ collapsed = false }: { collapsed?: boolean
                   </SidebarMenuButton>
                   <SidebarMenuSub>
                     <SidebarMenuItem>
-                      <SidebarMenuSubButton showLine>Payslips</SidebarMenuSubButton>
+                      <SidebarMenuSubButton>Payslips</SidebarMenuSubButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
-                      <SidebarMenuSubButton active showLine>
+                      <SidebarMenuSubButton active>
                         Bonuses
                       </SidebarMenuSubButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
-                      <SidebarMenuSubButton showLine>Deductions</SidebarMenuSubButton>
+                      <SidebarMenuSubButton>Deductions</SidebarMenuSubButton>
                     </SidebarMenuItem>
                   </SidebarMenuSub>
                 </SidebarMenuItem>
@@ -292,15 +292,15 @@ ${indent(menuItemCode("BarChartIcon", "Reports"), 10)}
             </SidebarMenuButton>
             <SidebarMenuSub>
               <SidebarMenuItem>
-                <SidebarMenuSubButton showLine>Payslips</SidebarMenuSubButton>
+                <SidebarMenuSubButton>Payslips</SidebarMenuSubButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuSubButton active showLine>
+                <SidebarMenuSubButton active>
                   Bonuses
                 </SidebarMenuSubButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuSubButton showLine>Deductions</SidebarMenuSubButton>
+                <SidebarMenuSubButton>Deductions</SidebarMenuSubButton>
               </SidebarMenuItem>
             </SidebarMenuSub>
           </SidebarMenuItem>
@@ -518,10 +518,10 @@ function RtlStartSidebar() {
                   <SidebarMenuButton icon={<CreditCardIcon />}>الرواتب</SidebarMenuButton>
                   <SidebarMenuSub>
                     <SidebarMenuItem>
-                      <SidebarMenuSubButton showLine>قسائم الرواتب</SidebarMenuSubButton>
+                      <SidebarMenuSubButton>قسائم الرواتب</SidebarMenuSubButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
-                      <SidebarMenuSubButton active showLine>
+                      <SidebarMenuSubButton active>
                         المكافآت
                       </SidebarMenuSubButton>
                     </SidebarMenuItem>
@@ -577,10 +577,10 @@ const rtlCode = `<div
               <SidebarMenuButton icon={<CreditCardIcon />}>الرواتب</SidebarMenuButton>
               <SidebarMenuSub>
                 <SidebarMenuItem>
-                  <SidebarMenuSubButton showLine>قسائم الرواتب</SidebarMenuSubButton>
+                  <SidebarMenuSubButton>قسائم الرواتب</SidebarMenuSubButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuSubButton active showLine>
+                  <SidebarMenuSubButton active>
                     المكافآت
                   </SidebarMenuSubButton>
                 </SidebarMenuItem>
@@ -650,7 +650,7 @@ function NestedExample({ showLine }: { showLine: boolean }) {
 }
 
 function nestedCode(showLine: boolean) {
-  const line = showLine ? " showLine" : ""
+  const line = showLine ? "" : " showLine={false}"
   return shellCode(`<SidebarProvider>
   <Sidebar className="min-h-0">
     <SidebarBody>
@@ -1634,14 +1634,14 @@ ${indent(workspaceAvatarCode("D"), 6)}
   {
     id: "nested",
     title: "Submenu",
-    code: nestedCode(false),
-    children: <NestedExample showLine={false} />,
-  },
-  {
-    id: "nested-line",
-    title: "Submenu with guide line",
     code: nestedCode(true),
     children: <NestedExample showLine />,
+  },
+  {
+    id: "nested-plain",
+    title: "Submenu without guide line",
+    code: nestedCode(false),
+    children: <NestedExample showLine={false} />,
   },
   {
     id: "groups",

@@ -49,7 +49,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
               Payroll
             </SidebarMenuButton>
             <SidebarMenuSub>
-              <SidebarMenuSubButton active showLine>
+              <SidebarMenuSubButton active>
                 Payslips
               </SidebarMenuSubButton>
             </SidebarMenuSub>
@@ -195,7 +195,11 @@ Open the live component page or run `npx banhaten docs sidebar` to inspect sourc
 <!-- recent-changes:start -->
 ## Recent changes
 
-Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 13; the [changelog](../../../CHANGELOG.md) has the rest.
+Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 14; the [changelog](../../../CHANGELOG.md) has the rest.
+
+### Next release
+
+- **Changed:** `SidebarMenuSubButton` shows its guide line by default: a 1px subtle line beside each Level 2 row and a short brand dash beside the active one, the `level2-line` look that used to need `showLine`. Pass `showLine={false}` for the plain Level 2 row. The Figma library's Level 2 Sidebar items use the matching "Level2 - Line" variant.
 
 ### 0.12.0 (2026-11-17)
 
@@ -210,10 +214,6 @@ Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 
 ### 0.7.0 (2026-11-02)
 
 - **Changed:** Sidebar `size="comfortable"` rounds hover, focus and active rows to 8px, the radius of the row itself, as in its library frame; they were 6px. Other sizes keep 6px.
-
-### 0.6.0 (2026-10-28)
-
-- **Added:** Sidebar `size="comfortable"` on `SidebarProvider` for application shells with 40px navigation rows. While expanded it uses 40px rows 8px apart, body-md labels, 16px shell padding, a 24px section gap, a heading-md brand, and 20px group labels. The collapsed rail and the default size are unchanged.
 <!-- recent-changes:end -->
 
 <!-- registry-contract:start -->
@@ -242,7 +242,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `props.variant` | `SidebarMenuButtonVariant \| SidebarWorkspaceVariant \| "default" \| "supporting-text" \| "card"; default "part-specific"; Selects default/avatar/nested menu rows, action/card workspace headers, or default/supporting-text/card footers on the part that owns it. The card footer is an inset bg-subtle block with a body-sm medium name and body-sm role and no avatar or chevron unless passed.` |
 | `props.active` | `boolean; default false; Applies the selected menu or tree treatment and exposes aria-current="page".` |
 | `props.state` | `"default" \| "hover" \| "active" \| "focus"; default "default"; Deterministic interaction state for documentation matrices; product hover and focus remain native CSS interactions.` |
-| `props.showLine` | `boolean; default false; Selects the neutral/brand line-guided Level 2 treatment on SidebarMenuSubButton.` |
+| `props.showLine` | `boolean; default true; Shows the guide line on SidebarMenuSubButton, with a brand dash on the active row. On by default; showLine={false} gives the plain Level 2 row.` |
 | `props.level` | `1 \| 2 \| 3 \| 4; default 1; Controls tokenized logical indentation for SidebarMenuTreeItem.` |
 | `props.expandable` | `boolean; default false; Adds a disclosure affordance to group labels or tree-group headings.` |
 | `props.asChild` | `boolean; default false; Renders menu, tree, or inset content through Radix Slot while preserving sidebar layout and semantics.` |

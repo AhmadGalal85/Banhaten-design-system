@@ -1213,11 +1213,11 @@ function SidebarMenuSub({ className, ...props }: SidebarMenuSubProps) {
   )
 }
 
-/** Level 2 menu row with an optional vertical guide. */
+/** Level 2 menu row. The vertical guide (with a brand dash on the active row) is on by default; showLine={false} drops it. */
 const SidebarMenuSubButton = React.forwardRef<
   HTMLButtonElement,
   SidebarMenuSubButtonProps
->(function SidebarMenuSubButton({ showLine = false, ...props }, ref) {
+>(function SidebarMenuSubButton({ showLine = true, ...props }, ref) {
   return (
     <SidebarMenuButton
       ref={ref}

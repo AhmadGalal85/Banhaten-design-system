@@ -143,8 +143,8 @@
     },
     "showLine": {
       "type": "boolean",
-      "default": false,
-      "description": "Selects the neutral/brand line-guided Level 2 treatment on SidebarMenuSubButton."
+      "default": true,
+      "description": "Shows the guide line on SidebarMenuSubButton, with a brand dash on the active row. On by default; showLine={false} gives the plain Level 2 row."
     },
     "level": {
       "type": "1 | 2 | 3 | 4",

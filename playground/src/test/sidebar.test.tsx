@@ -140,10 +140,10 @@ describe("Sidebar", () => {
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuSubButton state="hover">Plain child</SidebarMenuSubButton>
+            <SidebarMenuSubButton showLine={false} state="hover">Plain child</SidebarMenuSubButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuSubButton active showLine state="focus">
+            <SidebarMenuSubButton active state="focus">
               Guided child
             </SidebarMenuSubButton>
           </SidebarMenuItem>
