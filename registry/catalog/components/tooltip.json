@@ -144,6 +144,7 @@
     "--bh-tooltip-shortcut-border",
     "--bh-tooltip-shortcut-height",
     "--bh-tooltip-shortcut-min-width",
+    "--bh-tooltip-sm-max-width",
     "--bh-tooltip-sm-padding-x",
     "--bh-tooltip-sm-padding-y",
     "--bh-tooltip-sm-radius",

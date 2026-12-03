@@ -75,6 +75,8 @@ export function Example() {
 | `size` | `sm`, `lg` |
 | `pointerPosition` | `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center`, `bottom-right`, `center-left`, `center-right`, `none` |
 | `showPointer` | `boolean` |
+The small size wraps after 240px (`--bh-tooltip-sm-max-width`), so a sentence breaks over lines instead of running out as one long line. Short labels still hug their text. Wrapped labels and support text use `text-wrap: pretty`, so the last line never holds a single word.
+
 
 ## RTL
 

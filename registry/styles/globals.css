@@ -1481,6 +1481,7 @@
   --bh-tooltip-pointer-width: var(--bh-space-xl-12);
   --bh-tooltip-shortcut-height: var(--bh-space-3xl-16);
   --bh-tooltip-shortcut-min-width: var(--bh-space-3xl-16);
+  --bh-tooltip-sm-max-width: min(calc(var(--bh-space-15xl-224) + var(--bh-space-3xl-16)), var(--bh-tooltip-max-width));
   --bh-tooltip-sm-padding-x: var(--bh-space-md-8);
   --bh-tooltip-sm-padding-y: var(--bh-space-sm-6);
   --bh-tooltip-sm-radius: var(--bh-radius-md-6);

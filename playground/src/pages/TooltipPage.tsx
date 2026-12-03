@@ -303,6 +303,19 @@ return (
   </TooltipProvider>
 )`
 
+const multilineCode = `<TooltipProvider delayDuration={0}>
+  <Tooltip>
+    <TooltipTrigger asChild>
+      <Button aria-label="Where replies go" size="icon-md" variant="secondary">
+        <InfoIcon aria-hidden="true" />
+      </Button>
+    </TooltipTrigger>
+    <TooltipContent pointerPosition="bottom-center" showShortcut={false} side="top">
+      Texts go out from your business number, so every reply lands in the shared inbox.
+    </TooltipContent>
+  </Tooltip>
+</TooltipProvider>`
+
 export function TooltipPage({
   direction,
   tokens,
@@ -411,6 +424,29 @@ const tooltipAlternatives: DocAlternative[] = [
                 supportText={supportText}
               >
                 Copy tracking link
+              </TooltipContent>
+            </Tooltip>
+          </div>
+        </TooltipProvider>
+      </PinnedStage>
+    ),
+  },
+  {
+    id: "multiline",
+    title: "Multiline",
+    code: multilineCode,
+    children: (
+      <PinnedStage>
+        <TooltipProvider delayDuration={0}>
+          <div className="grid w-full place-items-center pt-20">
+            <Tooltip open>
+              <TooltipTrigger asChild>
+                <Button aria-label="Where replies go" size="icon-md" variant="secondary">
+                  <InfoIcon aria-hidden="true" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent forceMount pointerPosition="bottom-center" showShortcut={false}>
+                Texts go out from your business number, so every reply lands in the shared inbox.
               </TooltipContent>
             </Tooltip>
           </div>

@@ -65,6 +65,10 @@
       "type": "alias",
       "value": "var(--bh-space-3xl-16)"
     },
+    "--bh-tooltip-sm-max-width": {
+      "type": "string",
+      "value": "min(calc(var(--bh-space-15xl-224) + var(--bh-space-3xl-16)), var(--bh-tooltip-max-width))"
+    },
     "--bh-tooltip-sm-padding-x": {
       "type": "alias",
       "value": "var(--bh-space-md-8)"

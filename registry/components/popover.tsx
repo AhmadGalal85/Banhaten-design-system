@@ -338,7 +338,7 @@ function PopoverTitle({ className, dir = "auto", ...props }: PopoverTitleProps) 
 }
 
 function PopoverDescription({ className, dir = "auto", ...props }: PopoverDescriptionProps) {
-  return <p data-slot="popover-description" dir={dir} className={cn("m-0 min-w-0 text-start text-[length:var(--bh-text-body-xs-regular-font-size)] font-[var(--bh-text-body-xs-regular-font-weight)] leading-[var(--bh-text-body-xs-regular-line-height)] tracking-[var(--bh-text-body-xs-regular-letter-spacing)] text-[var(--bh-content-subtle)]", className)} {...props} />
+  return <p data-slot="popover-description" dir={dir} className={cn("m-0 min-w-0 text-pretty text-start text-[length:var(--bh-text-body-xs-regular-font-size)] font-[var(--bh-text-body-xs-regular-font-weight)] leading-[var(--bh-text-body-xs-regular-line-height)] tracking-[var(--bh-text-body-xs-regular-letter-spacing)] text-[var(--bh-content-subtle)]", className)} {...props} />
 }
 
 function PopoverFooter({ className, ...props }: PopoverFooterProps) {
