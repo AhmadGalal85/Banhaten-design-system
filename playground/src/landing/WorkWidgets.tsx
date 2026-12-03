@@ -6,7 +6,7 @@ import {
   Check as CheckIcon,
   Checklist as ChecklistIcon,
   EventAvailable as EventAvailableIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

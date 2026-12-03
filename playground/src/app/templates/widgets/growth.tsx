@@ -7,8 +7,8 @@ import {
   PlayArrow as PlayArrowIcon,
   SentimentSatisfied as SentimentSatisfiedIcon,
   Star as StarIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
-import { Star as StarFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/filled"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { Star as StarFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"

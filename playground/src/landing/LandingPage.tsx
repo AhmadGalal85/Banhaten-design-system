@@ -1,5 +1,5 @@
 import * as React from "react"
-import { GridView as GridViewIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+import { GridView as GridViewIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Badge } from "@/components/ui/badge"
 import { DirectionProvider } from "@/hooks/use-direction"

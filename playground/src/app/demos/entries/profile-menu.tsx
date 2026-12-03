@@ -7,7 +7,7 @@ import {
   Person as PersonIcon,
   Settings as SettingsIcon,
   Translate as TranslateIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"

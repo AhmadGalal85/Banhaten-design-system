@@ -1,5 +1,5 @@
 import * as React from "react"
-import { DoneAll as DoneAllIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+import { DoneAll as DoneAllIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Button } from "@/components/ui/button"
 import { CardSurface } from "@/components/ui/card"

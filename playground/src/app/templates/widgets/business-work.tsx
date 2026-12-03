@@ -5,8 +5,8 @@ import {
   CheckCircle as CheckCircleIcon,
   ChevronRight as ChevronRightIcon,
   Mail as MailIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
-import { Circle as CircleFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/filled"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { Circle as CircleFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

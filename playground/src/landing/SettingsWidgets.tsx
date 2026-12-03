@@ -6,7 +6,7 @@ import {
   Send as SendIcon,
   StarsTwo as StarsTwoIcon,
   Title as TitleIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"

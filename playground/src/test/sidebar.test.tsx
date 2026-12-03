@@ -4,7 +4,7 @@ import {
   Home as HomeIcon,
   Inbox as InboxIcon,
   MoreHoriz as MoreHorizIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 import { describe, expect, it, vi } from "vitest"
 
 import {

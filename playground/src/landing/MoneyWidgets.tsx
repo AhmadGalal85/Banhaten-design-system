@@ -5,7 +5,7 @@ import {
   Check as CheckIcon,
   Crown as CrownIcon,
   Receipt as ReceiptIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

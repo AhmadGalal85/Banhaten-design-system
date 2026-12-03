@@ -2,7 +2,7 @@ import * as React from "react"
 import {
   TrendingDown as TrendingDownIcon,
   TrendingUp as TrendingUpIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Badge } from "@/components/ui/badge"
 import { CardSurface } from "@/components/ui/card"

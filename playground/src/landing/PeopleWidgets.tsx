@@ -7,7 +7,7 @@ import {
   Mail as MailIcon,
   PersonAdd as PersonAddIcon,
   PieChart as PieChartIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage, AvatarStatus } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

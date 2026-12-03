@@ -8,7 +8,7 @@ import {
   GridView as GridViewIcon,
   ViewQuilt as ViewQuiltIcon,
   Visibility as VisibilityIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Breadcrumbs } from "@/banban-components/Breadcrumbs"
 import { Badge } from "@/components/ui/badge"

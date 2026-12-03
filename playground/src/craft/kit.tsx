@@ -2,7 +2,7 @@ import * as React from "react"
 import {
   Pause as PauseIcon,
   PlayArrow as PlayArrowIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Button } from "@/components/ui/button"
 import { DirectionProvider } from "@/hooks/use-direction"

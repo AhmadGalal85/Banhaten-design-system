@@ -6,7 +6,7 @@ import {
   LightMode as LightModeIcon,
   MenuBook as MenuBookIcon,
   Search as SearchIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 import packageManifest from "../../package.json"
 
 import { Button } from "@/components/ui/button"

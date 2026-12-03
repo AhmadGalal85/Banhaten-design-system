@@ -14,7 +14,7 @@ import {
   SouthEast as SouthEastIcon,
   SouthWest as SouthWestIcon,
   SwapHoriz as SwapHorizIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 import { Line, LineChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

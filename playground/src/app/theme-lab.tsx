@@ -7,7 +7,7 @@ import {
   Layers as LayersIcon,
   Search as SearchIcon,
   Tune as TuneIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Banner } from "@/banban-components/Banner"
 import { Tabs } from "@/components/ui/tabs"

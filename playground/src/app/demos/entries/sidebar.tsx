@@ -5,7 +5,7 @@ import {
   Group as GroupIcon,
   Inbox as InboxIcon,
   Settings as SettingsIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {

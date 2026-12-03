@@ -63,7 +63,7 @@ import {
   UnfoldMore as UnfoldMoreIcon,
   Visibility as VisibilityIcon,
   Warning as WarningIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 import {
   Cancel as CancelFilledIcon,
   CheckCircle as CheckCircleFilledIcon,
@@ -72,7 +72,7 @@ import {
   Error as ErrorFilledIcon,
   Star as StarFilledIcon,
   Verified as VerifiedFilledIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/filled"
+} from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
 
 import { ComponentPageHeader } from "../playground/shared"
 import { DocsDisclosure } from "../pages/shared/docs"
@@ -87,7 +87,7 @@ import {
 
 const IconPackReview = React.lazy(() => import("../pages/new-components/IconsPage"))
 
-const outlineModule = "@nine-thirty-five/material-symbols-react/rounded"
+const outlineModule = "@nine-thirty-five/material-symbols-react/rounded/500"
 const filledModule = `${outlineModule}/filled`
 
 type IconGroupId = "navigation" | "actions" | "status" | "objects"

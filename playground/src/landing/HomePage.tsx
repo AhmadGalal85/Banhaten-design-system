@@ -6,7 +6,7 @@ import {
   KeyboardArrowDown as KeyboardArrowDownIcon,
   Pause as PauseIcon,
   PlayArrow as PlayArrowIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { AppHeader, AppHeaderEnd, AppHeaderStart } from "@/components/ui/app-header"
 import { Button } from "@/components/ui/button"

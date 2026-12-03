@@ -4,7 +4,7 @@ import {
   Refresh as RefreshIcon,
   SearchOff as SearchOffIcon,
   WifiOff as WifiOffIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { CardSurface } from "@/components/ui/card"
 import { EmptyState } from "@/components/ui/expanded/EmptyState"

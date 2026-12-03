@@ -9,7 +9,7 @@ import {
   TableView as TableViewIcon,
   VerifiedUser as VerifiedUserIcon,
   Wallet as WalletIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Alert } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"

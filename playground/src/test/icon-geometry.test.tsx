@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react"
-import { Add as AddIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+import { Add as AddIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 import { expect, it } from "vitest"
 
 import { Alert } from "@/components/ui/alert"

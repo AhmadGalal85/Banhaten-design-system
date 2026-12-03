@@ -2,7 +2,7 @@ import {
   ArrowOutward as ArrowOutwardIcon,
   DarkMode as DarkModeIcon,
   LightMode as LightModeIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { AppHeader, AppHeaderEnd, AppHeaderStart } from "@/components/ui/app-header"
 import { Button } from "@/components/ui/button"

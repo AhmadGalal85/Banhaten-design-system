@@ -2,7 +2,7 @@ import * as React from "react"
 import {
   Check as CheckIcon,
   Close as CloseIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { AttributeItem, AttributeList } from "@/components/ui/attribute"
 import { Avatar, AvatarFallback, AvatarImage, AvatarStatus } from "@/components/ui/avatar"

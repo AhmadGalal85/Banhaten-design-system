@@ -5,7 +5,7 @@ import {
   FormatAlignLeft as FormatAlignLeftIcon,
   FormatAlignRight as FormatAlignRightIcon,
   Share as ShareIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Alert } from "@/components/ui/alert"
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage, AvatarStatus } from "@/components/ui/avatar"

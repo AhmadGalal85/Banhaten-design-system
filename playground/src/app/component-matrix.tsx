@@ -5,7 +5,7 @@ import {
   Search as SearchIcon,
   TableRows as TableRowsIcon,
   Warning as WarningIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Badge, type BadgeColor, type BadgeStyle } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"

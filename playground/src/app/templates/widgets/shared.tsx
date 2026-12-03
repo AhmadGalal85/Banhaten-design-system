@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowForward as ArrowForwardIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+import { ArrowForward as ArrowForwardIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 import { Button } from "@/components/ui/button"
 import { CardSurface } from "@/components/ui/card"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"

@@ -9,7 +9,7 @@ import {
   Notifications as NotificationsIcon,
   PartlyCloudyDay as PartlyCloudyDayIcon,
   Schedule as ScheduleIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

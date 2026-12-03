@@ -3,7 +3,7 @@ import {
   Call as CallIcon,
   Mail as MailIcon,
   Search as SearchIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Alert } from "@/components/ui/alert"
 import { Avatar, AvatarFallback, AvatarImage, AvatarStatus } from "@/components/ui/avatar"

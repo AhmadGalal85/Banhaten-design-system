@@ -16,7 +16,7 @@ import {
   ViewColumn as ViewColumnIcon,
   Visibility as VisibilityIcon,
   Warning as WarningIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

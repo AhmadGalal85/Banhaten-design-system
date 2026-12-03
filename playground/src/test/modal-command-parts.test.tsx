@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react"
 import {
   KeyboardReturn as KeyboardReturnIcon,
   SwapVert as SwapVertIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 import { describe, expect, it } from "vitest"
 
 import {

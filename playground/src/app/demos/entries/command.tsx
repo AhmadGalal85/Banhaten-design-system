@@ -8,7 +8,7 @@ import {
   NoteAdd as NoteAddIcon,
   PersonAdd as PersonAddIcon,
   Schedule as ScheduleIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import {
   Command,

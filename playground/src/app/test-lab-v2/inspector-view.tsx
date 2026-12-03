@@ -18,8 +18,8 @@ import {
   Search as SearchIcon,
   Splitscreen as SplitscreenIcon,
   TabletMac as TabletMacIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
-import { Circle as CircleFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/filled"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { Circle as CircleFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

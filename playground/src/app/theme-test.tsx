@@ -51,7 +51,7 @@ import {
   Upload as UploadIcon,
   VerifiedUser as VerifiedUserIcon,
   VitalSigns as VitalSignsIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

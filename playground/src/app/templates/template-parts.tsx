@@ -7,7 +7,7 @@ import {
   Search as SearchIcon,
   SouthEast as SouthEastIcon,
   VitalSigns as VitalSignsIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 import {
   Area,
   AreaChart,

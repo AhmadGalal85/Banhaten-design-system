@@ -4,7 +4,7 @@ import {
   Edit as EditIcon,
   MoreHoriz as MoreHorizIcon,
   Send as SendIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Button } from "@/components/ui/button"
 import {

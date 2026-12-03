@@ -8,7 +8,7 @@ import {
   Layers as LayersIcon,
   Mobile as MobileIcon,
   VitalSigns as VitalSignsIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 import { Bar, BarChart, Cell, XAxis } from "recharts"
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

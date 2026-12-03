@@ -19,7 +19,7 @@ import {
   Send as SendIcon,
   StarsTwo as StarsTwoIcon,
   VolunteerActivism as VolunteerActivismIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Alert } from "@/components/ui/alert"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"

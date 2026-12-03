@@ -51,7 +51,7 @@ import {
   Warning as WarningIcon,
   WebAsset as WebAssetIcon,
   Widgets as WidgetsIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 export type StaticPageGroup =
   | "Foundation"

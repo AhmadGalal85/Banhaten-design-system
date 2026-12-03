@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Delete as DeleteIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+import { Delete as DeleteIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Button } from "@/components/ui/button"
 import {

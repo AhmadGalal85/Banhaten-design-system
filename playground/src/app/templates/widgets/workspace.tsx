@@ -6,7 +6,7 @@ import {
   Image as ImageIcon,
   Movie as MovieIcon,
   Videocam as VideocamIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { WidgetCard, WidgetFooter, WidgetHeader } from "./shared"

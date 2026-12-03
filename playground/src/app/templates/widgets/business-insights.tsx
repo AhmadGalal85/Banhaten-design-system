@@ -5,7 +5,7 @@ import {
   PieChart as PieChartIcon,
   SouthEast as SouthEastIcon,
   StarsTwo as StarsTwoIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

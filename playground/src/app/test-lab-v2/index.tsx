@@ -5,7 +5,7 @@ import {
   History as HistoryIcon,
   Science as ScienceIcon,
   ViewColumn as ViewColumnIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"

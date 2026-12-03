@@ -8,7 +8,7 @@ import {
   StarsTwo as StarsTwoIcon,
   Target as TargetIcon,
   Timer as TimerIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"

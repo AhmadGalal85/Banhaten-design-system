@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Check as CheckIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+import { Check as CheckIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
