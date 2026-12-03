@@ -18,7 +18,7 @@ import {
   RocketLaunch as RocketLaunchIcon,
   Settings as SettingsIcon,
   Shield as ShieldIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { castPortrait } from "../lib/portraits"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -70,7 +70,7 @@ const itemSizes = [
 const wrap = "grid w-full max-w-[var(--bh-width-md-448)] gap-[var(--bh-space-md-8)]"
 const chevronClass = "text-[var(--bh-content-muted)]"
 
-const baseCode = `import { RocketLaunch as RocketLaunchIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+const baseCode = `import { RocketLaunch as RocketLaunchIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Toggle } from "@/components/ui/toggle"
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item"

@@ -3,7 +3,7 @@ import {
   FindInPage as FindInPageIcon,
   Language as LanguageIcon,
   StarsTwo as StarsTwoIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import {
   AgentInput,

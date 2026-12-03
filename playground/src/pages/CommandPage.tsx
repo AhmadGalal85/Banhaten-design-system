@@ -7,7 +7,7 @@ import {
   Person as PersonIcon,
   Settings as SettingsIcon,
   SwapVert as SwapVertIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import {
@@ -79,7 +79,7 @@ const iconsCode = `import {
   CalendarToday as CalendarTodayIcon,
   Group as GroupIcon,
   Settings as SettingsIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 <Command>
   <CommandInput />
@@ -164,7 +164,7 @@ return (
 const footerCode = `import {
   KeyboardReturn as KeyboardReturnIcon,
   SwapVert as SwapVertIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 <Command>
   <CommandInput shortcut="⌘K" />

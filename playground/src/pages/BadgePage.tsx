@@ -4,7 +4,7 @@ import {
   ChevronRight as ChevronRightIcon,
   TrendingUp as TrendingUpIcon,
   Verified as VerifiedIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import { Badge } from "@/components/ui/badge"
@@ -178,7 +178,7 @@ return (
     code: `import {
   Bookmark as BookmarkIcon,
   Verified as VerifiedIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 <div className="flex flex-wrap items-center gap-2">
   <Badge badgeStyle="solid" color="green" type="leading-icon">
@@ -206,7 +206,7 @@ return (
   {
     id: "trailing-icon",
     title: "Trailing icon",
-    code: `import { TrendingUp as TrendingUpIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+    code: `import { TrendingUp as TrendingUpIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 <Badge color="green" type="trailing-icon">
   Sales up 12%
@@ -288,7 +288,7 @@ return (
   {
     id: "link",
     title: "As a link",
-    code: `import { ArrowOutward as ArrowOutwardIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+    code: `import { ArrowOutward as ArrowOutwardIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 <Badge asChild badgeStyle="outline" color="blue" type="trailing-icon">
   <a href="#badge">
@@ -314,7 +314,7 @@ return (
   {
     id: "split-action",
     title: "Split action",
-    code: `import { ChevronRight as ChevronRightIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+    code: `import { ChevronRight as ChevronRightIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 <div className="flex flex-wrap items-center gap-2">
   <Badge asChild color="blue" splitAction type="trailing-icon">
@@ -367,7 +367,7 @@ return (
     code: `import {
   ChevronRight as ChevronRightIcon,
   Verified as VerifiedIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 <div dir="rtl" className="flex flex-wrap items-center gap-2">
   <Badge badgeStyle="solid" color="blue" dir="rtl">

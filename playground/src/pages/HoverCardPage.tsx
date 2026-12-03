@@ -4,7 +4,7 @@ import {
   Group as GroupIcon,
   LocationOn as LocationOnIcon,
   Schedule as ScheduleIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { castPortrait, castPortraitPath } from "../lib/portraits"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"

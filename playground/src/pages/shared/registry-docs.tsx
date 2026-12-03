@@ -4,7 +4,7 @@ import * as React from "react"
 import {
   Check as CheckIcon,
   ContentCopy as ContentCopyIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

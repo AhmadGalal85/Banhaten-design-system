@@ -2,7 +2,7 @@ import {
   ConfirmationNumber as ConfirmationNumberIcon,
   LocationOn as LocationOnIcon,
   Train as TrainIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import {
   Timeline,

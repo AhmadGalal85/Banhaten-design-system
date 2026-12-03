@@ -3,7 +3,7 @@ import {
   ContentCopy as ContentCopyIcon,
   Info as InfoIcon,
   Settings as SettingsIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -73,7 +73,7 @@ const pointerPositionsArrayCode = `const pointerPositions = [
   "center-right",
 ] as const`
 
-const baseCode = `import { Info as InfoIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+const baseCode = `import { Info as InfoIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Button } from "@/components/ui/button"
 import {

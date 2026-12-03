@@ -3,7 +3,7 @@ import {
   CompareArrows as CompareArrowsIcon,
   EventAvailable as EventAvailableIcon,
   Send as SendIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import {
   ApprovalCommand,
@@ -350,7 +350,7 @@ ${withStatus(`<ApprovalPlan
     title: "Custom card",
     code: `import {
   CompareArrows as CompareArrowsIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 import { ApprovalFrame } from "@/components/ui/approval-card"
 
 ${withStatus(`<ApprovalFrame
@@ -393,7 +393,7 @@ ${withStatus(`<ApprovalFrame
   CompareArrows as CompareArrowsIcon,
   EventAvailable as EventAvailableIcon,
   Send as SendIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 const tones = [
   { tone: "info", icon: <SendIcon />, title: "Send the weekly report?", body: "It goes to the whole team at 9:00 AM." },

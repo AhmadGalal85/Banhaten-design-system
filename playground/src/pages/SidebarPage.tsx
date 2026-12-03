@@ -20,7 +20,7 @@ import {
   Settings as SettingsIcon,
   StarsTwo as StarsTwoIcon,
   Tune as TuneIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { castPortrait, castPortraitPath } from "../lib/portraits"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
@@ -361,7 +361,7 @@ const baseCode = `import {
   Person as PersonIcon,
   Settings as SettingsIcon,
   Tune as TuneIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {

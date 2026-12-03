@@ -2,7 +2,7 @@ import * as React from "react"
 import {
   Language as LanguageIcon,
   Tune as TuneIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/ui/menu"
 import { ToolButton } from "@/components/ui/tool-button"

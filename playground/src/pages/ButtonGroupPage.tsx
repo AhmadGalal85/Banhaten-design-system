@@ -9,7 +9,7 @@ import {
   FormatAlignRight as FormatAlignRightIcon,
   GridView as GridViewIcon,
   List as ListIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import type { Direction } from "./shared/inspector"
@@ -34,7 +34,7 @@ const buttonGroupLabels: Record<ButtonGroupDirection, string[]> = {
 }
 
 const baseCode = `import { ButtonGroup, ButtonGroupItem } from "@/components/ui/button-group"
-import { Add as AddIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+import { Add as AddIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 export function ButtonGroupBase() {
   return (

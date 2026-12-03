@@ -4,7 +4,7 @@ import {
   MenuBook as MenuBookIcon,
   Search as SearchIcon,
   WifiOff as WifiOffIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { EmptyState } from "@/banban-components/EmptyState"
 import {
@@ -27,7 +27,7 @@ function NoResultsIllustration() {
 const captionClassName = "text-sm text-[var(--bh-content-subtle)]"
 
 const baseCode = `import { EmptyState } from "@/components/ui/expanded/EmptyState"
-import { Search as SearchIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+import { Search as SearchIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 export function EmptyStateBase() {
   return (

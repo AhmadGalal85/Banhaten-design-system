@@ -6,7 +6,7 @@ import {
   Segment as SegmentIcon,
   SmartToy as SmartToyIcon,
   StarsTwo as StarsTwoIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Button } from "@/components/ui/button"
 import { ContextMeter } from "@/components/ui/context-meter"
@@ -74,7 +74,7 @@ const modelsSource = `import {
   Neurology as NeurologyIcon,
   SmartToy as SmartToyIcon,
   StarsTwo as StarsTwoIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 import { AgentInput, type AgentInputModel } from "@/components/ui/agent-input"
 
 const models: AgentInputModel[] = [
@@ -109,7 +109,7 @@ const skillsSource = `import {
   Language as LanguageIcon,
   Segment as SegmentIcon,
   StarsTwo as StarsTwoIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 import { AgentInput, type AgentInputSkill } from "@/components/ui/agent-input"
 
 const skills: AgentInputSkill[] = [

@@ -6,7 +6,7 @@ import {
   Download as DownloadIcon,
   FilterAlt as FilterAltIcon,
   MoreVert as MoreVertIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import {
   Toolbar,
@@ -42,7 +42,7 @@ import {
 const baseCode = `import {
   Add as AddIcon,
   Download as DownloadIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import {
   Toolbar,

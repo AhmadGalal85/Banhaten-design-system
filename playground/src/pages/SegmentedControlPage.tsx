@@ -3,7 +3,7 @@ import {
   GridView as GridViewIcon,
   List as ListIcon,
   ViewKanban as ViewKanbanIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import {
   SegmentedControl,

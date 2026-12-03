@@ -2,7 +2,7 @@ import {
   ContentCopy as ContentCopyIcon,
   Search as SearchIcon,
   Send as SendIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import {
@@ -251,7 +251,7 @@ const inputGroupAlternatives: DocAlternative[] = [
   {
     id: "icons",
     title: "With icon",
-    code: `import { Search as SearchIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+    code: `import { Search as SearchIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 <InputGroup>
   <InputGroupAddon>
@@ -288,7 +288,7 @@ const inputGroupAlternatives: DocAlternative[] = [
     code: `import {
   ContentCopy as ContentCopyIcon,
   Send as SendIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 <div className="grid gap-4">
   <InputGroup>
@@ -324,7 +324,7 @@ const inputGroupAlternatives: DocAlternative[] = [
   {
     id: "rtl",
     title: "Right to left",
-    code: `import { Search as SearchIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+    code: `import { Search as SearchIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 <div dir="rtl" className="grid gap-4">
   <InputGroup dir="rtl">

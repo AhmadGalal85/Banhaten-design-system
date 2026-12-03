@@ -1,7 +1,7 @@
 import * as React from "react"
 import {
   CalendarClock as CalendarClockIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Alert, arabicAlertMessages } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -312,7 +312,7 @@ return (
     title: "Custom icon",
     code: `import {
   CalendarClock as CalendarClockIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 <Alert
   icon={

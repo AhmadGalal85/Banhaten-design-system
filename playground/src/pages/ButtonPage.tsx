@@ -5,7 +5,7 @@ import {
   ChevronRight as ChevronRightIcon,
   Delete as DeleteIcon,
   OpenInNew as OpenInNewIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import { type ForcedState, useForcedStates } from "./shared/forced-states"

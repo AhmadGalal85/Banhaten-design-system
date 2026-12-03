@@ -63,7 +63,7 @@ const baseCode = `import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { Button } from "@/components/ui/button"
-import { Info as InfoIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+import { Info as InfoIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 export function PopoverBase() {
   return (

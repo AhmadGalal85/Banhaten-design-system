@@ -3,7 +3,7 @@ import {
   Check as CheckIcon,
   ContentCopy as ContentCopyIcon,
   KeyboardArrowDown as KeyboardArrowDownIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Button } from "@/components/ui/button"
 import {

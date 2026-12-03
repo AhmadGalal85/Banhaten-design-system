@@ -6,7 +6,7 @@ import {
   Language as LanguageIcon,
   LocationOn as LocationOnIcon,
   OpenInNew as OpenInNewIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import {
   AttributeCard,
@@ -417,7 +417,7 @@ return (
     code: `import {
   Language as LanguageIcon,
   LocationOn as LocationOnIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 <AttributeCard className="w-full max-w-xl">
   <AttributeList>
@@ -473,7 +473,7 @@ return (
   {
     id: "copyable",
     title: "With copy button",
-    code: `import { ContentCopy as ContentCopyIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+    code: `import { ContentCopy as ContentCopyIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 <AttributeCard className="w-full max-w-xl">
   <AttributeList>
@@ -589,7 +589,7 @@ return (
   {
     id: "attachments",
     title: "Full-width value",
-    code: `import { AttachFile as AttachFileIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+    code: `import { AttachFile as AttachFileIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Button } from "@/components/ui/button"
 
@@ -673,7 +673,7 @@ import { Button } from "@/components/ui/button"
   {
     id: "value-direction",
     title: "Value direction",
-    code: `import { Call as CallIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+    code: `import { Call as CallIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 <AttributeCard className="w-full max-w-xl" dir="rtl">
   <AttributeList>

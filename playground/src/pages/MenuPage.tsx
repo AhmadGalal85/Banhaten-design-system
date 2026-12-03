@@ -27,7 +27,7 @@ import {
   RocketLaunch as RocketLaunchIcon,
   Settings as SettingsIcon,
   Share as ShareIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { castPortrait } from "../lib/portraits"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"

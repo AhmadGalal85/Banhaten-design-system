@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Person as PersonIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+import { Person as PersonIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import { Button } from "@/components/ui/button"

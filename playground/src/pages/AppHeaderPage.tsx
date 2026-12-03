@@ -8,7 +8,7 @@ import {
   Notifications as NotificationsIcon,
   Payments as PaymentsIcon,
   Search as SearchIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Breadcrumbs } from "@/banban-components/Breadcrumbs"
 import {
@@ -184,7 +184,7 @@ const notificationsCode = `<AppHeaderAction
 const baseCode = `import {
   Notifications as NotificationsIcon,
   Search as SearchIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import {
   AppHeader,

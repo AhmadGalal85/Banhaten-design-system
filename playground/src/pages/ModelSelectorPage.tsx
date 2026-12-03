@@ -3,7 +3,7 @@ import {
   Bolt as BoltIcon,
   Neurology as NeurologyIcon,
   Speed as SpeedIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { MenuItem } from "@/components/ui/menu"
 import { ModelSelector, type ModelSelectorModel } from "@/components/ui/model-selector"
