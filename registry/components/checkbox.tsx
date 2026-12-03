@@ -6,7 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import {
   Check as CheckIcon,
   Remove as RemoveIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { cn } from "@/lib/utils"
 

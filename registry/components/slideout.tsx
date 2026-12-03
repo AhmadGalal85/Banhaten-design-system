@@ -3,7 +3,7 @@
 import * as React from "react"
 import * as DialogPrimitive from "@radix-ui/react-dialog"
 import { cva, type VariantProps } from "class-variance-authority"
-import { Close as CloseIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+import { Close as CloseIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"

@@ -4,7 +4,7 @@ import {
   Apartment as ApartmentIcon,
   CreditCard as CreditCardIcon,
   Person as PersonIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { useResolvedDirection, type Direction } from "@/hooks/use-direction"
 import { cn } from "@/lib/utils"

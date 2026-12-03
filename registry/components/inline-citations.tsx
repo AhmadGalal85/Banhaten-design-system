@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ArrowOutward as ArrowOutwardIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+import { ArrowOutward as ArrowOutwardIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { cn } from "@/lib/utils"
 import {

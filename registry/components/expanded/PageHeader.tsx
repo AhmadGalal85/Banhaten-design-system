@@ -1,5 +1,5 @@
 import { isValidElement, type ElementType, type ReactNode } from "react";
-import { Home as MaterialHomeIcon } from "@nine-thirty-five/material-symbols-react/rounded";
+import { Home as MaterialHomeIcon } from "@nine-thirty-five/material-symbols-react/rounded/500";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs as OwnedBreadcrumbs } from "./Breadcrumbs";
 import { Tabs, type TabsProps } from "../tabs";

@@ -7,8 +7,8 @@ import {
   Mic as MicIcon,
   StarsTwo as StarsTwoIcon,
   Undo as UndoIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
-import { Stop as StopFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/filled"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { Stop as StopFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"

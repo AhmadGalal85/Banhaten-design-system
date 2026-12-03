@@ -7,7 +7,7 @@ import {
   ListAltCheck as ListAltCheckIcon,
   OpenInFull as OpenInFullIcon,
   Terminal as TerminalIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Button } from "@/components/ui/button"
 import { RollingCount } from "@/components/ui/rolling-count"

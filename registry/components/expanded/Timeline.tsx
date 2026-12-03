@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Check as MaterialCheckIcon } from "@nine-thirty-five/material-symbols-react/rounded";
+import { Check as MaterialCheckIcon } from "@nine-thirty-five/material-symbols-react/rounded/500";
 import "./timeline.css";
 
 export type TimelineOrientation = "vertical" | "horizontal";

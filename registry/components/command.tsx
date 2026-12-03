@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Command as CommandPrimitive } from "cmdk"
-import { Search as SearchIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+import { Search as SearchIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { cn } from "@/lib/utils"
 

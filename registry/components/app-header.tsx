@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
-import { Menu as MenuIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+import { Menu as MenuIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"

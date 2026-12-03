@@ -8,11 +8,11 @@ import {
   Block as BlockIcon,
   Close as CloseIcon,
   Person as PersonIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 import {
   Edit as EditFilledIcon,
   Verified as VerifiedFilledIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/filled"
+} from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
 
 import { cn } from "@/lib/utils"
 

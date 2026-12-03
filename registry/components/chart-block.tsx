@@ -7,7 +7,7 @@ import {
   DirectionsBike as DirectionsBikeIcon,
   Landscape as LandscapeIcon,
   Speed as SpeedIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { cn } from "@/lib/utils"
 import { Badge } from "./badge"

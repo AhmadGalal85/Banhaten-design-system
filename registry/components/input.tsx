@@ -7,7 +7,7 @@ import {
   KeyboardArrowDown as KeyboardArrowDownIcon,
   Add as MaterialAddIcon,
   Remove as MaterialRemoveIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { cn } from "@/lib/utils"
 import { Shortcut } from "@/components/ui/kbd"

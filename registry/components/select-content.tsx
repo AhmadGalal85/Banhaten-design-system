@@ -8,7 +8,7 @@ import {
   KeyboardArrowDown as KeyboardArrowDownIcon,
   Monitoring as MonitoringIcon,
   Person as PersonIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { cn } from "@/lib/utils"
 

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { MoreHoriz as MoreHorizIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+import { MoreHoriz as MoreHorizIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"

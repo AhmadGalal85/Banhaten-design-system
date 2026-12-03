@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import {
   Info as InfoIcon,
   KeyboardArrowDown as KeyboardArrowDownIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Label } from "@/components/ui/label"
 import { cn } from "@/lib/utils"

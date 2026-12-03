@@ -5,8 +5,8 @@ import * as ContextMenuPrimitive from "@radix-ui/react-context-menu"
 import {
   Check as CheckIcon,
   ChevronRight as ChevronRightIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
-import { Circle as CircleFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/filled"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { Circle as CircleFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
 
 import { cn } from "@/lib/utils"
 

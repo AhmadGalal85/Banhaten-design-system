@@ -3,7 +3,7 @@ import {
   ChevronRight as ChevronRightIcon,
   Folder as FolderIcon,
   Home as HomeIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded";
+} from "@nine-thirty-five/material-symbols-react/rounded/500";
 import "./breadcrumbs.css";
 
 export type BreadcrumbSeparator = "slash" | "chevron";

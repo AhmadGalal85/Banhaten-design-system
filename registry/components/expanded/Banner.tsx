@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import {
   Campaign as MaterialCampaignIcon,
   Close as MaterialCloseIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded";
+} from "@nine-thirty-five/material-symbols-react/rounded/500";
 
 import { Button, type ButtonProps } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

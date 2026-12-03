@@ -4,7 +4,7 @@ import {
   Error as ErrorIcon,
   Info as InfoIcon,
   Close as MaterialCloseIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { cn } from "@/lib/utils"
 

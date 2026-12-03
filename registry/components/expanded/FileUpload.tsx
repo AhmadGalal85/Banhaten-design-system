@@ -10,11 +10,11 @@ import {
   Delete as DeleteIcon,
   MoreHoriz as MoreHorizIcon,
   ProgressActivity as ProgressActivityIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded";
+} from "@nine-thirty-five/material-symbols-react/rounded/500";
 import {
   CheckCircle as CheckCircleFilledIcon,
   Error as ErrorFilledIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/filled";
+} from "@nine-thirty-five/material-symbols-react/rounded/500/filled";
 
 import "./fileUpload.css";
 

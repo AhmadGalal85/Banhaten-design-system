@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { KeyboardArrowDown as KeyboardArrowDownIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+import { KeyboardArrowDown as KeyboardArrowDownIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { cn } from "@/lib/utils"
 

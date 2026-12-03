@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Check as CheckIcon } from "@nine-thirty-five/material-symbols-react/rounded";
+import { Check as CheckIcon } from "@nine-thirty-five/material-symbols-react/rounded/500";
 import "./steps.css";
 
 /** Figma StepIconItem / StepNumberItem: a check icon, a number, or a 12px (dot-sm) or 20px (dot-lg) dot. */

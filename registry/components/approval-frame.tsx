@@ -3,7 +3,7 @@
 import * as React from "react"
 import {
   KeyboardReturn as KeyboardReturnIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"

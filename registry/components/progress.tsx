@@ -4,11 +4,11 @@ import * as React from "react"
 import {
   Info as InfoIcon,
   ProgressActivity as ProgressActivityIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 import {
   Cancel as CancelFilledIcon,
   CheckCircle as CheckCircleFilledIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/filled"
+} from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"

@@ -7,7 +7,7 @@ import {
   Close as MaterialCloseIcon,
   Star as StarIcon,
   Warning as WarningIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { cn } from "@/lib/utils"
 import { useResolvedDirection } from "@/hooks/use-direction"

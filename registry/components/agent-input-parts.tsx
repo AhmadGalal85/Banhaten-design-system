@@ -10,8 +10,8 @@ import {
   PenSizeTwo as PenSizeTwoIcon,
   Tune as TuneIcon,
   UploadFile as UploadFileIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
-import { Error as ErrorFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/filled"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { Error as ErrorFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
 
 import { Button } from "@/components/ui/button"
 import {
