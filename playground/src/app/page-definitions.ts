@@ -433,6 +433,15 @@ export const staticPageDefinitions = [
     label: "Badge",
   },
   {
+    aliases: ["company-icon", "company-placeholder", "vendor-logo"],
+    group: "Components",
+    href: "#company-logo",
+    icon: HubIcon,
+    id: "company-logo",
+    kind: "component",
+    label: "Company Logo",
+  },
+  {
     aliases: ["icon-tile", "feature-icon"],
     group: "Components",
     href: "#featured-icon",

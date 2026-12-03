@@ -1,0 +1,99 @@
+{
+  "description": "Ten fictional company marks and a neutral building placeholder, for lists of vendors, customers, and workspaces in demos and empty data.",
+  "lifecycle": "beta",
+  "since": "unreleased",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-9550",
+    "components": [
+      {
+        "name": "Company Icon Placeholder",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=172-7535"
+      }
+    ]
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1"
+  },
+  "parts": [
+    "CompanyLogo"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/company-logo.tsx",
+      "values": [
+        "CompanyLogo",
+        "companyLogoVariants"
+      ]
+    }
+  ],
+  "props": {
+    "logo": {
+      "type": "\"default\" | \"logo01\" | \"logo02\" | \"logo03\" | \"logo04\" | \"logo05\" | \"logo07\" | \"logo08\" | \"logo09\" | \"logo10\" | \"logo11\"",
+      "default": "default",
+      "description": "Which mark to draw. default is a neutral building on a gray circle, for a company with no logo."
+    },
+    "size": {
+      "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+      "default": "md",
+      "description": "16, 20, 24, 32, or 40px square."
+    },
+    "aria-label": {
+      "type": "string",
+      "default": null,
+      "description": "Names the logo and gives it role=\"img\". Without it the logo is aria-hidden, as a decoration beside the company name."
+    }
+  },
+  "types": [
+    "default",
+    "logo01",
+    "logo02",
+    "logo03",
+    "logo04",
+    "logo05",
+    "logo07",
+    "logo08",
+    "logo09",
+    "logo10",
+    "logo11"
+  ],
+  "sizes": [
+    "xs",
+    "sm",
+    "md",
+    "lg",
+    "xl"
+  ],
+  "defaults": {
+    "types": "default",
+    "sizes": "md"
+  },
+  "recommendedFor": [
+    "A company mark before its name in tables, lists, menus, and workspace switchers in demos and templates",
+    "The neutral placeholder for a real company that has no logo yet"
+  ],
+  "avoidWhen": [
+    "A real company's logo; use an img or Avatar with the actual artwork",
+    "A person; use Avatar",
+    "A card network or wallet; use Payment Icon"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "Marks are artwork and never mirror; they sit at the start of the name in either direction."
+  },
+  "files": [
+    {
+      "source": "components/company-logo.tsx",
+      "target": "{{ui}}/company-logo.tsx"
+    }
+  ],
+  "examples": [
+    "examples/company-logo-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-space-3xl-16",
+    "--bh-space-4xl-20",
+    "--bh-space-5xl-24",
+    "--bh-space-6xl-32",
+    "--bh-space-7xl-40"
+  ]
+}
