@@ -7,6 +7,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 ### Changed
 
 - Icons use Material Symbols Rounded at weight 500 instead of 400: every component, example and template imports from `@nine-thirty-five/material-symbols-react/rounded/500` (and `/rounded/500/filled`). The glyphs are drawn for 24px; at our 20px default the 400 strokes came out thin and, at 150% screen scaling, blurred, worst in the lighter icon colour beside text. Code you copied from earlier examples keeps working with `/rounded`, but mixing the two weights on one screen will look uneven.
+- The Blue theme uses the slate neutral ramp, as the Blue mode in the Figma library does: surfaces, borders, dividers and subtle text in `data-theme="blue"` are a cool blue-gray in light and dark mode (for example `--bh-bg-subtle` `#F9FBFC` instead of `#FAFAFA`, `--bh-content-subtle` from slate/800 `#4E596E`), the same neutrals as Teal, Orange and Yellow. Gray, the default theme, keeps its pure grays. Every Blue pairing still passes the contrast audit.
 - Page Header has no block padding in either size. The default size used to add 20px above and below the header (16px under 640px); now it hugs its content like `size="comfortable"`, and the page layout sets the space around it, about 24px above and 16 to 24px below. The Figma library's Page Header matches.
 
 ### Fixed
