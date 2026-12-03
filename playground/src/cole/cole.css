@@ -1,0 +1,337 @@
+/* Cole version: a film on a fixed 1720 × 968 canvas, scaled to the stage like a video. */
+
+.bh-cole {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  aspect-ratio: 1720 / 968;
+  border-radius: var(--bh-radius-5xl-24, 24px);
+  background: var(--bh-bg-default);
+  outline: var(--bh-border-width-default) solid var(--bh-border-subtle);
+  outline-offset: calc(var(--bh-border-width-default) * -1);
+  --cole-blue: var(--bh-content-accent-blue-default);
+  --cole-ease: cubic-bezier(0.3, 0.7, 0.1, 1);
+}
+
+.bh-cole__canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1720px;
+  height: 968px;
+  transform: scale(var(--k, 1));
+  transform-origin: 0 0;
+}
+
+/* Blueprint paper: a fine grid that fades away once the cards are real. */
+.bh-cole__paper {
+  position: absolute;
+  inset: 0;
+  background-color: color-mix(in srgb, var(--cole-blue) 4%, var(--bh-bg-default));
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--cole-blue) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--cole-blue) 9%, transparent) 1px, transparent 1px);
+  background-size: 8px 8px;
+  transition: opacity 700ms ease;
+}
+
+.bh-cole[data-real="true"] .bh-cole__paper {
+  opacity: 0;
+}
+
+.bh-cole__film {
+  position: absolute;
+  inset: 0;
+  transition: opacity 500ms ease;
+}
+
+.bh-cole[data-step="out"] .bh-cole__film {
+  opacity: 0;
+}
+
+.bh-cole__wall {
+  position: absolute;
+  inset: 0 70px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  transition: opacity 800ms ease, filter 800ms ease;
+}
+
+.bh-cole[data-dim="true"] .bh-cole__wall {
+  opacity: 0.1;
+  filter: blur(10px);
+}
+
+.bh-cole__column {
+  position: relative;
+  display: flex;
+  flex: 0 0 300px;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* Each column starts at a different height, so the wall reads as a crop of something larger. */
+.bh-cole__column[data-column="0"] { margin-top: -96px; }
+.bh-cole__column[data-column="1"] { margin-top: -188px; }
+.bh-cole__column[data-column="2"] { margin-top: -40px; }
+.bh-cole__column[data-column="3"] { margin-top: -150px; }
+.bh-cole__column[data-column="4"] { margin-top: -70px; }
+
+.bh-cole__guide {
+  position: absolute;
+  inset: -200px 0;
+  border-inline: 1px solid color-mix(in srgb, var(--cole-blue) 26%, transparent);
+  background: color-mix(in srgb, var(--cole-blue) 5%, transparent);
+  animation: bh-cole-guide 620ms var(--cole-ease) both;
+  transition: opacity 700ms ease;
+}
+
+.bh-cole__column[data-column="1"] .bh-cole__guide { animation-delay: 70ms; }
+.bh-cole__column[data-column="2"] .bh-cole__guide { animation-delay: 140ms; }
+.bh-cole__column[data-column="3"] .bh-cole__guide { animation-delay: 210ms; }
+.bh-cole__column[data-column="4"] .bh-cole__guide { animation-delay: 280ms; }
+
+.bh-cole[data-real="true"] .bh-cole__guide {
+  opacity: 0;
+}
+
+@keyframes bh-cole-guide {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.bh-cole__cell {
+  position: relative;
+  min-width: 0;
+}
+
+.bh-cole__cell[data-lifted="true"] {
+  visibility: hidden;
+}
+
+/* The outline drawn before anything else. */
+.bh-cole__trace {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity 600ms ease var(--d, 0ms);
+}
+
+.bh-cole__trace rect {
+  x: 0.5px;
+  y: 0.5px;
+  width: calc(100% - 1px);
+  height: calc(100% - 1px);
+  rx: 16px;
+  fill: none;
+  stroke: color-mix(in srgb, var(--cole-blue) 60%, transparent);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-width: 1.5px;
+  transition: stroke-dashoffset 760ms cubic-bezier(0.6, 0, 0.2, 1) var(--d, 0ms);
+}
+
+.bh-cole[data-drawn="true"] .bh-cole__trace rect {
+  stroke-dashoffset: 0;
+}
+
+.bh-cole[data-real="true"] .bh-cole__trace,
+.bh-cole__kinds .bh-cole__trace {
+  opacity: 0;
+}
+
+/* The card: a Card surface with named slots. */
+.bh-cole__card {
+  flex-direction: column;
+  gap: var(--bh-space-xl-12);
+  overflow: visible;
+  width: 100%;
+  padding: var(--bh-space-3xl-16);
+  box-shadow: var(--elevation-01);
+  transition:
+    opacity 320ms ease var(--d, 0ms),
+    background-color 500ms ease var(--d, 0ms),
+    box-shadow 500ms ease,
+    outline-color 400ms ease;
+}
+
+.bh-cole[data-boned="false"] .bh-cole__wall .bh-cole__card {
+  opacity: 0;
+}
+
+.bh-cole[data-real="false"] .bh-cole__wall .bh-cole__card {
+  --bh-card-bg: color-mix(in srgb, var(--cole-blue) 3%, var(--bh-bg-default));
+  box-shadow: none;
+}
+
+.bh-cole__slot {
+  position: relative;
+  min-width: 0;
+  border-radius: var(--bh-radius-md-6);
+  outline: 1px dashed transparent;
+  outline-offset: 4px;
+  transition: outline-color 420ms ease;
+}
+
+.bh-cole__timeline {
+  width: 100%;
+}
+
+.bh-cole__timeline .ds-timeline__label {
+  display: block;
+  width: 100%;
+}
+
+/* A small card has no room for the 76px timeline rows, so the steps sit closer here. */
+.bh-cole__timeline .ds-timeline-item--vertical {
+  min-height: 36px;
+}
+
+.bh-cole__timeline .ds-timeline__indicator {
+  transition: opacity 420ms ease calc(var(--d, 0ms) + 200ms);
+}
+
+.bh-cole[data-real="false"] .bh-cole__wall .ds-timeline__indicator {
+  opacity: 0;
+}
+
+/* Bones: tinted blocks in the skeleton, the real content once live. */
+.bh-cole__bone {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: var(--bh-radius-sm-4, 4px);
+  background-color: transparent;
+  transition: background-color 420ms ease calc(var(--d, 0ms) + var(--i, 0) * 45ms);
+  --tint: var(--bh-bg-accent-blue-subtle);
+}
+
+.bh-cole__bone[data-tone="amber"] { --tint: var(--bh-bg-accent-amber-subtle); }
+.bh-cole__bone[data-tone="green"] { --tint: var(--bh-bg-accent-green-subtle); }
+
+.bh-cole__ink {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  transition: opacity 420ms ease calc(var(--d, 0ms) + var(--i, 0) * 45ms + 60ms);
+}
+
+.bh-cole__bone--block,
+.bh-cole__bone--block > .bh-cole__ink {
+  display: block;
+  width: 100%;
+}
+
+.bh-cole[data-real="false"] .bh-cole__wall .bh-cole__bone {
+  background-color: var(--tint);
+}
+
+.bh-cole[data-real="false"] .bh-cole__wall .bh-cole__ink {
+  opacity: 0;
+}
+
+/* The card that steps out of the wall. */
+.bh-cole__spot {
+  position: absolute;
+  z-index: 2;
+  transform-origin: 50% 0;
+  transition: transform 950ms var(--cole-ease);
+}
+
+.bh-cole__spot[data-on="true"] {
+  transform: translate(var(--tx), var(--ty)) scale(1.45);
+}
+
+.bh-cole__spot[data-on="true"] .bh-cole__card {
+  box-shadow: var(--elevation-04);
+}
+
+.bh-cole[data-anatomy="true"] .bh-cole__spot .bh-cole__card {
+  outline-color: transparent;
+}
+
+.bh-cole[data-anatomy="true"] .bh-cole__spot .bh-cole__slot {
+  outline-color: color-mix(in srgb, var(--cole-blue) 65%, transparent);
+}
+
+.bh-cole__label {
+  position: absolute;
+  inset-block-start: -5px;
+  inset-inline-start: calc(100% + var(--bh-space-3xl-16) + 14px);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 360ms ease, transform 360ms var(--cole-ease);
+}
+
+.bh-cole[data-anatomy="true"] .bh-cole__label {
+  opacity: 1;
+  transform: none;
+}
+
+/* Regenerating: the slots stay, their content arrives again as bones. */
+.bh-cole__spot[data-morphed="true"] .bh-cole__bone {
+  animation: bh-cole-bone 640ms ease both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+.bh-cole__spot[data-morphed="true"] .bh-cole__ink {
+  animation: bh-cole-ink 460ms ease both;
+  animation-delay: calc(var(--i, 0) * 45ms + 240ms);
+}
+
+.bh-cole__spot[data-morphed="true"] .ds-timeline__indicator {
+  animation: bh-cole-ink 460ms ease 240ms both;
+}
+
+@keyframes bh-cole-bone {
+  0% {
+    background-color: transparent;
+  }
+
+  25%,
+  50% {
+    background-color: var(--tint);
+  }
+
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes bh-cole-ink {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+.bh-cole[data-playing="false"] *,
+.bh-cole[data-playing="false"] *::before {
+  animation-play-state: paused;
+}
+
+/* The six cards at rest, under the film. */
+.bh-cole__kinds {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(288px, 1fr));
+  align-items: start;
+  gap: var(--bh-space-6xl-32) var(--bh-space-4xl-20);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bh-cole *,
+  .bh-cole *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
