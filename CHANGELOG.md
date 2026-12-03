@@ -7,6 +7,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 ### Added
 
 - **Attribute**: `AttributeItem` and `AttributeLabel` take an `icon`, a 16px icon before the label in `--bh-content-muted` (one step lighter than the label) with 6px before the text. It is decorative (`aria-hidden`). The Figma library's Attributes Item base 1.2 has the matching `Leading icon?` and `Icon` properties.
+- `FeaturedIcon` (beta): an icon on a tinted tile for cards, steps, notices and empty states, from the Featured Icon component on the Figma Assets page. `variant` is `circle-light` (the default), `square-white`, `solid-circle` or `solid-square`; `color` is `default`, `brand`, `success`, `info`, `warning` or `danger`; `size` is `sm` (32), `lg` (48) or `xl` (60). It is decorative unless it gets an `aria-label`.
 - `Table` and `DataTable` take `framed` (default `true`). `framed={false}` drops the table's own border and radius so it sits flush inside a Card or panel that already draws the edge, with no nested outline.
 - `Table` and `DataTable` take `minWidth`, the width in px before the table scrolls sideways (default 960). `minWidth={0}` lets a few columns fit a narrow card or side panel.
 

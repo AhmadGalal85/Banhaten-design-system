@@ -32,6 +32,7 @@ Design-system components use semantic props and tokens. Appearance presets may c
 - [Divider](./divider.md): horizontal and vertical separator with solid or dotted rules.
 - [Empty State](./empty-state.md): no-results and first-run state with a neutral icon halo, title, supporting copy, actions, and RTL support.
 - [File Upload](./file-upload.md): drag-and-drop upload target with queued file rows, status feedback, and LTR/RTL size variants.
+- [Featured Icon](./featured-icon.md): an icon on a tinted circle or square tile in six colors and three sizes, for cards, steps, notices, and empty states.
 - [Field](./field.md): accessible form-row composition for labels, controls, descriptions, errors, grouped fields, and validation state.
 - [Hover Card](./hover-card.md): Radix HoverCard-backed preview surface for rich hover and focus context.
 - [Icons](./icons.md): expanded icon explorer for pack review, semantic mapping, shortlist comparison, and Iconify inspection.

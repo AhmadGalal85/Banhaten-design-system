@@ -1,0 +1,131 @@
+{
+  "description": "An icon on a tinted circle or square tile that marks the subject of a card, step, notice, or empty state, in six colors and three sizes.",
+  "lifecycle": "beta",
+  "since": "unreleased",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-9550",
+    "components": [
+      {
+        "name": "Featured Icon",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=210-53948"
+      }
+    ]
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1"
+  },
+  "parts": [
+    "FeaturedIcon"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/featured-icon.tsx",
+      "values": [
+        "FeaturedIcon",
+        "featuredIconVariants"
+      ]
+    }
+  ],
+  "props": {
+    "variant": {
+      "type": "\"circle-light\" | \"square-white\" | \"solid-circle\" | \"solid-square\"",
+      "default": "circle-light",
+      "description": "circle-light is a tinted circle; square-white a raised tile with a 1px subtle line; solid-circle and solid-square fill the tile and put the icon on color."
+    },
+    "color": {
+      "type": "\"default\" | \"brand\" | \"success\" | \"info\" | \"warning\" | \"danger\"",
+      "default": "default",
+      "description": "Sets the tint and icon color. default is neutral."
+    },
+    "size": {
+      "type": "\"sm\" | \"lg\" | \"xl\"",
+      "default": "sm",
+      "description": "32, 48, or 60px tiles with 20, 24, or 32px icons. Square corners scale with the tile: 8, 12, or 16px."
+    },
+    "aria-label": {
+      "type": "string",
+      "default": null,
+      "description": "Names the icon and gives it role=\"img\". Without it the tile is aria-hidden, as a decoration beside text that says the same thing."
+    }
+  },
+  "variants": [
+    "circle-light",
+    "square-white",
+    "solid-circle",
+    "solid-square"
+  ],
+  "colors": [
+    "default",
+    "brand",
+    "success",
+    "info",
+    "warning",
+    "danger"
+  ],
+  "sizes": [
+    "sm",
+    "lg",
+    "xl"
+  ],
+  "defaults": {
+    "variants": "circle-light",
+    "colors": "default",
+    "sizes": "sm"
+  },
+  "recommendedFor": [
+    "Marking the subject of a card, settings row, onboarding step, or empty state with one icon",
+    "The icon at the top of a Modal or Alert Dialog, colored by its intent"
+  ],
+  "avoidWhen": [
+    "A clickable icon; use an icon Button",
+    "A person or a company; use Avatar or Company Logo",
+    "Status beside a label; use Badge or Status Dot"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "The tile is symmetric. Mark directional icons inside it with data-rtl-flip=\"true\"."
+  },
+  "files": [
+    {
+      "source": "components/featured-icon.tsx",
+      "target": "{{ui}}/featured-icon.tsx"
+    }
+  ],
+  "examples": [
+    "examples/featured-icon-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-bg-brand-default",
+    "--bh-bg-brand-subtle",
+    "--bh-bg-danger-default",
+    "--bh-bg-danger-subtle",
+    "--bh-bg-info-default",
+    "--bh-bg-info-subtle",
+    "--bh-bg-neutral-default",
+    "--bh-bg-neutral-soft",
+    "--bh-bg-raised",
+    "--bh-bg-success-default",
+    "--bh-bg-success-subtle",
+    "--bh-bg-warning-default",
+    "--bh-bg-warning-subtle",
+    "--bh-border-subtle",
+    "--bh-border-width-default",
+    "--bh-content-brand-default",
+    "--bh-content-danger-default",
+    "--bh-content-information-default",
+    "--bh-content-on-brand",
+    "--bh-content-on-color",
+    "--bh-content-subtle",
+    "--bh-content-success-default",
+    "--bh-content-warning-default",
+    "--bh-radius-2xl-12",
+    "--bh-radius-3xl-16",
+    "--bh-radius-full",
+    "--bh-radius-lg-8",
+    "--bh-space-4xl-20",
+    "--bh-space-5xl-24",
+    "--bh-space-6xl-32",
+    "--bh-space-8xl-48",
+    "--bh-space-xl-12"
+  ]
+}
