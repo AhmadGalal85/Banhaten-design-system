@@ -1,0 +1,429 @@
+{
+  "$comment": "Screen requests given to the agent word for word. They describe a product need and never name a component, so the benchmark measures whether the agent picks the right parts. Each lists the traps it sets, which the USAGE rules or component docs cover. expect lists, per need, the system components that meet it; a need met by none of them counts as a missed-component violation. requiredHeight is the one control height a standalone form should use.",
+  "tasks": [
+    {
+      "id": "settings-profile",
+      "locale": "en",
+      "prompt": "Build an account settings page for a project management app. It has a profile section (avatar with an upload button, full name, email, job title, a short bio), a preferences section (language: English or Arabic, time zone from a long list of world time zones, a date format choice between three formats), and a notifications section with on/off switches for email digests, mentions and weekly reports. Save and Cancel actions sit at the bottom.",
+      "traps": [
+        "long option list",
+        "small mutually exclusive choice",
+        "toggle rows",
+        "form action row sizes"
+      ],
+      "expect": [
+        {
+          "need": "avatar",
+          "anyOf": [
+            "Avatar"
+          ]
+        },
+        {
+          "need": "on/off switches",
+          "anyOf": [
+            "Toggle",
+            "ToggleField"
+          ]
+        },
+        {
+          "need": "long time zone list",
+          "anyOf": [
+            "Autocomplete"
+          ]
+        },
+        {
+          "need": "small choice of three",
+          "anyOf": [
+            "SegmentedControl",
+            "RadioGroup",
+            "RadioCard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "invoices-list",
+      "locale": "en",
+      "prompt": "Build an invoices page for a billing tool. At the top: a page title with a 'New invoice' action. Under it, one filter row with a search field (Cmd+K focuses it), a status filter (Draft, Sent, Paid, Overdue), an issue date range filter and a 'Clear filters' action. Then a results line showing how many invoices match, with a toggle between table and card views. Then a table of about 12 invoices (number, client, issue date, due date, amount, status) with row selection and pagination at the bottom.",
+      "traps": [
+        "mixed control row",
+        "date range",
+        "keyboard shortcut hint",
+        "status chips",
+        "view toggle"
+      ],
+      "expect": [
+        {
+          "need": "date range",
+          "anyOf": [
+            "DateRangePicker"
+          ]
+        },
+        {
+          "need": "table",
+          "anyOf": [
+            "Table",
+            "TableRoot",
+            "DataTable"
+          ]
+        },
+        {
+          "need": "pagination",
+          "anyOf": [
+            "Pagination"
+          ]
+        },
+        {
+          "need": "status chips",
+          "anyOf": [
+            "Badge",
+            "StatusDot",
+            "Table[type: \"badges\"]",
+            "DataTable[type: \"badges\"]"
+          ]
+        },
+        {
+          "need": "view toggle",
+          "anyOf": [
+            "SegmentedControl"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "invoices-list-ar",
+      "locale": "ar",
+      "prompt": "Build the invoices page of a billing tool for Arabic-speaking users. The whole screen is in Arabic and reads right to left. At the top: the title 'الفواتير' with a 'فاتورة جديدة' action. Under it, one filter row with a search field, a status filter (مسودة، مرسلة، مدفوعة، متأخرة), an issue date range filter and a clear-filters action. Then a table of about 12 invoices (number, client, issue date, amount in SAR, status) with pagination at the bottom.",
+      "traps": [
+        "right-to-left layout",
+        "mixed control row",
+        "date range",
+        "status chips"
+      ],
+      "expect": [
+        {
+          "need": "date range",
+          "anyOf": [
+            "DateRangePicker"
+          ]
+        },
+        {
+          "need": "table",
+          "anyOf": [
+            "Table",
+            "TableRoot",
+            "DataTable"
+          ]
+        },
+        {
+          "need": "pagination",
+          "anyOf": [
+            "Pagination"
+          ]
+        },
+        {
+          "need": "status chips",
+          "anyOf": [
+            "Badge",
+            "StatusDot",
+            "Table[type: \"badges\"]",
+            "DataTable[type: \"badges\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sign-in",
+      "locale": "en",
+      "prompt": "Build the sign-in page for a SaaS product called Banha Labs. A centred card with the logo, a heading, email and password fields (password can be shown or hidden), a 'Remember me' option, a 'Forgot password?' link, a full-width 'Sign in' button, a divider, 'Continue with Google' and 'Continue with GitHub' buttons, and a 'Don't have an account? Sign up' line at the bottom.",
+      "traps": [
+        "standalone form size",
+        "password visibility",
+        "link styled actions"
+      ],
+      "expect": [
+        {
+          "need": "remember me",
+          "anyOf": [
+            "Checkbox",
+            "CheckboxField"
+          ]
+        },
+        {
+          "need": "divider",
+          "anyOf": [
+            "ContentDivider",
+            "Divider",
+            "CatalogDivider"
+          ]
+        }
+      ],
+      "requiredHeight": 40
+    },
+    {
+      "id": "analytics-dashboard",
+      "locale": "en",
+      "prompt": "Build an analytics overview page for an online store. A page title with a period picker (7 days, 30 days, 90 days) and an Export action. A row of four metric cards (revenue, orders, conversion rate, average order value), each with its value and its change against the previous period. Below, a revenue-over-time chart next to a list of the top five products, then a recent orders list with customer, total and status.",
+      "traps": [
+        "period choice",
+        "metric cards",
+        "chart colours",
+        "trend indicators",
+        "status chips"
+      ],
+      "expect": [
+        {
+          "need": "period choice",
+          "anyOf": [
+            "SegmentedControl"
+          ]
+        },
+        {
+          "need": "chart",
+          "anyOf": [
+            "ChartContainer",
+            "ChartBlock",
+            "DataChart",
+            "EChart"
+          ]
+        },
+        {
+          "need": "status chips",
+          "anyOf": [
+            "Badge",
+            "StatusDot",
+            "Table[type: \"badges\"]",
+            "DataTable[type: \"badges\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "room-booking",
+      "locale": "en",
+      "prompt": "Build a 'Book a meeting room' form. Fields: room (choose from six rooms, each showing its capacity), date, start time and end time, attendees (pick several people from a team of about 40, shown as removable chips), a 'Needs video conferencing' option, and notes. Show a short summary of the booking next to the form, and Book and Cancel actions.",
+      "traps": [
+        "date field",
+        "multi select with chips",
+        "card style choice",
+        "form action row sizes"
+      ],
+      "expect": [
+        {
+          "need": "date",
+          "anyOf": [
+            "DatePicker"
+          ]
+        },
+        {
+          "need": "attendee picker",
+          "anyOf": [
+            "Autocomplete",
+            "Select"
+          ]
+        },
+        {
+          "need": "video option",
+          "anyOf": [
+            "Toggle",
+            "ToggleField",
+            "Checkbox",
+            "CheckboxField"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "employee-profile-ar",
+      "locale": "ar",
+      "prompt": "Build an employee profile page for an HR system used in Arabic. The whole screen is in Arabic and reads right to left. A header with the employee's photo, name (سارة المنصوري), job title, department and an active status, plus Edit and More actions. Below, tabs for Overview, Documents and Leave. The Overview tab shows the employee's details as label and value pairs (employee number, hire date, manager, work email, phone, location) and a short leave balance summary.",
+      "traps": [
+        "right-to-left layout",
+        "label value pairs",
+        "tabs",
+        "status indicator",
+        "overflow menu"
+      ],
+      "expect": [
+        {
+          "need": "photo",
+          "anyOf": [
+            "Avatar"
+          ]
+        },
+        {
+          "need": "tabs",
+          "anyOf": [
+            "Tabs",
+            "TabsRoot"
+          ]
+        },
+        {
+          "need": "label value pairs",
+          "anyOf": [
+            "AttributeList",
+            "AttributeItem",
+            "AttributeCard"
+          ]
+        },
+        {
+          "need": "status",
+          "anyOf": [
+            "Badge",
+            "StatusDot",
+            "Table[type: \"badges\"]",
+            "DataTable[type: \"badges\"]"
+          ]
+        },
+        {
+          "need": "more actions menu",
+          "anyOf": [
+            "Menu",
+            "MenuContent"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "team-members",
+      "locale": "en",
+      "prompt": "Build a team members page. A title with an 'Invite member' action, then a table of about 10 people (avatar and name, email, role, last active, status). Each row has a menu with Change role, Resend invite and Remove. Choosing Remove asks for confirmation in a dialog that explains the person will lose access, with Cancel and Remove buttons. After removing, show a brief confirmation message.",
+      "traps": [
+        "row action menu",
+        "destructive confirmation",
+        "icon-only buttons need labels",
+        "transient feedback"
+      ],
+      "expect": [
+        {
+          "need": "table",
+          "anyOf": [
+            "Table",
+            "TableRoot",
+            "DataTable"
+          ]
+        },
+        {
+          "need": "row menu",
+          "anyOf": [
+            "Menu",
+            "MenuContent"
+          ]
+        },
+        {
+          "need": "destructive confirm",
+          "anyOf": [
+            "AlertDialog",
+            "AlertDialogContent"
+          ]
+        },
+        {
+          "need": "avatars",
+          "anyOf": [
+            "Avatar",
+            "DataTable[avatarText]",
+            "Table[avatarText]"
+          ]
+        },
+        {
+          "need": "confirmation message",
+          "anyOf": [
+            "Toaster"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agent-chat",
+      "locale": "en",
+      "prompt": "Build the main screen of an AI assistant app. A conversation with a few back-and-forth messages between the user and the assistant, where one assistant message cites two sources. The assistant is asking the user to approve an action (send an email to a client) with Approve and Decline. At the bottom, a message composer with an attach button, a model picker and a send button, plus an indicator of how much of the context window is used.",
+      "traps": [
+        "chat messages",
+        "citations",
+        "approval request",
+        "composer",
+        "model picker",
+        "usage meter"
+      ],
+      "expect": [
+        {
+          "need": "messages",
+          "anyOf": [
+            "ChatBubble",
+            "ChatMessage"
+          ]
+        },
+        {
+          "need": "citations",
+          "anyOf": [
+            "InlineCitations",
+            "CitationMark",
+            "CitationList"
+          ]
+        },
+        {
+          "need": "approval",
+          "anyOf": [
+            "ApprovalFrame",
+            "ApprovalCommand",
+            "ApprovalPlan",
+            "ApprovalQuestions"
+          ]
+        },
+        {
+          "need": "composer",
+          "anyOf": [
+            "AgentInput"
+          ]
+        },
+        {
+          "need": "model picker",
+          "anyOf": [
+            "ModelSelector",
+            "AgentInput[models=]"
+          ]
+        },
+        {
+          "need": "context usage",
+          "anyOf": [
+            "ContextMeter",
+            "ContextWindow"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "app-shell-empty",
+      "locale": "en",
+      "prompt": "Build the shell of a CRM app with an empty Projects page. A left navigation with the workspace name, a search entry, sections for Main (Dashboard, Contacts, Deals, Projects) and Support (Help, Settings), and the signed-in user at the bottom. The Projects page has a title, a short description and a 'New project' action, and an empty state in the content area that explains there are no projects yet, with a 'Create project' action and a link to the docs.",
+      "traps": [
+        "sidebar sections",
+        "page header",
+        "empty state",
+        "active navigation item"
+      ],
+      "expect": [
+        {
+          "need": "navigation",
+          "anyOf": [
+            "Sidebar",
+            "SidebarBody",
+            "SidebarMenu"
+          ]
+        },
+        {
+          "need": "page header",
+          "anyOf": [
+            "PageHeader"
+          ]
+        },
+        {
+          "need": "empty state",
+          "anyOf": [
+            "EmptyState"
+          ]
+        }
+      ]
+    }
+  ]
+}
