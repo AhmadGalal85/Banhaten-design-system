@@ -110,6 +110,7 @@ const TestLabV2Page = lazyPage(() => import("./test-lab-v2"), (module) => module
 const TemplatesPage = lazyPage(() => import("./templates"), (module) => module.TemplatesPage)
 const DemosPage = lazyPage(() => import("./demos"), (module) => module.DemosPage)
 const ExamplesPage = lazyPage(() => import("./examples"), (module) => module.ExamplesPage)
+const ExplorationsPage = lazyPage(() => import("./explorations-page"), (module) => module.ExplorationsPage)
 
 type RouteContext = {
   brandTheme: BrandTheme
@@ -127,6 +128,7 @@ const staticPageRoutes = {
   changelog: () => <ChangelogPage />,
   demos: () => <DemosPage />,
   examples: () => <ExamplesPage />,
+  explorations: () => <ExplorationsPage />,
   "templates-pages": () => <TemplatesPage kind="page" />,
   "templates-flows": () => <TemplatesPage kind="flow" />,
   "templates-widgets": () => <TemplatesPage kind="widget" />,

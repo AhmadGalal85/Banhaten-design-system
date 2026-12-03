@@ -185,6 +185,13 @@ export function App() {
             Covers
           </a>
 
+          {/* Work under review; hidden with the other internal pages, and below 768px where the bar is full. */}
+          {showInternalPages ? (
+            <a className="hidden md:inline -mx-0.5 rounded-sm px-0.5 text-sm text-muted-foreground hover:text-foreground outline-none focus-visible:outline-solid focus-visible:outline-[length:var(--bh-border-width-default)] focus-visible:outline-offset-0 focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-outline-halo)]" href="#explorations">
+              Explorations
+            </a>
+          ) : null}
+
           <DisplaySettingsMenu
             activeBrandTheme={activeBrandTheme}
             arabicFont={arabicFont}

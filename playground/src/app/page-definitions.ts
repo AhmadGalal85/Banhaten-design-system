@@ -5,6 +5,7 @@ import {
   BarChart as BarChartIcon,
   CalendarMonth as CalendarMonthIcon,
   Dashboard as DashboardIcon,
+  Experiment as ExperimentIcon,
   Category as CategoryIcon,
   Checklist as ChecklistIcon,
   Code as CodeIcon,
@@ -208,6 +209,17 @@ export const staticPageDefinitions = [
     kind: "foundation",
     label: "Component demos",
     layout: { wideContent: true },
+  },
+  {
+    // Everything under review in one place; full-screen experiments live in main.tsx.
+    aliases: ["exploration", "experiments", "review", "showcases"],
+    group: "Internal",
+    href: "#explorations",
+    icon: ExperimentIcon,
+    id: "explorations",
+    kind: "foundation",
+    label: "Explorations",
+    layout: { docsToc: false, wideContent: true },
   },
   {
     aliases: ["ailab", "ai-test", "ai-playground"],
