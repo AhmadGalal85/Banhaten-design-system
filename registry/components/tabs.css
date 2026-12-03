@@ -178,6 +178,19 @@
   word-break: break-word;
 }
 
+/* Icons sit on the label line (Figma Tab Item: 20px icon, 4px from the text) instead of stacking above it. */
+.ds-tabs__label:has(> svg) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tabs-space-xs);
+}
+
+.ds-tabs__label > svg {
+  flex: none;
+  width: var(--bh-space-4xl-20);
+  height: var(--bh-space-4xl-20);
+}
+
 .ds-tabs__tab[aria-selected="true"],
 .ds-tabs__tab[data-state="active"] {
   color: var(--tabs-content-default);
