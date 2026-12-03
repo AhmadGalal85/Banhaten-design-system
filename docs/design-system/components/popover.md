@@ -48,6 +48,8 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 | `size` | `sm`, `md`, `lg`, `auto` |
 | `offset` | `tight`, `default`, `loose` |
 | `showArrow` | `boolean` |
+| `container` | element to portal into; default `document.body` |
+
 
 ## Token Contract
 

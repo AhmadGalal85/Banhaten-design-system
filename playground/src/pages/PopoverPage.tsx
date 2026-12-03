@@ -15,6 +15,7 @@ import {
 } from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
+import { PinnedStage, usePinnedStage } from "./shared/pinned-stage"
 import { Badge } from "@/components/ui/badge"
 import { CardSurface } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -32,7 +33,7 @@ import {
   Popover,
   PopoverBody,
   PopoverClose,
-  PopoverContent,
+  PopoverContent as OverlayPopoverContent,
   PopoverDescription,
   PopoverFooter,
   PopoverHeader,
@@ -524,6 +525,19 @@ const rtlCode = `<div className="flex min-h-56 w-full items-center justify-start
   </div>
 </div>`
 
+// Open examples render inside a PinnedStage (see shared/pinned-stage.tsx), so
+// they scroll with their card instead of shaking. Hover, click-to-open and
+// modal examples keep the real overlay behaviour.
+function PopoverContent(props: React.ComponentProps<typeof OverlayPopoverContent>) {
+  const stage = usePinnedStage()
+
+  if (stage === undefined) return <OverlayPopoverContent {...props} />
+  // Wait for the stage element so the popover never flashes on document.body.
+  if (stage === null) return null
+
+  return <OverlayPopoverContent avoidCollisions={false} container={stage} {...props} />
+}
+
 export function PopoverPage({
   direction,
   tokens,
@@ -540,6 +554,7 @@ export function PopoverPage({
       base={{
         children: (
           <PopoverStage label="Basic bottom">
+            <PinnedStage className="flex justify-center">
             <Popover defaultOpen>
               <PopoverTrigger asChild>
                 <Button size="md" variant="outline">
@@ -551,13 +566,14 @@ export function PopoverPage({
                 <BasicPopoverContent />
               </PopoverContent>
             </Popover>
+            </PinnedStage>
           </PopoverStage>
         ),
         code: baseCode,
         description:
           "A popover with no options applied: medium width, start alignment, bottom side, arrow shown, default offset. Everything below adds one axis of variation to this component.",
       }}
-      alternatives={popoverAlternatives}
+      alternatives={pinnedPopoverAlternatives}
     >
       <div data-direction={direction}>
         <section
@@ -1005,6 +1021,18 @@ const popoverAlternatives: DocAlternative[] = [
     ),
   },
 ]
+
+// Examples that open on hover or click, or trap focus, stay real overlays.
+const overlayExampleIds = new Set(["open-on-hover", "states", "controlled", "modal"])
+
+const pinnedPopoverAlternatives: DocAlternative[] = popoverAlternatives.map((example) =>
+  overlayExampleIds.has(example.id)
+    ? example
+    : {
+        ...example,
+        children: <PinnedStage className="flex justify-center">{example.children}</PinnedStage>,
+      }
+)
 
 /* ------------------------------------------------------------------ */
 /* Base preview frame                                                  */

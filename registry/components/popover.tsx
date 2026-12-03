@@ -69,6 +69,8 @@ type PopoverContentProps = Omit<
     align?: PopoverAlign
     avoidCollisions?: boolean
     collisionPadding?: number
+    /** Element the popover is portalled into. Defaults to document.body. */
+    container?: React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Portal>["container"]
     forceMount?: boolean
     showArrow?: boolean
     side?: PopoverSide
@@ -218,6 +220,7 @@ const PopoverContent = React.forwardRef<
     children,
     className,
     collisionPadding = POPOVER_COLLISION_PADDING_PX,
+    container,
     forceMount,
     offset = "default",
     role = "dialog",
@@ -231,7 +234,7 @@ const PopoverContent = React.forwardRef<
   const context = React.useContext(PopoverOpenContext)
 
   return (
-    <PopoverPrimitive.Portal forceMount={forceMount ? true : undefined}>
+    <PopoverPrimitive.Portal container={container} forceMount={forceMount ? true : undefined}>
       <PopoverPrimitive.Content
         align={align}
         avoidCollisions={avoidCollisions}
