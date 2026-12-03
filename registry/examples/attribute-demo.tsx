@@ -2,7 +2,7 @@ import {
   AttachFile as AttachFileIcon,
   ContentCopy as ContentCopyIcon,
   OpenInNew as OpenInNewIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import {
   AttributeCard,

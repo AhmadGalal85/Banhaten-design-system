@@ -3,7 +3,7 @@ import {
   Bookmark as BookmarkIcon,
   ChevronRight as ChevronRightIcon,
   Verified as VerifiedIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Badge } from "@/components/ui/badge"
 import { Spinner } from "@/components/ui/spinner"

@@ -3,7 +3,7 @@ import {
   ArrowForward as ArrowForwardIcon,
   ChevronRight as ChevronRightIcon,
   Delete as DeleteIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Button, CloseButton } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"

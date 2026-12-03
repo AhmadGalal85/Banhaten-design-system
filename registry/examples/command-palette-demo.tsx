@@ -15,7 +15,7 @@ import {
   Tune as TuneIcon,
   VerifiedUser as VerifiedUserIcon,
   Visibility as VisibilityIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Avatar, AvatarIcon, AvatarStatus } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

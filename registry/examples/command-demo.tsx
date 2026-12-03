@@ -4,7 +4,7 @@ import {
   Person as PersonIcon,
   Settings as SettingsIcon,
   SwapVert as SwapVertIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import {
   Command,

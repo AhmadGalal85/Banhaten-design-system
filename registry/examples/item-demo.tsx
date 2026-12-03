@@ -3,7 +3,7 @@ import {
   Mail as MailIcon,
   RocketLaunch as RocketLaunchIcon,
   Shield as ShieldIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Badge } from "@/components/ui/badge"
 import {

@@ -6,7 +6,7 @@ import {
   Segment as SegmentIcon,
   SmartToy as SmartToyIcon,
   StarsTwo as StarsTwoIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Button } from "@/components/ui/button"
 import {

@@ -9,7 +9,7 @@ import {
   AvatarStatus,
 } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
-import { Add as AddIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+import { Add as AddIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 const avatarUrl = new URL("../assets/avatars/avatar-01.jpg", import.meta.url).href
 

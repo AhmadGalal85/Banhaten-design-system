@@ -9,7 +9,7 @@ import {
   InventoryTwo as InventoryTwoIcon,
   KeyboardArrowDown as KeyboardArrowDownIcon,
   NoteAdd as NoteAddIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Button } from "@/components/ui/button"
 import {

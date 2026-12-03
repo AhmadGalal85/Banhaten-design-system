@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { Person as PersonIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+import { Person as PersonIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Checkbox, CheckboxCard, CheckboxField } from "@/components/ui/checkbox"
 
