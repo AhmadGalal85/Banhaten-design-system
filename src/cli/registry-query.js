@@ -186,14 +186,22 @@ function printComponentDocs(result) {
 export async function readComponentSource(registry, registryRoot, name, requestedFile = null) {
   const component = getComponentOrThrow(registry, name)
   const files = component.files || []
+  // Examples (the documented recipes, such as examples/collection-filter-bar-demo.tsx) are readable
+  // too, so an agent can copy a recipe instead of rebuilding it.
+  const examples = (component.examples || []).map((source) => ({ source, target: null, example: true }))
   const file =
     (requestedFile
-      ? files.find((entry) => entry.source === requestedFile)
+      ? [...files, ...examples].find((entry) => entry.source === requestedFile)
       : files.find((entry) => /\.(ts|tsx|css)$/.test(entry.source)) || files[0]) ||
     null
 
   if (!file) {
-    throw new Error(`component "${name}" has no viewable registry files.`)
+    const available = [...files, ...examples].map((entry) => entry.source)
+    throw new Error(
+      requestedFile
+        ? `component "${name}" has no file "${requestedFile}". Readable files: ${available.join(", ") || "none"}.`
+        : `component "${name}" has no viewable registry files.`
+    )
   }
 
   const sourcePath = path.join(registryRoot, file.source)

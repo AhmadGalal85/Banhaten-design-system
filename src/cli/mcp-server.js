@@ -57,14 +57,14 @@ export const mcpTools = [
     name: "get_component_source",
     title: "Read a component's source",
     description:
-      "The registry source that `npx banhaten add` copies into a project. Without file, returns the first TypeScript or CSS file.",
+      "The registry source that `npx banhaten add` copies into a project, or one of its examples. Without file, returns the first TypeScript or CSS file. Pass an examples path from get_component_docs (such as \"examples/collection-filter-bar-demo.tsx\") to read a documented recipe and copy it.",
     inputSchema: {
       type: "object",
       properties: {
         name: { type: "string", description: "Component name from list_components." },
         file: {
           type: "string",
-          description: "A registry source path from get_component_docs files, such as \"components/select.tsx\".",
+          description: "A path from get_component_docs files or examples, such as \"components/select.tsx\" or \"examples/collection-filter-bar-demo.tsx\".",
         },
       },
       required: ["name"],
@@ -103,7 +103,7 @@ export function createMcpHandler({ registry, packageRoot, registryRoot, version 
         capabilities: { tools: { listChanged: false } },
         serverInfo: { name: "banhaten", title: "Banhaten design system", version },
         instructions:
-          "Look up Banhaten components before writing UI: search_components or list_components to find one, get_component_docs for when to use it and its API, get_component_source for the code. Install with the command get_component_docs returns.",
+          "Look up Banhaten components before writing UI: search_components or list_components to find one, get_component_docs for when to use it and its API, get_component_source for the code and for example recipes listed under examples. Install with the command get_component_docs returns.",
       })
     }
     if (method === "ping") return result(id, {})

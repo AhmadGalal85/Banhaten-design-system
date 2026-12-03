@@ -89,6 +89,16 @@ try {
   assert.equal(source.result.structuredContent.file.source, "components/button.tsx")
   assert.match(source.result.structuredContent.content, /export/)
 
+  // Example recipes are readable, so an agent can copy the documented filter bar instead of rebuilding it.
+  const recipe = await call("get_component_source", { name: "toolbar", file: "examples/collection-filter-bar-demo.tsx" })
+  assert.equal(recipe.result.isError, false)
+  assert.equal(recipe.result.structuredContent.file.example, true)
+  assert.match(recipe.result.structuredContent.content, /export function/)
+
+  const missingFile = await call("get_component_source", { name: "toolbar", file: "examples/nope.tsx" })
+  assert.equal(missingFile.result.isError, true)
+  assert.match(missingFile.result.content[0].text, /Readable files: .*examples\/collection-filter-bar-demo\.tsx/)
+
   const unknown = await call("get_component_docs", { name: "not-a-component" })
   assert.equal(unknown.result.isError, true)
   assert.match(unknown.result.content[0].text, /unknown component/)
