@@ -50,7 +50,7 @@ export function Screen() {
           </div>
           <p className="m-0 bh-text-body-lg-medium text-[var(--bh-content-subtle)]">Virtual</p>
         </div>
-        <div className={`${cardFace} bg-[var(--bh-bg-accent-sky-base)]`}>
+        <div className={`${cardFace} bg-[var(--bh-bg-accent-sky-default)]`}>
           <VerifiedFilledIcon aria-hidden="true" className="size-[var(--bh-space-7xl-40)]" />
           <p className="m-0 bh-text-heading-md-medium">**** 7730</p>
         </div>

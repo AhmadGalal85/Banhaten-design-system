@@ -53,7 +53,7 @@ export const progressTones: {
   { id: "amber", label: "Amber", token: "--bh-bg-accent-amber-default" },
   { id: "red", label: "Red", token: "--bh-bg-danger-default" },
   { id: "purple", label: "Purple", token: "--bh-bg-accent-purple-default" },
-  { id: "sky", label: "Sky", token: "--bh-bg-accent-sky-base" },
+  { id: "sky", label: "Sky", token: "--bh-bg-accent-sky-default" },
   { id: "neutral", label: "Neutral", token: "--bh-bg-neutral-default" },
 ]
 
@@ -76,7 +76,7 @@ export const progressTokenNames = [
   "--bh-bg-accent-amber-default",
   "--bh-bg-danger-default",
   "--bh-bg-accent-purple-default",
-  "--bh-bg-accent-sky-base",
+  "--bh-bg-accent-sky-default",
   "--bh-bg-neutral-default",
   "--bh-bg-neutral-soft",
   "--bh-radius-full",

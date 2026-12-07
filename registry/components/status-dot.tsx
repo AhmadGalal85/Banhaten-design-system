@@ -19,7 +19,7 @@ const statusDotVariants = cva("inline-flex shrink-0 items-center justify-center"
       blue: "[--status-dot-color:var(--bh-bg-accent-blue-default)]",
       warning: "[--status-dot-color:var(--bh-bg-warning-default)]",
       danger: "[--status-dot-color:var(--bh-bg-danger-default)]",
-      sky: "[--status-dot-color:var(--bh-bg-accent-sky-base)]",
+      sky: "[--status-dot-color:var(--bh-bg-accent-sky-default)]",
       gray: "[--status-dot-color:var(--bh-bg-neutral-medium)]",
       purple: "[--status-dot-color:var(--bh-bg-accent-purple-default)]",
       rose: "[--status-dot-color:var(--bh-bg-accent-rose-default)]",

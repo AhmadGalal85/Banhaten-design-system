@@ -181,7 +181,7 @@
 
 .ds-step-marker[data-color="green"] { background: var(--bh-bg-accent-green-default); }
 .ds-step-marker[data-color="aqua"] { background: var(--bh-bg-accent-aqua-default); }
-.ds-step-marker[data-color="sky"] { background: var(--bh-bg-accent-sky-base); }
+.ds-step-marker[data-color="sky"] { background: var(--bh-bg-accent-sky-default); }
 .ds-step-marker[data-color="blue"] { background: var(--bh-bg-accent-blue-default); }
 .ds-step-marker[data-color="purple"] { background: var(--bh-bg-accent-purple-default); }
 .ds-step-marker[data-color="fuchsia"] { background: var(--bh-bg-accent-fuchsia-default); }

@@ -75,7 +75,7 @@
 }
 
 [data-tone="sky"]:is([data-slot="context-window-segment"], [data-slot="context-window-dot"]) {
-  --context-window-tone: var(--bh-bg-accent-sky-base);
+  --context-window-tone: var(--bh-bg-accent-sky-default);
 }
 
 [data-tone="amber"]:is([data-slot="context-window-segment"], [data-slot="context-window-dot"]) {

@@ -53,7 +53,7 @@ Primary registry example: `examples/status-dot-demo.tsx`.
 
 ## Token Contract
 
-Fills come from the status and accent backgrounds: `--bh-bg-success-default`, `--bh-bg-warning-default`, `--bh-bg-danger-default`, `--bh-bg-neutral-medium` (gray), `--bh-bg-accent-sky-base`, and `--bh-bg-accent-{blue,purple,rose,fuchsia,golden}-default`. Slots are `--bh-space-3xl-16`, `--bh-space-4xl-20` and `--bh-space-5xl-24`; dots are `--bh-space-sm-6`, `--bh-space-md-8` and `--bh-space-lg-10`, fully round.
+Fills come from the status and accent backgrounds: `--bh-bg-success-default`, `--bh-bg-warning-default`, `--bh-bg-danger-default`, `--bh-bg-neutral-medium` (gray), `--bh-bg-accent-sky-default`, and `--bh-bg-accent-{blue,purple,rose,fuchsia,golden}-default`. Slots are `--bh-space-3xl-16`, `--bh-space-4xl-20` and `--bh-space-5xl-24`; dots are `--bh-space-sm-6`, `--bh-space-md-8` and `--bh-space-lg-10`, fully round.
 
 Covered source files: `components/status-dot.tsx`.
 
@@ -106,5 +106,5 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `props.size` | `"sm" \| "md" \| "lg"; default "sm"; 6, 8, or 10px dots in 16, 20, or 24px slots, to sit beside 16, 20, or 24px icons.` |
 | `colors` | `success`, `blue`, `warning`, `danger`, `sky`, `gray`, `purple`, `rose`, `pink`, `golden` |
 | `sizes` | `sm`, `md`, `lg` |
-| `tokens` | `--bh-bg-accent-blue-default`, `--bh-bg-accent-fuchsia-default`, `--bh-bg-accent-golden-default`, `--bh-bg-accent-purple-default`, `--bh-bg-accent-rose-default`, `--bh-bg-accent-sky-base`, `--bh-bg-danger-default`, `--bh-bg-neutral-medium`, `--bh-bg-success-default`, `--bh-bg-warning-default`, `--bh-radius-full`, `--bh-space-3xl-16`, `--bh-space-4xl-20`, `--bh-space-5xl-24`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-sm-6` |
+| `tokens` | `--bh-bg-accent-blue-default`, `--bh-bg-accent-fuchsia-default`, `--bh-bg-accent-golden-default`, `--bh-bg-accent-purple-default`, `--bh-bg-accent-rose-default`, `--bh-bg-accent-sky-default`, `--bh-bg-danger-default`, `--bh-bg-neutral-medium`, `--bh-bg-success-default`, `--bh-bg-warning-default`, `--bh-radius-full`, `--bh-space-3xl-16`, `--bh-space-4xl-20`, `--bh-space-5xl-24`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-sm-6` |
 <!-- registry-contract:end -->

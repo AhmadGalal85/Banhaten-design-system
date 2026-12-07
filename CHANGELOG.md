@@ -20,6 +20,8 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - **Popover**: `PopoverIcon`, a decorative 20px icon beside the heading (`--bh-popover-icon-size`), and `PopoverHeading`, which wraps the title and description, 2px apart, so they fill the row between the icon and the close button. The Popover page shows `PopoverBody` holding other parts: a checklist, a progress bar with a count and a Cancel link, and a usage estimate with a small bar chart.
 - `Table` and `DataTable` take `minWidth`, the width in px before the table scrolls sideways (default 960). `minWidth={0}` lets a few columns fit a narrow card or side panel.
 
+- Tokens: `--bh-bg-accent-sky-default`, so sky matches the other accents (`--bh-bg-accent-{color}-default`). Badge, Avatar, Progress, Status Dot, Steps, File Upload and Context Window use it.
+
 ### Changed
 
 - Icons use Material Symbols Rounded at weight 500 instead of 400: every component, example and template imports from `@nine-thirty-five/material-symbols-react/rounded/500` (and `/rounded/500/filled`). The glyphs are drawn for 24px; at our 20px default the 400 strokes came out thin and, at 150% screen scaling, blurred, worst in the lighter icon colour beside text. Code you copied from earlier examples keeps working with `/rounded`, but mixing the two weights on one screen will look uneven.
@@ -39,6 +41,10 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - `PopoverContent` takes a `container`, the element the popover is portalled into (default `document.body`), as Radix's portal does. The Popover docs keep their open examples in their cards this way, so they no longer lag a frame behind their trigger and shake while the page scrolls.
 - `Progress` at 0% no longer paints a dot at the start of the track; the fill keeps its round-cap minimum width only above 0.
 - `TabsTrigger` puts an icon on the label line (20px, 4px from the text, like the Figma Tab Item) instead of stacking it above the text.
+
+### Deprecated
+
+- `--bh-bg-accent-sky-base`: use `--bh-bg-accent-sky-default`, which has the same value. It was the only accent background named `-base`. The old name keeps working for at least one minor release.
 
 ## 0.14.0 - 2026-11-30
 

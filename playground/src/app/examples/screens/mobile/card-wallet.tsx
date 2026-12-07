@@ -77,7 +77,7 @@ export function Screen() {
           <CardFace blobs={blobSets.physical} className="bg-[var(--bh-bg-accent-purple-default)]" />
           <p className="m-0 w-full text-center bh-text-body-lg-medium text-[var(--bh-content-subtle)]">Physical</p>
         </div>
-        <CardFace blobs={blobSets.second} className="bg-[var(--bh-bg-accent-sky-base)]" />
+        <CardFace blobs={blobSets.second} className="bg-[var(--bh-bg-accent-sky-default)]" />
       </div>
 
       <div className="flex items-center justify-center gap-[var(--bh-space-5xl-24)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-3xl-16)]">

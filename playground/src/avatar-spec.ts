@@ -112,7 +112,7 @@ export const avatarTokenNames = [
   "--bh-bg-success-default",
   "--bh-bg-accent-red-default",
   "--bh-bg-accent-golden-default",
-  "--bh-bg-accent-sky-base",
+  "--bh-bg-accent-sky-default",
   "--bh-interactive-brand-default",
   "--bh-interactive-danger-default",
   "--bh-content-subtle",

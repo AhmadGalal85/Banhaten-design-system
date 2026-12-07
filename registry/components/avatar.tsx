@@ -222,7 +222,7 @@ const avatarActionVariants = cva(
         edit: "bg-[var(--bh-bg-accent-blue-default)]",
         remove: "bg-[var(--bh-bg-danger-default)]",
         verified:
-          "border-0 bg-transparent p-0 text-[var(--bh-bg-accent-sky-base)] shadow-none",
+          "border-0 bg-transparent p-0 text-[var(--bh-bg-accent-sky-default)] shadow-none",
       },
     },
     defaultVariants: {
@@ -556,7 +556,7 @@ function AvatarActionIcon({
         />
         <VerifiedFilledIcon
           aria-hidden="true"
-          className="relative size-full text-[var(--bh-bg-accent-sky-base)]"
+          className="relative size-full text-[var(--bh-bg-accent-sky-default)]"
         />
       </span>
     )

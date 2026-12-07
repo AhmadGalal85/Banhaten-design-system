@@ -136,7 +136,7 @@ export const badgeTokenNames = [
   "--bh-content-accent-rose-default",
   "--bh-content-accent-rose-strong",
   "--bh-bg-accent-sky-subtle",
-  "--bh-bg-accent-sky-base",
+  "--bh-bg-accent-sky-default",
   "--bh-border-accent-sky-strong",
   "--bh-border-accent-sky-subtle",
   "--bh-content-accent-sky-default",

@@ -81,7 +81,7 @@ const progressFillVariants = cva(
         amber: "bg-[var(--bh-bg-accent-amber-default)]",
         red: "bg-[var(--bh-bg-danger-default)]",
         purple: "bg-[var(--bh-bg-accent-purple-default)]",
-        sky: "bg-[var(--bh-bg-accent-sky-base)]",
+        sky: "bg-[var(--bh-bg-accent-sky-default)]",
         neutral: "bg-[var(--bh-bg-neutral-default)]",
       },
     },

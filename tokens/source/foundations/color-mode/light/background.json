@@ -241,6 +241,11 @@
       "value": "#CFF0FF",
       "alias": "sky/100"
     },
+    "bg/accent/sky/default": {
+      "type": "color",
+      "value": "#059FE5",
+      "alias": "sky/500"
+    },
     "bg/accent/sky/base": {
       "type": "color",
       "value": "#059FE5",
