@@ -28,3 +28,15 @@ debug.log
 
 # One-off helper scripts from the Figma page 75 rebuild; kept locally, not shipped.
 scripts/figma-page-75/
+
+# Secrets and local credentials. The repo is public; keep these off it.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+.claude/settings.local.json
