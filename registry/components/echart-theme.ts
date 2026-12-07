@@ -25,7 +25,11 @@ export type EChartTheme = {
   translucentOpacity?: number
   borderWidth: number
   lineWidth: number
-  opacity: { area: number; muted: number; soft: number }
+  /**
+   * area: translucent marks and pattern tiles (15%). areaFill: where an area
+   * chart's fill starts, --bh-chart-area-opacity (30%); falls back to area.
+   */
+  opacity: { area: number; areaFill?: number; muted: number; soft: number }
   duration: number
   reducedMotion: boolean
   rtl: boolean
@@ -97,6 +101,7 @@ export function readEChartTheme(element: HTMLElement, reducedMotion: boolean): E
     lineWidth: number("--bh-icon-stroke-200"),
     opacity: {
       area: number("--bh-opacity-15"),
+      areaFill: number("--bh-chart-area-opacity"),
       muted: number("--bh-opacity-muted"),
       soft: number("--bh-opacity-30"),
     },

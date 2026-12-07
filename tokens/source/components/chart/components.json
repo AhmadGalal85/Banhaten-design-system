@@ -21,6 +21,10 @@
       "type": "alias",
       "value": "var(--bh-chart-categorical-information)"
     },
+    "--bh-chart-area-opacity": {
+      "type": "alias",
+      "value": "var(--bh-opacity-30)"
+    },
     "--bh-chart-categorical-aqua": {
       "type": "alias",
       "value": "var(--bh-content-accent-aqua-default)"

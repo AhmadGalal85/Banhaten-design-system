@@ -14,7 +14,7 @@ const theme: EChartTheme = {
   fontFamily: "Inter", fontSize: 13, fontWeight: 400, lineHeight: 20, letterSpacing: 0, labelFontSize: 11, mediumWeight: 500,
   headingFontSize: 24, headingLineHeight: 32, headingWeight: 600,
   space: { xs: 4, sm: 6, md: 8, lg: 12, xl: 16, xxl: 24, axis: 40 }, radius: 8, markRadius: 2, borderWidth: 1, lineWidth: 2,
-  opacity: { area: 0.15, muted: 0.55, soft: 0.3 }, duration: 200, reducedMotion: false, rtl: false,
+  opacity: { area: 0.15, areaFill: 0.3, muted: 0.55, soft: 0.3 }, duration: 200, reducedMotion: false, rtl: false,
 }
 
 function builtSeries(spec: ChartSpec) {
@@ -30,6 +30,15 @@ describe("chart data integrity", () => {
     expect(result[0].data).toEqual([0, 25, null])
     expect(result[1].data).toEqual([0, 75, 100])
     expect(JSON.stringify(result)).not.toMatch(/NaN|Infinity/)
+  })
+
+  it("starts area fills at areaFill and keeps pattern tiles on area", () => {
+    const data = [{ name: "Jan", a: 10 }, { name: "Feb", a: 20 }]
+    const areaColor = (spec: Partial<ChartSpec>) =>
+      (builtSeries({ family: "area", series: [{ key: "a" }], data, ...spec })[0] as { areaStyle: { color: unknown } }).areaStyle.color
+    const gradient = areaColor({}) as { colorStops: { color: string }[] }
+    expect(gradient.colorStops.map((stop) => stop.color)).toEqual(["rgba(22,91,186,0.3)", "rgba(22,91,186,0)"])
+    expect(areaColor({ variant: "solid" })).toBe("rgba(22,91,186,0.3)")
   })
 
   it("keeps forecast values in a dashed final segment and preserves their numeric scale", () => {

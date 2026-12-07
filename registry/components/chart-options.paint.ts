@@ -45,14 +45,15 @@ export function areaPaint(theme: EChartTheme, colors: string[], variant: ChartVa
       return { image: tile, repeat: "repeat" as const }
     }
   }
+  const fill = theme.opacity.areaFill ?? theme.opacity.area
   if (variant === "gradient" || variant === "gradient-reverse") {
     const reverse = variant === "gradient-reverse"
     return new graphic.LinearGradient(0, 0, 0, 1, [
-      { offset: 0, color: chartAlpha(colors[0], reverse ? 0 : theme.opacity.area) },
-      { offset: 1, color: chartAlpha(colors.at(-1)!, reverse ? theme.opacity.area : 0) },
+      { offset: 0, color: chartAlpha(colors[0], reverse ? 0 : fill) },
+      { offset: 1, color: chartAlpha(colors.at(-1)!, reverse ? fill : 0) },
     ])
   }
-  return chartGradient(colors.map((paint) => chartAlpha(paint, theme.opacity.area)))
+  return chartGradient(colors.map((paint) => chartAlpha(paint, fill)))
 }
 
 export function chartDecal(theme: EChartTheme, paint: string, variant: ChartVariant) {

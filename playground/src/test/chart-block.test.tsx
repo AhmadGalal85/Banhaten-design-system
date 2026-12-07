@@ -27,7 +27,7 @@ const theme: EChartTheme = {
   fontFamily: "Inter", fontSize: 13, fontWeight: 400, lineHeight: 20, letterSpacing: 0, labelFontSize: 11, mediumWeight: 500,
   headingFontSize: 24, headingLineHeight: 32, headingWeight: 600,
   space: { xs: 4, sm: 6, md: 8, lg: 12, xl: 16, xxl: 24, axis: 40 }, radius: 8, markRadius: 2, borderWidth: 1, lineWidth: 2,
-  opacity: { area: 0.15, muted: 0.55, soft: 0.3 }, duration: 200, reducedMotion: false, rtl: false,
+  opacity: { area: 0.15, areaFill: 0.3, muted: 0.55, soft: 0.3 }, duration: 200, reducedMotion: false, rtl: false,
 }
 
 function chartOption(label: string) {

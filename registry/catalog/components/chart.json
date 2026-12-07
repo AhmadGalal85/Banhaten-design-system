@@ -79,6 +79,7 @@
     "--bh-border-focus",
     "--bh-border-subtle",
     "--bh-border-width-default",
+    "--bh-chart-area-opacity",
     "--bh-chart-categorical-aqua",
     "--bh-chart-categorical-brand",
     "--bh-chart-categorical-danger",

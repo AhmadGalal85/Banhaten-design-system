@@ -24,7 +24,7 @@ const theme: EChartTheme = {
   fontFamily: "Inter", fontSize: 13, fontWeight: 400, lineHeight: 20, letterSpacing: 0, labelFontSize: 11, mediumWeight: 500,
   headingFontSize: 24, headingLineHeight: 32, headingWeight: 600,
   space: { xs: 4, sm: 6, md: 8, lg: 12, xl: 16, xxl: 24, axis: 40 }, radius: 8, markRadius: 2, borderWidth: 1, lineWidth: 2,
-  opacity: { area: 0.15, muted: 0.55, soft: 0.3 }, duration: 200, reducedMotion: false, rtl: false,
+  opacity: { area: 0.15, areaFill: 0.3, muted: 0.55, soft: 0.3 }, duration: 200, reducedMotion: false, rtl: false,
 }
 let intersect: (entries: { isIntersecting: boolean }[]) => void
 let resize: () => void
@@ -149,7 +149,7 @@ describe("EChart theme tokens", () => {
     const { readEChartTheme } = await vi.importActual<typeof import("@/components/ui/echart-theme")>("@/components/ui/echart-theme")
     const tokenValues: Record<string, string> = {
       "--bh-radius-sm-4": "3px", "--bh-radius-md-6": "7px", "--bh-radius-lg-8": "11px", "--bh-radius-xl-10": "15px",
-      "--bh-opacity-90": "0.87", "--bh-duration-default": "0.2s", "--bh-font-family": "Cairo, sans-serif",
+      "--bh-opacity-90": "0.87", "--bh-opacity-15": "0.15", "--bh-chart-area-opacity": "0.3", "--bh-duration-default": "0.2s", "--bh-font-family": "Cairo, sans-serif",
     }
     vi.spyOn(window, "getComputedStyle").mockReturnValue({
       direction: "rtl",
@@ -158,6 +158,7 @@ describe("EChart theme tokens", () => {
     const result = readEChartTheme(document.createElement("div"), false)
     expect(result.radii).toEqual({ sm: 3, md: 7, lg: 11, xl: 15 })
     expect(result.translucentOpacity).toBe(0.87)
+    expect(result.opacity).toMatchObject({ area: 0.15, areaFill: 0.3 })
     expect(result.fontFamily).toBe("Cairo, sans-serif")
     expect(result.duration).toBe(200)
     expect(result.rtl).toBe(true)
