@@ -10,6 +10,7 @@ const CraftPage = React.lazy(() => import("./craft/CraftPage"))
 const RevealPage = React.lazy(() => import("./reveal/RevealPage"))
 const WallPage = React.lazy(() => import("./wall/WallPage"))
 const ColePage = React.lazy(() => import("./cole/ColePage"))
+const WireframePage = React.lazy(() => import("./wireframe/WireframePage"))
 const ExampleViewPage =React.lazy(() => import("./app/examples/view"))
 const CoversPage = React.lazy(() => import("./covers/CoversPage"))
 const CoverViewPage = React.lazy(() => import("./covers/CoverView"))
@@ -67,6 +68,13 @@ function Root() {
     return (
       <React.Suspense fallback={<div role="status" className="p-8">Loading Banhaten…</div>}>
         <WallPage />
+      </React.Suspense>
+    )
+  }
+  if (hash === "#wireframe") {
+    return (
+      <React.Suspense fallback={<div role="status" className="p-8">Loading Banhaten…</div>}>
+        <WireframePage />
       </React.Suspense>
     )
   }

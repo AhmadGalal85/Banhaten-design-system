@@ -49,7 +49,7 @@ export const explorationSections: ExplorationSection[] = [
     id: "explorations-showing",
     title: "Ways to show the system",
     intro:
-      "Four full-screen experiments in presenting Banhaten with live components. Each opens on its own page; use Back to return here.",
+      "Five full-screen experiments in presenting Banhaten with live components. Each opens on its own page; use Back to return here.",
     items: [
       {
         date: "28 Nov 2026",
@@ -86,6 +86,15 @@ export const explorationSections: ExplorationSection[] = [
         summary:
           "Cards traced from a blueprint into a live wall, then one card taken apart into its slots and refilled as five other kinds of card.",
         title: "Cole version",
+      },
+      {
+        date: "4 Dec 2026",
+        fullScreen: true,
+        href: "#wireframe",
+        status: awaitingVerdict,
+        summary:
+          "One assistant panel drawn as a glowing wireframe on a dark floor, with measurements, then turned into the real components and lifted as a slab.",
+        title: "Wireframe reveal",
       },
     ],
   },
