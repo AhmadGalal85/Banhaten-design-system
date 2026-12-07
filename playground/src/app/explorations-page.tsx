@@ -49,7 +49,7 @@ export const explorationSections: ExplorationSection[] = [
     id: "explorations-showing",
     title: "Ways to show the system",
     intro:
-      "Five full-screen experiments in presenting Banhaten with live components. Each opens on its own page; use Back to return here.",
+      "Full-screen experiments in presenting Banhaten with live components and tokens. Each opens on its own page; use Back to return here.",
     items: [
       {
         date: "28 Nov 2026",
@@ -95,6 +95,15 @@ export const explorationSections: ExplorationSection[] = [
         summary:
           "One assistant panel drawn as a glowing wireframe on a dark floor, with measurements, then turned into the real components and lifted as a slab.",
         title: "Wireframe reveal",
+      },
+      {
+        date: "7 Dec 2026",
+        fullScreen: true,
+        href: "#one-more-test",
+        status: awaitingVerdict,
+        summary:
+          "A token test: a whole CRM (Accounts with filters, board and forecast, Insights, Apps, Settings, Copilot, the account panel and a command palette) rebuilt from a reference with Banhaten tokens only and no library components, in light and dark.",
+        title: "One more test",
       },
     ],
   },

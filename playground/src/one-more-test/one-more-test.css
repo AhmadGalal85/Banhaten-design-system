@@ -1,0 +1,497 @@
+/* One more test: a whole CRM rebuilt from Banhaten tokens only.
+   Every value below is a --bh-* / --elevation-* token, or a calc() of tokens
+   where the reference sits between steps (the comment gives the result).
+   Surfaces, text and lines use semantic tokens, so dark mode comes for free;
+   the decorative logo tiles use palette steps, which exist in every theme.
+   The only raw length is the breakpoint in the one @media rule. */
+
+.omt {
+  --omt-control: calc(var(--bh-space-5xl-24) + var(--bh-space-xs-4)); /* 28 */
+  --omt-sidebar-w: calc(var(--bh-width-4xs-224) + var(--bh-space-6xl-32) - var(--bh-space-xs-4)); /* 252 */
+  --omt-header-h: calc(var(--bh-space-8xl-48) + var(--bh-space-xs-4)); /* 52 */
+  --omt-filters-h: calc(var(--bh-space-8xl-48) + var(--bh-space-xxxs-1)); /* 49 */
+  --omt-row-h: calc(var(--bh-space-7xl-40) + var(--bh-space-sm-6) - var(--bh-space-xxxs-1)); /* 45 with its line */
+  --omt-add-h: var(--bh-space-7xl-40); /* 40 with its line */
+  --omt-tile: var(--bh-space-4xl-20);
+  --omt-icon: var(--bh-space-3xl-16);
+  --omt-icon-sm: var(--bh-space-2xl-14);
+  --omt-dot: var(--bh-space-sm-6);
+  --omt-line: var(--bh-border-width-default) solid var(--bh-border-subtle);
+  --omt-gap: var(--bh-space-md-8); /* around the cards */
+  --omt-card-h: calc(100vh - var(--omt-gap) * 2);
+  --omt-copilot-w: calc(var(--bh-width-sm-384) + var(--bh-space-3xl-16)); /* 400 */
+
+  --omt-text: var(--bh-content-default);
+  --omt-muted: var(--bh-content-muted);
+  --omt-faint: var(--bh-content-disabled);
+
+  display: grid;
+  grid-template-columns: var(--omt-sidebar-w) minmax(0, 1fr);
+  align-items: start;
+  min-height: 100vh;
+  background: var(--bh-bg-subtle);
+  color: var(--omt-text);
+  font-family: var(--bh-font-family);
+  font-size: var(--bh-text-body-xs-medium-font-size);
+  font-weight: var(--bh-text-body-xs-medium-font-weight);
+  line-height: var(--bh-text-body-2xs-medium-line-height);
+}
+
+/* Resets sit wholly in :where() (no specificity), so any class anywhere wins
+   whatever order the view stylesheets load in. */
+:where(.omt) :where(button, a) {
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.omt) :where(button) {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+:where(.omt) :where(h1, h2, h3, p, table, th, td) {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  text-align: start;
+}
+
+.omt button:focus-visible,
+.omt a:focus-visible {
+  outline: none;
+  box-shadow: var(--elevation-component-focus-ring);
+}
+
+.omt-icon {
+  flex: none;
+  width: var(--omt-icon);
+  height: var(--omt-icon);
+  color: var(--omt-muted);
+  fill: currentColor;
+}
+
+.omt-icon--sm {
+  width: var(--omt-icon-sm);
+  height: var(--omt-icon-sm);
+}
+
+.omt-icon--xs {
+  width: var(--bh-space-xl-12);
+  height: var(--bh-space-xl-12);
+}
+
+.omt-unread {
+  flex: none;
+  width: var(--omt-dot);
+  height: var(--omt-dot);
+  margin-inline-start: auto;
+  border-radius: var(--bh-radius-full);
+  background: var(--bh-bg-info-default);
+}
+
+.omt-divider {
+  flex: none;
+  width: var(--bh-border-width-default);
+  height: var(--bh-space-3xl-16);
+  margin-inline: var(--bh-space-2xl-14);
+  background: var(--bh-border-subtle);
+}
+
+/* ---------- Sidebar ---------- */
+
+.omt-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: var(--bh-space-3xl-16) var(--bh-space-4xl-20) var(--bh-space-3xl-16) var(--bh-space-xl-12);
+}
+
+.omt-sidebar-top {
+  display: flex;
+  align-items: center;
+  height: var(--omt-control);
+}
+
+.omt-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--bh-space-md-8);
+  height: var(--omt-control);
+  padding-inline: var(--bh-space-sm-6);
+  border-radius: var(--bh-radius-lg-8);
+}
+
+.omt-brand[aria-expanded="true"] {
+  background: var(--bh-bg-dim);
+}
+
+.omt-brand > .omt-icon {
+  transition: rotate 120ms ease;
+}
+
+.omt-brand[aria-expanded="true"] > .omt-icon {
+  rotate: 180deg;
+}
+
+.omt-brand-mark {
+  display: grid;
+  place-items: center;
+  width: var(--omt-tile);
+  height: var(--omt-tile);
+  border-radius: var(--bh-radius-md-6);
+  background: var(--bh-orange-500);
+  box-shadow: var(--elevation-button-raised);
+}
+
+.omt-brand-mark svg {
+  width: var(--bh-space-xl-12);
+  height: var(--bh-space-xl-12);
+  fill: var(--bh-bg-always-white);
+}
+
+.omt-brand-name {
+  font-size: var(--bh-text-body-xs-semibold-font-size);
+  font-weight: var(--bh-text-body-xs-semibold-font-weight);
+}
+
+.omt-sidebar-tools {
+  display: flex;
+  gap: var(--bh-space-xs-4);
+  margin-inline-start: auto;
+}
+
+.omt-icon-button {
+  display: grid;
+  place-items: center;
+  width: var(--omt-control);
+  height: var(--omt-control);
+  border-radius: var(--bh-radius-lg-8);
+}
+
+.omt-icon-button:hover,
+.omt-brand:hover,
+.omt-ghost:hover {
+  background: var(--bh-bg-muted);
+}
+
+.omt-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: var(--omt-control);
+  margin-block-start: var(--bh-space-3xl-16);
+  padding: var(--bh-space-xxxs-1);
+  border-radius: var(--bh-radius-lg-8);
+  background: var(--bh-bg-dim);
+}
+
+.omt-switch-option {
+  border-radius: calc(var(--bh-radius-lg-8) - var(--bh-space-xxxs-1)); /* 7 */
+  color: var(--omt-muted);
+}
+
+.omt-switch-option[aria-selected="true"] {
+  background: var(--bh-bg-default);
+  color: var(--omt-text);
+  box-shadow: var(--elevation-02);
+}
+
+.omt-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bh-space-xxs-2);
+  margin-block-start: var(--bh-space-3xl-16);
+}
+
+.omt-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bh-space-xxs-2);
+  margin-block-start: var(--bh-space-5xl-24);
+}
+
+.omt-nav-label {
+  display: flex;
+  align-items: center;
+  height: var(--omt-control);
+  margin-block-end: calc(var(--bh-space-xxs-2) * -1);
+  padding-inline: var(--bh-space-md-8);
+  color: var(--omt-faint);
+}
+
+.omt-nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--bh-space-md-8);
+  height: var(--omt-control);
+  padding-inline: var(--bh-space-md-8);
+  border-radius: var(--bh-radius-lg-8);
+  color: var(--omt-muted);
+}
+
+.omt-nav-item:hover {
+  background: var(--bh-bg-muted);
+}
+
+.omt-nav-item[aria-current="page"] {
+  background: var(--bh-bg-dim);
+  color: var(--omt-text);
+}
+
+.omt-nav-item[aria-current="page"] .omt-icon {
+  color: var(--omt-text);
+}
+
+.omt-nav-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.omt-thread[data-tone="strong"] {
+  color: var(--omt-text);
+}
+
+.omt-thread[data-tone="faint"] {
+  color: var(--omt-faint);
+}
+
+.omt-settings {
+  margin-block-start: auto;
+}
+
+/* ---------- Main card ---------- */
+
+.omt-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: var(--omt-card-h);
+  margin: var(--omt-gap) var(--omt-gap) var(--omt-gap) 0;
+  border: var(--bh-border-width-default) solid transparent;
+  border-radius: var(--bh-radius-2xl-12);
+  background: var(--bh-bg-default);
+  box-shadow: var(--elevation-03);
+  overflow: clip;
+}
+
+/* Copilot sits between the sidebar and the main card and pushes it over. */
+.omt[data-copilot] {
+  grid-template-columns: var(--omt-sidebar-w) var(--omt-copilot-w) minmax(0, 1fr);
+}
+
+.omt[data-copilot] .omt-main {
+  margin-inline-start: var(--omt-gap);
+}
+
+.omt-copilot {
+  position: sticky;
+  top: var(--omt-gap);
+  height: var(--omt-card-h);
+  margin-block: var(--omt-gap);
+}
+
+/* ---------- Shared pieces: logo, fit meter, stage, owner ---------- */
+
+.omt-muted {
+  color: var(--omt-muted);
+}
+
+.omt-account {
+  display: flex;
+  align-items: center;
+  gap: var(--bh-space-lg-10);
+}
+
+.omt-logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--omt-tile);
+  height: var(--omt-tile);
+  border-radius: var(--bh-radius-md-6);
+  background: var(--omt-tone);
+  box-shadow: var(--elevation-01);
+}
+
+.omt-logo svg {
+  width: var(--bh-space-xl-12);
+  height: var(--bh-space-xl-12);
+  fill: var(--bh-bg-always-white);
+}
+
+.omt-logo[data-size="sm"] {
+  width: var(--bh-space-3xl-16);
+  height: var(--bh-space-3xl-16);
+  border-radius: var(--bh-radius-sm-4);
+}
+
+.omt-logo[data-size="sm"] svg {
+  width: var(--bh-space-lg-10);
+  height: var(--bh-space-lg-10);
+}
+
+.omt-logo[data-size="lg"] {
+  width: var(--bh-space-6xl-32);
+  height: var(--bh-space-6xl-32);
+  border-radius: var(--bh-radius-lg-8);
+}
+
+.omt-logo[data-size="lg"] svg {
+  width: calc(var(--bh-space-3xl-16) + var(--bh-space-xxs-2)); /* 18 */
+  height: calc(var(--bh-space-3xl-16) + var(--bh-space-xxs-2));
+}
+
+.omt-logo[data-size="xl"] {
+  width: var(--bh-space-7xl-40);
+  height: var(--bh-space-7xl-40);
+  border-radius: var(--bh-radius-xl-10);
+}
+
+.omt-logo[data-size="xl"] svg {
+  width: var(--bh-space-4xl-20);
+  height: var(--bh-space-4xl-20);
+}
+
+/* Logo tiles: decorative palette steps, the same in light and dark, except
+   the black marks, which flip with the mode like the reference's. */
+.omt-logo[data-tone="teal"] { --omt-tone: var(--bh-cyan-700); }
+.omt-logo[data-tone="ink"] { --omt-tone: var(--bh-bg-inverse); }
+.omt-logo[data-tone="ink"] svg { fill: var(--bh-content-inverse); }
+.omt-logo[data-tone="graphite"] { --omt-tone: var(--bh-gray-900); }
+.omt-logo[data-tone="indigo"] { --omt-tone: var(--bh-blue-600); }
+.omt-logo[data-tone="green"] { --omt-tone: var(--bh-aqua-600); }
+.omt-logo[data-tone="blue"] { --omt-tone: var(--bh-blue-500); }
+.omt-logo[data-tone="purple"] { --omt-tone: var(--bh-purple-500); }
+.omt-logo[data-tone="violet"] { --omt-tone: var(--bh-violet-600); }
+.omt-logo[data-tone="red"] { --omt-tone: var(--bh-red-400); }
+.omt-logo[data-tone="rose"] { --omt-tone: var(--bh-rose-500); }
+
+.omt-account .omt-unread {
+  margin-inline-end: var(--bh-space-xxxs-1);
+}
+
+.omt-fit {
+  display: flex;
+  align-items: center;
+  gap: var(--bh-space-xl-12);
+}
+
+.omt-fit-score {
+  min-width: calc(var(--bh-space-3xl-16) + var(--bh-space-xxs-2)); /* 18 */
+  font-variant-numeric: tabular-nums;
+}
+
+.omt-fit-bars {
+  display: flex;
+  gap: var(--bh-space-xxs-2);
+}
+
+.omt-fit-bar {
+  width: var(--bh-space-xs-4);
+  height: var(--bh-space-md-8);
+  border-radius: var(--bh-radius-xs-2);
+  background: var(--bh-bg-neutral-soft);
+}
+
+.omt-fit-bars[data-band="high"] .omt-fit-bar[data-on] { background: var(--bh-bg-success-default); }
+.omt-fit-bars[data-band="mid"] .omt-fit-bar[data-on] { background: var(--bh-bg-info-default); }
+.omt-fit-bars[data-band="low"] .omt-fit-bar[data-on] { background: var(--bh-bg-accent-golden-default); }
+
+.omt-stage {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bh-space-sm-6);
+  height: calc(var(--bh-space-4xl-20) + var(--bh-space-xxs-2)); /* 22 */
+  padding-inline: var(--bh-space-md-8);
+  border-radius: var(--bh-radius-md-6);
+  background: var(--bh-bg-muted);
+  color: var(--bh-content-subtle);
+}
+
+.omt-stage::before {
+  content: "";
+  width: var(--omt-dot);
+  height: var(--omt-dot);
+  border-radius: var(--bh-radius-full);
+  background: var(--omt-stage);
+}
+
+/* Stage colours, for tags, dots and anything else carrying data-stage. */
+.omt [data-stage="won"] { --omt-stage: var(--bh-bg-success-default); }
+.omt [data-stage="negotiation"] { --omt-stage: var(--bh-violet-500); }
+.omt [data-stage="proposal"] { --omt-stage: var(--bh-golden-500); }
+.omt [data-stage="discovery"] { --omt-stage: var(--bh-bg-info-default); }
+.omt [data-stage="qualified"] { --omt-stage: var(--bh-content-disabled); }
+
+.omt-stage-dot {
+  flex: none;
+  width: var(--bh-space-md-8);
+  height: var(--bh-space-md-8);
+  border-radius: var(--bh-radius-full);
+  background: var(--omt-stage);
+}
+
+.omt-owner {
+  display: flex;
+  align-items: center;
+  gap: var(--bh-space-md-8);
+}
+
+.omt-initials {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--omt-tile);
+  height: var(--omt-tile);
+  border-radius: var(--bh-radius-full);
+  font-size: calc(var(--bh-text-body-3xs-semibold-font-size) - var(--bh-space-xxs-2)); /* 9 */
+  font-weight: var(--bh-text-body-3xs-semibold-font-weight);
+  line-height: var(--bh-text-body-3xs-semibold-line-height);
+}
+
+.omt-initials[data-size="sm"] {
+  width: calc(var(--bh-space-3xl-16) + var(--bh-space-xxs-2)); /* 18 */
+  height: calc(var(--bh-space-3xl-16) + var(--bh-space-xxs-2));
+  font-size: calc(var(--bh-text-body-3xs-semibold-font-size) - var(--bh-space-xxs-2) - var(--bh-space-xxxs-1)); /* 8 */
+}
+
+.omt-initials[data-owner="tb"] { background: var(--bh-bg-accent-blue-soft); color: var(--bh-content-accent-blue-strong); }
+.omt-initials[data-owner="mo"] { background: var(--bh-bg-accent-amber-subtle); color: var(--bh-content-accent-amber-strong); }
+.omt-initials[data-owner="on"] { background: var(--bh-bg-accent-green-subtle); color: var(--bh-content-accent-green-strong); }
+.omt-initials[data-owner="kl"] { background: var(--bh-bg-accent-purple-subtle); color: var(--bh-content-accent-purple-strong); }
+
+/* Narrow screens: the sidebar folds away and the table scrolls sideways.
+   The width is --bh-breakpoint-lg-1024 minus one; media queries cannot read tokens. */
+@media (max-width: 1023px) {
+  .omt,
+  .omt[data-copilot] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .omt-sidebar,
+  .omt-copilot,
+  .omt-summary,
+  .omt-header > .omt-divider {
+    display: none;
+  }
+
+  .omt-main {
+    margin-inline-start: var(--bh-space-md-8);
+  }
+
+  .omt-filters {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .omt-table {
+    min-width: var(--bh-width-3xl-768);
+  }
+}
