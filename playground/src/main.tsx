@@ -10,6 +10,7 @@ const CraftPage = React.lazy(() => import("./craft/CraftPage"))
 const RevealPage = React.lazy(() => import("./reveal/RevealPage"))
 const WallPage = React.lazy(() => import("./wall/WallPage"))
 const ColePage = React.lazy(() => import("./cole/ColePage"))
+const FilmPage = React.lazy(() => import("./film/FilmPage"))
 const WireframePage = React.lazy(() => import("./wireframe/WireframePage"))
 const MorphPage = React.lazy(() => import("./morph/MorphPage"))
 const OneMoreTestPage = React.lazy(() => import("./one-more-test/OneMoreTestPage"))
@@ -91,6 +92,13 @@ function Root() {
     return (
       <React.Suspense fallback={<div role="status" className="p-8">Loading Banhaten…</div>}>
         <MorphPage />
+      </React.Suspense>
+    )
+  }
+  if (hash === "#film") {
+    return (
+      <React.Suspense fallback={<div role="status" className="p-8">Loading Banhaten…</div>}>
+        <FilmPage />
       </React.Suspense>
     )
   }

@@ -114,6 +114,15 @@ export const explorationSections: ExplorationSection[] = [
           "Eight controls shown as one thing changing shape: checkbox, toggle, stepper, segmented control, three sliders and a radio morph into each other, with an X-ray of sizes and tokens read from the live parts.",
         title: "Shape shift",
       },
+      {
+        date: "7 Dec 2026",
+        fullScreen: true,
+        href: "#film",
+        status: awaitingVerdict,
+        summary:
+          "A 28-second film after Plane’s Propel launch: type weights and scale, single components shown large, surfaces, icon sizes, the ten brand themes, then whole screens and an end card. One clock, so it can be scrubbed and recorded.",
+        title: "Showcase film",
+      },
     ],
   },
   {
