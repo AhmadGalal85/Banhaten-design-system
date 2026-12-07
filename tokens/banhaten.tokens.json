@@ -364,6 +364,11 @@
           "value": "#CFF0FF",
           "alias": "sky/100"
         },
+        "bg/accent/sky/default": {
+          "type": "color",
+          "value": "#059FE5",
+          "alias": "sky/500"
+        },
         "bg/accent/sky/base": {
           "type": "color",
           "value": "#059FE5",
@@ -1254,6 +1259,31 @@
           "value": "#AC4C03",
           "alias": "amber/700"
         },
+        "chart/sequential/empty": {
+          "type": "color",
+          "value": "#F0F0F0",
+          "alias": "colors/neutral/200"
+        },
+        "chart/sequential/1": {
+          "type": "color",
+          "value": "#D6EAFF",
+          "alias": "blue/100"
+        },
+        "chart/sequential/2": {
+          "type": "color",
+          "value": "#8DBDFF",
+          "alias": "blue/300"
+        },
+        "chart/sequential/3": {
+          "type": "color",
+          "value": "#5B97FF",
+          "alias": "blue/400"
+        },
+        "chart/sequential/4": {
+          "type": "color",
+          "value": "#245DED",
+          "alias": "blue/600"
+        },
         "alpha/alpha-transparent-to-100": {
           "type": "color",
           "value": "rgb(255 255 255 / 0)",
@@ -1510,6 +1540,11 @@
           "type": "color",
           "value": "#073D5B",
           "alias": "sky/900"
+        },
+        "bg/accent/sky/default": {
+          "type": "color",
+          "value": "#059FE5",
+          "alias": "sky/500"
         },
         "bg/accent/sky/base": {
           "type": "color",
@@ -2400,6 +2435,31 @@
           "type": "color",
           "value": "#FFC369",
           "alias": "amber/300"
+        },
+        "chart/sequential/empty": {
+          "type": "color",
+          "value": "#242424",
+          "alias": "colors/neutral dark/300"
+        },
+        "chart/sequential/1": {
+          "type": "color",
+          "value": "#0A1B63",
+          "alias": "blue/900"
+        },
+        "chart/sequential/2": {
+          "type": "color",
+          "value": "#11318F",
+          "alias": "blue/800"
+        },
+        "chart/sequential/3": {
+          "type": "color",
+          "value": "#245DED",
+          "alias": "blue/600"
+        },
+        "chart/sequential/4": {
+          "type": "color",
+          "value": "#5B97FF",
+          "alias": "blue/400"
         },
         "alpha/alpha-transparent-to-100": {
           "type": "color",
@@ -7435,6 +7495,102 @@
         "type": "alias",
         "value": "var(--bh-text-body-xs-medium-line-height)"
       },
+      "--bh-text-code-2xs-medium-font-size": {
+        "type": "dimension",
+        "value": "12px"
+      },
+      "--bh-text-code-2xs-medium-font-weight": {
+        "type": "alias",
+        "value": "var(--bh-font-weight-medium)"
+      },
+      "--bh-text-code-2xs-medium-letter-spacing": {
+        "type": "dimension",
+        "value": "0px"
+      },
+      "--bh-text-code-2xs-medium-line-height": {
+        "type": "dimension",
+        "value": "16px"
+      },
+      "--bh-text-code-2xs-regular-font-size": {
+        "type": "dimension",
+        "value": "12px"
+      },
+      "--bh-text-code-2xs-regular-font-weight": {
+        "type": "alias",
+        "value": "var(--bh-font-weight-regular)"
+      },
+      "--bh-text-code-2xs-regular-letter-spacing": {
+        "type": "dimension",
+        "value": "0px"
+      },
+      "--bh-text-code-2xs-regular-line-height": {
+        "type": "dimension",
+        "value": "16px"
+      },
+      "--bh-text-code-3xs-medium-font-size": {
+        "type": "dimension",
+        "value": "11px"
+      },
+      "--bh-text-code-3xs-medium-font-weight": {
+        "type": "alias",
+        "value": "var(--bh-font-weight-medium)"
+      },
+      "--bh-text-code-3xs-medium-letter-spacing": {
+        "type": "dimension",
+        "value": "0px"
+      },
+      "--bh-text-code-3xs-medium-line-height": {
+        "type": "dimension",
+        "value": "14px"
+      },
+      "--bh-text-code-3xs-regular-font-size": {
+        "type": "dimension",
+        "value": "11px"
+      },
+      "--bh-text-code-3xs-regular-font-weight": {
+        "type": "alias",
+        "value": "var(--bh-font-weight-regular)"
+      },
+      "--bh-text-code-3xs-regular-letter-spacing": {
+        "type": "dimension",
+        "value": "0px"
+      },
+      "--bh-text-code-3xs-regular-line-height": {
+        "type": "dimension",
+        "value": "14px"
+      },
+      "--bh-text-code-xs-medium-font-size": {
+        "type": "dimension",
+        "value": "13px"
+      },
+      "--bh-text-code-xs-medium-font-weight": {
+        "type": "alias",
+        "value": "var(--bh-font-weight-medium)"
+      },
+      "--bh-text-code-xs-medium-letter-spacing": {
+        "type": "dimension",
+        "value": "0px"
+      },
+      "--bh-text-code-xs-medium-line-height": {
+        "type": "dimension",
+        "value": "20px"
+      },
+      "--bh-text-code-xs-regular-font-size": {
+        "type": "dimension",
+        "value": "13px"
+      },
+      "--bh-text-code-xs-regular-font-weight": {
+        "type": "alias",
+        "value": "var(--bh-font-weight-regular)"
+      },
+      "--bh-text-code-xs-regular-letter-spacing": {
+        "type": "dimension",
+        "value": "0px"
+      },
+      "--bh-text-code-xs-regular-line-height": {
+        "type": "dimension",
+        "value": "20px"
+      },
       "--bh-text-display-lg-font-size": {
         "type": "dimension",
         "value": "84px"
@@ -9162,6 +9318,10 @@
       "--bh-chart-5": {
         "type": "alias",
         "value": "var(--bh-chart-categorical-information)"
+      },
+      "--bh-chart-area-opacity": {
+        "type": "alias",
+        "value": "var(--bh-opacity-30)"
       },
       "--bh-chart-categorical-aqua": {
         "type": "alias",

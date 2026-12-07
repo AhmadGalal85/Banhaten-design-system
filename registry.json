@@ -441,6 +441,24 @@
       ]
     },
     {
+      "name": "sparkline",
+      "type": "registry:component",
+      "title": "Sparkline",
+      "description": "A small trend line with a fade underneath, in a chart series color, for table rows, stat cards, and lists where a full chart is too much.",
+      "author": "Ahmad Galal",
+      "registryDependencies": [
+        "base"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/sparkline.tsx",
+          "type": "registry:component",
+          "target": "@ui/sparkline.tsx"
+        }
+      ]
+    },
+    {
       "name": "carousel",
       "type": "registry:component",
       "title": "Carousel",

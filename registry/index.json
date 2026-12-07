@@ -447,7 +447,7 @@
         "--bh-bg-accent-blue-default",
         "--bh-bg-accent-golden-default",
         "--bh-bg-accent-red-default",
-        "--bh-bg-accent-sky-base",
+        "--bh-bg-accent-sky-default",
         "--bh-bg-danger-default",
         "--bh-bg-default",
         "--bh-bg-dim",
@@ -795,7 +795,7 @@
         "--bh-bg-accent-red-subtle",
         "--bh-bg-accent-rose-bold",
         "--bh-bg-accent-rose-subtle",
-        "--bh-bg-accent-sky-base",
+        "--bh-bg-accent-sky-default",
         "--bh-bg-accent-sky-subtle",
         "--bh-bg-neutral-bold",
         "--bh-bg-neutral-subtle",
@@ -1081,7 +1081,7 @@
         "--bh-bg-accent-golden-default",
         "--bh-bg-accent-purple-default",
         "--bh-bg-accent-rose-default",
-        "--bh-bg-accent-sky-base",
+        "--bh-bg-accent-sky-default",
         "--bh-bg-danger-default",
         "--bh-bg-neutral-medium",
         "--bh-bg-success-default",
@@ -2110,6 +2110,7 @@
         "--bh-border-focus",
         "--bh-border-subtle",
         "--bh-border-width-default",
+        "--bh-chart-area-opacity",
         "--bh-chart-categorical-aqua",
         "--bh-chart-categorical-brand",
         "--bh-chart-categorical-danger",
@@ -2320,6 +2321,108 @@
         "badge",
         "button",
         "progress"
+      ]
+    },
+    "sparkline": {
+      "description": "A small trend line with a fade underneath, in a chart series color, for table rows, stat cards, and lists where a full chart is too much.",
+      "lifecycle": "beta",
+      "since": "unreleased",
+      "dependencies": {},
+      "parts": [
+        "Sparkline"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/sparkline.tsx",
+          "values": [
+            "Sparkline"
+          ]
+        }
+      ],
+      "props": {
+        "data": {
+          "type": "number[]",
+          "default": null,
+          "description": "Required. The values, oldest first. Fewer than two values, or all equal values, draw a flat line across the middle."
+        },
+        "color": {
+          "type": "\"brand\" | \"success\" | \"warning\" | \"danger\" | \"information\" | \"purple\" | \"aqua\" | \"fuchsia\" | \"neutral\"",
+          "default": "brand",
+          "description": "The series color, from the chart categorical palette; neutral uses the chart neutral."
+        },
+        "area": {
+          "type": "boolean",
+          "default": true,
+          "description": "Fades the series color under the line, from --bh-chart-area-opacity at the top to clear at the bottom, as area charts do."
+        },
+        "width": {
+          "type": "number",
+          "default": 96,
+          "description": "Width in px; the values spread evenly across it."
+        },
+        "height": {
+          "type": "number",
+          "default": 28,
+          "description": "Height in px."
+        },
+        "strokeWidth": {
+          "type": "number",
+          "default": null,
+          "description": "Line width in px. Without it the line uses the chart line width, --bh-icon-stroke-200 (2px)."
+        },
+        "label": {
+          "type": "string",
+          "default": null,
+          "description": "Names the trend for screen readers (role img). Without it or aria-label the sparkline is decorative and hidden from assistive technology."
+        }
+      },
+      "colors": [
+        "brand",
+        "success",
+        "warning",
+        "danger",
+        "information",
+        "purple",
+        "aqua",
+        "fuchsia",
+        "neutral"
+      ],
+      "defaults": {
+        "colors": "brand"
+      },
+      "recommendedFor": [
+        "A trend beside a number in a table row, stat card, or list item",
+        "Many small series side by side where axes and tooltips would be noise"
+      ],
+      "avoidWhen": [
+        "Readers need exact values, axes, or a tooltip; use a Line or Area chart",
+        "The only place a trend is stated; say the change in text, such as +12%"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "layout": "Time runs with the reading direction, as in the charts: right to left, the line is mirrored so the latest value sits at the start."
+      },
+      "files": [
+        {
+          "source": "components/sparkline.tsx",
+          "target": "{{ui}}/sparkline.tsx"
+        }
+      ],
+      "examples": [
+        "examples/sparkline-demo.tsx"
+      ],
+      "tokens": [
+        "--bh-chart-area-opacity",
+        "--bh-chart-categorical-aqua",
+        "--bh-chart-categorical-brand",
+        "--bh-chart-categorical-danger",
+        "--bh-chart-categorical-fuchsia",
+        "--bh-chart-categorical-information",
+        "--bh-chart-categorical-purple",
+        "--bh-chart-categorical-success",
+        "--bh-chart-categorical-warning",
+        "--bh-chart-neutral-default",
+        "--bh-icon-stroke-200"
       ]
     },
     "carousel": {
@@ -8675,7 +8778,7 @@
         "--bh-bg-accent-amber-default",
         "--bh-bg-accent-golden-default",
         "--bh-bg-accent-purple-default",
-        "--bh-bg-accent-sky-base",
+        "--bh-bg-accent-sky-default",
         "--bh-bg-danger-default",
         "--bh-bg-neutral-default",
         "--bh-bg-neutral-soft",
@@ -10051,7 +10154,7 @@
         "--bh-bg-accent-purple-default",
         "--bh-bg-accent-red-default",
         "--bh-bg-accent-rose-default",
-        "--bh-bg-accent-sky-base",
+        "--bh-bg-accent-sky-default",
         "--bh-bg-default",
         "--bh-bg-neutral-default",
         "--bh-bg-neutral-subtle",
@@ -11044,7 +11147,7 @@
         "--bh-bg-accent-purple-subtle",
         "--bh-bg-accent-red-default",
         "--bh-bg-accent-rose-default",
-        "--bh-bg-accent-sky-base",
+        "--bh-bg-accent-sky-default",
         "--bh-bg-inverse",
         "--bh-bg-muted",
         "--bh-bg-neutral-medium",
@@ -12552,7 +12655,7 @@
         "--bh-bg-accent-amber-default",
         "--bh-bg-accent-golden-default",
         "--bh-bg-accent-purple-default",
-        "--bh-bg-accent-sky-base",
+        "--bh-bg-accent-sky-default",
         "--bh-bg-danger-default",
         "--bh-bg-neutral-default",
         "--bh-bg-neutral-soft",

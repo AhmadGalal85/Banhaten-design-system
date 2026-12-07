@@ -1747,6 +1747,15 @@
         "details": []
       }
     ],
+    "sparkline": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`Sparkline` (beta): a small trend line for table rows, stat cards and lists, drawn as a smooth curve that never overshoots the data, with a fade underneath (`area`, on by default). `color` is one of the eight chart categorical colors or `neutral`; `width` and `height` default to 96×28. It is decorative unless it gets a `label` or `aria-label`, and it mirrors right to left like the chart time axis.",
+        "details": []
+      }
+    ],
     "spinner": [],
     "status-dot": [
       {

@@ -1592,6 +1592,25 @@
       "semantics": [],
       "rtl": []
     },
+    "sparkline": {
+      "keyboard": [],
+      "semantics": [
+        {
+          "file": "playground/src/test/sparkline.test.tsx",
+          "test": "is a named image when it has a label"
+        },
+        {
+          "file": "playground/src/test/sparkline.test.tsx",
+          "test": "is decorative by default, in brand, with an area fade from the chart area opacity"
+        }
+      ],
+      "rtl": [
+        {
+          "file": "playground/src/test/sparkline.test.tsx",
+          "test": "is decorative by default, in brand, with an area fade from the chart area opacity"
+        }
+      ]
+    },
     "spinner": {
       "keyboard": [],
       "semantics": [],
