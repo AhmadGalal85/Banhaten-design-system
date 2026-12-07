@@ -50,6 +50,31 @@
       "type": "color",
       "value": "#AC4C03",
       "alias": "amber/700"
+    },
+    "chart/sequential/empty": {
+      "type": "color",
+      "value": "#F0F0F0",
+      "alias": "colors/neutral/200"
+    },
+    "chart/sequential/1": {
+      "type": "color",
+      "value": "#D6EAFF",
+      "alias": "blue/100"
+    },
+    "chart/sequential/2": {
+      "type": "color",
+      "value": "#8DBDFF",
+      "alias": "blue/300"
+    },
+    "chart/sequential/3": {
+      "type": "color",
+      "value": "#5B97FF",
+      "alias": "blue/400"
+    },
+    "chart/sequential/4": {
+      "type": "color",
+      "value": "#245DED",
+      "alias": "blue/600"
     }
   }
 }

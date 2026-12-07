@@ -21,6 +21,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - `Table` and `DataTable` take `minWidth`, the width in px before the table scrolls sideways (default 960). `minWidth={0}` lets a few columns fit a narrow card or side panel.
 
 - Tokens: `--bh-bg-accent-sky-default`, so sky matches the other accents (`--bh-bg-accent-{color}-default`). Badge, Avatar, Progress, Status Dot, Steps, File Upload and Context Window use it.
+- Tokens: a sequential chart ramp for heatmaps and other one-hue scales: `--bh-chart-sequential-empty` and `--bh-chart-sequential-1` to `-4`, from light to strong blue. In dark mode the ramp runs from deep to bright blue, so the strongest step is still the most visible. Before, a heatmap had to borrow background, border and text blues. The Figma library has the matching `chart/sequential/*` variables.
 
 ### Changed
 
