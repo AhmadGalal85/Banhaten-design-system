@@ -664,6 +664,54 @@
     line-height: var(--bh-text-body-3xs-regular-line-height);
   }
 
+  .bh-text-code-xs-regular {
+    font-family: var(--bh-font-family-mono);
+    font-size: var(--bh-text-code-xs-regular-font-size);
+    font-weight: var(--bh-text-code-xs-regular-font-weight);
+    letter-spacing: var(--bh-text-code-xs-regular-letter-spacing);
+    line-height: var(--bh-text-code-xs-regular-line-height);
+  }
+
+  .bh-text-code-xs-medium {
+    font-family: var(--bh-font-family-mono);
+    font-size: var(--bh-text-code-xs-medium-font-size);
+    font-weight: var(--bh-text-code-xs-medium-font-weight);
+    letter-spacing: var(--bh-text-code-xs-medium-letter-spacing);
+    line-height: var(--bh-text-code-xs-medium-line-height);
+  }
+
+  .bh-text-code-2xs-regular {
+    font-family: var(--bh-font-family-mono);
+    font-size: var(--bh-text-code-2xs-regular-font-size);
+    font-weight: var(--bh-text-code-2xs-regular-font-weight);
+    letter-spacing: var(--bh-text-code-2xs-regular-letter-spacing);
+    line-height: var(--bh-text-code-2xs-regular-line-height);
+  }
+
+  .bh-text-code-2xs-medium {
+    font-family: var(--bh-font-family-mono);
+    font-size: var(--bh-text-code-2xs-medium-font-size);
+    font-weight: var(--bh-text-code-2xs-medium-font-weight);
+    letter-spacing: var(--bh-text-code-2xs-medium-letter-spacing);
+    line-height: var(--bh-text-code-2xs-medium-line-height);
+  }
+
+  .bh-text-code-3xs-regular {
+    font-family: var(--bh-font-family-mono);
+    font-size: var(--bh-text-code-3xs-regular-font-size);
+    font-weight: var(--bh-text-code-3xs-regular-font-weight);
+    letter-spacing: var(--bh-text-code-3xs-regular-letter-spacing);
+    line-height: var(--bh-text-code-3xs-regular-line-height);
+  }
+
+  .bh-text-code-3xs-medium {
+    font-family: var(--bh-font-family-mono);
+    font-size: var(--bh-text-code-3xs-medium-font-size);
+    font-weight: var(--bh-text-code-3xs-medium-font-weight);
+    letter-spacing: var(--bh-text-code-3xs-medium-letter-spacing);
+    line-height: var(--bh-text-code-3xs-medium-line-height);
+  }
+
   .bh-text-body-md {
     font-family: var(--bh-font-family);
     font-size: var(--bh-text-body-md-font-size);

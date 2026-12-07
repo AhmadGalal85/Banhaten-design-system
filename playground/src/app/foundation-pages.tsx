@@ -756,6 +756,7 @@ const typographyNotes: Record<TypographyGroup, string> = {
   Display: "Marketing headlines and hero numbers. One per screen at most.",
   Heading: "Page, section, and card titles. Each size comes in two weights.",
   Body: "Everything people read: paragraphs, labels, table cells, and help text.",
+  Code: "IDs, keys, and tabular tags in the mono family, at the body-xs to body-3xs sizes.",
 }
 const typographySamples: Record<TypographyGroup, Record<SampleLanguage, string>> = {
   Display: { en: "Banhaten", ar: "بنهاتن" },
@@ -764,6 +765,7 @@ const typographySamples: Record<TypographyGroup, Record<SampleLanguage, string>>
     en: "Clear words keep a busy screen calm and easy to scan.",
     ar: "الكلمات الواضحة تجعل الشاشة المزدحمة هادئة وسهلة القراءة.",
   },
+  Code: { en: "FN-214 · NO CONTACT 14D", ar: "FN-214 · NO CONTACT 14D" },
 }
 
 function styleVariant(style: TypographyStyle) {
@@ -793,7 +795,7 @@ function typographyRows(styles: TypographyStyle[]) {
 
 function typographyStyleCss(style: TypographyStyle): React.CSSProperties {
   return {
-    fontFamily: "var(--bh-font-family)",
+    fontFamily: style.group === "Code" ? "var(--bh-font-family-mono)" : "var(--bh-font-family)",
     fontSize: `var(${style.token}-font-size)`,
     fontWeight: `var(${style.token}-font-weight)`,
     letterSpacing: `var(${style.token}-letter-spacing)`,
@@ -894,6 +896,7 @@ function TypographyRow({
   const [selectedId, setSelectedId] = React.useState(initial.id)
   const style = styles.find((item) => item.id === selectedId) ?? initial
   const css = [
+    ...(style.group === "Code" ? ["font-family: var(--bh-font-family-mono);"] : []),
     `font-size: var(${style.token}-font-size);`,
     `line-height: var(${style.token}-line-height);`,
     `font-weight: var(${style.token}-font-weight);`,
@@ -905,7 +908,7 @@ function TypographyRow({
     <div className="grid gap-3 py-5">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-sm font-semibold">{size.replace(/^(display|heading|body)-/, "")}</span>
+          <span className="text-sm font-semibold">{size.replace(/^(display|heading|body|code)-/, "")}</span>
           <span className="text-xs tabular-nums text-muted-foreground">
             {style.fontSize} / {style.lineHeight}
           </span>

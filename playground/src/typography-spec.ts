@@ -1,11 +1,11 @@
-export type TypographyGroup = "Display" | "Heading" | "Body"
+export type TypographyGroup = "Display" | "Heading" | "Body" | "Code"
 
 export type TypographyStyle = {
   id: string
   group: TypographyGroup
   figmaName: string
   token: string
-  fontFamily: "Inter"
+  fontFamily: "Inter" | "Geist Mono"
   fontStyle: "Regular" | "Medium" | "Semi Bold" | "Bold"
   fontWeight: 400 | 500 | 600 | 700
   fontSize: number
@@ -637,9 +637,93 @@ export const typographyStyles: TypographyStyle[] = [
     textDecoration: "none",
     sample: "Support text.",
   },
+  {
+    id: "code-xs-regular",
+    group: "Code",
+    figmaName: "Code/code-xs/regular",
+    token: "--bh-text-code-xs-regular",
+    fontFamily: "Geist Mono",
+    fontStyle: "Regular",
+    fontWeight: 400,
+    fontSize: 13,
+    lineHeight: 20,
+    letterSpacing: { figma: "0px", css: "0px" },
+    textDecoration: "none",
+    sample: "FN-214",
+  },
+  {
+    id: "code-xs-medium",
+    group: "Code",
+    figmaName: "Code/code-xs/medium",
+    token: "--bh-text-code-xs-medium",
+    fontFamily: "Geist Mono",
+    fontStyle: "Medium",
+    fontWeight: 500,
+    fontSize: 13,
+    lineHeight: 20,
+    letterSpacing: { figma: "0px", css: "0px" },
+    textDecoration: "none",
+    sample: "FN-214",
+  },
+  {
+    id: "code-2xs-regular",
+    group: "Code",
+    figmaName: "Code/code-2xs/regular",
+    token: "--bh-text-code-2xs-regular",
+    fontFamily: "Geist Mono",
+    fontStyle: "Regular",
+    fontWeight: 400,
+    fontSize: 12,
+    lineHeight: 16,
+    letterSpacing: { figma: "0px", css: "0px" },
+    textDecoration: "none",
+    sample: "FN-214",
+  },
+  {
+    id: "code-2xs-medium",
+    group: "Code",
+    figmaName: "Code/code-2xs/medium",
+    token: "--bh-text-code-2xs-medium",
+    fontFamily: "Geist Mono",
+    fontStyle: "Medium",
+    fontWeight: 500,
+    fontSize: 12,
+    lineHeight: 16,
+    letterSpacing: { figma: "0px", css: "0px" },
+    textDecoration: "none",
+    sample: "FN-214",
+  },
+  {
+    id: "code-3xs-regular",
+    group: "Code",
+    figmaName: "Code/code-3xs/regular",
+    token: "--bh-text-code-3xs-regular",
+    fontFamily: "Geist Mono",
+    fontStyle: "Regular",
+    fontWeight: 400,
+    fontSize: 11,
+    lineHeight: 14,
+    letterSpacing: { figma: "0px", css: "0px" },
+    textDecoration: "none",
+    sample: "FN-214",
+  },
+  {
+    id: "code-3xs-medium",
+    group: "Code",
+    figmaName: "Code/code-3xs/medium",
+    token: "--bh-text-code-3xs-medium",
+    fontFamily: "Geist Mono",
+    fontStyle: "Medium",
+    fontWeight: 500,
+    fontSize: 11,
+    lineHeight: 14,
+    letterSpacing: { figma: "0px", css: "0px" },
+    textDecoration: "none",
+    sample: "FN-214",
+  },
 ]
 
-export const typographyGroups: TypographyGroup[] = ["Display", "Heading", "Body"]
+export const typographyGroups: TypographyGroup[] = ["Display", "Heading", "Body", "Code"]
 
 export const typographyTokenNames = typographyStyles.flatMap((style) => [
   `${style.token}-font-size`,
