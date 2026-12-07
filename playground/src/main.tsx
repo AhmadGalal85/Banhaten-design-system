@@ -13,6 +13,8 @@ const ColePage = React.lazy(() => import("./cole/ColePage"))
 const FilmPage = React.lazy(() => import("./film/FilmPage"))
 const WireframePage = React.lazy(() => import("./wireframe/WireframePage"))
 const MorphPage = React.lazy(() => import("./morph/MorphPage"))
+const DimensionalPage = React.lazy(() => import("./dimensional/DimensionalPage"))
+const DimensionalFilmView = React.lazy(() => import("./dimensional/FilmView"))
 const OneMoreTestPage = React.lazy(() => import("./one-more-test/OneMoreTestPage"))
 const ExampleViewPage =React.lazy(() => import("./app/examples/view"))
 const CoversPage = React.lazy(() => import("./covers/CoversPage"))
@@ -71,6 +73,20 @@ function Root() {
     return (
       <React.Suspense fallback={<div role="status" className="p-8">Loading Banhaten…</div>}>
         <WallPage />
+      </React.Suspense>
+    )
+  }
+  if (hash.startsWith("#dimensional-drawing/film")) {
+    return (
+      <React.Suspense fallback={<div role="status" className="p-8">Loading Banhaten…</div>}>
+        <DimensionalFilmView subjectId={hash.split("/")[2] ?? ""} />
+      </React.Suspense>
+    )
+  }
+  if (hash === "#dimensional-drawing") {
+    return (
+      <React.Suspense fallback={<div role="status" className="p-8">Loading Banhaten…</div>}>
+        <DimensionalPage />
       </React.Suspense>
     )
   }

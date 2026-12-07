@@ -1,0 +1,127 @@
+/*
+ * Dimensional drawing. The sheet is black line on white paper, grays only, in one light theme by design:
+ * things are told apart by line weight, dash pattern and hatch, never by colour. So its inks are set here
+ * and do not follow the brand or the colour mode.
+ */
+.dd {
+  --dd-sheet: #ffffff;
+  --dd-ink: #111111;
+  --dd-ink2: #444444;
+  --dd-ink3: #7a7a7a;
+  --dd-fill: #f3f3f3;
+  --dd-fill2: #e6e6e6;
+  color: var(--dd-ink);
+}
+
+/* Title block: the sheet's frame, with the key variables on top. */
+.dd-tb {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 1fr 1fr;
+  overflow: hidden;
+  border: 1.2px solid var(--dd-ink);
+  border-radius: 16px;
+  background: var(--dd-sheet);
+}
+.dd-tb > div {
+  min-width: 0;
+  padding: 10px 14px;
+  border-right: 0.8px solid var(--dd-ink);
+  border-bottom: 0.8px solid var(--dd-ink);
+}
+.dd-tb > div:nth-child(4),
+.dd-tb > div:nth-child(7) { border-right: 0; }
+.dd-tb__big { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; grid-row: span 2; }
+.dd-tb__big h2 { margin: 4px 0 0; font-size: clamp(28px, 4vw, 44px); font-weight: 400; line-height: 1; letter-spacing: 0.1em; text-transform: uppercase; }
+.dd-lbl { color: var(--dd-ink2); font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase; }
+.dd-v { margin-top: 2px; font-size: 13px; font-variant-numeric: tabular-nums; letter-spacing: 0.05em; text-transform: uppercase; }
+.dd-tb__big .dd-v { color: var(--dd-ink2); font-size: 11px; line-height: 1.6; }
+.dd-tb__notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0 24px;
+  grid-column: 1 / -1;
+  border-right: 0 !important;
+  font-size: 11.5px;
+  line-height: 1.9;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.dd-tb__notes ol { margin: 0; padding-left: 20px; list-style: decimal; }
+.dd-tb__notes b { font-size: 13px; font-weight: 700; }
+.dd-tb__figs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px 0;
+  grid-column: 1 / -1;
+  border-right: 0 !important;
+  border-bottom: 0 !important;
+}
+.dd-tb__figs > div { padding-left: 14px; border-left: 0.8px solid var(--dd-ink); }
+.dd-tb__figs > div:first-child { padding-left: 0; border-left: 0; }
+.dd-tb__figs .dd-v { margin-top: 4px; font-size: 18px; letter-spacing: 0.06em; text-transform: none; }
+@media (max-width: 640px) {
+  .dd-tb { grid-template-columns: 1fr 1fr; }
+  .dd-tb__big { grid-column: 1 / -1; grid-row: auto; }
+  .dd-tb > div:nth-child(3), .dd-tb > div:nth-child(5) { border-right: 0; }
+  .dd-tb > div:nth-child(4), .dd-tb > div:nth-child(6) { border-right: 0.8px solid var(--dd-ink); }
+}
+
+.dd-scroll { overflow-x: auto; background: var(--dd-sheet); box-shadow: 0 1px 3px rgb(0 0 0 / 0.12); }
+.dd-sheet { display: block; width: 100%; min-width: 1100px; height: auto; font-family: inherit; }
+.dd-measuring { display: grid; min-height: 320px; place-items: center; color: var(--dd-ink2); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; }
+.dd-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 10px 2px 0; color: var(--dd-ink2); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+.dd-foot b { color: var(--dd-ink); font-weight: 700; }
+
+/* Lines. Object outline 1.6, dimension lines 0.7, extension lines 0.55. */
+.dd-border { fill: none; stroke: var(--dd-ink); stroke-width: 1.2; }
+.dd-obj { fill: var(--dd-sheet); stroke: var(--dd-ink); stroke-width: 1.6; stroke-linejoin: round; }
+.dd-well { fill: var(--dd-fill); stroke: var(--dd-ink); stroke-width: 1; }
+.dd-slot { fill: none; stroke: var(--dd-ink2); stroke-width: 0.8; stroke-dasharray: 4 3; }
+.dd-hug { fill: var(--dd-fill2); stroke: var(--dd-ink); stroke-width: 1; }
+.dd-thin { fill: none; stroke: var(--dd-ink); stroke-width: 0.8; }
+.dd-ph { fill: none; stroke: var(--dd-ink3); stroke-width: 0.8; stroke-dasharray: 14 3 3 3; }
+.dd-cl { fill: none; stroke: var(--dd-ink3); stroke-width: 0.7; stroke-dasharray: 16 3 2 3; }
+.dd-dl { fill: none; stroke: var(--dd-ink); stroke-width: 0.7; }
+.dd-ext { fill: none; stroke: var(--dd-ink); stroke-width: 0.55; }
+.dd-arrow { fill: var(--dd-ink); }
+.dd-hl { stroke: var(--dd-ink2); stroke-width: 0.7; }
+/* Hatched shapes take their fill from the attribute, so this class must not set one. */
+.dd-hs { stroke: var(--dd-ink); stroke-width: 0.8; }
+.dd-env { fill: none; stroke: var(--dd-ink); stroke-width: 0.8; stroke-dasharray: 10 3 2 3; }
+.dd-lead { fill: none; stroke: var(--dd-ink); stroke-width: 0.7; }
+.dd-dot { fill: var(--dd-ink); }
+.dd-nb { fill: var(--dd-sheet); stroke: var(--dd-ink); stroke-width: 0.9; }
+
+/* Lettering. Dimension text knocks the lines out behind it. */
+.dd-dt { fill: var(--dd-ink); font-size: 11px; paint-order: stroke; stroke: var(--dd-sheet); stroke-width: 4px; stroke-linejoin: round; }
+.dd-dts { fill: var(--dd-ink2); font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase; paint-order: stroke; stroke: var(--dd-sheet); stroke-width: 3px; }
+.dd-sl { fill: var(--dd-ink2); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; }
+.dd-nt { fill: var(--dd-ink); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; }
+.dd-nth { fill: var(--dd-ink); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; }
+.dd-vt { fill: var(--dd-ink); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
+.dd-nbt { fill: var(--dd-ink); font-size: 9.5px; }
+.dd-th { fill: var(--dd-ink); font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; }
+.dd-tc { fill: var(--dd-ink); font-size: 10px; font-variant-numeric: tabular-nums; }
+
+/*
+ * Exploded layers are drawn in component px under an axonometric matrix. --u undoes that matrix's scale,
+ * so line weights and dashes match the rest of the sheet, and stay constant while a layer lifts in the film.
+ */
+.dd-iso .dd-obj { stroke-width: calc(1.6px * var(--u, 1)); }
+.dd-iso .dd-well, .dd-iso .dd-hug { stroke-width: calc(1px * var(--u, 1)); }
+.dd-iso .dd-thin, .dd-iso .dd-hs { stroke-width: calc(0.8px * var(--u, 1)); }
+.dd-iso .dd-slot { stroke-width: calc(0.8px * var(--u, 1)); stroke-dasharray: calc(4px * var(--u, 1)) calc(3px * var(--u, 1)); }
+.dd-iso .dd-ph {
+  stroke-width: calc(0.8px * var(--u, 1));
+  stroke-dasharray: calc(14px * var(--u, 1)) calc(3px * var(--u, 1)) calc(3px * var(--u, 1)) calc(3px * var(--u, 1));
+}
+
+/* The vertical film: a tall stage with the sheet's name above it and its key variables below. */
+.dd-film { display: grid; min-height: 100vh; place-items: center; background: var(--dd-fill2); }
+.dd-film__stage { position: relative; overflow: hidden; background: var(--dd-sheet); }
+.dd-film__logo { position: absolute; top: 28px; left: 28px; border-radius: 11px; }
+.dd-film__stage .dd-sheet { width: 100%; min-width: 0; height: 100%; }
+.dd-film__bench { position: absolute; top: 0; left: -10000px; visibility: hidden; }
+.dd-poster-name { fill: var(--dd-ink); font-size: 210px; letter-spacing: 0.1em; text-transform: uppercase; }
+.dd-poster-label { fill: var(--dd-ink2); font-size: 30px; letter-spacing: 0.08em; text-transform: uppercase; }
+.dd-poster-value { fill: var(--dd-ink); font-size: 76px; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }

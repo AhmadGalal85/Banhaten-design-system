@@ -123,6 +123,15 @@ export const explorationSections: ExplorationSection[] = [
           "A 28-second film after Plane’s Propel launch: type weights and scale, single components shown large, surfaces, icon sizes, the ten brand themes, then whole screens and an end card. One clock, so it can be scrubbed and recorded.",
         title: "Showcase film",
       },
+      {
+        date: "7 Dec 2026",
+        fullScreen: true,
+        href: "#dimensional-drawing",
+        status: awaitingVerdict,
+        summary:
+          "A component drawn like hardware, after Enes Ozturk’s dimensional-drawing skill: a plan with every distance named, exploded layers, detail views and tables that tie each code to its token. Modal, Card and Button, all measured from the live component.",
+        title: "Dimensional drawing",
+      },
     ],
   },
   {
