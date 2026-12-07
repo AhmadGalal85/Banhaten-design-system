@@ -69,6 +69,7 @@ Design-system components use semantic props and tokens. Appearance presets may c
 - [Slider](./slider.md): accessible value and range control with single, range, multi-thumb, vertical, ticked, pill, tone, size, disabled, and RTL variants.
 - [Skeleton](./skeleton.md): token-built loading placeholders for text, avatars, actions, forms, cards, lists, tables, shimmer motion, and RTL surfaces.
 - [Social Button](./social-button.md): deprecated, removal planned for 0.15.0; use Button with the provider's logo.
+- [Sparkline](./sparkline.md): a small trend line with an area fade in a chart series color, for table rows and stat cards.
 - [Spinner](./spinner.md): compact steady and dynamic loading spinners with inherited color and tokenized sizing.
 - [Status Dot](./status-dot.md): a small colored dot in an icon-sized slot, before a label that says the status.
 - [Steps](./steps.md): horizontal and vertical progress indicators with icon or number markers, item-level slots/actions, and RTL support.

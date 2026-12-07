@@ -512,6 +512,15 @@ export const staticPageDefinitions = [
     label: "Status Dot",
   },
   {
+    aliases: ["spark-line", "trend-line", "mini-chart"],
+    group: "Components",
+    href: "#sparkline",
+    icon: ShowChartIcon,
+    id: "sparkline",
+    kind: "component",
+    label: "Sparkline",
+  },
+  {
     group: "Patterns",
     href: "#banner",
     icon: VerifiedIcon,

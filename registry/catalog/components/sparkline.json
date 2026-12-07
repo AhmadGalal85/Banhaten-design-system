@@ -1,0 +1,102 @@
+{
+  "description": "A small trend line with a fade underneath, in a chart series color, for table rows, stat cards, and lists where a full chart is too much.",
+  "lifecycle": "beta",
+  "since": "unreleased",
+  "dependencies": {},
+  "parts": [
+    "Sparkline"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/sparkline.tsx",
+      "values": [
+        "Sparkline"
+      ]
+    }
+  ],
+  "props": {
+    "data": {
+      "type": "number[]",
+      "default": null,
+      "description": "Required. The values, oldest first. Fewer than two values, or all equal values, draw a flat line across the middle."
+    },
+    "color": {
+      "type": "\"brand\" | \"success\" | \"warning\" | \"danger\" | \"information\" | \"purple\" | \"aqua\" | \"fuchsia\" | \"neutral\"",
+      "default": "brand",
+      "description": "The series color, from the chart categorical palette; neutral uses the chart neutral."
+    },
+    "area": {
+      "type": "boolean",
+      "default": true,
+      "description": "Fades the series color under the line, from --bh-chart-area-opacity at the top to clear at the bottom, as area charts do."
+    },
+    "width": {
+      "type": "number",
+      "default": 96,
+      "description": "Width in px; the values spread evenly across it."
+    },
+    "height": {
+      "type": "number",
+      "default": 28,
+      "description": "Height in px."
+    },
+    "strokeWidth": {
+      "type": "number",
+      "default": null,
+      "description": "Line width in px. Without it the line uses the chart line width, --bh-icon-stroke-200 (2px)."
+    },
+    "label": {
+      "type": "string",
+      "default": null,
+      "description": "Names the trend for screen readers (role img). Without it or aria-label the sparkline is decorative and hidden from assistive technology."
+    }
+  },
+  "colors": [
+    "brand",
+    "success",
+    "warning",
+    "danger",
+    "information",
+    "purple",
+    "aqua",
+    "fuchsia",
+    "neutral"
+  ],
+  "defaults": {
+    "colors": "brand"
+  },
+  "recommendedFor": [
+    "A trend beside a number in a table row, stat card, or list item",
+    "Many small series side by side where axes and tooltips would be noise"
+  ],
+  "avoidWhen": [
+    "Readers need exact values, axes, or a tooltip; use a Line or Area chart",
+    "The only place a trend is stated; say the change in text, such as +12%"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "Time runs with the reading direction, as in the charts: right to left, the line is mirrored so the latest value sits at the start."
+  },
+  "files": [
+    {
+      "source": "components/sparkline.tsx",
+      "target": "{{ui}}/sparkline.tsx"
+    }
+  ],
+  "examples": [
+    "examples/sparkline-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-chart-area-opacity",
+    "--bh-chart-categorical-aqua",
+    "--bh-chart-categorical-brand",
+    "--bh-chart-categorical-danger",
+    "--bh-chart-categorical-fuchsia",
+    "--bh-chart-categorical-information",
+    "--bh-chart-categorical-purple",
+    "--bh-chart-categorical-success",
+    "--bh-chart-categorical-warning",
+    "--bh-chart-neutral-default",
+    "--bh-icon-stroke-200"
+  ]
+}

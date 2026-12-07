@@ -25,6 +25,7 @@ const CompanyLogoComponentPage = lazyPage(() => import("../pages/CompanyLogoPage
 const FeaturedIconComponentPage = lazyPage(() => import("../pages/FeaturedIconPage"), (module) => module.FeaturedIconPage)
 const PaymentIconComponentPage = lazyPage(() => import("../pages/PaymentIconPage"), (module) => module.PaymentIconPage)
 const StatusDotComponentPage = lazyPage(() => import("../pages/StatusDotPage"), (module) => module.StatusDotPage)
+const SparklineComponentPage = lazyPage(() => import("../pages/SparklinePage"), (module) => module.SparklinePage)
 const ButtonComponentPage = lazyPage(() => import("../pages/ButtonPage"), (module) => module.ButtonPage)
 const ButtonGroupComponentPage = lazyPage(() => import("../pages/ButtonGroupPage"), (module) => module.ButtonGroupPage)
 const AppHeaderComponentPage = lazyPage(() => import("../pages/AppHeaderPage"), (module) => module.AppHeaderPage)
@@ -270,6 +271,7 @@ const staticPageRoutes = {
   "featured-icon": () => <FeaturedIconComponentPage />,
   "payment-icon": () => <PaymentIconComponentPage />,
   "status-dot": () => <StatusDotComponentPage />,
+  sparkline: () => <SparklineComponentPage />,
   tag: ({ direction, tokens }) => (
     <TagComponentPage direction={direction} tokens={tokens} />
   ),
