@@ -105,6 +105,15 @@ export const explorationSections: ExplorationSection[] = [
           "A token test: a whole CRM (Accounts with filters, board and forecast, Insights, Apps, Settings, Copilot, the account panel and a command palette) rebuilt from a reference with Banhaten tokens only and no library components, in light and dark.",
         title: "One more test",
       },
+      {
+        date: "7 Dec 2026",
+        fullScreen: true,
+        href: "#morph",
+        status: awaitingVerdict,
+        summary:
+          "Eight controls shown as one thing changing shape: checkbox, toggle, stepper, segmented control, three sliders and a radio morph into each other, with an X-ray of sizes and tokens read from the live parts.",
+        title: "Shape shift",
+      },
     ],
   },
   {
