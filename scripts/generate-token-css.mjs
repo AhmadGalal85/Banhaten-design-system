@@ -213,6 +213,19 @@ function themeDeclarations(tokens, theme, colorMode) {
   )
 }
 
+// Every palette step that any theme or color mode aliases, such as
+// --bh-violet-400. Each step has one value everywhere, so all of them are
+// declared for every theme and mode: a palette token either exists in every
+// theme or not at all. Theme-relative `colors/*` aliases are not palette steps.
+function paletteDeclarations(tokens) {
+  return mergeDeclarations(
+    ...Object.values(tokens.tokens?.theme ?? {}).map((values) => primitiveAliasDeclarations(values)),
+    ...Object.values(tokens.tokens?.colorMode ?? {}).map((values) =>
+      primitiveAliasDeclarations(values, ["colors/"]),
+    ),
+  )
+}
+
 function colorModeDeclarations(tokens, colorMode) {
   const modeValues = tokens.tokens?.colorMode?.[colorMode] ?? {}
   const effects = {
@@ -221,6 +234,7 @@ function colorModeDeclarations(tokens, colorMode) {
   }
 
   return mergeDeclarations(
+    paletteDeclarations(tokens),
     primitiveAliasDeclarations(modeValues, ["colors/"]),
     liveTokenDeclarations(modeValues),
     Object.entries(effects).map(([name, token]) => [name, token.value]),

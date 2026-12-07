@@ -23,6 +23,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - Tokens: `--bh-bg-accent-sky-default`, so sky matches the other accents (`--bh-bg-accent-{color}-default`). Badge, Avatar, Progress, Status Dot, Steps, File Upload and Context Window use it.
 - Tokens: a sequential chart ramp for heatmaps and other one-hue scales: `--bh-chart-sequential-empty` and `--bh-chart-sequential-1` to `-4`, from light to strong blue. In dark mode the ramp runs from deep to bright blue, so the strongest step is still the most visible. Before, a heatmap had to borrow background, border and text blues. The Figma library has the matching `chart/sequential/*` variables.
 - Tokens: code text styles for IDs, keys and tabular tags, in the body-xs, body-2xs and body-3xs sizes: `.bh-text-code-xs-regular`, `-xs-medium`, `-2xs-regular`, `-2xs-medium`, `-3xs-regular` and `-3xs-medium` (`--bh-text-code-*`), set in `--bh-font-family-mono`. The Figma library adds `Code/code-*` text styles on a new `font-family-mono` variable (Geist Mono).
+- Tokens: every palette step the system uses (306, such as `--bh-violet-400`, `--bh-rose-300` and `--bh-sky-400`) is declared for every theme and color mode. Before, a step existed only in the themes that aliased it, so `var(--bh-violet-400)` was empty in the default gray theme. Each step has one value everywhere, and the token CSS is 0.7 KB smaller because the repeated declarations merged.
 
 ### Changed
 
