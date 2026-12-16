@@ -1,0 +1,4 @@
+#root { font-family: var(--bh-font-family); background: #2049e9; }
+#root *, #root *::before, #root *::after { animation: none !important; transition: none !important; }
+.ping-mark rect { fill: var(--disc); }
+.ping-mark g { fill: var(--petals); }

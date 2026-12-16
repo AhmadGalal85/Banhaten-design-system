@@ -1,0 +1,62 @@
+[
+  {
+    "at": 0, "still": 0.67,
+    "en": ["The first ping", "A red badge lands on the bell. A click sends two rings across the screen and stretches the icon button into an invitation toast."],
+    "ar": ["أول رنّة", "تظهر شارة حمراء فوق الجرس. بنقرة واحدة تنطلق موجتان ويتّسع زر الجرس ليعرض إشعار الدعوة."]
+  },
+  {
+    "at": 2.4, "still": 3,
+    "en": ["Room to grow", "Watch the guides as View opens the dialog. The 20 px side padding holds, and the 16 px gap between the bell and message becomes the gap between the date and event name."],
+    "ar": ["مساحة للتوسّع", "تتبّع خطوط القياس عند فتح الدعوة. تبقى الحواف الداخلية بعرض ٢٠ بكسل، وتنتقل مسافة الـ١٦ بكسل بين الجرس والرسالة إلى ما بين التاريخ واسم الحفل."]
+  },
+  {
+    "at": 4, "still": 5.56,
+    "en": ["An invitation unfolds", "The bell tile becomes a calendar. The cover slides into the same surface, guests gather beneath the date, and the small View button widens into Reserve seats."],
+    "ar": ["الدعوة تنفتح", "يتحوّل الجرس إلى تقويم، وتظهر صورة الحفل وصور الضيوف. يتّسع زر العرض ليصبح زر حجز المقاعد."]
+  },
+  {
+    "at": 6.25, "still": 7.8,
+    "en": ["Reading from the right", "Switching to Arabic moves the date, close button and avatars to their new positions. The action arrow turns left while the painting keeps its orientation."],
+    "ar": ["من اليمين إلى اليسار", "عند اختيار العربية يتغيّر موضع التاريخ وزر الإغلاق وصور الحضور. يشير سهم الحجز إلى اليسار وتحتفظ اللوحة باتجاهها."]
+  },
+  {
+    "at": 8.45, "still": 10.85,
+    "en": ["Two seats, please", "The Arabic action opens a drawer from the left. The cover fills the other side. A segmented control selects two seats and the confirmation button updates."],
+    "ar": ["مقعدان من فضلك", "تدخل لوحة الحجز من اليسار وتملأ صورة الحفل الجهة المقابلة. يتغيّر نص زر التأكيد فور اختيار مقعدين."]
+  },
+  {
+    "at": 11.4, "still": 13.25,
+    "en": ["From checkmark to ticket", "The drawer folds around the checkmark. As the card opens again, the checkmark lands in the status badge on a bilingual ticket with wallet and QR actions."],
+    "ar": ["من علامة التأكيد إلى التذكرة", "تطوى اللوحة حول علامة التأكيد، ثم تنتقل العلامة إلى شارة على تذكرة باللغتين مع زرين للمحفظة ورمز الاستجابة السريعة."]
+  },
+  {
+    "at": 13.4, "still": 17.9,
+    "en": ["Seven levels of elevation", "The card lifts through Banhaten’s seven shadow levels on white. At level seven, coral and then a floral image pass behind the same edge and shadow."],
+    "ar": ["سبعة مستويات للارتفاع", "ترتفع البطاقة عبر مستويات الظلال السبعة فوق خلفية بيضاء. عند المستوى السابع تتغيّر الخلفية إلى لون مرجاني ثم صورة زهور، وتبقى حافة البطاقة وظلالها ثابتة."]
+  },
+  {
+    "at": 19, "still": 20.32,
+    "en": ["Ten themes on one record", "The ticket cover shrinks into album art. A record spins out of the player. Each half-second note changes the label, waveform and playback controls to another theme."],
+    "ar": ["عشر سمات على أسطوانة واحدة", "تصغر صورة التذكرة لتصبح غلاف ألبوم وتخرج أسطوانة من المشغّل. كل نصف ثانية يتغيّر لون الأسطوانة والموجة الصوتية وأزرار التشغيل مع النغمة."]
+  },
+  {
+    "at": 25.12, "still": 27.52,
+    "en": ["Beyond the player", "Dark mode sweeps out from the record. The camera pulls back to reveal working examples of focus mode, team lists, profiles, meetings, notifications and course progress in both languages."],
+    "ar": ["ما وراء المشغّل", "ينتشر الوضع الداكن من مركز الأسطوانة. تتراجع الكاميرا لتكشف بطاقات التركيز والفِرق والملفات الشخصية والاجتماعات والإشعارات وتقدّم الدروس باللغتين."]
+  },
+  {
+    "at": 29.36, "still": 30.92,
+    "en": ["Four mobile screens", "Alternating columns travel in opposite directions. Four phone layouts take their place with delivery tracking, membership, a travel card and plan options."],
+    "ar": ["أربع شاشات للهاتف", "تنزلق الأعمدة في اتجاهين متعاكسين وتحلّ محلّها شاشات تتبّع التوصيل واختيار العضوية وبطاقة السفر وباقات الخدمة."]
+  },
+  {
+    "at": 31.5, "still": 34.98,
+    "en": ["From phone to desktop", "The phones part to reveal a store dashboard. A second pullback places it among eight more screens, from a clinic dashboard to an AI approval flow."],
+    "ar": ["من الهاتف إلى الحاسوب", "تبتعد شاشات الهاتف لتكشف لوحة المتجر، ثم تتراجع الكاميرا مجددًا فتظهر ثماني شاشات أخرى من بينها لوحة عيادة وشاشة موافقة على مهمة للذكاء الاصطناعي."]
+  },
+  {
+    "at": 35.3, "still": 39.3,
+    "en": ["Eight screens, one mark", "The middle window closes. The other eight turn into the four squares and four diamonds of the Banhaten mark. The opening rings return for the last three notes."],
+    "ar": ["ثماني شاشات وشعار واحد", "تُغلق النافذة الوسطى وتتحوّل الشاشات الثماني إلى أربعة مربعات وأربعة معيّنات تكوّن شعار بنهاتن. تعود موجات البداية مع النغمات الثلاث الأخيرة."]
+  }
+]
