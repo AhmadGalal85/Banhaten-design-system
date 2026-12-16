@@ -1,0 +1,26 @@
+html, body, #root {
+  margin: 0;
+  overflow: hidden;
+  width: 1920px;
+  height: 1080px;
+  background: #f6f8ff;
+  font-family: var(--bh-font-family);
+  color: #0b1428;
+}
+
+#root * { transition: none !important; }
+#root :not(.bh-film, .bh-film *) { animation: none !important; }
+
+.bw-rosette svg rect { fill: var(--disc); }
+.bw-rosette svg g { fill: var(--petal); }
+.bw-rosette svg path {
+  transform-origin: 14px 14px;
+  transform: rotate(calc((1 - var(--progress)) * -55deg)) scale(calc(1 + (1 - var(--progress)) * 1.9));
+}
+.bw-rosette svg path:nth-child(even) {
+  transform: rotate(calc((1 - var(--progress)) * 40deg)) scale(calc(1 + (1 - var(--progress)) * 3.6));
+}
+
+.bw-blueprint > section > :not(.bh-film) { display: none; }
+.bw-blueprint .bh-film { border-radius: 0; }
+.bw-blueprint > section { display: block; }
