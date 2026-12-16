@@ -487,6 +487,7 @@ function countNumberTokens(prefix: string) {
 
 /** What each Foundation page shows, counted from the same sources the pages read. */
 const foundationCounts: Partial<Record<PlaygroundPage, string>> = {
+  installation: "Set up your first component",
   colors: plural(
     new Set([
       ...Object.keys(tokenCatalog.tokens.colorMode.light ?? {}),

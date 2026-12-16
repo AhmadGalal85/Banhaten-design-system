@@ -99,6 +99,7 @@ const ColorsPage = lazyPage(() => import("./colors-page"), (module) => module.Co
 const OpacityPage = lazyPage(() => import("./foundation-pages"), (module) => module.OpacityPage)
 const ChangelogPage = lazyPage(() => import("./changelog-page"), (module) => module.ChangelogPage)
 const OverviewPage = lazyPage(() => import("./token-pages"), (module) => module.OverviewPage)
+const InstallationPage = lazyPage(() => import("./installation-page"), (module) => module.InstallationPage)
 const RadiusTokensPage = lazyPage(() => import("./foundation-pages"), (module) => module.RadiusTokensPage)
 const ElevationPage = lazyPage(() => import("./foundation-pages"), (module) => module.ElevationPage)
 const LayoutPage = lazyPage(() => import("./layout-page"), (module) => module.LayoutPage)
@@ -125,6 +126,7 @@ type StaticPageRenderer = (context: RouteContext) => ReactNode
 type DirectStaticPageId = Exclude<StaticPlaygroundPage, NewComponentPageId>
 
 const staticPageRoutes = {
+  installation: ({ direction }) => <InstallationPage direction={direction} />,
   overview: () => <OverviewPage />,
   changelog: () => <ChangelogPage />,
   demos: () => <DemosPage />,
