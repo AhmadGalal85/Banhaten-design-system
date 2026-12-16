@@ -298,6 +298,25 @@ function importLineFor(name: string) {
   return `import { ${materialName(name)} as ${name} } from "${isFilled(name) ? filledModule : outlineModule}"`
 }
 
+function IconPreview({
+  icon: Icon,
+  size = "var(--bh-icon-size-default)",
+  className,
+}: {
+  icon: MaterialIcon
+  size?: number | string
+  className?: string
+}) {
+  return (
+    <span
+      className="bh-smooth-icon inline-flex shrink-0 items-center justify-center"
+      style={{ width: size, height: size }}
+    >
+      <Icon aria-hidden="true" className={className} size={size} />
+    </span>
+  )
+}
+
 export function IconsPage() {
   const [rawQuery, setRawQuery] = React.useState("")
   const [group, setGroup] = React.useState<IconGroupId | "all">("all")
@@ -371,17 +390,14 @@ export function IconsPage() {
                       preview: (
                         <span className="flex h-20 items-center justify-center gap-6 rounded-lg bg-[var(--bh-bg-subtle)]">
                           {[16, 20, 24].map((size) => (
-                            <Icon key={size} aria-hidden="true" size={size} />
+                            <IconPreview key={size} icon={Icon} size={size} />
                           ))}
                         </span>
                       ),
                     }}
                   >
                     <span className="grid justify-items-center gap-2 rounded-lg px-1 py-3 transition-colors group-hover/token:bg-[var(--bh-bg-subtle-hover)]">
-                      <Icon
-                        aria-hidden="true"
-                        className="size-[var(--bh-icon-size-default)] text-foreground"
-                      />
+                      <IconPreview icon={Icon} className="text-foreground" />
                       <span className="max-w-full truncate text-xs text-muted-foreground">
                         {displayName(name)}
                       </span>
@@ -436,7 +452,7 @@ function IconAnatomy() {
             >
               <span className="grid justify-items-center gap-2">
                 {/* Drawn four times larger so the slot is visible. */}
-                <span className="relative grid size-20 place-items-center rounded-sm bg-[var(--bh-bg-accent-sky-subtle)] shadow-[inset_0_0_0_1px_var(--bh-border-accent-sky-strong)]">
+                <span className="bh-smooth-icon relative flex size-20 items-center justify-center rounded-sm bg-[var(--bh-bg-accent-sky-subtle)] shadow-[inset_0_0_0_1px_var(--bh-border-accent-sky-strong)]">
                   <InfoIcon aria-hidden="true" className="size-20" />
                 </span>
                 <span className="text-xs text-muted-foreground">20 in 20, at 4×</span>
@@ -448,7 +464,7 @@ function IconAnatomy() {
                 ["Control 14/20", "--bh-text-body-sm-medium"],
               ].map(([label, token]) => (
                 <span key={label} className="flex items-center gap-2">
-                  <span className="grid size-[var(--bh-icon-slot-size-default)] place-items-center">
+                  <span className="bh-smooth-icon flex size-[var(--bh-icon-slot-size-default)] items-center justify-center">
                     <CheckCircleIcon
                       aria-hidden="true"
                       className="size-[var(--bh-icon-size-default)] text-[var(--bh-content-success-default)]"
@@ -476,8 +492,8 @@ function IconAnatomy() {
             {stylePairs.map(([label, Outline, Filled]) => (
               <span key={label} className="grid justify-items-center gap-2 rounded-lg py-2">
                 <span className="flex items-center gap-3">
-                  <Outline aria-hidden="true" className="size-8" />
-                  <Filled aria-hidden="true" className="size-8" />
+                  <IconPreview icon={Outline} size="var(--bh-space-6xl-32)" />
+                  <IconPreview icon={Filled} size="var(--bh-space-6xl-32)" />
                 </span>
                 <span className="text-xs font-medium">{label}</span>
               </span>
