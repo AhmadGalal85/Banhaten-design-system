@@ -110,6 +110,7 @@ const AiLabPage = lazyPage(() => import("../pages/ai-lab"), (module) => module.A
 const ThemeLabPage = lazyPage(() => import("./theme-lab"), (module) => module.ThemeLabPage)
 const TestLabV2Page = lazyPage(() => import("./test-lab-v2"), (module) => module.TestLabV2Page)
 const ExamplesPage = lazyPage(() => import("./examples"), (module) => module.ExamplesPage)
+const ShowcasePage = lazyPage(() => import("./showcase-page"), (module) => module.ShowcasePage)
 const ExplorationsPage = lazyPage(() => import("./explorations-page"), (module) => module.ExplorationsPage)
 
 type RouteContext = {
@@ -124,10 +125,11 @@ type StaticPageRenderer = (context: RouteContext) => ReactNode
 type DirectStaticPageId = Exclude<StaticPlaygroundPage, NewComponentPageId>
 
 const staticPageRoutes = {
-  installation: ({ direction }) => <InstallationPage direction={direction} />,
   overview: () => <OverviewPage />,
+  installation: ({ direction }) => <InstallationPage direction={direction} />,
   changelog: () => <ChangelogPage />,
   examples: () => <ExamplesPage />,
+  showcase: () => <ShowcasePage />,
   explorations: () => <ExplorationsPage />,
   "component-matrix": () => <ComponentMatrixPage />,
   colors: ({ theme, tokens }) => <ColorsPage activeMode={theme} tokens={tokens} />,

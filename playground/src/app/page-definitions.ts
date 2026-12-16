@@ -56,6 +56,7 @@ import {
 
 export type StaticPageGroup =
   | "Foundation"
+  | "Showcase"
   | "Components"
   | "Charts"
   | "Patterns"
@@ -103,6 +104,7 @@ export type StaticPageDefinition = {
  */
 export const staticPageGroupDefinitions = [
   { icon: LayersIcon, id: "Foundation", title: "Foundation" },
+  { icon: WandStarsIcon, id: "Showcase", title: "Showcase" },
   { icon: CategoryIcon, id: "Components", sortByLabel: true, title: "Components" },
   { icon: MonitoringIcon, id: "Charts", title: "Charts" },
   { icon: WidgetsIcon, id: "Patterns", title: "Patterns" },
@@ -122,6 +124,10 @@ export const staticPageDefinitions = [
     group: "Foundation",
     href: "#overview",
     icon: SpeedIcon,
+    id: "overview",
+    kind: "foundation",
+    label: "Overview",
+  },
   {
     aliases: ["install", "getting-started"],
     group: "Foundation",
@@ -130,10 +136,6 @@ export const staticPageDefinitions = [
     id: "installation",
     kind: "foundation",
     label: "Installation",
-  },
-    id: "overview",
-    kind: "foundation",
-    label: "Overview",
   },
   {
     aliases: ["changes", "release-notes", "releases"],
@@ -145,10 +147,20 @@ export const staticPageDefinitions = [
     label: "Changelog",
   },
   {
+    // Everything that shows the system at work; full-screen pages live in main.tsx.
+    aliases: ["showcases", "gallery-overview"],
+    group: "Showcase",
+    href: "#showcase",
+    icon: WandStarsIcon,
+    id: "showcase",
+    kind: "foundation",
+    label: "Overview",
+    layout: { docsToc: false, wideContent: true },
+  },
+  {
     aliases: [
       "examples-overview",
       "screens",
-      "showcase",
       "examples-dashboards",
       "examples-tables",
       "examples-reports",
@@ -165,7 +177,7 @@ export const staticPageDefinitions = [
       "examples-cards",
       "examples-widgets",
     ],
-    group: "Foundation",
+    group: "Showcase",
     href: "#examples",
     icon: DashboardIcon,
     id: "examples",
@@ -176,7 +188,7 @@ export const staticPageDefinitions = [
 
   {
     // Everything under review in one place; full-screen experiments live in main.tsx.
-    aliases: ["exploration", "experiments", "review", "showcases"],
+    aliases: ["exploration", "experiments", "review"],
     group: "Internal",
     href: "#explorations",
     icon: ExperimentIcon,
