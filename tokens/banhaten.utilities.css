@@ -202,6 +202,29 @@
 }
 
 /*
+ * Chrome on Windows can paint curves with only three intermediate shades.
+ * Give the symbol its own double-size raster, then composite it at the
+ * original size. Without will-change, Chrome can combine the two scales
+ * before painting and the jagged edges return.
+ *
+ * Use only on fixed, centered flex slots. Zoom enlarges the layout box, so
+ * applying this to inline icons would change spacing. Match the Material
+ * Symbols SVG signature to leave spinners, logos and custom drawings alone.
+ */
+@layer base {
+  @media screen and (max-resolution: 2dppx) {
+    @supports (zoom: 2) {
+      .bh-smooth-icon > :where(svg[viewBox="0 -960 960 960"][fill="currentColor"]:only-child) {
+        flex-shrink: 0;
+        zoom: 2;
+        transform: scale(0.5);
+        will-change: transform;
+      }
+    }
+  }
+}
+
+/*
  * Sharp text on floating surfaces (popovers, menus, dialogs, sheets, toasts).
  *
  * Floating surfaces get their own GPU layer. At 150% screen scale and above,

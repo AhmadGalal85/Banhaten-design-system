@@ -22,6 +22,20 @@ import { CheckCircle as CheckCircleFilledIcon } from "@nine-thirty-five/material
 
 The spinner, the menu spinner and the Approval Card countdown pie are still drawn by hand: they are animated graphics, not icons from a set.
 
+## Smoothing small curves
+
+At 150% scaling in Chrome on Windows, a smooth SVG curve can show visible steps. In the Featured Icon examples we measured only three shades between the icon and its background. Changing the icon weight or adding a stroke changes the drawing without addressing how the browser paints the edge.
+
+For a single static Material Symbol in a fixed, centered flex slot, put `bh-smooth-icon` on the slot. Featured Icon, dialog and status icons already use it. The browser can paint the glyph at twice its size and scale it back to the original dimensions on screens up to 2dppx.
+
+```tsx
+<span className="bh-smooth-icon inline-flex size-[var(--bh-icon-slot-size-default)] shrink-0 items-center justify-center">
+  <CheckCircleIcon className="size-[var(--bh-icon-size-default)]" />
+</span>
+```
+
+Keep inline, percentage-sized and animated icons on their usual rendering path. The larger layout box needs a fixed slot, and each smoothed icon can use a separate compositor layer. Avoid enabling it across dense lists or tables.
+
 ## Packs That Were Reviewed
 
 The other serious candidates were:
