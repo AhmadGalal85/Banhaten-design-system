@@ -169,7 +169,7 @@ const Alert = React.forwardRef<HTMLElement, AlertProps>(function Alert(
       >
         <span
           data-slot="alert-icon"
-          className="inline-flex size-[var(--bh-alert-icon-slot-size)] shrink-0 items-center justify-center text-[var(--alert-icon)]"
+          className="bh-smooth-icon inline-flex size-[var(--bh-alert-icon-slot-size)] shrink-0 items-center justify-center text-[var(--alert-icon)]"
         >
           {icon ?? <AlertStatusIcon status={resolvedStatus} />}
         </span>

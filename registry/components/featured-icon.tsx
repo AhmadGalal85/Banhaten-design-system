@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils"
  * Sizes: sm 32 / lg 48 / xl 60 with 20 / 24 / 32 icons.
  */
 const featuredIconVariants = cva(
-  "inline-flex shrink-0 items-center justify-center [&_svg]:shrink-0",
+  "bh-smooth-icon inline-flex shrink-0 items-center justify-center [&_svg]:shrink-0",
   {
     variants: {
       variant: {

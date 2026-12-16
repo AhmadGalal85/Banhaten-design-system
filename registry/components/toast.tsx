@@ -165,7 +165,7 @@ function ToastCard({
         <span
           data-slot="toast-icon"
           className={cn(
-            "inline-flex size-[var(--bh-icon-slot-size-default)] shrink-0 items-center justify-center",
+            "bh-smooth-icon inline-flex size-[var(--bh-icon-slot-size-default)] shrink-0 items-center justify-center",
             intentIconColor[intent]
           )}
         >

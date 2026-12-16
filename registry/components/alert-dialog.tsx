@@ -312,7 +312,7 @@ function AlertDialogIcon({
       data-slot="alert-dialog-icon"
       className={cn(
         // Featured Icon, Circle light, 48px with a 24px glyph.
-        "inline-flex size-[var(--bh-space-8xl-48)] shrink-0 items-center justify-center rounded-[var(--bh-radius-full)] [&>svg]:size-[var(--bh-space-5xl-24)]",
+        "bh-smooth-icon inline-flex size-[var(--bh-space-8xl-48)] shrink-0 items-center justify-center rounded-[var(--bh-radius-full)] [&>svg]:size-[var(--bh-space-5xl-24)]",
         intentClassNames[intent],
         className
       )}

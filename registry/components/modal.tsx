@@ -532,7 +532,7 @@ function ModalHeaderIcon({
       data-intent={intent}
       data-slot="modal-header-icon"
       className={cn(
-        "inline-flex size-[var(--bh-space-5xl-24)] shrink-0 items-center justify-center [&>svg]:size-[var(--bh-space-5xl-24)]",
+        "bh-smooth-icon inline-flex size-[var(--bh-space-5xl-24)] shrink-0 items-center justify-center [&>svg]:size-[var(--bh-space-5xl-24)]",
         modalHeaderIconIntentClassNames[intent],
         className
       )}
@@ -555,7 +555,7 @@ function ModalFeaturedIcon({
       data-slot="modal-featured-icon"
       data-tone={tone}
       className={cn(
-        "inline-flex size-[var(--bh-space-8xl-48)] shrink-0 items-center justify-center rounded-[var(--bh-radius-full)] [&>svg]:size-[var(--bh-space-5xl-24)]",
+        "bh-smooth-icon inline-flex size-[var(--bh-space-8xl-48)] shrink-0 items-center justify-center rounded-[var(--bh-radius-full)] [&>svg]:size-[var(--bh-space-5xl-24)]",
         modalFeaturedIconToneClassNames[tone],
         className
       )}

@@ -76,7 +76,7 @@ const ApprovalFrame = React.forwardRef<HTMLDivElement, ApprovalFrameProps>(
         {...props}
       >
         <div data-slot="approval-card-header">
-          <span aria-hidden="true" data-slot="approval-card-icon" data-tone={tone}>
+          <span aria-hidden="true" className="bh-smooth-icon" data-slot="approval-card-icon" data-tone={tone}>
             {icon}
           </span>
           <div data-slot="approval-card-title" dir="auto">

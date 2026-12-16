@@ -196,7 +196,7 @@ const ItemMedia = React.forwardRef<HTMLDivElement, ItemMediaProps>(
           (variant === "tile" || variant === "logo" || variant === "image") &&
             "size-[var(--bh-item-media-size-current)] overflow-hidden rounded-[var(--bh-item-media-radius-current)]",
           variant === "tile" &&
-            "bg-[var(--bh-bg-muted)] text-[var(--bh-content-default)] group-aria-disabled/item:text-[var(--bh-content-disabled)]",
+            "bh-smooth-icon bg-[var(--bh-bg-muted)] text-[var(--bh-content-default)] group-aria-disabled/item:text-[var(--bh-content-disabled)]",
           variant === "logo" &&
             `bg-[var(--bh-bg-raised)] ${itemOutline} outline-[color:var(--bh-border-subtle)] [&_img]:size-[var(--bh-item-icon-size-current)]`,
           variant === "avatar" &&
