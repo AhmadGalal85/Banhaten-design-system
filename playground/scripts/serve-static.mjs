@@ -16,6 +16,7 @@ const contentTypes = {
   ".json": "application/json; charset=utf-8",
   ".map": "application/json; charset=utf-8",
   ".md": "text/markdown; charset=utf-8",
+  ".mp4": "video/mp4",
   ".png": "image/png",
   ".svg": "image/svg+xml",
   ".txt": "text/plain; charset=utf-8",
@@ -59,11 +60,44 @@ function sendFile(response, filename) {
   createReadStream(filename).pipe(response);
 }
 
+// A chapter jump can be the first interaction, before the browser has
+// downloaded the movie. Media players request one byte range at a time.
+function sendVideo(request, response, filename, size) {
+  const headers = {
+    "Accept-Ranges": "bytes",
+    "Cache-Control": "no-cache",
+    "Content-Type": contentTypes[".mp4"],
+  };
+  const range = request.method === "GET" && /^bytes=(\d*)-(\d*)$/.exec(request.headers.range ?? "");
+  let start = 0;
+  let end = size - 1;
+  if (range && (range[1] || range[2])) {
+    start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+    if (range[1] && range[2]) end = Math.min(end, Number(range[2]));
+    if (start > end) {
+      response.writeHead(416, { ...headers, "Content-Range": `bytes */${size}` });
+      response.end();
+      return;
+    }
+    headers["Content-Range"] = `bytes ${start}-${end}/${size}`;
+  }
+  response.writeHead(headers["Content-Range"] ? 206 : 200, {
+    ...headers,
+    "Content-Length": end - start + 1,
+  });
+  if (request.method === "HEAD" || size === 0) return response.end();
+  const stream = createReadStream(filename, { start, end });
+  stream.on("error", () => response.destroy());
+  response.on("close", () => stream.destroy());
+  stream.pipe(response);
+}
+
 createServer(async (request, response) => {
   try {
     const pathname = resolveRequestPath(request.url);
     const filename = await findFile(pathname);
-    await stat(filename);
+    const file = await stat(filename);
+    if (extname(filename) === ".mp4") return sendVideo(request, response, filename, file.size);
     sendFile(response, filename);
   } catch {
     response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
