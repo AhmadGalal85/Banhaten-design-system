@@ -52,9 +52,11 @@ export const componentDocsChecklist = [
  */
 export function DocsAnchorNav({
   ariaLabel = "Page sections",
+  dir,
   items,
 }: {
   ariaLabel?: string
+  dir?: "ltr" | "rtl"
   items: DocsAnchorNavItem[]
 }) {
   const ids = React.useMemo(
@@ -70,9 +72,10 @@ export function DocsAnchorNav({
       activationMode="manual"
       className="mb-10 min-w-0"
       data-docs-anchor-nav
+      dir={dir}
       value={activeId ?? ids[0]}
     >
-      <TabsList aria-label={ariaLabel} size="md" variant="underline">
+      <TabsList aria-label={ariaLabel} dir={dir} size="md" variant="underline">
         {items.map((item, index) => {
           const id = ids[index]
           return (
@@ -566,10 +569,10 @@ export function CodeBlock({
   language?: string
 }) {
   const [copied, setCopied] = React.useState(false)
+  const codeRef = React.useRef<HTMLElement>(null)
   const lines = React.useMemo(
     () => splitTokenLines(tokenizeCode(code, language)),
     [code, language]
-  const codeRef = React.useRef<HTMLElement>(null)
   )
   const singleLine = lines.length === 1
   const numbered = !compact && lines.length > 1
@@ -579,10 +582,10 @@ export function CodeBlock({
     try {
       await window.navigator.clipboard.writeText(code)
     } catch {
+      if (codeRef.current) window.getSelection()?.selectAllChildren(codeRef.current)
       return
     }
 
-      if (codeRef.current) window.getSelection()?.selectAllChildren(codeRef.current)
     setCopied(true)
     window.setTimeout(() => setCopied(false), 1600)
   }
