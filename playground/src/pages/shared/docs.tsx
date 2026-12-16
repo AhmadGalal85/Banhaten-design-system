@@ -569,6 +569,7 @@ export function CodeBlock({
   const lines = React.useMemo(
     () => splitTokenLines(tokenizeCode(code, language)),
     [code, language]
+  const codeRef = React.useRef<HTMLElement>(null)
   )
   const singleLine = lines.length === 1
   const numbered = !compact && lines.length > 1
@@ -576,17 +577,18 @@ export function CodeBlock({
 
   const copyCode = async () => {
     try {
-      await window.navigator.clipboard?.writeText(code)
+      await window.navigator.clipboard.writeText(code)
     } catch {
       return
     }
 
+      if (codeRef.current) window.getSelection()?.selectAllChildren(codeRef.current)
     setCopied(true)
     window.setTimeout(() => setCopied(false), 1600)
   }
 
   return (
-    <div className="relative min-w-0">
+    <div className="relative min-w-0" dir="ltr">
       <Button
         aria-label={copied ? "Code copied" : "Copy code"}
         className={`absolute z-[var(--bh-z-raised)] size-7 bg-[var(--bh-bg-muted)] text-muted-foreground hover:text-foreground [&_svg]:size-4 ${
@@ -614,7 +616,7 @@ export function CodeBlock({
       >
         {/* The code carries the background too: a rounded scroller paints its own
             background behind the scrolling layer, and Chrome then drops ClearType. */}
-        <code className="block min-w-max bg-muted">
+        <code ref={codeRef} className="block min-w-max bg-muted">
           {lines.map((line, lineIndex) => (
             <span className="flex" key={lineIndex}>
               {numbered && (
