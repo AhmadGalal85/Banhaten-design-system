@@ -46,7 +46,7 @@ const variantsCode = `<div className="flex flex-wrap items-center gap-3">
 const sizesCode = `<div className="flex flex-wrap items-center gap-3">
   <Button size="sm">Small</Button>
   <Button size="md">Medium</Button>
-  <Button>Large</Button>
+  <Button size="lg">Large</Button>
   <Button size="xl">Extra large</Button>
   <Button size="2xl">2XL</Button>
 </div>`
@@ -319,7 +319,7 @@ const buttonAlternatives: DocAlternative[] = [
         <Button data-audit-button data-variant="default" data-size="md" size="md">
           Medium
         </Button>
-        <Button data-audit-button data-variant="default" data-size="md">
+        <Button data-audit-button data-variant="default" data-size="lg" size="lg">
           Large
         </Button>
         <Button data-audit-button data-variant="default" data-size="xl" size="xl">
