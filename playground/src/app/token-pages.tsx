@@ -425,6 +425,12 @@ export const catalogCssTokenNames = Array.from(
 )
 
 export function OverviewPage() {
+  // The landing page can link to a section before this lazy route has mounted.
+  React.useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (id.startsWith("overview-")) document.getElementById(id)?.scrollIntoView()
+  }, [])
+
   // Overview is the public front door: maintainer tools never appear here.
   const overviewGroups = getVisibleNavGroups(false)
     .map((group) => ({
