@@ -1,0 +1,305 @@
+.inspect-page {
+  --paper: var(--bh-bg-default);
+  --ink: var(--bh-content-default);
+  --quiet: var(--bh-content-muted);
+  --hairline: color-mix(in srgb, var(--ink) 14%, transparent);
+  --mono: "Geist Mono", monospace;
+  --size: clamp(48px, min(7.75vw, 12svh), 124px);
+  --gutter: clamp(22px, 4vw, 80px);
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--bh-font-family);
+  transition: background-color 200ms, color 200ms;
+}
+
+.inspect-bar {
+  display: flex;
+  align-items: center;
+  padding: clamp(20px, 3.5vh, 40px) var(--gutter);
+  font-size: 15px;
+  font-weight: 500;
+  gap: 18px;
+}
+
+.inspect-bar a, .inspect-bar button {
+  transition: color 160ms, background-color 160ms;
+  border-radius: 6px;
+}
+
+.inspect-bar a:hover, .inspect-locale:lang(en):hover { color: var(--bh-content-brand-default); }
+.inspect-page :focus-visible { outline: 2px solid var(--bh-border-focus); outline-offset: 4px; }
+
+.inspect-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -.04em;
+}
+.inspect-brand img { border-radius: 8px; }
+
+.inspect-version {
+  color: var(--quiet);
+  font: 12px var(--mono);
+  margin-inline-start: -8px;
+  padding: 3px 6px;
+  border: 1px solid var(--hairline);
+}
+
+.inspect-bar nav {
+  margin-inline-start: auto;
+  color: var(--bh-app-header-nav-item-content);
+  display: flex;
+  gap: clamp(16px, 2.4vw, 40px);
+  align-items: center;
+  border-inline-end: 1px solid var(--hairline);
+  padding-inline-end: clamp(18px, 2vw, 32px);
+}
+.inspect-bar nav a {
+  font-family: "Inter", "Noto Sans Arabic", sans-serif;
+}
+.inspect-bar nav a:hover { color: var(--ink); }
+.inspect-locale { min-height: 36px; padding-inline: 5px; font-size: 16px; }
+.inspect-locale:lang(ar) { font-weight: 600; }
+
+/* The title sets the scale for the inline components. */
+.inspect-canvas {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  padding: 48px var(--gutter) clamp(96px, 14svh, 164px);
+}
+.inspect-canvas::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(circle, color-mix(in srgb, var(--ink) 8%, transparent) .75px, transparent .95px) center / 20px 20px;
+  mask-image: radial-gradient(ellipse, black 44%, transparent 76%);
+  transition: opacity 240ms;
+}
+.inspect-page[data-guides="false"] .inspect-canvas::before { opacity: 0; }
+.inspect-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(36px, 5.8svh, 60px);
+  width: max-content;
+  max-width: 100%;
+}
+.inspect-title {
+  font-size: var(--size);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -.059em;
+}
+.inspect-line, .inspect-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: .205em;
+  white-space: nowrap;
+}
+.inspect-description {
+  margin-top: .56em;
+  font-size: .46em;
+  font-weight: 400;
+  line-height: 1.36;
+  letter-spacing: -.04em;
+  color: color-mix(in srgb, var(--ink) 78%, var(--paper));
+}
+.inspect-description :is(.inspect-line, .inspect-group) { column-gap: .24em; }
+.inspect-description:lang(ar) { line-height: 1.6; letter-spacing: normal; }
+.inspect-title:lang(ar), .inspect-brand:lang(ar), .inspect-locale:lang(ar) {
+  font-family: var(--bh-font-family-arabic), var(--bh-font-family);
+  letter-spacing: normal;
+}
+.inspect-page:dir(rtl) .inspect-title { font-size: calc(var(--size) * .93); line-height: 1.32; }
+.inspect-script:lang(en) { letter-spacing: -.04em; }
+.inspect-bilingual .inspect-arabic { font-size: .98em; line-height: 1; }
+.inspect-bilingual { border-radius: .14em; }
+.inspect-arrows {
+  width: .92em;
+  color: var(--bh-content-brand-default);
+}
+.inspect-arrows path { transition: transform 200ms ease-out; }
+.inspect-bilingual:is(:hover, :focus-visible) path:first-child { transform: translateX(4px); }
+.inspect-bilingual:is(:hover, :focus-visible) path:last-child { transform: translateX(-4px); }
+
+/* Shape the whole word in both layers. Only the vowel marks peek past the ink. */
+.inspect-arabic {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+.inspect-arabic > span {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  color: var(--bh-content-subtle);
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  clip-path: inset(-.5em 0 -.5em 100%);
+  transition: opacity 120ms, clip-path 180ms ease-in;
+}
+.inspect-arabic:is(:hover, :active) > span,
+.inspect-bilingual:focus-visible .inspect-arabic > span,
+.inspect-locale:is(:hover, :focus-visible) .inspect-arabic > span {
+  opacity: 1;
+  clip-path: inset(-.5em 0 -.5em 0);
+  transition: opacity 120ms, clip-path 360ms ease-out;
+}
+
+/* The underline shows the current theme and the next three in cycle order. */
+.inspect-theme {
+  position: relative;
+  font-weight: 500;
+  color: var(--bh-content-brand-default);
+  border-radius: .14em;
+  transition: color 180ms;
+}
+.inspect-spectrum {
+  position: absolute;
+  inset-inline: .035em;
+  bottom: .04em;
+  display: flex;
+  gap: .06em;
+  height: max(3px, .085em);
+  pointer-events: none;
+}
+.inspect-spectrum > span {
+  flex: 1;
+  background: var(--bh-interactive-brand-default);
+  border-radius: 99px;
+  transition: flex-grow 240ms ease, background-color 180ms;
+}
+.inspect-spectrum > :first-child { flex-grow: 3; }
+.inspect-theme:is(:hover, :focus-visible) .inspect-spectrum > :first-child { flex-grow: 1; }
+.inspect-theme:is(:hover, :focus-visible) .inspect-spectrum > :nth-child(2) { flex-grow: 3; }
+
+/* The frame and its corner handles paint outside the text flow. */
+.inspect-phrase { position: relative; }
+.inspect-phrase::before,
+.inspect-phrase::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  color: var(--bh-content-brand-default);
+  opacity: 0;
+  transition: opacity 140ms;
+}
+.inspect-phrase::before {
+  inset: .06em -.07em -.035em;
+  border: 1px solid currentColor;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+}
+.inspect-phrase::after {
+  --corner: linear-gradient(currentColor 0 0);
+  --handle: clamp(5px, .085em, 9px);
+  inset: calc(.06em - var(--handle) / 2) calc(-.07em - var(--handle) / 2) calc(-.035em - var(--handle) / 2);
+  background: var(--corner) left top, var(--corner) right top, var(--corner) left bottom, var(--corner) right bottom;
+  background-size: var(--handle) var(--handle);
+  background-repeat: no-repeat;
+}
+.inspect-page .inspect-phrase:focus-visible { outline: none; }
+.inspect-phrase[tabindex]:is(:hover, :focus-visible, :active)::before,
+.inspect-phrase[tabindex]:is(:hover, :focus-visible, :active)::after { opacity: 1; }
+
+/* Use the lowercase x-height and baseline for the switch in “for”. */
+.inspect-for { display: inline-flex; align-items: center; gap: .038em; }
+.inspect-title .inspect-switch {
+  position: relative;
+  --bh-toggle-handle-size: .43em;
+  --bh-toggle-offset: .31em;
+  --bh-interactive-switch-active: var(--bh-interactive-brand-default);
+  --bh-interactive-switch-active-hover: var(--bh-interactive-brand-hover);
+  width: .84em;
+  height: .53em;
+  padding: .05em;
+  box-shadow: inset 0 2px 4px #0002, inset 0 0 0 1px #0001;
+}
+.inspect-for .inspect-switch { transform: translateY(.09em); }
+.inspect-switch [data-slot="toggle-thumb"] {
+  background: white;
+  box-shadow: 0 1px 2px #001c5626, 0 .035em .075em #001c5640;
+}
+.inspect-faces { position: relative; display: flex; }
+/* Extend the hit areas on small screens without changing the text baseline. */
+.inspect-faces::before, .inspect-switch::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  width: max(100%, 28px);
+  height: max(100%, 32px);
+}
+.inspect-faces [data-slot="avatar"] {
+  --bh-avatar-size: .83em;
+  box-shadow: 0 0 0 .036em var(--paper), 0 .04em .09em #0002;
+  transition: transform 260ms cubic-bezier(.25, 1.6, .35, 1);
+}
+.inspect-faces [data-slot="avatar"] + [data-slot="avatar"] { margin-inline-start: -.2em; }
+.inspect-faces:is(:hover, :focus-visible) > :first-child { transform: translateY(-.04em) rotate(-8deg); }
+.inspect-faces:is(:hover, :focus-visible) > :nth-child(2) { transform: translateY(-.11em); }
+.inspect-faces:is(:hover, :focus-visible) > :last-child { transform: translateY(-.04em) rotate(9deg); }
+
+.inspect-actions { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.inspect-actions a[data-slot="button"] {
+  padding-inline: 22px;
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: -.015em;
+  gap: 12px;
+}
+.inspect-actions a:has(svg) { padding-inline-end: 18px; }
+.inspect-actions a:hover svg { translate: 2px 0; }
+.inspect-actions a:dir(rtl):hover svg { translate: -2px 0; }
+.inspect-actions a svg { transition: translate 180ms; }
+
+@media (max-width: 1000px) {
+  .inspect-bar { gap: 12px; }
+}
+@media (max-width: 720px) {
+  .inspect-version, .inspect-bar nav a:not(:last-child) { display: none; }
+  .inspect-bar { gap: 8px; }
+  .inspect-canvas { padding-block: 42px 96px; }
+  .inspect-brand { font-size: 18px; gap: 8px; }
+  .inspect-brand img { width: 28px; }
+  .inspect-locale { font-size: 14px; }
+}
+@media (max-width: 600px) {
+  .inspect-page { --gutter: 5vw; --size: min(13.45vw, 72px); }
+  .inspect-stage { width: min(100%, 480px); }
+  .inspect-title { line-height: 1.06; }
+  .inspect-line { flex-wrap: wrap; }
+  .inspect-description {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: .24em;
+    font-size: .5em;
+    line-height: 1.5;
+    margin-top: .85em;
+  }
+  .inspect-description .inspect-line { display: contents; }
+  .inspect-components, .inspect-bilingual { width: 100%; }
+  .inspect-canvas { padding-block: 36px 92px; }
+  .inspect-actions { gap: 10px; }
+  .inspect-actions a[data-slot="button"] {
+    flex: auto;
+    font-size: clamp(14px, 4vw, 16px);
+    padding-inline: 10px;
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inspect-page, .inspect-page * { transition: none !important; animation: none !important; }
+}

@@ -6,6 +6,7 @@ import "./index.css"
 
 const LandingPage = React.lazy(() => import("./landing/LandingPage"))
 const HomePage = React.lazy(() => import("./landing/HomePage"))
+const InspectPage = React.lazy(() => import("./landing/InspectPage"))
 const CraftPage = React.lazy(() => import("./craft/CraftPage"))
 const RevealPage = React.lazy(() => import("./reveal/RevealPage"))
 const WallPage = React.lazy(() => import("./wall/WallPage"))
@@ -27,6 +28,13 @@ function subscribeToRoute(onChange: () => void) {
 
 function Root() {
   const hash = React.useSyncExternalStore(subscribeToRoute, () => window.location.hash)
+  if (hash === "#inspect") {
+    return (
+      <React.Suspense fallback={<div role="status" className="p-8">Loading Banhaten…</div>}>
+        <InspectPage />
+      </React.Suspense>
+    )
+  }
   if (hash === "#welcome") {
     return (
       <React.Suspense fallback={<div role="status" className="p-8">Loading Banhaten…</div>}>

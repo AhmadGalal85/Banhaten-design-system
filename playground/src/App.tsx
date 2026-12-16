@@ -211,7 +211,7 @@ export function App() {
           />
 
           <Button asChild className="shrink-0" size="sm" variant="secondary">
-            <a href="#welcome">Landing page</a>
+            <a href="#inspect">Landing page</a>
           </Button>
         </div>
       </header>

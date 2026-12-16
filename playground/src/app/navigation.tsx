@@ -26,6 +26,11 @@ export const brandThemes: { id: BrandTheme; label: string; swatch: string }[] = 
   { id: "olive", label: "Olive", swatch: "#4E6503" },
 ]
 
+export const arabicBrandNames: Record<BrandTheme, string> = {
+  blue: "أزرق", gray: "رمادي", brown: "بني", orange: "برتقالي", green: "أخضر",
+  purple: "بنفسجي", teal: "فيروزي", yellow: "أصفر", pink: "وردي", olive: "زيتوني",
+}
+
 export const radiusModes: { id: RadiusMode; label: string }[] = [
   { id: "default", label: "Default" },
   { id: "rounded", label: "Rounded" },

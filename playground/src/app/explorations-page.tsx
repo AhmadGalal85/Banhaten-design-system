@@ -136,6 +136,15 @@ export const explorationSections: ExplorationSection[] = [
     intro: "Ways to introduce Banhaten to people who have not seen it yet.",
     items: [
       {
+        date: "14 Dec 2026",
+        fullScreen: true,
+        href: "#inspect",
+        status: { label: "In the top bar", tone: "live" },
+        summary:
+          "Cycle through the color themes and hover over “Design System” to see its outline.",
+        title: "Inspect Banhaten",
+      },
+      {
         date: "1 Dec 2026",
         fullScreen: true,
         href: "#covers",
@@ -148,10 +157,9 @@ export const explorationSections: ExplorationSection[] = [
         date: "27 Nov 2026",
         fullScreen: true,
         href: "#welcome",
-        status: { label: "In the top bar", tone: "live" },
         summary:
           "The landing page: a profile card with big and small showcase cards, and a Cards / Components switch. The look changes every 2 seconds.",
-        title: "Landing page",
+        title: "Card landing page",
       },
       {
         date: "12 Oct 2026",
