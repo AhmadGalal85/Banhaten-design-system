@@ -136,6 +136,15 @@ export const explorationSections: ExplorationSection[] = [
     intro: "Ways to introduce Banhaten to people who have not seen it yet.",
     items: [
       {
+        date: "15 Dec 2026",
+        fullScreen: true,
+        href: "#bento",
+        status: awaitingVerdict,
+        summary:
+          "Explore Banhaten’s features tile by tile in Highlights, then customize a live example in Studio.",
+        title: "Bento",
+      },
+      {
         date: "14 Dec 2026",
         fullScreen: true,
         href: "#inspect",

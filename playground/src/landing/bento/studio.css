@@ -1,0 +1,212 @@
+.bento-studio {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 4.5fr) minmax(0, 3fr);
+  grid-template-rows: repeat(3, max(190px, 19.4cqw));
+  grid-template-areas:
+    "intro invite language"
+    "intro invite shape"
+    "palette invite night";
+}
+.bento-intro {
+  grid-area: intro;
+  background: #f4f3ed;
+  color: #171719;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 3cqw 2.5cqw;
+}
+.bento-intro h1 {
+  font-size: 4.35cqw;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -.065em;
+}
+.bento-intro h1 span { display: block; color: color-mix(in srgb, var(--brand) 80%, black); }
+.bento-intro p {
+  font-size: clamp(15px, 1.55cqw, 21px);
+  line-height: 1.35;
+  letter-spacing: -.02em;
+  color: #525254;
+  margin-top: 1.5em;
+  text-wrap: pretty;
+}
+.bento-intro p:lang(ar) { line-height: 1.65; letter-spacing: 0; }
+.bento-intro button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  margin-top: auto;
+  color: white;
+  background: #18181b;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 50px;
+  transition: transform 180ms;
+}
+.bento-intro button svg { width: 20px; height: 20px; }
+.bento-intro button:hover { transform: translateY(-2px); }
+.bento-intro button:active { transform: translateY(1px); }
+.bento-invite {
+  grid-area: invite;
+  justify-content: flex-end;
+  background-color: #322135;
+  padding: 2.1cqw;
+}
+.bento-poster {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.bento-rsvp {
+  width: 100%;
+  background: var(--bh-bg-default);
+  color: var(--bh-content-default);
+  border-radius: var(--bh-radius-5xl-24);
+  padding: clamp(18px, 2cqw, 28px);
+  box-shadow: 0 12px 36px #1f081133;
+  transition: border-radius 220ms, background-color 180ms, color 180ms;
+}
+.bento-rsvp h2 {
+  font-size: clamp(22px, 2.55cqw, 34px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.045em;
+  margin-bottom: .5em;
+}
+.bento-rsvp h2:lang(ar) { line-height: 1.45; letter-spacing: 0; }
+.bento-rsvp p, .bento-attendees {
+  display: flex;
+  align-items: center;
+  gap: .65em;
+  color: var(--bh-content-muted);
+  font-size: clamp(14px, 1.28cqw, 17px);
+  line-height: 1.65;
+}
+.bento-rsvp p svg { width: 1.24em; height: 1.24em; }
+.bento-rsvp p + p { margin-top: .22em; }
+.bento-attendees { margin-block: clamp(14px, 1.6cqw, 22px); }
+.bento-studio .bento-greetings {
+  font-size: 2.35cqw;
+  flex-direction: column;
+  gap: .5em;
+  transform: translateY(-1.8cqw);
+}
+.bento-studio .bento-message { transform: translateX(-2.8cqw) rotate(-4deg); }
+.bento-studio .bento-message + .bento-message { transform: translateX(2.8cqw) rotate(4deg); }
+.bento-studio .bento-language:hover .bento-message { transform: translateX(-1.5cqw); }
+.bento-studio .bento-language:hover .bento-message + .bento-message { transform: translateX(1.5cqw); }
+.bento-studio .bento-caption { font-size: clamp(16px, 1.58cqw, 22px); }
+.bento-studio .bento-language .bento-caption { font-size: clamp(15px, 1.4cqw, 20px); }
+.bento-shape { grid-area: shape; }
+.bento-radii {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 86%;
+  gap: 5px;
+  margin-bottom: 12%;
+}
+.bento-radii button {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  font-size: clamp(12px, 1.1cqw, 16px);
+  font-weight: 500;
+  aspect-ratio: 1;
+  color: var(--ink);
+  background: var(--control);
+  border-radius: var(--bh-control-default);
+  transition: background 200ms, transform 200ms;
+}
+.bento-radii button[data-radius="default"] { border-radius: var(--bh-radius-3xl-16); }
+.bento-radii button[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); }
+.bento-radii button:hover { transform: translateY(-3px); }
+.bento-studio .bento-swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1cqw;
+  height: auto;
+  width: 76%;
+  margin-bottom: 12%;
+}
+.bento-studio .bento-swatches label {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+  transform: none;
+  transform-origin: center;
+}
+.bento-studio .bento-swatches label:is(:hover, :focus-within) { transform: scale(1.08); }
+.bento-studio .bento-swatches label:has(:checked) { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--ink); }
+.bento-studio .bento-swatches svg { width: 55%; }
+
+@media (max-width: 980px) {
+  .bento-studio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto clamp(440px, 112cqw, 640px) repeat(2, max(135px, 33cqw));
+    grid-template-areas:
+      "intro intro"
+      "invite invite"
+      "palette language"
+      "shape night";
+  }
+  .bento-intro {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 4.5cqw 5cqw;
+  }
+  .bento-intro h1 { font-size: 7.8cqw; }
+  .bento-intro p { display: none; }
+  .bento-intro button { margin-top: 0; padding: 10px 12px; font-size: 14px; gap: 5px; }
+  .bento-invite { padding: 4cqw; }
+  .bento-poster { object-position: center 34%; }
+  .bento-rsvp { max-width: 460px; }
+  .bento-rsvp h2 { font-size: clamp(22px, 5.5cqw, 30px); }
+  .bento-studio .bento-caption { font-size: clamp(13px, 3.6cqw, 20px); }
+  .bento-studio .bento-brand-name { display: none; }
+  .bento-studio .bento-greetings { font-size: 4cqw; transform: translateY(-4.5cqw); }
+  .bento-studio .bento-language .bento-caption { font-size: clamp(12px, 3.1cqw, 18px); }
+  .bento-studio .bento-swatches { width: 82%; gap: 1.6cqw; margin-bottom: 18%; }
+  .bento-studio .bento-swatches label:has(:checked) { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--ink); }
+  .bento-radii { width: 90%; margin-bottom: 15%; }
+  .bento-radii button { font-size: clamp(10px, 2.4cqw, 14px); }
+}
+@media (max-width: 540px) {
+  .bento-studio {
+    grid-template-rows: auto 445px max(124px, 34cqw) max(104px, 28cqw) max(142px, 36cqw);
+    grid-template-areas:
+      "intro intro"
+      "invite invite"
+      "palette palette"
+      "shape shape"
+      "language night";
+  }
+  .bento-intro button { font-size: 12px; padding: 9px 10px; }
+  .bento-intro button svg { width: 16px; height: 16px; }
+  .bento-studio .bento-brand-name { display: block; font-size: 12px; }
+  .bento-studio .bento-swatches {
+    display: flex;
+    gap: 1.1cqw;
+    margin-bottom: 8cqw;
+    width: 92%;
+  }
+  .bento-studio .bento-swatches label { width: 8cqw; }
+  .bento-radii { width: 92%; margin-bottom: 9cqw; gap: 2cqw; }
+  .bento-radii button { font-size: 13px; height: 39px; aspect-ratio: auto; }
+  .bento-studio .bento-greetings { font-size: 4.8cqw; transform: translateY(-5cqw); }
+  .bento-studio .bento-language .bento-icon { display: none; }
+  .bento-studio .bento-language .bento-caption { font-size: clamp(13px, 3.3cqw, 16px); }
+  .bento-studio .bento-language .bento-caption:lang(en) { max-width: 10em; }
+  .bento-attendees { margin-block: 10px; }
+  .bento-rsvp { padding: 16px; }
+}
