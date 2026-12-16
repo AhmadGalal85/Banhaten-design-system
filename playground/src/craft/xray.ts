@@ -1,4 +1,4 @@
-import { spacingEquivalent } from "../app/templates/spacing-measurements"
+import { spacingEquivalent } from "./spacing-measurements"
 
 /** One measured band of space: a side of padding, or the gap between two neighbours. */
 export type XrayMark = {

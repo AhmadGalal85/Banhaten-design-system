@@ -48,7 +48,6 @@ import {
   Tune as TuneIcon,
   Upload as UploadIcon,
   Verified as VerifiedIcon,
-  ViewQuilt as ViewQuiltIcon,
   VitalSigns as VitalSignsIcon,
   WandStars as WandStarsIcon,
   Warning as WarningIcon,
@@ -61,7 +60,6 @@ export type StaticPageGroup =
   | "Charts"
   | "Patterns"
   | "AI"
-  | "Templates"
   | "Internal"
 export type StaticPageKind =
   | "chart"
@@ -109,7 +107,6 @@ export const staticPageGroupDefinitions = [
   { icon: MonitoringIcon, id: "Charts", title: "Charts" },
   { icon: WidgetsIcon, id: "Patterns", title: "Patterns" },
   { icon: StarsTwoIcon, id: "AI", title: "AI" },
-  { icon: ViewQuiltIcon, id: "Templates", title: "Templates" },
   { icon: ScienceIcon, id: "Internal", internal: true, title: "Internal" },
 ] as const satisfies readonly {
   icon: React.ElementType
@@ -177,36 +174,6 @@ export const staticPageDefinitions = [
     layout: { docsToc: false, wideContent: true },
   },
 
-  {
-    aliases: ["templates", "blocks", "compositions", "page-templates"],
-    group: "Templates",
-    href: "#templates-pages",
-    icon: ViewQuiltIcon,
-    id: "templates-pages",
-    kind: "foundation",
-    label: "Pages",
-    layout: { docsToc: false, wideContent: true },
-  },
-  {
-    aliases: ["flows"],
-    group: "Templates",
-    href: "#templates-flows",
-    icon: LayersIcon,
-    id: "templates-flows",
-    kind: "foundation",
-    label: "Flows",
-    layout: { docsToc: false, wideContent: true },
-  },
-  {
-    aliases: ["widgets"],
-    group: "Templates",
-    href: "#templates-widgets",
-    icon: GridViewIcon,
-    id: "templates-widgets",
-    kind: "foundation",
-    label: "Widgets",
-    layout: { docsToc: false, wideContent: true },
-  },
   {
     // Everything under review in one place; full-screen experiments live in main.tsx.
     aliases: ["exploration", "experiments", "review", "showcases"],

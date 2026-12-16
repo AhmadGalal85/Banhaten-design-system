@@ -13,8 +13,7 @@ Use these docs with the live playground.
 - [Support Matrix](./support-matrix.md): framework, runtime, browser, font, and package-manager baseline.
 - [Release Policy](./release-policy.md): stability tiers, versioning, deprecation, and launch gates.
 - [Roadmap](./roadmap.md): explicitly deferred product-specific components and promotion gates.
-- [Templates](./templates.md): 60 page, flow, and widget compositions built from Banhaten tokens and components.
-- [Template Gap Audit](./template-gap-audit.md): composition friction and prioritized candidates revealed by the template catalog.
+- [Template Gap Audit](./template-gap-audit.md): composition friction and prioritized candidates revealed by the template catalog (page, flow and widget templates were removed from the playground on 2026-12-08).
 - [Archive](../archive/README.md): dated audits and reports, including the shadcn/ui launch comparison. Kept as records, not current guidance.
 - [Demo Content](./demo-content.md): how to write copy for demos, examples and Figma cards: short titles, plain sentences, a light Banha touch.
 - [Component Docs Pattern](./component-docs-pattern.md): the Base / Anatomy / Alternatives shape every playground component page follows.

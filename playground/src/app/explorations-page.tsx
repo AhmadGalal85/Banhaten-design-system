@@ -3,7 +3,6 @@ import { Badge } from "@/components/ui/badge"
 import { ComponentPageHeader } from "../pages/shared/inspector"
 import { DocsAnchorNav, DocsSection } from "../pages/shared/docs"
 import { exampleSeeds } from "./examples/categories"
-import { templates } from "./templates/catalog"
 import { getNavItem, type PlaygroundPage } from "./navigation"
 
 /**
@@ -35,8 +34,6 @@ export type ExplorationSection = {
 
 const awaitingVerdict = { label: "Awaiting your verdict", tone: "pending" } as const
 
-const templateCount = (kind: "page" | "flow" | "widget") =>
-  templates.filter((template) => template.kind === kind).length
 
 function docsLink(page: PlaygroundPage, summary: string, extra: Partial<Exploration> = {}): Exploration {
   const item = getNavItem(page)
@@ -176,9 +173,6 @@ export const explorationSections: ExplorationSection[] = [
         `All ${exampleSeeds.length} screens from the Figma Examples page, rebuilt in code and filterable by category.`,
         { date: "1 Dec 2026" }
       ),
-      docsLink("templates-pages", `${templateCount("page")} page templates with a spacing inspector and code.`),
-      docsLink("templates-flows", `${templateCount("flow")} multi-step flows.`),
-      docsLink("templates-widgets", `${templateCount("widget")} dashboard widgets.`),
     ],
   },
   {

@@ -1,4 +1,4 @@
-import { values } from "../../../../tokens/source/foundations/numbers.json"
+import { values } from "../../../tokens/source/foundations/numbers.json"
 
 export type Bounds = { left: number; top: number; right: number; bottom: number; width: number; height: number }
 export type DistanceGuide = { axis: "horizontal" | "vertical"; x: number; y: number; distance: number; side: string; to?: "Nearby element" | "Container edge" }

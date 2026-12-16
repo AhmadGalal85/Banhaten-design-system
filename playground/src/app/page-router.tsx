@@ -109,7 +109,6 @@ const TypographyPage = lazyPage(() => import("./foundation-pages"), (module) => 
 const AiLabPage = lazyPage(() => import("../pages/ai-lab"), (module) => module.AiLabPage)
 const ThemeLabPage = lazyPage(() => import("./theme-lab"), (module) => module.ThemeLabPage)
 const TestLabV2Page = lazyPage(() => import("./test-lab-v2"), (module) => module.TestLabV2Page)
-const TemplatesPage = lazyPage(() => import("./templates"), (module) => module.TemplatesPage)
 const ExamplesPage = lazyPage(() => import("./examples"), (module) => module.ExamplesPage)
 const ExplorationsPage = lazyPage(() => import("./explorations-page"), (module) => module.ExplorationsPage)
 
@@ -130,9 +129,6 @@ const staticPageRoutes = {
   changelog: () => <ChangelogPage />,
   examples: () => <ExamplesPage />,
   explorations: () => <ExplorationsPage />,
-  "templates-pages": () => <TemplatesPage kind="page" />,
-  "templates-flows": () => <TemplatesPage kind="flow" />,
-  "templates-widgets": () => <TemplatesPage kind="widget" />,
   "component-matrix": () => <ComponentMatrixPage />,
   colors: ({ theme, tokens }) => <ColorsPage activeMode={theme} tokens={tokens} />,
   spacing: () => <SpacingPage />,

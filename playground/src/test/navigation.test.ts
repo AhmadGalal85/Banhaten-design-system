@@ -43,12 +43,10 @@ it("resolves direct aliases and falls back only for unknown hashes", () => {
   expect(getPageFromHash("#not-a-page-or-section")).toBe("overview")
 })
 
-it("routes each template collection and preserves existing template links", () => {
-  expect(getPageFromHash("#templates-pages")).toBe("templates-pages")
-  expect(getPageFromHash("#templates-flows")).toBe("templates-flows")
-  expect(getPageFromHash("#templates-widgets")).toBe("templates-widgets")
-  expect(getPageFromHash("#templates")).toBe("templates-pages")
-  expect(getPageFromHash("#templates-task-progress-widget")).toBe("templates-pages")
+it("sends links to the deleted templates and widgets back to Overview", () => {
+  for (const hash of ["#templates-widgets", "#templates", "#templates-pages", "#templates-flows", "#templates-task-progress-widget", "#widgets"]) {
+    expect(getPageFromHash(hash)).toBe("overview")
+  }
 })
 
 it("keeps chart collections and their deep links in a dedicated Charts section", () => {

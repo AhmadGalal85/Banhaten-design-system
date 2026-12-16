@@ -118,7 +118,6 @@ if (jsonOut) {
 function areaOf(file) {
   const rel = path.relative(srcRoot, file).replaceAll("\\", "/")
   if (rel.startsWith("app/demos/")) return "demos"
-  if (rel.startsWith("app/templates/")) return "templates"
   if (rel.startsWith("pages/shared/") || rel.startsWith("app/") || rel === "App.tsx") return "docs-chrome"
   if (rel.startsWith("pages/")) return "component-pages"
   if (rel.startsWith("landing/")) return "landing"

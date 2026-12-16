@@ -99,7 +99,7 @@ console.log(`Wrote ${path.join(outDir, "runtime.json")}`)
 
 async function auditPage(page, id, pass) {
   await page.goto(`${base}/${pass.query}#${id}`, { waitUntil: "domcontentloaded" })
-  await page.waitForSelector("main h1, main h2, main h3, main .bh-template-thumbnail", { timeout: 30000 })
+  await page.waitForSelector("main h1, main h2, main h3", { timeout: 30000 })
   await page.waitForLoadState("networkidle").catch(() => {})
   await page.waitForTimeout(600)
   // Open every collapsed "View code" panel so code blocks are checked too.
@@ -341,7 +341,7 @@ function auditInPage({ rootSelector, fromTab }) {
     const cs = getComputedStyle(el)
     if (cs.visibility === "hidden" || cs.display === "none") continue
 
-    const frameEl = el.closest("[data-demo-mode], [data-docs-example-preview], .bh-template-thumbnail__canvas, .bh-template-detail__showcase")
+    const frameEl = el.closest("[data-demo-mode], [data-docs-example-preview]")
     const demoFrame = frameEl === el ? null : frameEl
     const scope = demoFrame ? "demo" : "chrome"
     const frame = demoFrame ?? document.body
@@ -363,7 +363,7 @@ function auditInPage({ rootSelector, fromTab }) {
         break
       }
       if (!viaSlot) {
-        push({ scope: el.closest("[data-demo-mode], [data-docs-example-preview], .bh-template-thumbnail__canvas, .bh-template-detail__showcase") ? "demo" : "chrome", kind: "copied-slot", owner: owner.name, ownerKind: owner.who, tag: el.tagName.toLowerCase(), cls: String(el.className).slice(0, 160), where: el.closest("[id]")?.id ?? "", sample: (el.textContent ?? "").trim().slice(0, 50), detail: `data-slot="${slot}"` })
+        push({ scope: el.closest("[data-demo-mode], [data-docs-example-preview]") ? "demo" : "chrome", kind: "copied-slot", owner: owner.name, ownerKind: owner.who, tag: el.tagName.toLowerCase(), cls: String(el.className).slice(0, 160), where: el.closest("[id]")?.id ?? "", sample: (el.textContent ?? "").trim().slice(0, 50), detail: `data-slot="${slot}"` })
         slot = null
       }
     }

@@ -1,12 +1,9 @@
-import { fireEvent, render, screen, within } from "@testing-library/react"
-import { describe, expect, it, vi } from "vitest"
-import { Button } from "@/components/ui/button"
-import { TemplateSpacingInspector } from "../app/templates/spacing-inspector"
-import { siblingDistances, surroundingDistances, spacingEquivalent } from "../app/templates/spacing-measurements"
+import { describe, expect, it } from "vitest"
+import { siblingDistances, surroundingDistances, spacingEquivalent } from "../craft/spacing-measurements"
 
 const box = (left: number, top: number, width: number, height: number) => ({ left, top, right: left + width, bottom: top + height, width, height })
 
-describe("template spacing inspector", () => {
+describe("spacing measurements (Craft X-ray)", () => {
   it("measures the nearest aligned sibling in each direction, ignoring overlaps and hidden boxes", () => {
     const guides = siblingDistances(box(100, 100, 50, 50), [
       box(100, 50, 50, 26), box(100, 0, 50, 10), box(166, 100, 50, 50),
@@ -35,25 +32,6 @@ describe("template spacing inspector", () => {
       { side: "Left", distance: 20, to: "Container edge" },
     ])
     expect(surroundingDistances(box(0, 0, 100, 100), [], box(0, 0, 100, 100)).map((guide) => guide.distance)).toEqual([0, 0, 0, 0])
-  })
-
-  it("pins an element, inspects its parent, blocks actions in inspection mode, and exits with Escape", () => {
-    const action = vi.fn()
-    render(<TemplateSpacingInspector><div className="bh-template-canvas__body"><div aria-label="Example container" style={{ padding: 24 }}><Button onClick={action}>Example action</Button></div></div></TemplateSpacingInspector>)
-    fireEvent.click(screen.getByRole("button", { name: "Inspect spacing" }))
-    const button = screen.getByRole("button", { name: "Example action" })
-    fireEvent.pointerOver(button)
-    fireEvent.click(button)
-    expect(action).not.toHaveBeenCalled()
-    const inspector = within(screen.getByRole("complementary", { name: "Template spacing inspector" }))
-    expect(inspector.getByText(/Pinned/)).toBeVisible()
-    fireEvent.click(inspector.getByRole("button", { name: "Inspect parent" }))
-    expect(inspector.getByText("Example container")).toBeVisible()
-    expect(inspector.getAllByText("24px")).toHaveLength(4)
-    fireEvent.keyDown(window, { key: "Escape" })
-    expect(screen.getByRole("button", { name: "Inspect spacing" })).toBeVisible()
-    fireEvent.click(button)
-    expect(action).toHaveBeenCalledOnce()
   })
 
   it("stops at the nearby card edges instead of jumping to another card", () => {
