@@ -12,8 +12,8 @@ import { Divider } from "@/components/ui/divider"
 import { Input } from "@/components/ui/input"
 import { Tag } from "@/components/ui/tag"
 
-import { castPortrait } from "../../../lib/portraits"
-import type { DemoDirection } from "../types"
+import { castPortrait } from "../../lib/portraits"
+import type { DemoDirection } from "./types"
 
 // The agent and the customer each keep one library portrait.
 const agentPortrait = castPortrait("Farida Mostafa")

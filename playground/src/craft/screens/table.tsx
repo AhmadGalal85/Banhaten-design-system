@@ -25,8 +25,8 @@ import {
 } from "@/components/ui/menu"
 import { arabicPaginationMessages, Pagination } from "@/components/ui/pagination"
 
-import { portraits } from "../../../lib/portraits"
-import type { DemoDirection } from "../types"
+import { portraits } from "../../lib/portraits"
+import type { DemoDirection } from "./types"
 
 // One portrait per member id, so a person looks the same in both directions.
 const memberPortraits: Record<string, string> = {

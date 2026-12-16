@@ -23,7 +23,7 @@ import {
 } from "@/components/ui/segmented-control"
 import { ToggleField } from "@/components/ui/toggle"
 
-import type { DemoDirection } from "../types"
+import type { DemoDirection } from "./types"
 
 const copy = {
   ltr: {

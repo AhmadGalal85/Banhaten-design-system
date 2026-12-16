@@ -1,4 +1,4 @@
-import type { DemoMeta } from "../types"
+import type { DemoMeta } from "./types"
 
 export const meta: DemoMeta = {
   components: [

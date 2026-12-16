@@ -35,7 +35,6 @@ export type ExplorationSection = {
 
 const awaitingVerdict = { label: "Awaiting your verdict", tone: "pending" } as const
 
-const demoCount = Object.keys(import.meta.glob("./demos/entries/*.meta.ts")).length
 const templateCount = (kind: "page" | "flow" | "widget") =>
   templates.filter((template) => template.kind === kind).length
 
@@ -180,7 +179,6 @@ export const explorationSections: ExplorationSection[] = [
       docsLink("templates-pages", `${templateCount("page")} page templates with a spacing inspector and code.`),
       docsLink("templates-flows", `${templateCount("flow")} multi-step flows.`),
       docsLink("templates-widgets", `${templateCount("widget")} dashboard widgets.`),
-      docsLink("demos", `${demoCount} components composed the way a product screen uses them, in light and dark.`),
     ],
   },
   {

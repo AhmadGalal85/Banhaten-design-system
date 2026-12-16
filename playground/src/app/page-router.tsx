@@ -110,7 +110,6 @@ const AiLabPage = lazyPage(() => import("../pages/ai-lab"), (module) => module.A
 const ThemeLabPage = lazyPage(() => import("./theme-lab"), (module) => module.ThemeLabPage)
 const TestLabV2Page = lazyPage(() => import("./test-lab-v2"), (module) => module.TestLabV2Page)
 const TemplatesPage = lazyPage(() => import("./templates"), (module) => module.TemplatesPage)
-const DemosPage = lazyPage(() => import("./demos"), (module) => module.DemosPage)
 const ExamplesPage = lazyPage(() => import("./examples"), (module) => module.ExamplesPage)
 const ExplorationsPage = lazyPage(() => import("./explorations-page"), (module) => module.ExplorationsPage)
 
@@ -129,7 +128,6 @@ const staticPageRoutes = {
   installation: ({ direction }) => <InstallationPage direction={direction} />,
   overview: () => <OverviewPage />,
   changelog: () => <ChangelogPage />,
-  demos: () => <DemosPage />,
   examples: () => <ExamplesPage />,
   explorations: () => <ExplorationsPage />,
   "templates-pages": () => <TemplatesPage kind="page" />,

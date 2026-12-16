@@ -18,7 +18,7 @@ import {
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Select, SelectMenuItem } from "@/components/ui/select"
 
-import type { DemoDirection } from "../types"
+import type { DemoDirection } from "./types"
 
 const copy = {
   ltr: {
