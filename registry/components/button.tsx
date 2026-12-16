@@ -15,12 +15,14 @@ const softDangerButtonVariant =
 // Side padding for text sizes. Each size sets the three *-current values. --bh-button-pill is 1 under the Rounded
 // radius theme or with shape="pill" (tokens/banhaten.utilities.css), and 0 otherwise: then the label side gets the
 // size's pill edge on top of its padding (the round end cuts into it), and a leading or trailing icon sits at the
-// pill icon inset, as far from the end as from the top, so it is concentric with the curve.
+// pill icon inset, as far from the end as from the top, so it is concentric with the curve. Otherwise a leading or
+// trailing icon sits at the size's icon inset, 4px closer to the edge than the label (Weaver padding), so the
+// button keeps its shape when the icon is removed.
 const buttonPaddingX =
-  "px-[calc(var(--bh-button-padding-x-current)+var(--bh-button-pill-edge-current)*var(--bh-button-pill))] has-[>svg:first-child]:ps-[calc(var(--bh-button-padding-x-current)+(var(--bh-button-pill-icon-inset-current)-var(--bh-button-padding-x-current))*var(--bh-button-pill))] has-[>svg:last-child]:pe-[calc(var(--bh-button-padding-x-current)+(var(--bh-button-pill-icon-inset-current)-var(--bh-button-padding-x-current))*var(--bh-button-pill))]"
+  "px-[calc(var(--bh-button-padding-x-current)+var(--bh-button-pill-edge-current)*var(--bh-button-pill))] has-[>svg:first-child]:ps-[calc(var(--bh-button-icon-inset-current)+(var(--bh-button-pill-icon-inset-current)-var(--bh-button-icon-inset-current))*var(--bh-button-pill))] has-[>svg:last-child]:pe-[calc(var(--bh-button-icon-inset-current)+(var(--bh-button-pill-icon-inset-current)-var(--bh-button-icon-inset-current))*var(--bh-button-pill))]"
 
 const smButtonSize =
-  "h-[var(--bh-button-sm-height)] text-[length:var(--bh-text-button-sm-font-size)] leading-[var(--bh-text-button-sm-line-height)] tracking-[var(--bh-text-button-sm-letter-spacing)] gap-[var(--bh-button-gap-sm)] py-[var(--bh-button-md-padding-y)] [--bh-button-padding-x-current:var(--bh-button-sm-padding-x)] [--bh-button-pill-edge-current:var(--bh-button-sm-pill-edge)] [--bh-button-pill-icon-inset-current:var(--bh-button-sm-pill-icon-inset)] " +
+  "h-[var(--bh-button-sm-height)] text-[length:var(--bh-text-button-sm-font-size)] leading-[var(--bh-text-button-sm-line-height)] tracking-[var(--bh-text-button-sm-letter-spacing)] gap-[var(--bh-button-gap-sm)] py-[var(--bh-button-md-padding-y)] [--bh-button-padding-x-current:var(--bh-button-sm-padding-x)] [--bh-button-pill-edge-current:var(--bh-button-sm-pill-edge)] [--bh-button-pill-icon-inset-current:var(--bh-button-sm-pill-icon-inset)] [--bh-button-icon-inset-current:var(--bh-button-sm-icon-inset)] " +
   buttonPaddingX
 
 // Secondary and Outlined Close draw their 1px line as an inset outline (snapped to whole device pixels), not an
@@ -57,19 +59,19 @@ const buttonVariants = cva(
         xs: smButtonSize,
         sm: smButtonSize,
         md:
-          "h-[var(--bh-button-md-height)] text-[length:var(--bh-text-button-sm-font-size)] leading-[var(--bh-text-button-sm-line-height)] tracking-[var(--bh-text-button-sm-letter-spacing)] gap-[var(--bh-button-gap)] py-[var(--bh-button-md-padding-y)] [--bh-button-padding-x-current:var(--bh-button-md-padding-x)] [--bh-button-pill-edge-current:var(--bh-button-md-pill-edge)] [--bh-button-pill-icon-inset-current:var(--bh-button-md-pill-icon-inset)] " +
+          "h-[var(--bh-button-md-height)] text-[length:var(--bh-text-button-sm-font-size)] leading-[var(--bh-text-button-sm-line-height)] tracking-[var(--bh-text-button-sm-letter-spacing)] gap-[var(--bh-button-gap)] py-[var(--bh-button-md-padding-y)] [--bh-button-padding-x-current:var(--bh-button-md-padding-x)] [--bh-button-pill-edge-current:var(--bh-button-md-pill-edge)] [--bh-button-pill-icon-inset-current:var(--bh-button-md-pill-icon-inset)] [--bh-button-icon-inset-current:var(--bh-button-md-icon-inset)] " +
           buttonPaddingX,
         default:
-          "h-[var(--bh-button-lg-height)] gap-[var(--bh-button-gap)] py-[var(--bh-button-md-padding-y)] [--bh-button-padding-x-current:var(--bh-button-lg-padding-x)] [--bh-button-pill-edge-current:var(--bh-button-lg-pill-edge)] [--bh-button-pill-icon-inset-current:var(--bh-button-lg-pill-icon-inset)] " +
+          "h-[var(--bh-button-lg-height)] gap-[var(--bh-button-gap)] py-[var(--bh-button-md-padding-y)] [--bh-button-padding-x-current:var(--bh-button-lg-padding-x)] [--bh-button-pill-edge-current:var(--bh-button-lg-pill-edge)] [--bh-button-pill-icon-inset-current:var(--bh-button-lg-pill-icon-inset)] [--bh-button-icon-inset-current:var(--bh-button-lg-icon-inset)] " +
           buttonPaddingX,
         lg:
-          "h-[var(--bh-button-lg-height)] gap-[var(--bh-button-gap)] py-[var(--bh-button-md-padding-y)] [--bh-button-padding-x-current:var(--bh-button-lg-padding-x)] [--bh-button-pill-edge-current:var(--bh-button-lg-pill-edge)] [--bh-button-pill-icon-inset-current:var(--bh-button-lg-pill-icon-inset)] " +
+          "h-[var(--bh-button-lg-height)] gap-[var(--bh-button-gap)] py-[var(--bh-button-md-padding-y)] [--bh-button-padding-x-current:var(--bh-button-lg-padding-x)] [--bh-button-pill-edge-current:var(--bh-button-lg-pill-edge)] [--bh-button-pill-icon-inset-current:var(--bh-button-lg-pill-icon-inset)] [--bh-button-icon-inset-current:var(--bh-button-lg-icon-inset)] " +
           buttonPaddingX,
         xl:
-          "h-[var(--bh-button-xl-height)] gap-[var(--bh-button-gap)] py-[var(--bh-button-xl-padding-y)] [--bh-button-padding-x-current:var(--bh-button-xl-padding-x)] [--bh-button-pill-edge-current:var(--bh-button-xl-pill-edge)] [--bh-button-pill-icon-inset-current:var(--bh-button-xl-pill-icon-inset)] " +
+          "h-[var(--bh-button-xl-height)] gap-[var(--bh-button-gap)] py-[var(--bh-button-xl-padding-y)] [--bh-button-padding-x-current:var(--bh-button-xl-padding-x)] [--bh-button-pill-edge-current:var(--bh-button-xl-pill-edge)] [--bh-button-pill-icon-inset-current:var(--bh-button-xl-pill-icon-inset)] [--bh-button-icon-inset-current:var(--bh-button-xl-icon-inset)] " +
           buttonPaddingX,
         "2xl":
-          "h-[var(--bh-button-2xl-height)] gap-[var(--bh-button-gap)] py-[var(--bh-button-2xl-padding-y)] [--bh-button-padding-x-current:var(--bh-button-xl-padding-x)] [--bh-button-pill-edge-current:var(--bh-button-xl-pill-edge)] [--bh-button-pill-icon-inset-current:var(--bh-button-2xl-pill-icon-inset)] " +
+          "h-[var(--bh-button-2xl-height)] gap-[var(--bh-button-gap)] py-[var(--bh-button-2xl-padding-y)] [--bh-button-padding-x-current:var(--bh-button-xl-padding-x)] [--bh-button-pill-edge-current:var(--bh-button-xl-pill-edge)] [--bh-button-pill-icon-inset-current:var(--bh-button-2xl-pill-icon-inset)] [--bh-button-icon-inset-current:var(--bh-button-xl-icon-inset)] " +
           buttonPaddingX,
         "icon-xs": "size-[var(--bh-button-xs-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
         "icon-sm": "size-[var(--bh-button-sm-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
@@ -107,7 +109,7 @@ const buttonVariants = cva(
         variant: "link",
         inline: true,
         className:
-          "gap-[var(--bh-button-link-gap)] px-[var(--bh-button-link-padding)] py-[var(--bh-button-link-padding)] has-[>svg]:px-[var(--bh-button-link-padding)] [--bh-button-padding-x-current:var(--bh-button-link-padding)] [--bh-button-pill:0] hover:bg-[var(--bh-interactive-ghost-default)] active:bg-[var(--bh-interactive-ghost-default)] hover:underline active:underline [text-underline-position:from-font]",
+          "gap-[var(--bh-button-link-gap)] px-[var(--bh-button-link-padding)] py-[var(--bh-button-link-padding)] has-[>svg]:px-[var(--bh-button-link-padding)] [--bh-button-padding-x-current:var(--bh-button-link-padding)] [--bh-button-icon-inset-current:var(--bh-button-link-padding)] [--bh-button-pill:0] hover:bg-[var(--bh-interactive-ghost-default)] active:bg-[var(--bh-interactive-ghost-default)] hover:underline active:underline [text-underline-position:from-font]",
       },
       {
         variant: "link",
