@@ -140,16 +140,10 @@ export function getInitialTheme(): Theme {
   return theme === "dark" ? "dark" : "light"
 }
 
-export function getInitialBrandTheme(): BrandTheme {
+export function getInitialBrandTheme(fallback: BrandTheme = "gray"): BrandTheme {
   const brandTheme = new URLSearchParams(window.location.search).get("brand")
 
-  if (brandTheme === "yellow") {
-    return "orange"
-  }
-
-  return brandThemes.some((theme) => theme.id === brandTheme)
-    ? (brandTheme as BrandTheme)
-    : "gray"
+  return brandThemes.find((theme) => theme.id === brandTheme)?.id ?? fallback
 }
 
 export function getInitialRadiusMode(): RadiusMode {
