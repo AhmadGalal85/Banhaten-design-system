@@ -484,8 +484,8 @@ function IconAnatomy() {
             ))}
           </div>
           <p className="text-xs text-muted-foreground">
-            Rounded style, weight 400. The outline glyph is the default; the filled glyph marks a selected or
-            finished state and comes from the <code>/rounded/filled</code> entry.
+            Rounded style, weight 500. Use the outline by default. For selected or finished states,
+            use the filled glyph from <code>/rounded/500/filled</code>.
           </p>
         </FoundationCanvas>
       </div>
