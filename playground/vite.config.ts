@@ -4,6 +4,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { defineConfig } from "vitest/config"
 
+import { exampleSourcesPlugin } from "./scripts/example-sources.mjs"
 import { agentDocsPlugin } from "./scripts/agent-docs.mjs"
 import { splitMaterialIconsPlugin } from "./scripts/split-material-icons.mjs"
 
@@ -46,6 +47,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     agentDocsPlugin(),
+    exampleSourcesPlugin(),
     // Build only: one module per Material Symbols icon, so icons ship with the
     // pages that use them instead of all landing in the initial bundle.
     splitMaterialIconsPlugin({
@@ -155,6 +157,10 @@ export default defineConfig({
       {
         find: /^@\/hooks\/use-controllable-state$/,
         replacement: path.resolve(registryRoot, "hooks/use-controllable-state.ts"),
+      },
+      {
+        find: /^@\/hooks\/use-interaction-sound$/,
+        replacement: path.resolve(registryRoot, "hooks/use-interaction-sound.ts"),
       },
       {
         find: /^@\/hooks\/use-reduced-motion$/,
