@@ -137,7 +137,7 @@ function summarizeDocs(docs) {
   const lines = [
     `${docs.name}: ${docs.description}`,
     `Lifecycle: ${docs.lifecycle}${docs.since ? `, since ${docs.since}` : ""}`,
-    `Install: ${docs.install}`,
+    docs.install ? `Install: ${docs.install}` : "Preview only. This component is unreleased.",
   ]
   if (docs.figma) lines.push(`Figma: ${docs.figma.page}`)
   return lines.join("\n")

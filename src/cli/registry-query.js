@@ -1,5 +1,6 @@
 import fs from "node:fs/promises"
 import path from "node:path"
+import { normalizeSearch, searchTerms } from "./search-terms.js"
 
 export function getComponentList(registry) {
   return Object.entries(registry.components).map(([name, component]) => ({
@@ -30,7 +31,7 @@ export function listComponents(registry, runtimeOptions) {
 }
 
 export function findComponents(registry, rawQuery) {
-  const query = String(rawQuery ?? "").trim().toLowerCase()
+  const query = normalizeSearch(rawQuery)
   if (!query) {
     throw new Error("missing search query. Try `banhaten search input`.")
   }
@@ -39,6 +40,7 @@ export function findComponents(registry, rawQuery) {
     .filter(([name, component]) => {
       const haystack = [
         name,
+        searchTerms(name),
         component.description,
         ...(component.parts || []),
         ...getSupportedExportNames(component),
@@ -51,9 +53,8 @@ export function findComponents(registry, rawQuery) {
       ]
         .filter(Boolean)
         .join(" ")
-        .toLowerCase()
 
-      return haystack.includes(query)
+      return normalizeSearch(haystack).includes(query)
     })
     .map(([name, component]) => ({
       name,
@@ -76,7 +77,9 @@ export function searchComponents(registry, positionals, runtimeOptions) {
   if (runtimeOptions.silent) return
 
   if (matches.length === 0) {
-    console.log(`No Banhaten components matched "${query}".`)
+    console.log(/[\u0600-\u06ff]/.test(query)
+      ? `لم نعثر على مكونات مطابقة لعبارة «${query}».`
+      : `No Banhaten components matched "${query}".`)
     return
   }
 
@@ -97,7 +100,7 @@ export async function readComponentDocs(registry, packageRoot, name) {
     since: component.since || null,
     figma: component.figma || null,
     description: component.description || "",
-    install: `npx banhaten add ${name}`,
+    install: component.since === "unreleased" ? null : `npx banhaten add ${name}`,
     docsPath,
     files: component.files || [],
     examples: component.examples || [],
@@ -162,7 +165,7 @@ function printComponentDocs(result) {
 
   console.log(`${name} [${result.stability}]: ${result.description}`)
   console.log(`Lifecycle: ${result.lifecycle}${result.since ? `, since ${result.since}` : ""}`)
-  console.log(`Install: ${result.install}`)
+  console.log(result.install ? `Install: ${result.install}` : "Preview only. This component is unreleased.")
   console.log(`Docs: ${docsPath}`)
   if (result.figma) console.log(`Figma: ${result.figma.page}`)
 

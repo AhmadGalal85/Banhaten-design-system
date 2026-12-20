@@ -1,6 +1,6 @@
 import fs from "node:fs/promises"
 import path from "node:path"
-import { minimatch } from "minimatch"
+import picomatch from "picomatch"
 import { parse as parseYaml } from "yaml"
 
 const LOCKFILES = [
@@ -179,9 +179,8 @@ function workspacePatternsMatch(patterns, value) {
 
 function workspacePatternMatches(pattern, value) {
   try {
-    return minimatch(value, pattern.replace(/^\.\//, "").replace(/\/$/, ""), {
+    return picomatch.isMatch(value, pattern.replace(/^\.\//, "").replace(/\/$/, ""), {
       dot: true,
-      nocomment: true,
       nonegate: true,
     })
   } catch {

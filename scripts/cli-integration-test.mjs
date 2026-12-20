@@ -119,6 +119,11 @@ export default defineConfig({
     "search --json must include button"
   )
 
+  const arabicSearch = JSON.parse((await runCli("search", "زِرّ", "--json")).stdout)
+  assert.ok(arabicSearch.matches.some((component) => component.name === "button"))
+  const preview = JSON.parse((await runCli("docs", "status-dot", "--json")).stdout)
+  if (preview.since === "unreleased") assert.equal(preview.install, null)
+
   const exportSearchJson = JSON.parse(
     (await runCli("search", "getCalendarCells", "--json")).stdout
   )
