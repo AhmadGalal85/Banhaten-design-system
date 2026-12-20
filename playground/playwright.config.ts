@@ -29,7 +29,11 @@ export default defineConfig({
       use: { ...devices["Desktop Firefox"] },
     },
   ],
-  snapshotPathTemplate: "{testDir}/__screenshots__/{arg}{ext}",
+  // Linux runners start from a clean checkout. Keep their reviewed images
+  // separate from local captures because font metrics vary across platforms.
+  snapshotPathTemplate: process.platform === "linux"
+    ? "{testDir}/__screenshots__/linux/{arg}{ext}"
+    : "{testDir}/__screenshots__/{arg}{ext}",
   expect: {
     toHaveScreenshot: {
       // Hides the sticky docs top bar, which otherwise paints over any example

@@ -133,6 +133,11 @@ test.describe("component quality sweep", () => {
 test.describe("component visual baseline", () => {
   for (const definition of componentDefinitions) {
     test(`${definition.id} visual baseline`, async ({ page }) => {
+      // Let timer-driven demos finish before capture. Other previews, such as
+      // Confetti, show different content when reduced motion is enabled.
+      if (["streaming-text", "task-list", "thinking-reasoning"].includes(definition.id)) {
+        await page.emulateMedia({ reducedMotion: "reduce" })
+      }
       await page.setViewportSize({ width: 1440, height: 1000 })
       await openComponent(page, definition)
       const preview = await canonicalPreview(page, definition)
