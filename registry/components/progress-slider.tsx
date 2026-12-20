@@ -4,6 +4,7 @@ import * as React from "react"
 import * as SliderPrimitive from "@radix-ui/react-slider"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { useInteractionSound } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 
 type ProgressSliderTone = "brand" | "neutral" | "success" | "warning" | "danger"
@@ -121,6 +122,7 @@ function ProgressSlider({
   value,
   ...props
 }: ProgressSliderProps) {
+  const play = useInteractionSound()
   const isControlled = value !== undefined
   const initialValueRef = React.useRef(
     normalizeProgressValue(value ?? defaultValue ?? min, min, max)
@@ -153,6 +155,7 @@ function ProgressSlider({
           setUncontrolledValue(nextProgressValue)
         }
 
+        if (max > min) play?.("slider", (nextProgressValue - min) / (max - min))
         onValueChange?.(nextProgressValue)
       }}
       onValueCommit={(nextValue) => {

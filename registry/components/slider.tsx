@@ -4,6 +4,7 @@ import * as React from "react"
 import * as SliderPrimitive from "@radix-ui/react-slider"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { useInteractionSound } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 import { useControllableState } from "@/hooks/use-controllable-state"
 import { useResolvedDirection, type Direction } from "@/hooks/use-direction"
@@ -121,6 +122,7 @@ function Slider({
   // inherited dir here; otherwise arrow keys and the fill ignore an RTL parent.
   const rootRef = React.useRef<HTMLSpanElement>(null)
   const direction = useResolvedDirection(dir as Direction | undefined, rootRef)
+  const play = useInteractionSound()
   const isControlled = value !== undefined
   const initialValueRef = React.useRef(
     normalizeSliderValue(value ?? defaultValue ?? [min])
@@ -148,6 +150,8 @@ function Slider({
         if (!isControlled) {
           setUncontrolledValue(nextValue)
         }
+        const changed = nextValue.find((next, index) => next !== values[index])
+        if (changed !== undefined && max > min) play?.("slider", (changed - min) / (max - min))
         onValueChange?.(nextValue)
       }}
       orientation={orientation}
@@ -375,10 +379,14 @@ function SteppedSlider({
 }: SteppedSliderProps) {
   const rootRef = React.useRef<HTMLDivElement>(null)
   const direction = useResolvedDirection(dir, rootRef)
+  const play = useInteractionSound()
   const stepCount = Math.max(2, Math.round(steps))
   const [currentValue, setCurrentValue] = useControllableState({
     defaultValue: clampStep(defaultValue, stepCount),
-    onChange: onValueChange,
+    onChange: (next) => {
+      play?.("slider", (next - 1) / (stepCount - 1))
+      onValueChange?.(next)
+    },
     value: value === undefined ? undefined : clampStep(value, stepCount),
   })
   const fraction = (currentValue - 1) / (stepCount - 1)
@@ -527,8 +535,8 @@ const SCRUBBER_CLICK_THRESHOLD = 3
 const SCRUBBER_STRETCH_DEAD_ZONE = 32
 const SCRUBBER_STRETCH_RANGE = 200
 const SCRUBBER_STRETCH_MAX = 8
-/** Gap kept between the handle and the label or value before the handle fades. */
-const SCRUBBER_TEXT_BUFFER = 8
+/** Start opening the handle just before it touches the text. */
+const SCRUBBER_TEXT_BUFFER = 4
 /** Hover time on the value before it can be clicked to type. */
 const SCRUBBER_EDIT_DELAY = 800
 
@@ -561,7 +569,7 @@ type ScrubberProps = Omit<
     onValueCommit?: (value: number) => void
     /**
      * Shows the handle while the bar is hovered, focused, or dragged. It stays
-     * hidden at rest and fades when it runs into the label or value.
+     * hidden at rest and splits above and below the label or value.
      */
     showHandle?: boolean
     /**
@@ -612,9 +620,13 @@ function Scrubber({
   const inputRef = React.useRef<HTMLInputElement>(null)
   const gestureRef = React.useRef<{ x: number; y: number; dragged: boolean } | null>(null)
   const direction = useResolvedDirection(dir, rootRef)
+  const play = useInteractionSound()
   const [currentValue, setCurrentValue] = useControllableState({
     defaultValue: defaultValue ?? min,
-    onChange: onValueChange,
+    onChange: (next) => {
+      if (max > min) play?.("slider", (next - min) / (max - min))
+      onValueChange?.(next)
+    },
     value,
   })
   const [pressed, setPressed] = React.useState(false)
@@ -648,27 +660,47 @@ function Scrubber({
   const inputName =
     valueInputLabel ?? (accessibleName ? `${accessibleName} value` : undefined)
 
-  // The handle fades when it would sit under the label or the value.
-  React.useLayoutEffect(() => {
-    const root = rootRef.current
-    if (!root) return
-    const measure = () => {
-      const width = root.offsetWidth
-      if (!width) return
-      const content = root.querySelector<HTMLElement>("[data-slot=scrubber-content]")
-      const padding = content ? parseFloat(getComputedStyle(content).paddingInlineStart) || 0 : 0
-      const labelWidth = labelRef.current?.offsetWidth ?? 0
-      const valueWidth = valueRef.current?.offsetWidth ?? 0
-      const start = labelWidth ? (padding + labelWidth + SCRUBBER_TEXT_BUFFER) / width : 0
-      const end = valueWidth ? (width - padding - valueWidth - SCRUBBER_TEXT_BUFFER) / width : 1
-      setDodge(fraction < start || fraction > end)
+  // Compare the actual boxes so the handle rejoins in the outer padding too.
+  const measureOverlap = React.useCallback(() => {
+    const handle = thumbRef.current?.getBoundingClientRect()
+    if (!handle?.width) return
+    const overlaps = (node: HTMLElement | null) => {
+      const text = node?.getBoundingClientRect()
+      if (!text?.width) return false
+      return handle.right + SCRUBBER_TEXT_BUFFER > text.left &&
+        handle.left - SCRUBBER_TEXT_BUFFER < text.right
     }
-    measure()
-    if (typeof ResizeObserver === "undefined") return
-    const observer = new ResizeObserver(measure)
-    observer.observe(root)
-    return () => observer.disconnect()
-  }, [fraction, label, showValue])
+    setDodge(overlaps(labelRef.current) || overlaps(inputRef.current ?? valueRef.current))
+  }, [])
+
+  React.useLayoutEffect(() => {
+    if (showHandle && !disabled) measureOverlap()
+  }, [direction, disabled, dragging, editing, fraction, measureOverlap, showHandle, showValue])
+
+  React.useLayoutEffect(() => {
+    const wrapper = thumbRef.current?.parentElement
+    if (!showHandle || disabled || !wrapper) return
+    // Radix positions the wrapper after mount and glides it on keyboard
+    // steps and clicks. Follow its rendered position only while it moves.
+    let frame = 0
+    const followGlide = () => {
+      measureOverlap()
+      frame = wrapper.getAnimations().length ? requestAnimationFrame(followGlide) : 0
+    }
+    const onTransition = (event: TransitionEvent) => {
+      if (event.target === wrapper && !frame) followGlide()
+    }
+    wrapper.addEventListener("transitionrun", onTransition)
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measureOverlap) : null
+    for (const node of [rootRef.current, labelRef.current, valueRef.current, inputRef.current, thumbRef.current]) {
+      if (node) observer?.observe(node)
+    }
+    return () => {
+      wrapper.removeEventListener("transitionrun", onTransition)
+      if (frame) cancelAnimationFrame(frame)
+      observer?.disconnect()
+    }
+  }, [disabled, editing, measureOverlap, showHandle, showValue])
 
   React.useEffect(() => {
     if (!valueHovered || editing || !canEdit) {
@@ -882,19 +914,23 @@ function Scrubber({
           }
         }}
         className={cn(
-          "block h-[var(--bh-scrubber-handle-height)] w-[var(--bh-scrubber-handle-width)] rounded-[var(--bh-radius-full)] bg-[var(--bh-scrubber-handle-current)] outline-none",
+          "relative block h-[var(--bh-scrubber-handle-height)] w-[var(--bh-scrubber-handle-width)] text-[var(--bh-scrubber-handle-current)] outline-none",
           // Hidden at rest; shows on hover, focus, and press; solid while dragging.
-          "scale-x-25 opacity-[var(--bh-opacity-0)] transition-[height,width,background-color,opacity,scale] duration-[var(--bh-duration-default)] motion-reduce:transition-none",
-          "group-hover/scrubber:scale-x-100 group-hover/scrubber:opacity-[var(--bh-opacity-100)] group-hover/scrubber:h-[var(--bh-scrubber-handle-height-hover)] group-hover/scrubber:bg-[var(--bh-scrubber-handle-hover-current)]",
-          "focus-visible:scale-x-100 focus-visible:opacity-[var(--bh-opacity-100)] focus-visible:h-[var(--bh-scrubber-handle-height-hover)] focus-visible:bg-[var(--bh-scrubber-handle-hover-current)]",
-          "group-data-[pressed]/scrubber:scale-x-100 group-data-[pressed]/scrubber:opacity-[var(--bh-opacity-100)] group-data-[pressed]/scrubber:h-[var(--bh-scrubber-handle-height-active)] group-data-[pressed]/scrubber:w-[var(--bh-scrubber-handle-width-active)] group-data-[pressed]/scrubber:bg-[var(--bh-scrubber-handle-active-current)]",
+          "scale-x-25 opacity-[var(--bh-opacity-0)] transition-[height,width,color,opacity,scale] duration-[var(--bh-duration-default)] motion-reduce:transition-none",
+          "group-hover/scrubber:scale-x-100 group-hover/scrubber:opacity-[var(--bh-opacity-100)] group-hover/scrubber:h-[var(--bh-scrubber-handle-height-hover)] group-hover/scrubber:text-[var(--bh-scrubber-handle-hover-current)]",
+          "focus-visible:scale-x-100 focus-visible:opacity-[var(--bh-opacity-100)] focus-visible:h-[var(--bh-scrubber-handle-height-hover)] focus-visible:text-[var(--bh-scrubber-handle-hover-current)]",
+          "group-data-[pressed]/scrubber:scale-x-100 group-data-[pressed]/scrubber:opacity-[var(--bh-opacity-100)] group-data-[pressed]/scrubber:h-[var(--bh-scrubber-handle-height-active)] group-data-[pressed]/scrubber:w-[var(--bh-scrubber-handle-width-active)] group-data-[pressed]/scrubber:text-[var(--bh-scrubber-handle-active-current)]",
           // Touch screens have no hover, so the handle stays visible there.
           "pointer-coarse:scale-x-100 pointer-coarse:opacity-[var(--bh-opacity-100)]",
-          // Near the label or value the handle steps back so the text stays readable.
-          "group-data-[dodge]/scrubber:scale-y-75 group-data-[dodge]/scrubber:group-hover/scrubber:opacity-[var(--bh-scrubber-handle-dodge-opacity)] group-data-[dodge]/scrubber:focus-visible:opacity-[var(--bh-scrubber-handle-dodge-opacity)] group-data-[dodge]/scrubber:group-data-[pressed]/scrubber:opacity-[var(--bh-scrubber-handle-dodge-opacity)]",
-          "data-[handle=hidden]:opacity-[var(--bh-opacity-0)] data-[handle=hidden]:group-hover/scrubber:opacity-[var(--bh-opacity-0)] data-[handle=hidden]:focus-visible:opacity-[var(--bh-opacity-0)] data-[handle=hidden]:group-data-[pressed]/scrubber:opacity-[var(--bh-opacity-0)] data-[handle=hidden]:pointer-coarse:opacity-[var(--bh-opacity-0)] data-[disabled]:opacity-[var(--bh-opacity-0)]"
+          "data-[handle=hidden]:opacity-[var(--bh-opacity-0)] data-[handle=hidden]:group-hover/scrubber:opacity-[var(--bh-opacity-0)] data-[handle=hidden]:focus-visible:opacity-[var(--bh-opacity-0)] data-[handle=hidden]:group-data-[pressed]/scrubber:opacity-[var(--bh-opacity-0)] data-[handle=hidden]:pointer-coarse:opacity-[var(--bh-opacity-0)] data-[disabled]:opacity-[var(--bh-opacity-0)]",
+          // The rounded halves overlap at the center until text passes between them.
+          "*:pointer-events-none *:absolute *:inset-x-0 *:rounded-[var(--bh-radius-full)] *:bg-current *:transition-[height,top,bottom] *:duration-[calc(var(--bh-duration-fast)/2)] motion-reduce:*:transition-none",
+          dodge ? "*:h-[var(--bh-space-xs-4)]" : "*:h-[calc(50%+var(--bh-scrubber-handle-width))]"
         )}
-      />
+      >
+        <span className={dodge ? "top-[calc(50%-var(--bh-space-xl-12))]" : "top-0"} />
+        <span className={dodge ? "bottom-[calc(50%-var(--bh-space-xl-12))]" : "bottom-0"} />
+      </SliderPrimitive.Thumb>
     </SliderPrimitive.Root>
   )
 }

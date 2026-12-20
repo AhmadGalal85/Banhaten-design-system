@@ -481,8 +481,10 @@ return (
   {
     id: "scrubber",
     title: "Scrubber",
-    code: `<Scrubber defaultValue={50} label="Brightness" />`,
-    children: <Scrubber defaultValue={50} label="Brightness" />,
+    code: `<Scrubber defaultValue={20} label="Tint amount" showTicks={false} tone="brand" />`,
+    children: (
+      <Scrubber defaultValue={20} label="Tint amount" showTicks={false} tone="brand" />
+    ),
   },
   {
     id: "scrubber-tones",
