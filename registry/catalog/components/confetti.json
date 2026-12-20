@@ -1,0 +1,147 @@
+{
+  "description": "A burst of confetti and streamers over a card or page, with four intensity presets, directional launches and optional frame control.",
+  "lifecycle": "beta",
+  "since": "unreleased",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=8357-3110",
+    "components": [
+      {
+        "name": "Confetti",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=8357-3245"
+      }
+    ]
+  },
+  "dependencies": {},
+  "parts": [
+    "Confetti"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/confetti.tsx",
+      "values": [
+        "Confetti"
+      ]
+    }
+  ],
+  "props": {
+    "burst": {
+      "type": "number",
+      "default": 1,
+      "description": "Plays once on mount. Start at 0 to wait for an action, increment to replay and set to 0 to clear."
+    },
+    "intensity": {
+      "type": "\"sm\" | \"md\" | \"lg\" | \"xl\"",
+      "default": "md",
+      "description": "Higher presets launch more pieces and streamers with more force."
+    },
+    "origin": {
+      "type": "\"sides\" | \"center\" | \"start\" | \"end\"",
+      "default": "sides",
+      "description": "Launch from both sides, the center or one edge in the reading direction."
+    },
+    "colors": {
+      "type": "readonly string[]",
+      "default": null,
+      "description": "Replaces the multicolor Banhaten palette with CSS colors or bare custom property names such as --bh-rose-400."
+    },
+    "pieces": {
+      "type": "number",
+      "default": null,
+      "description": "Overrides the preset's confetti count, from 0 to 2000."
+    },
+    "streamers": {
+      "type": "number",
+      "default": null,
+      "description": "Overrides the preset's streamer count, from 0 to 60."
+    },
+    "scale": {
+      "type": "number",
+      "default": 1,
+      "description": "Size multiplier from 0.5 to 2."
+    },
+    "power": {
+      "type": "number",
+      "default": 1,
+      "description": "Launch strength multiplier from 0.5 to 1.5."
+    },
+    "spread": {
+      "type": "number",
+      "default": 1,
+      "description": "Launch spread multiplier from 0.5 to 1.5."
+    },
+    "fallSpeed": {
+      "type": "number",
+      "default": 1,
+      "description": "Fall speed multiplier from 0.5 to 2."
+    },
+    "progress": {
+      "type": "number",
+      "default": null,
+      "description": "Holds a frame from 0 to 1. Change the value to scrub or omit it for automatic playback."
+    },
+    "className": {
+      "type": "string",
+      "default": null,
+      "description": "Additional classes for the canvas."
+    },
+    "style": {
+      "type": "React.CSSProperties",
+      "default": null,
+      "description": "Inline styles for the canvas."
+    },
+    "dir": {
+      "type": "\"ltr\" | \"rtl\"",
+      "default": null,
+      "description": "Overrides the inherited reading direction for start and end launches."
+    }
+  },
+  "modes": [
+    "sm",
+    "md",
+    "lg",
+    "xl"
+  ],
+  "defaults": {
+    "modes": "md"
+  },
+  "recommendedFor": [
+    "Celebrating a milestone such as finishing a course or reaching a goal",
+    "A short burst alongside a visible confirmation that the user can read after the motion ends"
+  ],
+  "avoidWhen": [
+    "Routine actions such as every save or checkbox change",
+    "The only indication that an action succeeded"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "motion": "Start launches from the right in RTL and the left in LTR. End launches from the opposite edge. Center and sides work the same in both directions."
+  },
+  "features": [
+    "replayable bursts",
+    "custom colors and particle counts",
+    "controlled playback progress",
+    "reduced motion support"
+  ],
+  "files": [
+    {
+      "source": "components/confetti.tsx",
+      "target": "{{ui}}/confetti.tsx"
+    }
+  ],
+  "examples": [
+    "examples/confetti-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-aqua-400",
+    "--bh-base-white",
+    "--bh-golden-300",
+    "--bh-orange-400",
+    "--bh-rose-300",
+    "--bh-rose-400",
+    "--bh-rose-500",
+    "--bh-sky-400",
+    "--bh-slate-300",
+    "--bh-space-md-8",
+    "--bh-violet-400"
+  ]
+}
