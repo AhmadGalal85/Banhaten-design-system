@@ -1,4 +1,4 @@
-import { InputOTP } from "@/components/ui/input-otp"
+import { arabicInputOTPMessages, InputOTP } from "@/components/ui/input-otp"
 
 export function InputOTPDemo() {
   return (
@@ -52,16 +52,18 @@ export function InputOTPDemo() {
         />
       </div>
 
-      <div dir="rtl" className="flex flex-wrap items-start gap-[var(--bh-space-5xl-24)]">
+      <div dir="rtl" lang="ar" className="flex flex-wrap items-start gap-[var(--bh-space-5xl-24)]">
         <InputOTP
-          defaultValue="482159"
+          defaultValue="٤٨٢١٥٩"
           dir="rtl"
+          messages={arabicInputOTPMessages}
           label="رمز التحقق"
           message="أدخل الرمز المرسل إلى هاتفك."
           state="filled"
         />
         <InputOTP
           dir="rtl"
+          messages={arabicInputOTPMessages}
           errorMessage="الرمز غير مكتمل."
           label="رمز الأمان"
           state="error"

@@ -14,6 +14,19 @@ import {
 
 type InputOTPState = InputVisualState
 
+type InputOTPMessages = {
+  /** Accessible name for each slot, with a one-based position. */
+  slotLabel: (position: number, total: number) => string
+}
+
+const defaultInputOTPMessages: InputOTPMessages = {
+  slotLabel: (position, total) => `One-time code character ${position} of ${total}`,
+}
+
+const arabicInputOTPMessages: InputOTPMessages = {
+  slotLabel: (position, total) => `رمز التحقق، الخانة ${position} من ${total}`,
+}
+
 type InputOTPNativeProps = Omit<
   React.ComponentProps<"input">,
   | "children"
@@ -48,6 +61,7 @@ type InputOTPProps = InputOTPNativeProps & {
   length?: number
   mask?: boolean
   message?: React.ReactNode
+  messages?: Partial<InputOTPMessages>
   name?: string
   onComplete?: (value: string) => void
   onValueChange?: (value: string) => void
@@ -123,6 +137,7 @@ const InputOTP = React.forwardRef<HTMLInputElement, InputOTPProps>(
       length = 6,
       mask = false,
       message,
+      messages,
       name,
       onBlur,
       onComplete,
@@ -131,7 +146,7 @@ const InputOTP = React.forwardRef<HTMLInputElement, InputOTPProps>(
       onPaste,
       onValueChange,
       optionalText,
-      pattern = "[0-9]*",
+      pattern = "[0-9٠-٩۰-۹]*",
       placeholder,
       readOnly,
       required,
@@ -169,7 +184,9 @@ const InputOTP = React.forwardRef<HTMLInputElement, InputOTPProps>(
     const visualState = disabled ? "disabled" : state
     const isDisabled = visualState === "disabled"
     const isInvalid = visualState === "error" && !isDisabled
-    const isComplete = valueChars.every(Boolean)
+    const slotLabel = messages?.slotLabel ?? defaultInputOTPMessages.slotLabel
+    const slotPattern = React.useMemo(() => compileSlotPattern(pattern), [pattern])
+    const isComplete = valueChars.every(isValidSlot)
     const shouldRenderLabel = hasLabel ?? hasRenderableContent(label)
     const helperText = isInvalid ? (errorMessage ?? message) : message
     const shouldRenderHelperText =
@@ -180,6 +197,10 @@ const InputOTP = React.forwardRef<HTMLInputElement, InputOTPProps>(
     const groups = groupSlots(slotCount, normalizedGroupSize)
     const slotPlaceholder = getFirstCharacter(placeholder)
 
+    function isValidSlot(character: string) {
+      return character !== "" && (!slotPattern || slotPattern.test(character))
+    }
+
     function commitSlots(nextSlots: string[], focusIndex?: number) {
       const nextValue = slotsToValue(nextSlots, slotCount)
 
@@ -189,7 +210,7 @@ const InputOTP = React.forwardRef<HTMLInputElement, InputOTPProps>(
 
       onValueChange?.(nextValue)
 
-      if (nextValue.length === slotCount) {
+      if (nextSlots.every(isValidSlot)) {
         onComplete?.(nextValue)
       }
 
@@ -201,11 +222,10 @@ const InputOTP = React.forwardRef<HTMLInputElement, InputOTPProps>(
     function focusSlot(index: number) {
       const nextIndex = Math.max(0, Math.min(slotCount - 1, index))
 
-      window.requestAnimationFrame(() => {
-        const slot = slotRefs.current[nextIndex]
-        slot?.focus()
-        slot?.select()
-      })
+      // The next digit can arrive before the next animation frame.
+      const slot = slotRefs.current[nextIndex]
+      slot?.focus()
+      slot?.select()
     }
 
     function setSlotRef(index: number, node: HTMLInputElement | null) {
@@ -362,7 +382,7 @@ const InputOTP = React.forwardRef<HTMLInputElement, InputOTPProps>(
                       <input
                         aria-describedby={describedBy}
                         aria-invalid={isInvalid || undefined}
-                        aria-label={getSlotAriaLabel(slotIndex, slotCount)}
+                        aria-label={slotLabel(slotIndex + 1, slotCount)}
                         autoComplete={slotIndex === 0 ? autoComplete : "off"}
                         data-slot="input-otp-control"
                         data-state={visualState}
@@ -528,8 +548,14 @@ function getFirstCharacter(value?: string) {
   return value ? Array.from(value)[0] : undefined
 }
 
-function getSlotAriaLabel(index: number, total: number) {
-  return `One-time code character ${index + 1} of ${total}`
+// Paste commits before React updates the inputs. Match the native pattern for
+// each proposed slot, including whole-value matching and ignoring invalid regexes.
+function compileSlotPattern(pattern: string) {
+  try {
+    return new RegExp(`^(?:${pattern})$`, "unicodeSets" in RegExp.prototype ? "v" : "u")
+  } catch {
+    return null
+  }
 }
 
 function groupSlots(slotCount: number, groupSize: number) {
@@ -580,5 +606,5 @@ function valueToSlots(value: string, slotCount: number) {
   return Array.from({ length: slotCount }, (_, index) => characters[index] || "")
 }
 
-export { InputOTP, InputOTPSeparator }
-export type { InputOTPProps, InputOTPState }
+export { InputOTP, InputOTPSeparator, arabicInputOTPMessages }
+export type { InputOTPMessages, InputOTPProps, InputOTPState }

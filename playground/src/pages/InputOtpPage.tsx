@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { InputOTP } from "@/components/ui/input-otp"
+import { arabicInputOTPMessages, InputOTP } from "@/components/ui/input-otp"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import type { Direction } from "./shared/inspector"
 import {
@@ -38,14 +38,32 @@ export function InputOtpPage({
       description="A row of boxes for typing a one-time code."
       tokens={tokens}
       base={{
-        children: (
+        children: direction === "rtl" ? (
+          <InputOTP
+            dir="rtl"
+            label="رمز التحقق"
+            message="أدخل الرمز المرسل إلى هاتفك."
+            messages={arabicInputOTPMessages}
+            name="verification-code"
+          />
+        ) : (
           <InputOTP
             label="Verification code"
             message="Enter the code we texted to your phone."
             name="verification-code"
           />
         ),
-        code: baseCode,
+        code: direction === "rtl"
+          ? `import { arabicInputOTPMessages, InputOTP } from "@/components/ui/input-otp"
+
+<InputOTP
+  dir="rtl"
+  label="رمز التحقق"
+  message="أدخل الرمز المرسل إلى هاتفك."
+  messages={arabicInputOTPMessages}
+  name="verification-code"
+/>`
+          : baseCode,
         description:
           "A six character code split into two groups of three, with a label and hint text. Every alternative below changes one axis of this component.",
       }}
@@ -423,34 +441,40 @@ return (
   {
     id: "rtl",
     title: "Right to left",
-    code: `<div dir="rtl" className="grid w-full gap-5">
+    code: `import { arabicInputOTPMessages, InputOTP } from "@/components/ui/input-otp"
+
+<div dir="rtl" lang="ar" className="grid w-full gap-5">
   <InputOTP
-    defaultValue="482159"
+    defaultValue="٤٨٢١٥٩"
     dir="rtl"
+    messages={arabicInputOTPMessages}
     label="رمز التحقق"
     message="أدخل الرمز المرسل إلى هاتفك."
     state="filled"
   />
   <InputOTP
-    defaultValue="482"
+    defaultValue="٤٨٢"
     dir="rtl"
+    messages={arabicInputOTPMessages}
     errorMessage="الرمز غير مكتمل."
     label="رمز التحقق"
     state="error"
   />
 </div>`,
     children: (
-      <div dir="rtl" className="grid w-full gap-5">
+      <div dir="rtl" lang="ar" className="grid w-full gap-5">
         <InputOTP
-          defaultValue="482159"
+          defaultValue="٤٨٢١٥٩"
           dir="rtl"
+          messages={arabicInputOTPMessages}
           label="رمز التحقق"
           message="أدخل الرمز المرسل إلى هاتفك."
           state="filled"
         />
         <InputOTP
-          defaultValue="482"
+          defaultValue="٤٨٢"
           dir="rtl"
+          messages={arabicInputOTPMessages}
           errorMessage="الرمز غير مكتمل."
           label="رمز التحقق"
           state="error"
