@@ -76,6 +76,12 @@
     }
   ],
   "props": {
+    "locale": {
+      "type": "string",
+      "default": null,
+      "description": "BCP 47 locale for Gregorian dates on Calendar, RangeCalendar, DatePicker and DateRangePicker. Arabic locales also translate the built-in labels and presets. Defaults to English.",
+      "since": "unreleased"
+    },
     "appearance": {
       "type": "\"calendar\" | \"select\" | \"field\"",
       "default": "calendar",
@@ -214,6 +220,7 @@
   ],
   "rtl": {
     "inheritsDirection": true,
+    "locale": "Set locale separately from dir. Use ar-EG for Egyptian Arabic or ar-SA-u-nu-latn for Saudi Arabic with Western digits.",
     "triggerLayout": "The trigger uses inherited direction so the calendar icon and value mirror naturally.",
     "calendarLayout": "Calendar headers, range presets, date cells, and time rows use logical borders, spacing, and text alignment for LTR and RTL surfaces.",
     "rangeSelection": "Range fill uses logical start/end rounding for week edges and keeps selected endpoints tokenized with brand colors."

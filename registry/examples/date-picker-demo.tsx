@@ -39,11 +39,12 @@ export function DatePickerDemo() {
             defaultValue={selectedDate}
           />
         </div>
-        <div data-date-demo-item dir="rtl">
+        <div data-date-demo-item dir="rtl" lang="ar">
           <DatePicker
             calendarProps={{ className: staticPopoverClassName }}
             className={datePickerClassName}
             dir="rtl"
+            locale="ar-EG"
             placeholder={"اختر يومًا"}
           />
         </div>
@@ -58,13 +59,14 @@ export function DatePickerDemo() {
             defaultValue={selectedDate}
           />
         </div>
-        <div data-date-demo-item dir="rtl">
+        <div data-date-demo-item dir="rtl" lang="ar">
           <DatePicker
             calendarProps={{ className: staticPopoverClassName }}
             className={datePickerClassName}
             defaultOpen
             defaultValue={selectedDate}
             dir="rtl"
+            locale="ar-EG"
             placeholder={"اختر يومًا"}
           />
         </div>
@@ -90,11 +92,12 @@ export function DatePickerDemo() {
             value={selectedRange}
           />
         </div>
-        <div data-date-demo-item className="overflow-x-auto pb-[var(--bh-space-md-8)]" dir="rtl">
+        <div data-date-demo-item className="overflow-x-auto pb-[var(--bh-space-md-8)]" dir="rtl" lang="ar">
           <DateRangePicker
             calendarProps={{ className: staticPopoverClassName }}
             className={dateRangePickerClassName}
             dir="rtl"
+            locale="ar-EG"
             placeholder={"اختر فترة التقرير"}
             value={selectedRange}
           />
@@ -111,12 +114,13 @@ export function DatePickerDemo() {
             value={selectedRange}
           />
         </div>
-        <div data-date-demo-item className="overflow-x-auto pb-[var(--bh-space-md-8)]" dir="rtl">
+        <div data-date-demo-item className="overflow-x-auto pb-[var(--bh-space-md-8)]" dir="rtl" lang="ar">
           <DateRangePicker
             calendarProps={{ className: staticPopoverClassName }}
             className={dateRangePickerClassName}
             defaultOpen
             dir="rtl"
+            locale="ar-EG"
             placeholder={"يوم / شهر / سنة"}
             type="double-with-presets"
             value={selectedRange}

@@ -10,6 +10,7 @@ import {
 } from "@nine-thirty-five/material-symbols-react/rounded/500"
 import { cva } from "class-variance-authority"
 
+import { useInteractionSound } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 import { Popover, PopoverContent, PopoverTrigger } from "./popover"
 import {
@@ -72,6 +73,8 @@ type CalendarProps = Omit<
   events?: Date[]
   /** Dates that cannot be picked. They stay focusable for keyboard navigation but read as disabled. */
   isDateDisabled?: (date: Date) => boolean
+  /** BCP 47 locale for Gregorian dates and labels. Independent of direction. */
+  locale?: string
   monthYearItems?: CalendarMonthYearItem[]
   nextLabel?: string
   onDisplayMonthChange?: (month: Date) => void
@@ -101,6 +104,8 @@ type RangeCalendarProps = Omit<
   displayMonth?: Date
   /** Dates that cannot be picked. They stay focusable for keyboard navigation but read as disabled. */
   isDateDisabled?: (date: Date) => boolean
+  /** BCP 47 locale for Gregorian dates and labels. Independent of direction. */
+  locale?: string
   nextLabel?: string
   onDisplayMonthChange?: (month: Date) => void
   onPresetSelect?: (preset: CalendarPreset) => void
@@ -137,6 +142,8 @@ type DatePickerProps = Omit<
   /** Replaces the trigger's date text, for a format of your own. */
   formatValue?: (date: Date) => React.ReactNode
   icon?: React.ReactNode
+  /** BCP 47 locale for the trigger and its calendar, e.g. "ar-SA". */
+  locale?: string
   onOpenChange?: (open: boolean) => void
   onSelect?: (date: Date) => void
   open?: boolean
@@ -163,6 +170,8 @@ type DateRangePickerProps = Omit<
   dir?: DatePickerDirection
   disabled?: boolean
   icon?: React.ReactNode
+  /** BCP 47 locale for the trigger and its calendar, e.g. "ar-SA". */
+  locale?: string
   onOpenChange?: (open: boolean) => void
   onSelect?: (range: CalendarRange) => void
   open?: boolean
@@ -176,16 +185,39 @@ type DateRangePickerProps = Omit<
   value?: CalendarRange
 }
 
-const defaultTimeValue = getCurrentTimeValue()
-const defaultDayLabels = [
-  { full: "Sunday", short: "S" },
-  { full: "Monday", short: "M" },
-  { full: "Tuesday", short: "T" },
-  { full: "Wednesday", short: "W" },
-  { full: "Thursday", short: "T" },
-  { full: "Friday", short: "F" },
-  { full: "Saturday", short: "S" },
-] as const
+function isArabicLocale(locale?: string) {
+  return /^ar(?:-|$)/i.test(locale ?? "")
+}
+
+function pickerPrompt(locale: string | undefined, mode: CalendarMode) {
+  if (mode === "range") return isArabicLocale(locale) ? "اختر نطاق التاريخ" : "Select date range"
+  return isArabicLocale(locale) ? "اختر التاريخ" : "Select date"
+}
+
+// Share the formatters across all visible months and cells. The grid always
+// starts on Sunday, regardless of the locale's preferred first weekday.
+function useCalendarFormatters(locale = "en-US") {
+  return React.useMemo(() => {
+    const format = (options: Intl.DateTimeFormatOptions) =>
+      new Intl.DateTimeFormat(locale, { ...options, calendar: "gregory" })
+    const arabic = isArabicLocale(locale)
+    const full = format({ weekday: "long" })
+    const short = format({ weekday: "narrow" })
+    return {
+      locale,
+      arabic,
+      number: new Intl.NumberFormat(locale, { useGrouping: false }),
+      date: format({ month: "long", day: "numeric", year: arabic ? "numeric" : undefined }),
+      month: format({ month: "long" }),
+      weekdays: Array.from({ length: 7 }, (_, index) => {
+        const day = new Date(2023, 0, 1 + index) // January 1, 2023 was Sunday.
+        return { full: full.format(day), short: short.format(day) }
+      }),
+    }
+  }, [locale])
+}
+
+type CalendarFormatters = ReturnType<typeof useCalendarFormatters>
 
 const calendarSurface = cva(
   [
@@ -248,6 +280,7 @@ const monthButton = cva(
     "bg-[var(--bh-interactive-soft-default)] text-[var(--bh-content-default)] outline-none transition-[background-color,box-shadow,color]",
     "hover:bg-[var(--bh-interactive-soft-hover)] focus-visible:shadow-[var(--elevation-button-focus)] disabled:opacity-[var(--bh-opacity-0)]",
     "[&_[data-slot=date-picker-nav-icon]>svg]:size-[var(--bh-date-nav-icon-size)]",
+    "rtl:[&_svg[data-rtl-flip='true']]:-scale-x-100",
   ]
 )
 
@@ -293,9 +326,9 @@ const dayCellButton = cva(
         disabled:
           "cursor-not-allowed rounded-[var(--bh-control-default)] text-[var(--bh-content-disabled)]",
         today:
-          "rounded-[var(--bh-control-default)] text-[var(--bh-date-today-color)] hover:bg-[var(--bh-date-day-hover-bg)] after:absolute after:bottom-[var(--bh-date-event-dot-offset-bottom)] after:left-1/2 after:size-[var(--bh-date-event-dot-size)] after:-translate-x-1/2 after:rounded-[var(--bh-radius-full)] after:bg-[var(--bh-date-today-dot-bg)] rtl:after:translate-x-1/2",
+          "rounded-[var(--bh-control-default)] text-[var(--bh-date-today-color)] hover:bg-[var(--bh-date-day-hover-bg)] after:absolute after:bottom-[var(--bh-date-event-dot-offset-bottom)] after:left-1/2 after:size-[var(--bh-date-event-dot-size)] after:-translate-x-1/2 after:rounded-[var(--bh-radius-full)] after:bg-[var(--bh-date-today-dot-bg)]",
         event:
-          "rounded-[var(--bh-control-default)] text-[var(--bh-content-brand-default)] after:absolute after:bottom-[var(--bh-date-event-dot-offset-bottom)] after:left-1/2 after:size-[var(--bh-date-event-dot-size)] after:-translate-x-1/2 after:rounded-[var(--bh-radius-full)] after:bg-[var(--bh-content-brand-default)] rtl:after:translate-x-1/2",
+          "rounded-[var(--bh-control-default)] text-[var(--bh-content-brand-default)] after:absolute after:bottom-[var(--bh-date-event-dot-offset-bottom)] after:left-1/2 after:size-[var(--bh-date-event-dot-size)] after:-translate-x-1/2 after:rounded-[var(--bh-radius-full)] after:bg-[var(--bh-content-brand-default)]",
         selected:
           "rounded-[var(--bh-control-default)] bg-[var(--bh-date-day-selected-bg)] text-[var(--bh-date-day-selected-color)] hover:bg-[var(--bh-date-day-selected-bg)] hover:shadow-[inset_0_0_0_var(--bh-border-width-default)_var(--bh-border-focus)]",
         range:
@@ -323,24 +356,27 @@ function Calendar({
   displayMonth,
   events,
   isDateDisabled,
+  locale,
   monthYearItems,
-  nextLabel = "Next month",
+  nextLabel,
   onDisplayMonthChange,
   onSelect,
   onViewChange,
-  previousLabel = "Previous month",
+  previousLabel,
   selectedDate,
   showTime = false,
   showToday = true,
   surfaceSize = "calendar",
   today,
-  timeLabel = "Time",
-  timeValue = defaultTimeValue,
+  timeLabel,
+  timeValue,
   title,
   value,
   view,
   ...props
 }: CalendarProps) {
+  const play = useInteractionSound()
+  const formatters = useCalendarFormatters(locale)
   const controlledValue = value ?? selectedDate
   const [internalValue, setInternalValue] = React.useState(defaultValue)
   const [internalDisplayMonth, setInternalDisplayMonth] = React.useState(() =>
@@ -352,14 +388,13 @@ function Calendar({
   const activeDisplayMonth = startOfMonth(displayMonth ?? internalDisplayMonth)
   const activeView = view ?? internalView
   const eventDates = events ?? []
-  const resolvedMonthYearItems =
-    monthYearItems ?? createMonthYearItems(activeDisplayMonth)
 
   function updateDisplayMonth(nextMonth: Date) {
     const normalized = startOfMonth(nextMonth)
     if (displayMonth === undefined) {
       setInternalDisplayMonth(normalized)
     }
+    play?.("navigate")
     onDisplayMonthChange?.(normalized)
   }
 
@@ -371,6 +406,7 @@ function Calendar({
   }
 
   function selectDate(nextDate: Date) {
+    play?.("select")
     if (value === undefined && selectedDate === undefined) {
       setInternalValue(nextDate)
     }
@@ -382,12 +418,14 @@ function Calendar({
       data-slot="calendar"
       data-view={activeView}
       dir={dir}
+      lang={locale}
       className={cn(calendarSurface({ layout: "single", surfaceSize }), className)}
       {...props}
     >
       <CalendarMonth
         displayMonth={activeDisplayMonth}
         eventDates={eventDates}
+        formatters={formatters}
         isDateDisabled={isDateDisabled}
         mode="single"
         today={showToday ? (today ?? currentDay) : undefined}
@@ -411,7 +449,7 @@ function Calendar({
         <>
           <div aria-hidden="true" className="h-[var(--bh-date-month-year-spacer-height)] w-full" />
           <MonthYearList
-            items={resolvedMonthYearItems}
+            items={monthYearItems ?? createMonthYearItems(activeDisplayMonth, formatters)}
             onSelect={(item) => {
               if (!item.value) return
               updateDisplayMonth(item.value)
@@ -430,22 +468,25 @@ function RangeCalendar({
   dir,
   displayMonth,
   isDateDisabled,
-  nextLabel = "Next month",
+  locale,
+  nextLabel,
   onDisplayMonthChange,
   onPresetSelect,
   onSelect,
   presets,
-  previousLabel = "Previous month",
+  previousLabel,
   showPresets,
   showTime = false,
   showToday = true,
-  timeLabel = "Time",
-  timeValue = defaultTimeValue,
+  timeLabel,
+  timeValue,
   today,
   type = "double",
   value,
   ...props
 }: RangeCalendarProps) {
+  const play = useInteractionSound()
+  const formatters = useCalendarFormatters(locale)
   const [internalRange, setInternalRange] = React.useState(defaultValue)
   const [internalDisplayMonth, setInternalDisplayMonth] = React.useState(() =>
     startOfMonth(displayMonth ?? defaultValue.from ?? new Date())
@@ -455,7 +496,7 @@ function RangeCalendar({
   const activeDisplayMonth = startOfMonth(displayMonth ?? internalDisplayMonth)
   const monthsToRender = type === "single" ? 1 : 2
   const shouldShowPresets = showPresets ?? type === "double-with-presets"
-  const presetItems = presets ?? createDefaultPresets(presetReferenceDate)
+  const presetItems = presets ?? createDefaultPresets(presetReferenceDate, formatters)
   const monthNodes = Array.from({ length: monthsToRender }, (_, index) =>
     addMonths(activeDisplayMonth, index)
   )
@@ -465,10 +506,12 @@ function RangeCalendar({
     if (displayMonth === undefined) {
       setInternalDisplayMonth(normalized)
     }
+    play?.("navigate")
     onDisplayMonthChange?.(normalized)
   }
 
   function selectRangeDate(nextDate: Date) {
+    play?.("select")
     const nextRange = getNextRange(selectedRange, nextDate)
     if (value === undefined) {
       setInternalRange(nextRange)
@@ -479,6 +522,7 @@ function RangeCalendar({
   function selectPreset(preset: CalendarPreset) {
     if (preset.disabled) return
     if (preset.range) {
+      play?.("select")
       const nextRange = normalizeRange(preset.range)
       if (value === undefined) {
         setInternalRange(nextRange)
@@ -493,6 +537,7 @@ function RangeCalendar({
       data-slot="range-calendar"
       data-type={type}
       dir={dir}
+      lang={locale}
       // bh-fill-children: the range calendar scrolls sideways when it is narrow,
       // and its months and presets need the surface background to keep ClearType.
       className={cn(calendarSurface({ layout: "range", surfaceSize: null }), "bh-fill-children", className)}
@@ -534,6 +579,7 @@ function RangeCalendar({
         {monthNodes.map((month, index) => (
           <CalendarMonth
             displayMonth={month}
+            formatters={formatters}
             isDateDisabled={isDateDisabled}
             key={month.toISOString()}
             mode="range"
@@ -567,10 +613,11 @@ function DatePicker({
   disabled,
   formatValue,
   icon,
+  locale = calendarProps?.locale,
   onOpenChange,
   onSelect,
   open,
-  placeholder = "Select date",
+  placeholder = pickerPrompt(locale, "single"),
   triggerClassName,
   triggerProps,
   value,
@@ -620,6 +667,7 @@ function DatePicker({
       data-open={isOpen ? "true" : "false"}
       data-slot="date-picker"
       dir={dir}
+      lang={locale}
       className={cn("relative min-w-0 max-w-full [contain:inline-size] [contain-intrinsic-inline-size:var(--bh-date-picker-width)]", className)}
       {...props}
     >
@@ -637,10 +685,10 @@ function DatePicker({
               ? formatValue
                 ? formatValue(selected)
                 : appearance === "select"
-                  ? formatCalendarFullDate(selected)
+                  ? formatCalendarFullDate(selected, locale)
                   : appearance === "field"
-                    ? formatCalendarFullDate(selected, undefined, { month: "long" })
-                    : formatCalendarDate(selected, { month: "long" })
+                    ? formatCalendarFullDate(selected, locale, { month: "long" })
+                    : formatCalendarDate(selected, { locale, month: "long" })
               : undefined
           }
           className={cn(triggerClassName, triggerProps?.className)}
@@ -649,6 +697,8 @@ function DatePicker({
 
       <PopoverContent
         align="center"
+        aria-label={pickerPrompt(locale, "single")}
+        lang={locale}
         showArrow={false}
         size="auto"
         className="w-auto bg-transparent p-0 shadow-none [--bh-shadow-behind:none]"
@@ -656,6 +706,7 @@ function DatePicker({
       >
         <Calendar
           {...calendarProps}
+          locale={calendarProps?.locale ?? locale}
           defaultValue={defaultValue}
           displayMonth={calendarProps?.displayMonth ?? internalDisplayMonth}
           selectedDate={selected}
@@ -682,10 +733,11 @@ function DateRangePicker({
   dir,
   disabled,
   icon,
+  locale = calendarProps?.locale,
   onOpenChange,
   onSelect,
   open,
-  placeholder = "Select date range",
+  placeholder = pickerPrompt(locale, "range"),
   triggerClassName,
   triggerProps,
   type = "double",
@@ -737,6 +789,7 @@ function DateRangePicker({
       data-slot="date-range-picker"
       data-type={type}
       dir={dir}
+      lang={locale}
       className={cn("relative min-w-0 max-w-full [contain:inline-size] [contain-intrinsic-inline-size:var(--bh-date-picker-width)]", className)}
       {...props}
     >
@@ -748,13 +801,15 @@ function DateRangePicker({
           icon={icon}
           open={isOpen}
           placeholder={placeholder}
-          value={formatCalendarRange(selectedRange)}
+          value={formatCalendarRange(selectedRange, locale)}
           className={cn(triggerClassName, triggerProps?.className)}
         />
       </PopoverTrigger>
 
       <PopoverContent
         align="center"
+        aria-label={pickerPrompt(locale, "range")}
+        lang={locale}
         showArrow={false}
         size="auto"
         className="w-auto bg-transparent p-0 shadow-none [--bh-shadow-behind:none]"
@@ -762,6 +817,7 @@ function DateRangePicker({
       >
         <RangeCalendar
           {...calendarProps}
+          locale={calendarProps?.locale ?? locale}
           defaultValue={defaultValue ?? {}}
           displayMonth={calendarProps?.displayMonth ?? internalDisplayMonth}
           type={type}
@@ -868,19 +924,20 @@ function CalendarMonth({
   className,
   displayMonth,
   eventDates,
+  formatters,
   isDateDisabled,
   mode,
-  nextLabel,
+  nextLabel = formatters.arabic ? "الشهر التالي" : "Next month",
   onDisplayMonthChange,
   onSelectDate,
   onToggleView,
-  previousLabel,
+  previousLabel = formatters.arabic ? "الشهر السابق" : "Previous month",
   range,
   selectedDate,
   showNextButton = true,
   showPreviousButton = true,
   showTime,
-  timeLabel,
+  timeLabel = formatters.arabic ? "الوقت" : "Time",
   timeValue,
   title,
   today,
@@ -889,20 +946,21 @@ function CalendarMonth({
   className?: string
   displayMonth: Date
   eventDates?: Date[]
+  formatters: CalendarFormatters
   isDateDisabled?: (date: Date) => boolean
   mode: CalendarMode
-  nextLabel: string
+  nextLabel?: string
   onDisplayMonthChange: (month: Date) => void
   onSelectDate: (date: Date) => void
   onToggleView?: () => void
-  previousLabel: string
+  previousLabel?: string
   range?: CalendarRange
   selectedDate?: Date
   showNextButton?: boolean
   showPreviousButton?: boolean
   showTime?: boolean
-  timeLabel: React.ReactNode
-  timeValue: CalendarTimeValue
+  timeLabel?: React.ReactNode
+  timeValue?: CalendarTimeValue
   title?: React.ReactNode
   today?: Date
   view?: CalendarView
@@ -911,7 +969,7 @@ function CalendarMonth({
   const gridRef = React.useRef<HTMLDivElement>(null)
   const titleId = React.useId()
   const pendingFocusDateRef = React.useRef<Date | undefined>(undefined)
-  const monthTitle = title ?? formatMonthTitle(displayMonth)
+  const monthTitle = title ?? formatMonthTitle(displayMonth, formatters.locale)
   const hasMonthToggle = mode === "single"
 
   React.useLayoutEffect(() => {
@@ -1031,7 +1089,7 @@ function CalendarMonth({
               role="row"
               className="grid w-full grid-cols-7"
             >
-              {defaultDayLabels.map((day) => (
+              {formatters.weekdays.map((day) => (
                 <div
                   aria-label={day.full}
                   className="flex h-[var(--bh-date-day-cell-height)] min-w-0 items-center justify-center rounded-[var(--bh-radius-lg-8)] text-center text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-subtle)]"
@@ -1055,6 +1113,7 @@ function CalendarMonth({
                       cell={cell}
                       displayMonth={displayMonth}
                       eventDates={eventDates}
+                      formatters={formatters}
                       isDateDisabled={isDateDisabled}
                       key={cell.date.toISOString()}
                       mode={mode}
@@ -1073,6 +1132,7 @@ function CalendarMonth({
           {showTime ? (
             <CalendarTime
               label={timeLabel}
+              locale={formatters.locale}
               value={timeValue}
             />
           ) : null}
@@ -1096,6 +1156,7 @@ function CalendarDayCell({
   cell,
   displayMonth,
   eventDates,
+  formatters,
   isDateDisabled,
   mode,
   onKeyboardNavigateDate,
@@ -1107,6 +1168,7 @@ function CalendarDayCell({
   cell: CalendarCell
   displayMonth: Date
   eventDates?: Date[]
+  formatters: CalendarFormatters
   isDateDisabled?: (date: Date) => boolean
   mode: CalendarMode
   onKeyboardNavigateDate: (date: Date) => void
@@ -1148,7 +1210,7 @@ function CalendarDayCell({
     <button
       aria-current={isToday && !outside ? "date" : undefined}
       aria-disabled={outside || disabled || undefined}
-      aria-label={formatCalendarDate(cell.date, { month: "long" })}
+      aria-label={formatters.date.format(cell.date)}
       aria-selected={selected || undefined}
       data-calendar-date={toCalendarDateId(cell.date)}
       data-disabled={disabled ? "true" : undefined}
@@ -1172,18 +1234,21 @@ function CalendarDayCell({
       }}
       onKeyDown={handleKeyDown}
     >
-      {cell.date.getDate()}
+      {formatters.number.format(cell.date.getDate())}
     </button>
   )
 }
 
 function CalendarTime({
   label,
+  locale,
   value,
 }: {
   label: React.ReactNode
-  value: CalendarTimeValue
+  locale: string
+  value?: CalendarTimeValue
 }) {
+  const defaultTimeValue = React.useMemo(() => getCurrentTimeValue(locale), [locale])
   const resolved = {
     ...defaultTimeValue,
     ...value,
@@ -1205,9 +1270,11 @@ function CalendarTime({
         data-slot="calendar-time-value"
         className="flex min-h-[var(--bh-date-time-input-min-height)] min-w-0 flex-1 items-center gap-[var(--bh-space-xs-4)] rounded-[var(--bh-radius-lg-8)] bg-[var(--bh-interactive-input-default)] px-[var(--bh-space-md-8)] py-[var(--bh-space-sm-6)] outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-border-input)]"
       >
-        <CalendarTimeSegment active>{resolved.hours}</CalendarTimeSegment>
-        <span className="text-[var(--bh-content-subtle)]">:</span>
-        <CalendarTimeSegment>{resolved.minutes}</CalendarTimeSegment>
+        <span dir="ltr" className="inline-flex items-center gap-[var(--bh-space-xs-4)]">
+          <CalendarTimeSegment active>{resolved.hours}</CalendarTimeSegment>
+          <span className="text-[var(--bh-content-subtle)]">:</span>
+          <CalendarTimeSegment>{resolved.minutes}</CalendarTimeSegment>
+        </span>
         <CalendarTimeSegment>{resolved.period}</CalendarTimeSegment>
         <CalendarTimeSegment subtle>{resolved.zone}</CalendarTimeSegment>
       </span>
@@ -1248,7 +1315,7 @@ function MonthYearList({
   return (
     <div
       data-slot="calendar-month-year-list"
-      className="absolute bottom-[var(--bh-space-md-8)] left-1/2 top-[var(--bh-date-month-year-list-top)] flex w-[var(--bh-date-month-year-list-width)] -translate-x-1/2 flex-col justify-center overflow-hidden rounded-[var(--bh-radius-md-6)] bg-[var(--bh-bg-default)] p-[var(--bh-space-md-8)] outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-border-subtle)] rtl:translate-x-1/2"
+      className="absolute bottom-[var(--bh-space-md-8)] left-1/2 top-[var(--bh-date-month-year-list-top)] flex w-[var(--bh-date-month-year-list-width)] -translate-x-1/2 flex-col justify-center overflow-hidden rounded-[var(--bh-radius-md-6)] bg-[var(--bh-bg-default)] p-[var(--bh-space-md-8)] outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-border-subtle)]"
     >
       {items.map((item, index) => (
         <button
@@ -1265,7 +1332,7 @@ function MonthYearList({
           onClick={() => onSelect(item)}
           type="button"
         >
-          <span className="truncate">{item.month}</span>
+          <span className="truncate">{item.month}</span>{" "}
           <span className="truncate">{item.year}</span>
         </button>
       ))}
@@ -1283,39 +1350,39 @@ function addDays(date: Date, amount: number) {
   return next
 }
 
-function createDefaultPresets(today: Date): CalendarPreset[] {
+function createDefaultPresets(today: Date, { arabic, number }: CalendarFormatters): CalendarPreset[] {
   const quarterStartMonth = Math.floor(today.getMonth() / 3) * 3
 
   return [
-    { id: "today", label: "Today", range: { from: today, to: today } },
+    { id: "today", label: arabic ? "اليوم" : "Today", range: { from: today, to: today } },
     {
       id: "last-7-days",
-      label: "Last 7 days",
+      label: arabic ? `آخر ${number.format(7)} أيام` : "Last 7 days",
       range: { from: addDays(today, -6), to: today },
     },
     {
       id: "last-14-days",
-      label: "Last 14 days",
+      label: arabic ? `آخر ${number.format(14)} يومًا` : "Last 14 days",
       range: { from: addDays(today, -13), to: today },
     },
     {
       id: "last-30-days",
-      label: "Last 30 days",
+      label: arabic ? `آخر ${number.format(30)} يومًا` : "Last 30 days",
       range: { from: addDays(today, -29), to: today },
     },
     {
       id: "last-3-months",
-      label: "Last 3 months",
+      label: arabic ? `آخر ${number.format(3)} أشهر` : "Last 3 months",
       range: { from: addMonths(today, -3), to: today },
     },
     {
       id: "last-12-months",
-      label: "Last 12 months",
+      label: arabic ? `آخر ${number.format(12)} شهرًا` : "Last 12 months",
       range: { from: addMonths(today, -12), to: today },
     },
     {
       id: "quarter-to-date",
-      label: "Quarter to date",
+      label: arabic ? "منذ بداية الربع" : "Quarter to date",
       range: {
         from: new Date(today.getFullYear(), quarterStartMonth, 1),
         to: today,
@@ -1323,46 +1390,44 @@ function createDefaultPresets(today: Date): CalendarPreset[] {
     },
     {
       id: "year-to-date",
-      label: "Year to date",
+      label: arabic ? "منذ بداية السنة" : "Year to date",
       range: { from: new Date(today.getFullYear(), 0, 1), to: today },
     },
   ]
 }
 
 function createMonthYearItems(
-  displayMonth: Date
+  displayMonth: Date,
+  formatters: CalendarFormatters
 ): CalendarMonthYearItem[] {
   return Array.from({ length: 7 }, (_, index) => {
     const value = addMonths(displayMonth, index - 3)
 
     return {
       id: `${value.getFullYear()}-${value.getMonth()}`,
-      month: new Intl.DateTimeFormat(undefined, { month: "long" }).format(value),
+      month: formatters.month.format(value),
       selected: index === 3,
       value,
-      year: String(value.getFullYear()),
+      year: formatters.number.format(value.getFullYear()),
     }
   })
 }
 
-function getCurrentTimeValue(): Required<CalendarTimeValue> {
-  const now = new Date()
-  const timeParts = new Intl.DateTimeFormat("en-US", {
+function getCurrentTimeValue(locale: string): Required<CalendarTimeValue> {
+  const parts = new Intl.DateTimeFormat(locale, {
     hour: "2-digit",
     hour12: true,
     minute: "2-digit",
-  }).formatToParts(now)
-  const zoneParts = new Intl.DateTimeFormat("en-US", {
     timeZoneName: "short",
-  }).formatToParts(now)
-  const getPart = (parts: Intl.DateTimeFormatPart[], type: string) =>
+  }).formatToParts(new Date())
+  const getPart = (type: string) =>
     parts.find((part) => part.type === type)?.value ?? ""
 
   return {
-    hours: getPart(timeParts, "hour"),
-    minutes: getPart(timeParts, "minute"),
-    period: getPart(timeParts, "dayPeriod"),
-    zone: getPart(zoneParts, "timeZoneName") || "UTC",
+    hours: getPart("hour"),
+    minutes: getPart("minute"),
+    period: getPart("dayPeriod"),
+    zone: getPart("timeZoneName") || "UTC",
   }
 }
 

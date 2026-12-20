@@ -188,6 +188,75 @@ it("normalizes controlled RTL date ranges without losing inherited direction", (
   expect(cell("August 23")).toHaveAttribute("aria-selected", "true")
 })
 
+it("keeps Arabic calendar names, days and the month list on the same Gregorian dates", () => {
+  render(
+    <DatePicker
+      defaultOpen
+      dir="rtl"
+      locale="ar-SA-u-nu-arab"
+      value={new Date(2026, 11, 17)}
+      calendarProps={{ showTime: true }}
+    />
+  )
+
+  expect(screen.getByRole("button", { name: "١٧ ديسمبر" })).toBeInTheDocument()
+  expect(screen.getByRole("dialog", { name: "اختر التاريخ" })).toBeInTheDocument()
+  const grid = screen.getByRole("grid", { name: "ديسمبر ٢٠٢٦" })
+  expect(grid.closest("[lang]")).toHaveAttribute("lang", "ar-SA-u-nu-arab")
+  expect(screen.getByRole("columnheader", { name: "الخميس" })).toHaveTextContent("خ")
+  const selected = cell("١٧ ديسمبر ٢٠٢٦")
+  expect(selected).toHaveTextContent("١٧")
+  expect(selected).toHaveAttribute("aria-selected", "true")
+  expect(selected).toHaveAttribute("data-calendar-date", "2026-12-17")
+  expect(screen.getByText("الوقت")).toBeInTheDocument()
+  expect(screen.getByRole("button", { name: "الشهر السابق" })).toBeEnabled()
+
+  fireEvent.click(screen.getByRole("button", { name: "الشهر التالي" }))
+  fireEvent.click(screen.getByRole("button", { name: "يناير ٢٠٢٧" }))
+  fireEvent.click(screen.getByRole("button", { name: "فبراير ٢٠٢٧" }))
+  expect(screen.getByRole("grid", { name: "فبراير ٢٠٢٧" })).toBeInTheDocument()
+})
+
+it("keeps Arabic localization independent of direction and respects label overrides", () => {
+  const date = new Date(2026, 11, 17)
+  const { rerender } = render(<DatePicker locale="ar" />)
+  expect(screen.getByRole("button", { name: "اختر التاريخ" })).toBeInTheDocument()
+
+  rerender(<DatePicker locale="ar-SA-u-nu-latn" appearance="field" value={date} dir="ltr" />)
+  const trigger = screen.getByRole("button", { name: "17 ديسمبر 2026" })
+  expect(trigger.closest("[dir]")).toHaveAttribute("dir", "ltr")
+
+  rerender(
+    <DatePicker
+      locale="ar"
+      open
+      value={date}
+      formatValue={() => "تاريخ الحجز"}
+      calendarProps={{ nextLabel: "التالي" }}
+    />
+  )
+  expect(screen.getByRole("button", { name: "تاريخ الحجز" })).toBeInTheDocument()
+  expect(screen.getByRole("button", { name: "التالي" })).toBeEnabled()
+})
+
+it("localizes range endpoints and presets using the chosen numbering system", () => {
+  const onSelect = vi.fn()
+  render(
+    <DateRangePicker
+      defaultOpen
+      locale="ar-SA-u-nu-latn"
+      type="double-with-presets"
+      value={{ from: new Date(2026, 11, 17), to: new Date(2027, 0, 14) }}
+      onSelect={onSelect}
+    />
+  )
+
+  expect(screen.getByRole("button", { name: "17 ديسمبر - 14 يناير" })).toBeInTheDocument()
+  expect(cell("14 يناير 2027")).toHaveAttribute("aria-selected", "true")
+  fireEvent.click(screen.getByRole("button", { name: "آخر 7 أيام" }))
+  expect(onSelect).toHaveBeenCalledWith({ from: expect.any(Date), to: expect.any(Date) })
+})
+
 it("inherits RTL from an ancestor when no direction prop is supplied", () => {
   render(
     <div dir="rtl">

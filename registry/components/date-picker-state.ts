@@ -183,27 +183,25 @@ export function normalizeRange(range: CalendarRange): CalendarRange {
     : range
 }
 
-export function formatCalendarRange(range: CalendarRange) {
+export function formatCalendarRange(range: CalendarRange, locale?: string) {
   if (!range.from && !range.to) return undefined
-  if (range.from && !range.to) {
-    return `${formatCalendarDate(range.from, { month: "short" })} -`
-  }
-  if (!range.from && range.to) {
-    return `- ${formatCalendarDate(range.to, { month: "short" })}`
-  }
-
-  return `${formatCalendarDate(range.from, {
-    month: "short",
-  })} - ${formatCalendarDate(range.to, { month: "short" })}`
+  const from = formatCalendarDate(range.from, { locale })
+  const to = formatCalendarDate(range.to, { locale })
+  return `${from} - ${to}`.trim()
 }
 
 export function formatCalendarDate(
   date: Date | undefined,
-  options?: { month?: "short" | "long" }
+  options?: { locale?: string; month?: "short" | "long" }
 ) {
   if (!date) return ""
-  const month = date.toLocaleString("en", { month: options?.month ?? "short" })
-  return `${month} ${date.getDate()}`
+  // The grid and selection model use Gregorian dates even in locales such as
+  // ar-SA whose default calendar can be Umm al-Qura.
+  return new Intl.DateTimeFormat(options?.locale ?? "en", {
+    calendar: "gregory",
+    day: "numeric",
+    month: options?.month ?? "short",
+  }).format(date)
 }
 
 /** A full date as day, month and year: short for select-style triggers ("15 Nov 2026"), long for field-style ones ("1 December 2026"). */
@@ -213,11 +211,20 @@ export function formatCalendarFullDate(
   options?: { month?: "short" | "long" }
 ) {
   if (!date) return ""
-  return new Intl.DateTimeFormat(locale, { day: "numeric", month: options?.month ?? "short", year: "numeric" }).format(date)
+  return new Intl.DateTimeFormat(locale, {
+    calendar: "gregory",
+    day: "numeric",
+    month: options?.month ?? "short",
+    year: "numeric",
+  }).format(date)
 }
 
-export function formatMonthTitle(date: Date) {
-  return `${date.toLocaleString("en", { month: "long" })} ${date.getFullYear()}`
+export function formatMonthTitle(date: Date, locale = "en") {
+  return new Intl.DateTimeFormat(locale, {
+    calendar: "gregory",
+    month: "long",
+    year: "numeric",
+  }).format(date)
 }
 
 export function toCalendarDateId(date: Date) {
