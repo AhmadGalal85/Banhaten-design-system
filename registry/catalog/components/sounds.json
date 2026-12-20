@@ -1,0 +1,97 @@
+{
+  "description": "Optional interaction sounds for controls, editing, navigation and feedback. All 21 cues are synthesized locally with Web Audio.",
+  "lifecycle": "beta",
+  "since": "unreleased",
+  "dependencies": {},
+  "parts": [
+    "SoundProvider"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/sounds.tsx",
+      "values": [
+        "SoundProvider",
+        "renderSound",
+        "useSound"
+      ]
+    }
+  ],
+  "props": {
+    "enabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Turn sound on after the user opts in. Turning it off cuts playback and releases the audio context."
+    },
+    "volume": {
+      "type": "number",
+      "default": 0.55,
+      "description": "Overall gain from 0 to 1. Zero silences all cues."
+    },
+    "emphasis": {
+      "type": "\"soft\" | \"medium\" | \"full\"",
+      "default": "medium",
+      "description": "Soft plays the base strike. Medium adds a higher resonance. Full adds a lower note and a bright attack."
+    },
+    "cues": {
+      "type": "SoundCues",
+      "default": null,
+      "description": "Set a sound to false to mute it or change its emphasis, pitch in semitones, duration multiplier and texture."
+    },
+    "automatic": {
+      "type": "boolean",
+      "default": true,
+      "description": "Set to false to play only sounds requested through useSound()."
+    },
+    "onPlay": {
+      "type": "(name: SoundName, options: SoundOptions) => void",
+      "default": null,
+      "description": "Runs when playback starts. Receives the cue and its mix, never text or key data."
+    },
+    "children": {
+      "type": "React.ReactNode",
+      "default": null,
+      "description": "Controls and feedback inside the provider, including their React portals."
+    }
+  },
+  "modes": [
+    "soft",
+    "medium",
+    "full"
+  ],
+  "defaults": {
+    "modes": "medium"
+  },
+  "recommendedFor": [
+    "Optional tactile feedback when dragging a slider, choosing an item or typing",
+    "A short sound alongside a visible confirmation, warning or error"
+  ],
+  "avoidWhen": [
+    "The user has not opted in or the content is sensitive",
+    "Sound would be the only way to tell whether an action succeeded"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "pitch": "Slider pitch follows the numeric value in both directions. All sounds are mono."
+  },
+  "features": [
+    "Web Audio synthesis",
+    "per-cue tuning and mute",
+    "slider pitch tracking",
+    "rate-limited typing and dragging",
+    "manual playback"
+  ],
+  "files": [
+    {
+      "source": "components/sounds.tsx",
+      "target": "{{ui}}/sounds.tsx"
+    },
+    {
+      "source": "components/sound-synthesis.ts",
+      "target": "{{ui}}/sound-synthesis.ts",
+      "internal": true
+    }
+  ],
+  "examples": [
+    "examples/sounds-demo.tsx"
+  ]
+}
