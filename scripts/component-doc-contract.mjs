@@ -8,6 +8,7 @@ const contract = JSON.parse(
 )
 
 export const capabilityKeys = Object.keys(contract.capabilities)
+export const previewInstall = "Preview only. Installation will be available after the first npm release."
 export const registryContractStart = "<!-- registry-contract:start -->"
 export const registryContractEnd = "<!-- registry-contract:end -->"
 export const componentStatusStart = "<!-- component-status:start -->"
@@ -171,7 +172,7 @@ export function accessibilityStatusRows(status, sweep = accessibilitySweepSpec) 
     {
       check: "Automated scan",
       key: "automated",
-      status: "Passes in CI",
+      status: "Covered by CI",
       evidence: `axe-core scans the component's playground page on every run in \`${sweep}\`.`,
     },
     {
@@ -190,7 +191,7 @@ export function accessibilityStatusRows(status, sweep = accessibilitySweepSpec) 
     {
       check: "Right to left",
       key: "rtl",
-      status: "Passes in CI",
+      status: "Covered by CI",
       evidence: `\`${sweep}\` renders the page right to left at 324px and checks the direction and overflow.${rtlTests}`,
     },
     {

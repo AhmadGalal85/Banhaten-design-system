@@ -5,6 +5,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import {
   accessibilityStatusBlock,
+  previewInstall,
   recentChangesBlock,
   componentStatusBlock,
   doDontBlock,
@@ -67,8 +68,10 @@ for (const componentId of componentIds) {
     failures.push(`${componentId}: ${relativeDocPath} must document installation`)
   }
 
-  if (!docSource.includes(`npx banhaten add ${componentId}`)) {
-    failures.push(`${componentId}: ${relativeDocPath} must include its CLI add command`)
+  const hasCommand = docSource.includes(`npx banhaten add ${componentId}`)
+  const preview = registry.components[componentId].since === "unreleased"
+  if (preview === hasCommand || preview !== docSource.includes(previewInstall)) {
+    failures.push(`${componentId}: ${relativeDocPath} installation must match release availability`)
   }
 
   for (const section of requiredSections) {

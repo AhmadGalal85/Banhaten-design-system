@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   accessibilityStatusBlock,
+  previewInstall,
   accessibilityStatusEnd,
   accessibilityStatusStart,
   componentStatusBlock,
@@ -57,8 +58,13 @@ for (const [componentId, component] of Object.entries(registry.components)) {
   let source = fs.readFileSync(docPath, "utf8").trimEnd();
   let next = source;
 
+  const command = installSection(componentId);
+  const preview = component.since === "unreleased";
   if (!hasAnyHeading(next, ["Install", "Installation"])) {
-    next = appendSection(next, "Install", installSection(componentId));
+    next = appendSection(next, "Install", preview ? previewInstall : command);
+  } else {
+    // Restore the command automatically when lifecycle:stamp marks a release.
+    next = preview ? next.replace(command, previewInstall) : next.replace(previewInstall, command);
   }
 
   for (const section of requiredSections) {
