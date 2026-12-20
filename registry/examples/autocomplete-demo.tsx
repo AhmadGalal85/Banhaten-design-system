@@ -1,4 +1,4 @@
-import { Autocomplete } from "@/components/ui/autocomplete"
+import { arabicAutocompleteMessages, Autocomplete } from "@/components/ui/autocomplete"
 import { SelectItemAvatar } from "@/components/ui/select"
 
 // Each person shows their own library portrait.
@@ -60,18 +60,21 @@ const rtlOptions = withPortraits([
     value: "ahmed",
     label: "أحمد جلال",
     addonText: "نظام التصميم",
+    keywords: ["نظام التصميم"],
     itemType: "avatar" as const,
   },
   {
     value: "nora",
     label: "ليلى منصور",
     addonText: "الموارد البشرية",
+    keywords: ["الموارد البشرية"],
     itemType: "avatar" as const,
   },
   {
     value: "layla",
     label: "فريدة مصطفى",
     addonText: "الدعم",
+    keywords: ["الدعم"],
     itemType: "avatar" as const,
   },
 ])
@@ -108,12 +111,13 @@ export function AutocompleteDemo() {
           variant="soft"
         />
 
-        <div dir="rtl" className="min-w-0">
+        <div dir="rtl" lang="ar" className="min-w-0">
           <Autocomplete
             className="pb-[var(--bh-space-13xl-160)] lg:pb-0"
             defaultOpen
             defaultValue="nora"
             dir="rtl"
+            messages={arabicAutocompleteMessages}
             helperText="ابحث بالاسم أو الفريق."
             label="المالك"
             options={rtlOptions}

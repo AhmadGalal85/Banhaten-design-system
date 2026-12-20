@@ -15,6 +15,7 @@ import {
 import { Tag, type TagSize } from "./tag"
 import { Popover, PopoverAnchor, PopoverContent } from "./popover"
 
+import { useInteractionSound } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 import { useListboxNavigation } from "@/hooks/use-listbox-navigation"
 
@@ -35,6 +36,16 @@ type AutocompleteFilter = (
   options: AutocompleteOption[],
   inputValue: string
 ) => AutocompleteOption[]
+
+type AutocompleteMessages = {
+  emptyText: React.ReactNode
+  tagRemoveLabel: (label: string) => string
+}
+
+const arabicAutocompleteMessages: AutocompleteMessages = {
+  emptyText: "لا توجد نتائج",
+  tagRemoveLabel: (label) => label ? `إزالة ${label}` : "إزالة الخيار",
+}
 
 type AutocompleteInputProps = Omit<
   React.ComponentProps<"input">,
@@ -72,6 +83,7 @@ type AutocompleteProps = Omit<
   isRequired?: boolean
   label?: React.ReactNode
   menuClassName?: string
+  messages?: Partial<AutocompleteMessages>
   name?: string
   onInputValueChange?: (value: string) => void
   onOpenChange?: (open: boolean) => void
@@ -102,7 +114,8 @@ const Autocomplete = React.forwardRef<HTMLDivElement, AutocompleteProps>(
       defaultValue,
       dir,
       disabled = false,
-      emptyText = "No results found",
+      messages,
+      emptyText = messages?.emptyText ?? "No results found",
       errorMessage,
       filterOptions = defaultFilterOptions,
       hasHelperText,
@@ -137,6 +150,7 @@ const Autocomplete = React.forwardRef<HTMLDivElement, AutocompleteProps>(
     },
     ref
   ) {
+    const play = useInteractionSound()
     const generatedInputId = React.useId()
     const generatedListboxId = React.useId()
     const resolvedInputId = inputId || generatedInputId
@@ -233,6 +247,7 @@ const Autocomplete = React.forwardRef<HTMLDivElement, AutocompleteProps>(
 
     function selectOption(option: AutocompleteOption) {
       if (option.disabled) return
+      play?.(isMultiple && selectedValues.includes(option.value) ? "remove" : "select")
 
       if (isMultiple) {
         const nextValues = selectedValues.includes(option.value)
@@ -251,6 +266,7 @@ const Autocomplete = React.forwardRef<HTMLDivElement, AutocompleteProps>(
     }
 
     function removeSelectedValue(valueToRemove: string) {
+      play?.("remove")
       const nextValues = selectedValues.filter((item) => item !== valueToRemove)
       setSelectedValue(
         isMultiple ? nextValues : nextValues[0],
@@ -378,7 +394,7 @@ const Autocomplete = React.forwardRef<HTMLDivElement, AutocompleteProps>(
           >
             {selectedOptions.map((option) => (
               <Tag
-                closeLabel={formatRemoveLabel(option)}
+                closeLabel={(messages?.tagRemoveLabel ?? formatRemoveLabel)(getOptionText(option))}
                 disabled={isDisabled}
                 key={option.value}
                 showCloseButton
@@ -531,13 +547,21 @@ function defaultFilterOptions(
   options: AutocompleteOption[],
   inputValue: string
 ) {
-  const normalizedInput = inputValue.trim().toLocaleLowerCase()
+  const normalizedInput = normalizeSearchText(inputValue.trim())
 
   if (!normalizedInput) return options
 
   return options.filter((option) =>
-    getSearchText(option).toLocaleLowerCase().includes(normalizedInput)
+    normalizeSearchText(getSearchText(option)).includes(normalizedInput)
   )
+}
+
+// Search both sides without changing the displayed name or the value submitted.
+function normalizeSearchText(text: string) {
+  return text
+    .toLocaleLowerCase()
+    .replace(/[\u0640\u064b-\u0652\u0670]/g, "")
+    .replace(/[أإآٱ]|ا[\u0653-\u0655]/g, "ا")
 }
 
 function getSearchText(option: AutocompleteOption) {
@@ -598,14 +622,14 @@ function hasRenderableContent(content: React.ReactNode) {
   )
 }
 
-function formatRemoveLabel(option: AutocompleteOption) {
-  const optionText = getOptionText(option)
+function formatRemoveLabel(optionText: string) {
   return optionText ? `Remove ${optionText}` : "Remove option"
 }
 
-export { Autocomplete, defaultFilterOptions }
+export { Autocomplete, arabicAutocompleteMessages, defaultFilterOptions }
 export type {
   AutocompleteFilter,
+  AutocompleteMessages,
   AutocompleteOption,
   AutocompleteProps,
   AutocompleteSelectionMode,

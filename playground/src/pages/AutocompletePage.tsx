@@ -3,7 +3,7 @@ import * as React from "react"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import type { Direction } from "./shared/inspector"
 import { castPortrait } from "../lib/portraits"
-import { Autocomplete } from "@/components/ui/autocomplete"
+import { arabicAutocompleteMessages, Autocomplete } from "@/components/ui/autocomplete"
 import { SelectItemAvatar } from "@/components/ui/select"
 import {
   autocompleteDirections,
@@ -69,18 +69,21 @@ const rtlPeopleOptions = withPortraits([
     value: "ahmed",
     label: "أحمد جلال",
     addonText: "نظام التصميم",
+    keywords: ["نظام التصميم"],
     itemType: "avatar" as const,
   },
   {
     value: "nora",
     label: "ليلى منصور",
     addonText: "الموارد البشرية",
+    keywords: ["الموارد البشرية"],
     itemType: "avatar" as const,
   },
   {
     value: "layla",
     label: "فريدة مصطفى",
     addonText: "الدعم",
+    keywords: ["الدعم"],
     itemType: "avatar" as const,
   },
 ])
@@ -140,8 +143,6 @@ export function AutocompletePage({
   direction: Direction
   tokens: Record<string, string>
 }) {
-  void direction
-
   return (
     <ComponentDocPage
       componentId="autocomplete"
@@ -149,7 +150,9 @@ export function AutocompletePage({
       description="A text field that suggests matching options as people type."
       tokens={tokens}
       base={{
-        children: (
+        children: direction === "rtl" ? (
+          <AutocompletePreview direction="rtl" mode="single" />
+        ) : (
           <Autocomplete
             helperText="Search by name, team, or keyword."
             label="Owner"
@@ -157,7 +160,22 @@ export function AutocompletePage({
             placeholder="Search people"
           />
         ),
-        code: baseCode,
+        code: direction === "rtl"
+          ? `import { arabicAutocompleteMessages, Autocomplete } from "@/components/ui/autocomplete"
+
+<Autocomplete
+  dir="rtl"
+  label="المالك"
+  placeholder="ابحث عن شخص"
+  helperText="ابحث بالاسم أو الفريق."
+  messages={arabicAutocompleteMessages}
+  options={[
+    { value: "ahmed", label: "أحمد جلال", addonText: "نظام التصميم", keywords: ["نظام التصميم"] },
+    { value: "nora", label: "ليلى منصور", addonText: "الموارد البشرية", keywords: ["الموارد البشرية"] },
+    { value: "layla", label: "فريدة مصطفى", addonText: "الدعم", keywords: ["الدعم"] },
+  ]}
+/>`
+          : baseCode,
       }}
       anatomy={{
         description:
@@ -267,6 +285,7 @@ function AutocompletePreview({
       defaultOpen={open}
       defaultValue={defaultValue}
       dir={direction}
+      messages={isRtl ? arabicAutocompleteMessages : undefined}
       errorMessage={errorMessage}
       helperText={helperText}
       label={label}
@@ -338,11 +357,12 @@ const autocompleteAlternatives: DocAlternative[] = [
       state="filled"
     />
   </div>
-  <div dir="rtl" className="grid min-w-0 content-start gap-5">
+  <div dir="rtl" lang="ar" className="grid min-w-0 content-start gap-5">
     <Autocomplete
       defaultOpen
       defaultValue="nora"
       dir="rtl"
+      messages={arabicAutocompleteMessages}
       helperText="ابحث بالاسم أو الفريق."
       label="المالك"
       options={rtlPeopleOptions}
@@ -354,6 +374,7 @@ const autocompleteAlternatives: DocAlternative[] = [
       defaultOpen
       defaultValue={["tokens", "inputs"]}
       dir="rtl"
+      messages={arabicAutocompleteMessages}
       helperText="ابحث باسم المشروع."
       label="المشاريع"
       options={rtlProjectOptions}
@@ -389,11 +410,12 @@ const autocompleteAlternatives: DocAlternative[] = [
             state="filled"
           />
         </div>
-        <div dir="rtl" className="grid min-w-0 content-start gap-5">
+        <div dir="rtl" lang="ar" className="grid min-w-0 content-start gap-5">
           <Autocomplete
             defaultOpen
             defaultValue="nora"
             dir="rtl"
+            messages={arabicAutocompleteMessages}
             helperText="ابحث بالاسم أو الفريق."
             label="المالك"
             options={rtlPeopleOptions}
@@ -405,6 +427,7 @@ const autocompleteAlternatives: DocAlternative[] = [
             defaultOpen
             defaultValue={["tokens", "inputs"]}
             dir="rtl"
+            messages={arabicAutocompleteMessages}
             helperText="ابحث باسم المشروع."
             label="المشاريع"
             options={rtlProjectOptions}
@@ -686,10 +709,13 @@ return (
   {
     id: "rtl",
     title: "Right to left",
-    code: `<div dir="rtl" className="grid w-full max-w-[420px] gap-4">
+    code: `import { arabicAutocompleteMessages, Autocomplete } from "@/components/ui/autocomplete"
+
+<div dir="rtl" lang="ar" className="grid w-full max-w-[420px] gap-4">
   <Autocomplete
     defaultValue="nora"
     dir="rtl"
+    messages={arabicAutocompleteMessages}
     helperText="ابحث بالاسم أو الفريق."
     label="المالك"
     options={rtlPeopleOptions}
@@ -698,6 +724,7 @@ return (
   <Autocomplete
     defaultValue={["tokens", "inputs"]}
     dir="rtl"
+    messages={arabicAutocompleteMessages}
     helperText="ابحث باسم المشروع."
     label="المشاريع"
     options={rtlProjectOptions}
@@ -706,10 +733,11 @@ return (
   />
 </div>`,
     children: (
-      <div dir="rtl" className="grid w-full max-w-[420px] gap-4">
+      <div dir="rtl" lang="ar" className="grid w-full max-w-[420px] gap-4">
         <Autocomplete
           defaultValue="nora"
           dir="rtl"
+          messages={arabicAutocompleteMessages}
           helperText="ابحث بالاسم أو الفريق."
           label="المالك"
           options={rtlPeopleOptions}
@@ -718,6 +746,7 @@ return (
         <Autocomplete
           defaultValue={["tokens", "inputs"]}
           dir="rtl"
+          messages={arabicAutocompleteMessages}
           helperText="ابحث باسم المشروع."
           label="المشاريع"
           options={rtlProjectOptions}

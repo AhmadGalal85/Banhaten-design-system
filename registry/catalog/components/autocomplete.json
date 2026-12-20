@@ -19,6 +19,7 @@
       "source": "components/autocomplete.tsx",
       "values": [
         "Autocomplete",
+        "arabicAutocompleteMessages",
         "defaultFilterOptions"
       ]
     }
@@ -61,6 +62,7 @@
   ],
   "rtl": {
     "inheritsDirection": true,
+    "messages": "Pass arabicAutocompleteMessages for Arabic empty results and tag removal labels. Default search matches Arabic names with or without common vowel marks, tatweel and alef variants.",
     "composition": "Uses the existing Input field, Select menu and menu item rows, and Tag chips instead of introducing new visual primitives.",
     "spacing": "Uses logical positioning, logical gaps, and inherited direction so the input, menu rows, checks, helper text, and selected tags mirror naturally.",
     "textDirection": "Labels, option text, helper text, and tag labels use dir=\"auto\" through the composed primitives."
