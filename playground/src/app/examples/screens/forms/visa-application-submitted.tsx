@@ -14,8 +14,6 @@ import { Button } from "@/components/ui/button"
 import { Steps, type StepItem } from "@/components/ui/expanded/Steps"
 import { FeaturedIcon } from "@/components/ui/featured-icon"
 
-import { GapMarker } from "../../shared/gap-marker"
-
 export const meta = {
   summary:
     "A visa application after the last step: all five steps done on the left, the submitted confirmation and its reference details on the right.",
@@ -44,7 +42,7 @@ export function Screen() {
         aria-label="Application steps"
         className="flex w-[384px] shrink-0 flex-col gap-[var(--bh-space-6xl-32)] border-e border-[var(--bh-border-default)] bg-[var(--bh-bg-subtle)] px-[var(--bh-space-6xl-32)] py-[var(--bh-space-7xl-40)]"
       >
-        <GapMarker height={32} name="Brand Logo / Logotype (Banha Labs)" width={167} />
+        <span className="bh-text-heading-lg-bold">Banha Labs</span>
         <div className="flex flex-col gap-[var(--bh-space-xxs-2)]">
           <h1 className="m-0 bh-text-heading-md-semibold text-[var(--bh-content-default)]">Visa application</h1>
           <p className="m-0 bh-text-body-sm-regular text-[var(--bh-content-subtle)]">

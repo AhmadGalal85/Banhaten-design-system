@@ -18,8 +18,6 @@ import {
 } from "@/components/ui/tooltip"
 import { castPortrait } from "@/lib/portraits"
 
-import { GapMarker } from "../../shared/gap-marker"
-
 export const meta = {
   summary:
     "A dialog to add people to the #launch channel: search, suggested teammates as cards, the people already added and a copy-link footer.",
@@ -131,12 +129,6 @@ export function Screen() {
                               >
                                 <DeleteIcon aria-hidden="true" />
                               </Button>
-                              <GapMarker
-                                className="pointer-events-none absolute left-[13px] top-[19px]"
-                                height={24}
-                                name="Cursor / Pointer"
-                                width={24}
-                              />
                             </span>
                           </TooltipTrigger>
                           {stage && (

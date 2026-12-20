@@ -2,11 +2,12 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-import { loadExampleScreen, type ExampleModule } from "./catalog"
+import { AppearanceContext } from "../appearance"
+import { loadExampleScreen, starterIds, type ExampleModule } from "./catalog"
 import type { ExampleMeta } from "./types"
 
 /** Loads a screen module once and suspends until it is ready. */
-const lazyScreens = new Map<string, React.LazyExoticComponent<React.ComponentType>>()
+const lazyScreens = new Map<string, React.LazyExoticComponent<ExampleModule["Screen"]>>()
 
 function getLazyScreen(meta: ExampleMeta) {
   const key = `${meta.category}/${meta.id}`
@@ -25,7 +26,13 @@ function getLazyScreen(meta: ExampleMeta) {
  * The screen at its native size: a 1440 desktop window, a 402 phone, or a
  * card on a padded canvas. Wrap it in ScaledFrame to fit narrower columns.
  */
-export function ExampleCanvas({ meta, bare = false }: { meta: ExampleMeta; bare?: boolean }) {
+export function ExampleCanvas({ meta, bare = false, responsive = false }: {
+  meta: ExampleMeta
+  bare?: boolean
+  responsive?: boolean
+}) {
+  const settings = React.useContext(AppearanceContext)
+  const language = starterIds.includes(meta.id) ? settings.language : "en"
   const Screen = getLazyScreen(meta)
   const fallback = (
     <div
@@ -39,7 +46,7 @@ export function ExampleCanvas({ meta, bare = false }: { meta: ExampleMeta; bare?
     return (
       <div className="w-max" data-example-id={meta.id}>
         <React.Suspense fallback={fallback}>
-          <Screen />
+          <Screen language={language} />
         </React.Suspense>
       </div>
     )
@@ -53,7 +60,7 @@ export function ExampleCanvas({ meta, bare = false }: { meta: ExampleMeta; bare?
         data-example-id={meta.id}
       >
         <React.Suspense fallback={fallback}>
-          <Screen />
+          <Screen language={language} />
         </React.Suspense>
       </div>
     )
@@ -68,7 +75,7 @@ export function ExampleCanvas({ meta, bare = false }: { meta: ExampleMeta; bare?
         style={{ height: meta.figma.height, width: meta.figma.width }}
       >
         <React.Suspense fallback={fallback}>
-          <Screen />
+          <Screen language={language} />
         </React.Suspense>
       </div>
     )
@@ -79,10 +86,11 @@ export function ExampleCanvas({ meta, bare = false }: { meta: ExampleMeta; bare?
       className="relative flex flex-col bg-background text-foreground"
       data-example-canvas="desktop"
       data-example-id={meta.id}
-      style={{ minHeight: meta.figma.height, width: meta.figma.width }}
+      lang={language}
+      style={responsive ? { minHeight: "100svh", width: "100%" } : { minHeight: meta.figma.height, width: meta.figma.width }}
     >
       <React.Suspense fallback={fallback}>
-        <Screen />
+        <Screen language={language} />
       </React.Suspense>
     </div>
   )
@@ -144,9 +152,9 @@ export function ScaledFrame({
     >
       <div
         ref={innerRef}
+        className="origin-top-left rtl:origin-top-right"
         style={{
           transform: scale === 1 ? undefined : `scale(${scale})`,
-          transformOrigin: "top left",
           width,
         }}
       >

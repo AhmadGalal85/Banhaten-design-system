@@ -102,7 +102,7 @@ function QuotaSidebar() {
   return (
     <Sidebar className="h-auto self-stretch">
       <SidebarHeader>
-        <SidebarHeaderWorkspaceSwitch image={<img alt="" src="/sidebar/workspace.png" />} label="Banha, Inc" />
+        <SidebarHeaderWorkspaceSwitch image={<img alt="" src={new URL("../../../../../../Logo/Banhaten logo.png", import.meta.url).href} />} label="Banha, Inc" />
       </SidebarHeader>
       <SidebarBody>
         {nav.map((group, index) => (

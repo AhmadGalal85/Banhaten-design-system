@@ -16,7 +16,7 @@ import {
   ItemTitle,
 } from "@/components/ui/item"
 
-import { GapMarker } from "../../shared/gap-marker"
+import { GoogleMark } from "../../shared/google-mark"
 
 export const meta = {
   summary: "A connect-your-calendar card: Banhaten and Google marks, three benefits, a connect action and a holidays option.",
@@ -38,9 +38,9 @@ export function Screen() {
       className="flex w-[448px] flex-col items-center gap-[var(--bh-space-5xl-24)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-6xl-32)] shadow-[var(--elevation-03)]"
     >
       <div className="flex items-center gap-[var(--bh-space-xl-12)]">
-        <GapMarker height={32} name="Brand Logo / Banhaten icon" width={32} />
+        <img alt="Banhaten" className="size-8" src={new URL("../../../../../../Logo/Banhaten logo.png", import.meta.url).href} />
         <SyncIcon aria-hidden="true" className="size-[var(--bh-space-4xl-20)] text-[var(--bh-content-muted)]" />
-        <GapMarker height={24} name="Social Icon / Google" width={24} />
+        <GoogleMark />
       </div>
 
       <div className="flex w-full flex-col items-center gap-[var(--bh-space-sm-6)] text-center">
@@ -52,7 +52,7 @@ export function Screen() {
 
       <ItemGroup className="w-full" dividers={false} size="sm">
         {benefits.map((benefit) => (
-          <Item key={benefit.title}>
+          <Item role="listitem" key={benefit.title}>
             <ItemMedia variant="tile">{benefit.icon}</ItemMedia>
             <ItemContent>
               <ItemTitle>{benefit.title}</ItemTitle>

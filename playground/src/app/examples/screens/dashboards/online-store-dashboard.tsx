@@ -27,8 +27,6 @@ import { Button } from "@/components/ui/button"
 import { DataChart } from "@/components/ui/data-chart"
 import { castPortrait } from "@/lib/portraits"
 
-import { GapMarker } from "../../shared/gap-marker"
-
 export const meta = {
   summary:
     "A grocery store's week: visits, orders and revenue over a switchable line or bar chart, the live order log, orders by category and channel, and top customers.",
@@ -152,11 +150,32 @@ export function Screen() {
   )
 
   return (
+    <StoreDashboard
+      family={family}
+      stat={stat}
+      onFamilyChange={setFamily}
+      onStatChange={setStat}
+      chart={<DataChart className="h-[300px] w-full" label={`${stat} this week and last week`} spec={spec} />}
+    />
+  )
+}
+
+export function StoreDashboard({
+  family, stat, statValue, onFamilyChange, onStatChange, chart,
+}: {
+  family: "line" | "bar"
+  stat: string
+  statValue?: React.ReactNode
+  onFamilyChange?: (family: "line" | "bar") => void
+  onStatChange?: (label: string) => void
+  chart: React.ReactNode
+}) {
+  return (
     <div className="flex flex-1 flex-col overflow-hidden rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)]">
       <AppHeader>
         <AppHeaderStart>
           <AppHeaderBrand>
-            <GapMarker height={32} name="Brand Logo" width={32} />
+            <img alt="Banhaten" className="size-8" src={new URL("../../../../../../Logo/Banhaten logo.png", import.meta.url).href} />
           </AppHeaderBrand>
           <AppHeaderNav aria-label="Sections">
             {sections.map((section, index) => (
@@ -201,7 +220,7 @@ export function Screen() {
                       key={item.label}
                       aria-pressed={active}
                       className={`flex w-[224px] cursor-pointer gap-[var(--bh-space-lg-10)] rounded-[var(--bh-radius-lg-8)] border-0 p-[var(--bh-space-3xl-16)] text-start ${active ? "bg-[var(--bh-bg-subtle)]" : "bg-transparent"}`}
-                      onClick={() => setStat(item.label)}
+                      onClick={() => onStatChange?.(item.label)}
                       type="button"
                     >
                       {active && (
@@ -213,7 +232,9 @@ export function Screen() {
                       <span className="flex flex-col gap-[var(--bh-space-xl-12)]">
                         <span className="bh-text-body-xs-regular text-[var(--bh-content-subtle)]">{item.label}</span>
                         <span className="flex items-center gap-[var(--bh-space-md-8)]">
-                          <span className="bh-text-heading-md-medium text-[var(--bh-content-default)]">{item.value}</span>
+                          <span className="bh-text-heading-md-medium text-[var(--bh-content-default)]">
+                            {active ? statValue ?? item.value : item.value}
+                          </span>
                           <Badge badgeStyle="light" color={item.up ? "green" : "danger"} size="sm" type="leading-icon">
                             {item.up ? <ArrowOutwardIcon aria-hidden="true" /> : <SouthEastIcon aria-hidden="true" />}
                             {item.change}
@@ -228,7 +249,7 @@ export function Screen() {
                 <Button
                   aria-label="Bar chart"
                   aria-pressed={family === "bar"}
-                  onClick={() => setFamily("bar")}
+                  onClick={() => onFamilyChange?.("bar")}
                   size="icon-md"
                   variant={family === "bar" ? "soft" : "ghost"}
                 >
@@ -237,7 +258,7 @@ export function Screen() {
                 <Button
                   aria-label="Line chart"
                   aria-pressed={family === "line"}
-                  onClick={() => setFamily("line")}
+                  onClick={() => onFamilyChange?.("line")}
                   size="icon-md"
                   variant={family === "line" ? "soft" : "ghost"}
                 >
@@ -245,7 +266,7 @@ export function Screen() {
                 </Button>
               </div>
             </div>
-            <DataChart className="h-[300px] w-full" label={`${stat} this week and last week`} spec={spec} />
+            {chart}
           </section>
 
           <div className="flex gap-[var(--bh-space-4xl-20)]">

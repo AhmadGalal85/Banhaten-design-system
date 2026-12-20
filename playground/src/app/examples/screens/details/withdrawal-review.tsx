@@ -100,7 +100,7 @@ export function Screen() {
           <section aria-label="Payout accounts" className={`${cardClass} h-[300px] min-w-0 flex-1 justify-between`}>
             <h2 className="m-0 bh-text-body-sm-regular text-[var(--bh-content-subtle)]">Payout accounts</h2>
             <ItemGroup size="sm">
-              <Item>
+              <Item role="listitem">
                 <ItemMedia variant="tile">
                   <AccountBalanceIcon />
                 </ItemMedia>
@@ -109,7 +109,7 @@ export function Screen() {
                   <ItemDescription>Chase Bank •••• 1934</ItemDescription>
                 </ItemContent>
               </Item>
-              <Item>
+              <Item role="listitem">
                 <ItemMedia variant="tile">
                   <AccountBalanceWalletIcon />
                 </ItemMedia>

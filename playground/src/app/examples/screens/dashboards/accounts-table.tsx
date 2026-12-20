@@ -37,7 +37,6 @@ import { TabsList, TabsRoot, TabsTrigger } from "@/components/ui/tabs"
 import { castPortrait } from "@/lib/portraits"
 
 import { ExampleAppShell } from "../../shared/app-shell"
-import { GapMarker } from "../../shared/gap-marker"
 
 export const meta = {
   summary:
@@ -87,7 +86,9 @@ const columns: TableColumn<AccountRow>[] = [
     header: "Account",
     renderCell: (row) => (
       <span className="flex items-center gap-[var(--bh-space-md-8)]">
-        <GapMarker height={20} name={`Brand Logo / ${row.account}`} width={20} />
+        <span aria-hidden="true" className="grid size-5 place-items-center rounded-md bg-muted bh-text-body-xs-medium">
+          {row.account[0]}
+        </span>
         <span className="min-w-0 flex-1 truncate bh-text-body-sm-medium text-[var(--bh-content-default)]">
           {row.account}
         </span>

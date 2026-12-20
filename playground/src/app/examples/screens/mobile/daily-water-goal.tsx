@@ -68,7 +68,7 @@ export function Screen() {
 
         <ItemGroup className="w-full" dividers={false} size="sm">
           {tips.map((tip) => (
-            <Item key={tip.title} size="sm">
+            <Item role="listitem" key={tip.title} size="sm">
               <ItemMedia variant="tile">{tip.icon}</ItemMedia>
               <ItemContent>
                 <ItemTitle>{tip.title}</ItemTitle>

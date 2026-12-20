@@ -65,7 +65,7 @@ export function Screen() {
 
       <ItemGroup dividers={false} size="sm">
         {visible.map((item) => (
-          <Item key={item.name}>
+          <Item role="listitem" key={item.name}>
             <ItemMedia variant="default">
               <Avatar size="md">
                 <AvatarImage alt="" src={castPortrait(item.name)} />

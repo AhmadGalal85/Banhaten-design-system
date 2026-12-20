@@ -70,7 +70,7 @@ export function Screen() {
       <div className="flex flex-col gap-[var(--bh-space-md-8)]">
         <h3 className="m-0 bh-text-body-sm-semibold text-[var(--bh-content-subtle)]">Active sessions</h3>
         <ItemGroup dividers={false} size="sm">
-          <Item>
+          <Item role="listitem">
             <ItemMedia variant="tile">
               <ComputerIcon />
             </ItemMedia>
@@ -84,7 +84,7 @@ export function Screen() {
               </Badge>
             </ItemActions>
           </Item>
-          <Item>
+          <Item role="listitem">
             <ItemMedia variant="tile">
               <MobileIcon />
             </ItemMedia>

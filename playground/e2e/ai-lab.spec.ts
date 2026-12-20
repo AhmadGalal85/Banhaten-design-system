@@ -90,12 +90,14 @@ test.describe("AI Lab layout", () => {
       range.setEnd(node, node.length)
       const last = range.getBoundingClientRect()
       const box = caret.getBoundingClientRect()
-      return { caretRight: box.right, caretTop: box.top, lastLeft: last.left, lastTop: last.top }
+      // Arabic font ascenders make a text range taller than the 1em caret.
+      // The centers must sit on the same line, regardless of the engine's font box.
+      return { caretRight: box.right, caretY: box.top + box.height / 2, lastLeft: last.left, lastY: last.top + last.height / 2 }
     })
 
     // The end of an Arabic line is its left edge.
     expect(edges.caretRight).toBeLessThanOrEqual(edges.lastLeft + 1)
-    expect(Math.abs(edges.caretTop - edges.lastTop)).toBeLessThan(8)
+    expect(Math.abs(edges.caretY - edges.lastY)).toBeLessThan(8)
   })
 })
 

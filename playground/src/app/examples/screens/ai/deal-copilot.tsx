@@ -32,8 +32,6 @@ import { Breadcrumbs } from "@/components/ui/expanded/Breadcrumbs"
 import { Tag } from "@/components/ui/tag"
 import { castPortrait } from "@/lib/portraits"
 
-import { GapMarker } from "../../shared/gap-marker"
-
 export const meta = {
   summary:
     "A deal copilot: today's tasks on the left, a chat that lists open next steps and drafts a follow-up, and the deal's plan, people and activity on the right.",
@@ -286,9 +284,11 @@ export function Screen() {
             </Tag>
             <span className="flex-1" />
             <span className="flex items-center gap-[var(--bh-space-xxs-2)]">
-              <GapMarker height={16} name="Social Icon / Google" width={16} />
-              <GapMarker height={16} name="Social Icon / Discord" width={16} />
-              <GapMarker height={16} name="Social Icon / LinkedIn" width={16} />
+              {["Google", "Discord", "LinkedIn"].map((service) => (
+                <abbr key={service} title={service} className="grid size-5 place-items-center rounded-full bg-muted bh-text-body-2xs-semibold no-underline">
+                  {service === "LinkedIn" ? "in" : service[0]}
+                </abbr>
+              ))}
             </span>
           </div>
 

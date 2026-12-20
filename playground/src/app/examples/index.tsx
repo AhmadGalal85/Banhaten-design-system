@@ -17,7 +17,11 @@ import {
   getPair,
   loadExampleScreen,
   loadExampleSource,
+  starterIds,
+  type ExampleSource,
 } from "./catalog"
+import { usePackageManager } from "../package-manager"
+import { AppearanceContext, appearanceLink } from "../appearance"
 import { exampleCategories, figmaUrl, previewSize } from "./categories"
 import { ExampleCanvas, nativeWidth, ScaledFrame, WhenVisible } from "./example-frame"
 import type { ExampleCategoryId, ExampleMeta } from "./types"
@@ -75,7 +79,7 @@ function useHash() {
 /** The Examples page: every screen side by side, filtered from the top. */
 export function ExamplesPage() {
   const route = parseRoute(useHash())
-  if (route.detail) return <ExampleDetail meta={route.detail} />
+  if (route.detail) return <ExampleDetail key={route.detail.id} meta={route.detail} />
   return <ExamplesGallery filter={route.filter} />
 }
 
@@ -159,6 +163,16 @@ function ExamplesGallery({ filter }: { filter: Filter }) {
   return (
     <div data-examples-page="gallery">
       <h1 className="sr-only">Examples</h1>
+      <div className="mb-2 flex flex-wrap items-center gap-3">
+        <h2 className="text-sm font-semibold">Interactive starters</h2>
+        {starterIds.map((id) => {
+          const starter = examples.find((example) => example.id === id)!
+          return <Button key={id} size="sm" variant="secondary" asChild>
+            <a href={exampleHref(starter)}>{starter.title}</a>
+          </Button>
+        })}
+      </div>
+      <p className="text-sm text-muted-foreground">Try these in English or Arabic. Other screens are visual references with sample data. Check Code for files and release requirements.</p>
       <div className="sticky top-14 z-10 -mx-1 mb-[var(--bh-space-4xl-20)] bg-background px-1 py-[var(--bh-space-xl-12)]">
         <TabsRoot
           className="min-w-0 max-w-full"
@@ -243,7 +257,12 @@ function ExampleTile({ meta, columnWidth }: { meta: ExampleMeta; columnWidth: nu
         className="absolute inset-0 z-[1] outline-none"
         href={exampleHref(meta)}
         title={meta.title}
-      />
+      >
+        <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 border-t border-border bg-background/95 px-3 py-2 text-xs">
+          <span className="truncate font-medium">{meta.title}</span>
+          <span className="shrink-0 text-muted-foreground">{starterIds.includes(meta.id) ? "Starter" : "Visual reference"}</span>
+        </span>
+      </a>
     </div>
   )
 }
@@ -274,8 +293,9 @@ function useScreenNotes(meta: ExampleMeta) {
 
 function ExampleDetail({ meta }: { meta: ExampleMeta }) {
   const notes = useScreenNotes(meta)
-  const [view, setView] = React.useState<"fit" | "actual" | "code">("fit")
-  const [source, setSource] = React.useState("")
+  const settings = React.useContext(AppearanceContext)
+  const starter = starterIds.includes(meta.id)
+  const [view, setView] = React.useState<"fit" | "actual" | "phone" | "code">("fit")
   const pair = getPair(meta)
 
   React.useEffect(() => {
@@ -283,15 +303,14 @@ function ExampleDetail({ meta }: { meta: ExampleMeta }) {
     setView("fit")
   }, [meta])
 
-  React.useEffect(() => {
-    if (view !== "code" || source) return
-    loadExampleSource(meta)?.then(setSource)
-  }, [meta, source, view])
-
-  React.useEffect(() => setSource(""), [meta])
-
   const canvas =
-    meta.frame === "mobile" ? (
+    view === "phone" ? (
+      <div className="flex justify-center bg-muted/50">
+        <div className="w-full min-w-0 max-w-[360px] border-x border-border">
+          <ExampleCanvas meta={meta} responsive />
+        </div>
+      </div>
+    ) : meta.frame === "mobile" ? (
       <div className="flex justify-center bg-[var(--bh-bg-subtle)] p-[var(--bh-space-6xl-32,32px)]">
         <div className="overflow-hidden rounded-[44px] border border-border shadow-[var(--elevation-04)]">
           <ExampleCanvas meta={meta} />
@@ -315,18 +334,18 @@ function ExampleDetail({ meta }: { meta: ExampleMeta }) {
       </div>
       <ComponentPageHeader
         title={meta.title}
-        description={notes.summary || undefined}
+        description={`${starter ? "Interactive starter" : "Visual reference"} · ${notes.summary}`}
         actions={
           <div className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
             <Button asChild size="sm" variant="outline">
-              <a href={`#example-view/${meta.category}/${meta.id}`} rel="noreferrer" target="_blank">
-                Full screen
+              <a href={appearanceLink(settings, `#example-view/${meta.category}/${meta.id}`)} rel="noreferrer" target="_blank">
+                {starter || meta.frame !== "desktop" ? "Full screen" : `Full screen · ${meta.figma.width}px`}
                 <OpenInFullIcon aria-hidden="true" />
               </a>
             </Button>
             <Button asChild size="sm" variant="outline">
               <a href={figmaUrl(meta.figma.node)} rel="noreferrer" target="_blank">
-                Open in Figma
+                {starter ? "Figma reference" : "Open in Figma"}
                 <OpenInNewIcon aria-hidden="true" />
               </a>
             </Button>
@@ -334,32 +353,37 @@ function ExampleDetail({ meta }: { meta: ExampleMeta }) {
         }
       />
 
+      {starter && (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-sm">
+          <span dir="auto" className="text-muted-foreground">Demo data only. Change language and direction independently in Customize.</span>
+          <Button size="sm" onClick={() => setView("code")}>Use this starter</Button>
+        </div>
+      )}
       <CardSurface className="w-full overflow-hidden p-0">
         <div className="flex flex-wrap items-center justify-between gap-[var(--bh-space-xl-12,12px)] border-b border-border px-[var(--bh-space-3xl-16,16px)] py-[var(--bh-space-xl-12,12px)]">
-          <p className="m-0 min-w-0 text-sm text-muted-foreground">
-            {notes.components.length
+          <p dir="auto" className="m-0 min-w-0 text-sm text-muted-foreground">
+            {view === "actual" && meta.frame === "desktop"
+              ? `Native width ${meta.figma.width}px. Scroll sideways on smaller screens.`
+              : notes.components.length
               ? `Built from ${notes.components.join(", ")}.`
               : `${meta.figma.width} × ${meta.figma.height}`}
           </p>
           <TabsRoot
             value={view}
             onValueChange={(next) => {
-              if (next === "fit" || next === "actual" || next === "code") setView(next)
+              if (next === "fit" || next === "actual" || next === "phone" || next === "code") setView(next)
             }}
           >
             <TabsList aria-label={`${meta.title} view`} size="sm" variant="segment">
               <TabsTrigger value="fit">Fit</TabsTrigger>
+              {starter && <TabsTrigger value="phone">Phone</TabsTrigger>}
               {meta.frame !== "mobile" && <TabsTrigger value="actual">100%</TabsTrigger>}
               <TabsTrigger value="code">Code</TabsTrigger>
             </TabsList>
           </TabsRoot>
         </div>
         {view === "code" ? (
-          source ? (
-            <CodeBlock embedded code={source} />
-          ) : (
-            <div className="h-64 animate-pulse bg-[var(--bh-bg-subtle)]" role="status" />
-          )
+          <ScreenCode meta={meta} starter={starter} />
         ) : (
           canvas
         )}
@@ -373,6 +397,73 @@ function ExampleDetail({ meta }: { meta: ExampleMeta }) {
           </a>
         </p>
       )}
+    </div>
+  )
+}
+
+function ScreenCode({ meta, starter }: { meta: ExampleMeta; starter: boolean }) {
+  const { cli, manager } = usePackageManager()
+  const [file, setFile] = React.useState<ExampleSource>()
+  const [retry, setRetry] = React.useState(0)
+  const [failed, setFailed] = React.useState(false)
+
+  React.useEffect(() => {
+    let active = true
+    setFailed(false)
+    loadExampleSource(meta).then(
+      (source) => { if (active) setFile(source) },
+      () => { if (active) setFailed(true) }
+    )
+    return () => { active = false }
+  }, [meta, retry])
+
+  if (failed) {
+    return <div role="alert" className="flex items-center gap-3 p-4">
+      Couldn’t load the source.
+      <Button onClick={() => setRetry(retry + 1)} size="sm" variant="secondary">Retry</Button>
+    </div>
+  }
+  if (!file) return <div className="h-48 animate-pulse p-4" role="status">Loading source…</div>
+
+  const add = manager.name === "npm" ? "npm install" : manager.name.toLowerCase() + " add"
+  const install = [cli + " add " + file.components.join(" "), manager.install]
+  if (file.packages.length) install.push(add + " " + file.packages.join(" "))
+  const displayed = file.source.replace(/data:image\/\w+;base64,[A-Za-z0-9+/=]+/g, "…embedded image…")
+  const download = () => {
+    const url = URL.createObjectURL(new Blob([file.source], { type: "text/plain;charset=utf-8" }))
+    const link = document.createElement("a")
+    link.href = url
+    link.download = meta.id + ".tsx"
+    link.click()
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
+
+  return (
+    <div className="grid min-w-0">
+      <div dir="ltr" className="grid min-w-0 gap-3 border-b border-border p-4 text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-semibold">{starter ? "Interactive starter" : "Visual reference"} · {file.assetCount} embedded {file.assetCount === 1 ? "image" : "images"}</h3>
+          <Button variant="secondary" size="sm" onClick={download}>Download TSX</Button>
+        </div>
+        {file.unreleased.length ? (
+          <p role="note" className="rounded-lg bg-muted p-3">
+            <strong>Preview only.</strong> Needs the next release for {file.unreleased.join(", ")}.
+            {" "}Components include {file.components.join(", ")}.
+            {file.packages.length ? " Also requires " + file.packages.join(", ") + "." : ""}
+          </p>
+        ) : (
+          <>
+            <p><a className="underline" href="#installation">Set up Banhaten and load its CSS</a>, then add these components with {manager.name}.</p>
+            <CodeBlock compact code={install.join("\n")} language="bash" />
+          </>
+        )}
+        <p className="text-muted-foreground">
+          Save as <code className="break-all">{meta.id}.tsx</code> inside <code>src</code> and render the named <code>Screen</code> export.
+          {starter && <> For Arabic, use <code>{'<Screen language="ar" />'}</code> and set the layout direction separately.</>}
+          {file.assetCount > 0 && " Copy and download include the full image data."}
+        </p>
+      </div>
+      <CodeBlock embedded code={file.source} displayCode={displayed} />
     </div>
   )
 }

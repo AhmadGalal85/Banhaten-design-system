@@ -94,6 +94,7 @@ export const exampleSeeds: ExampleMeta[] = [
     ["weekly-ai-usage-report", "Weekly AI usage report", "7877:17651", 1440, 1340, "Dashboards & reports"],
     ["api-workspace-home", "API workspace home", "7877:11979", 1440, 1240, "Dashboards & reports"],
     ["pending-actions", "Pending actions", "7877:15015", 1440, 960, "Dashboards & reports"],
+    ["ticket-results", "Filter support tickets", "7836:54611", 1440, 900, "Tables & lists"],
     ["support-tickets", "Support tickets", "7836:54611", 1440, 900, "Tables & lists"],
     ["accounts-table", "Accounts table", "7877:8509", 1440, 900, "Tables & lists"],
     ["orders-table", "Orders table", "7877:14393", 1440, 1000, "Tables & lists"],
@@ -113,6 +114,7 @@ export const exampleSeeds: ExampleMeta[] = [
     ["holiday-home", "Holiday home for rent", "7836:57224", 1440, 900, "Details & records"],
   ]),
   ...seeds("settings", "desktop", [
+    ["account-preferences", "Edit account settings", "7836:30812", 1440, 900, "Settings"],
     ["profile-settings", "Profile settings", "7836:30812", 1440, 1085, "Settings"],
     ["notification-settings", "Notification settings", "7836:42795", 1440, 1024, "Settings"],
     ["organization-settings", "Organization settings", "7877:8865", 1440, 1060, "Settings"],

@@ -5,15 +5,20 @@ import type { ExampleCategoryId, ExampleMeta } from "./types"
 
 /** What a screen file exports: the screen and its own notes. */
 export type ExampleModule = {
-  Screen: React.ComponentType
+  Screen: React.ComponentType<{ language?: "en" | "ar" }>
   meta?: Pick<Partial<ExampleMeta>, "components" | "summary">
 }
 
 const screenModules = import.meta.glob<ExampleModule>("./screens/*/*.tsx")
-const sourceModules = import.meta.glob<string>("./screens/*/*.tsx", {
-  import: "default",
-  query: "?raw",
-})
+export const starterIds = ["clinic-patient-sign-in", "ticket-results", "account-preferences"]
+
+export type ExampleSource = {
+  source: string
+  components: string[]
+  packages: string[]
+  unreleased: string[]
+  assetCount: number
+}
 
 function screenPath(meta: ExampleMeta) {
   return `./screens/${meta.category}/${meta.id}.tsx`
@@ -38,8 +43,11 @@ export function loadExampleScreen(meta: ExampleMeta) {
   return pending
 }
 
-export function loadExampleSource(meta: ExampleMeta) {
-  return sourceModules[screenPath(meta)]?.()
+export async function loadExampleSource(meta: ExampleMeta): Promise<ExampleSource> {
+  const url = `${import.meta.env.BASE_URL}examples-source/${meta.category}/${meta.id}.json`
+  const response = await fetch(url)
+  if (!response.ok) throw new Error("Screen source unavailable")
+  return response.json()
 }
 
 /** Examples whose screen file exists, in catalog order. */
