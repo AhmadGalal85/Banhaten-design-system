@@ -1,7 +1,12 @@
 import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
-import { Modal } from "@/components/ui/modal"
+import {
+  arabicConfirmModalMessages,
+  arabicModalMessages,
+  ConfirmModal,
+  Modal,
+} from "@/components/ui/modal"
 
 function renderModal(props: Partial<React.ComponentProps<typeof Modal>> = {}) {
   return render(
@@ -18,6 +23,27 @@ function renderModal(props: Partial<React.ComponentProps<typeof Modal>> = {}) {
 }
 
 describe("Modal built-in footer actions", () => {
+  it("names the Arabic opt-out and distinguishes the two actions", () => {
+    render(<Modal defaultOpen messages={arabicModalMessages} title="متابعة الطلب؟" />)
+
+    expect(screen.getByRole("checkbox", { name: "لا تُظهر هذا مجددًا" })).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "متابعة" })).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "إلغاء" })).toBeInTheDocument()
+  })
+
+  it("keeps Arabic confirmation actions distinct while confirming", () => {
+    render(
+      <ConfirmModal
+        confirmLoading
+        defaultOpen
+        messages={arabicConfirmModalMessages}
+        title="تأكيد الطلب؟"
+      />
+    )
+    expect(screen.getByRole("button", { name: "جارٍ التأكيد" })).toBeDisabled()
+    expect(screen.getByRole("button", { name: "إلغاء" })).toBeInTheDocument()
+  })
+
   it("runs the primary action and closes", () => {
     const onPrimaryAction = vi.fn()
     renderModal({ onPrimaryAction })

@@ -79,12 +79,11 @@ export function ModalDemo() {
 
       {/* `messages` localizes the chrome; `title` and `description` are your
           content, so the caller always supplies them. */}
-      <div dir="rtl">
+      <div dir="rtl" lang="ar">
         <Button onClick={() => setConfirmOpen(true)} variant="outline">
           تجاهل الطلب
         </Button>
         <Modal
-          checkboxLabel="لا تُظهر هذا مجددًا"
           description="لم يُرسل طلبك ليومي 24 و25 نوفمبر بعد. إذا أغلقت الآن فستفقده."
           dir="rtl"
           messages={arabicModalMessages}

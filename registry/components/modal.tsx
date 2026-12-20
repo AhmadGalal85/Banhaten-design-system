@@ -26,6 +26,7 @@ import {
 import { Button, type ButtonProps } from "@/components/ui/button"
 import { Checkbox, type CheckboxProps } from "@/components/ui/checkbox"
 import { Spinner } from "@/components/ui/spinner"
+import { useOpenSound } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 import { useResolvedDirection } from "@/hooks/use-direction"
 
@@ -279,10 +280,10 @@ const defaultModalMessages: ModalMessages = {
 }
 
 const arabicModalMessages: ModalMessages = {
-  checkboxLabel: "\u0627\u0644\u062a\u0633\u0645\u064a\u0629",
-  closeLabel: "\u0625\u063a\u0644\u0627\u0642 \u0627\u0644\u0646\u0645\u0648\u0630\u062c",
-  primaryActionLabel: "\u0627\u0646\u0642\u0631 \u0647\u0646\u0627",
-  secondaryActionLabel: "\u0627\u0646\u0642\u0631 \u0647\u0646\u0627",
+  checkboxLabel: "لا تُظهر هذا مجددًا",
+  closeLabel: "إغلاق النموذج",
+  primaryActionLabel: "متابعة",
+  secondaryActionLabel: "إلغاء",
 }
 
 const defaultConfirmModalMessages: ConfirmModalMessages = {
@@ -293,13 +294,16 @@ const defaultConfirmModalMessages: ConfirmModalMessages = {
 }
 
 const arabicConfirmModalMessages: ConfirmModalMessages = {
-  cancelLabel: "\u0625\u0644\u063a\u0627\u0621",
-  closeLabel: "\u0625\u063a\u0644\u0627\u0642 \u0627\u0644\u0646\u0645\u0648\u0630\u062c",
-  confirmLabel: "\u062a\u0623\u0643\u064a\u062f",
-  confirmLoadingLabel: "\u062c\u0627\u0631\u064a \u0627\u0644\u062a\u0623\u0643\u064a\u062f",
+  cancelLabel: "إلغاء",
+  closeLabel: "إغلاق النموذج",
+  confirmLabel: "تأكيد",
+  confirmLoadingLabel: "جارٍ التأكيد",
 }
 
-const ModalRoot = DialogPrimitive.Root
+function ModalRoot(props: ModalRootProps) {
+  const change = useOpenSound(props.onOpenChange)
+  return <DialogPrimitive.Root {...props} onOpenChange={change} />
+}
 const ModalTrigger = DialogPrimitive.Trigger
 const ModalPortal = DialogPrimitive.Portal
 const ModalClose = DialogPrimitive.Close

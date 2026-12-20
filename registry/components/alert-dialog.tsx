@@ -6,6 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { Warning as WarningIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Button, type ButtonProps } from "@/components/ui/button"
+import { useOpenSound } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 
 type AlertDialogIntent = "default" | "warning" | "danger"
@@ -147,7 +148,10 @@ type AlertDialogActionProps = Omit<ButtonProps, "children"> & {
 }
 type AlertDialogCancelProps = ButtonProps
 
-const AlertDialog = AlertDialogPrimitive.Root
+function AlertDialog(props: AlertDialogProps) {
+  const change = useOpenSound(props.onOpenChange)
+  return <AlertDialogPrimitive.Root {...props} onOpenChange={change} />
+}
 const AlertDialogTrigger = AlertDialogPrimitive.Trigger
 const AlertDialogPortal = AlertDialogPrimitive.Portal
 

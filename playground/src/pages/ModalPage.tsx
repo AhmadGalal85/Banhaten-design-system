@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import {
+  arabicConfirmModalMessages,
   arabicModalMessages,
   ConfirmModal,
   Modal,
@@ -66,8 +67,21 @@ export function ModalPage({
       description="A window on top of the page for a focused task or message."
       tokens={tokens}
       base={{
-        children: <ModalPreviewSurface size="md" />,
-        code: baseCode,
+        children: <ModalPreviewSurface dir={direction} size="md" />,
+        code: direction === "rtl"
+          ? `import { arabicModalMessages, Modal } from "@/components/ui/modal"
+
+<Modal
+  dir="rtl"
+  messages={arabicModalMessages}
+  defaultOpen
+  size="md"
+  title="تجاهل طلب الإجازة؟"
+  description="لم يُرسل طلبك ليومي 24 و25 نوفمبر بعد. إذا أغلقت الآن فستفقده."
+  primaryActionLabel="تجاهل"
+  secondaryActionLabel="متابعة التعديل"
+/>`
+          : baseCode,
         description:
           "The default modal shell rendered inline for documentation: title, close affordance, message, divider, checkbox, and two Button actions. It has no icon; an optional icon sits above the title. Every alternative below varies one axis of this same surface.",
       }}
@@ -424,7 +438,7 @@ function RtlExample() {
   const [open, setOpen] = React.useState<"modal" | "confirm" | null>(null)
 
   return (
-    <div className="flex flex-wrap gap-3" dir="rtl">
+    <div className="flex flex-wrap gap-3" dir="rtl" lang="ar">
       <Button onClick={() => setOpen("modal")} variant="outline">
         تجاهل الطلب
       </Button>
@@ -432,7 +446,6 @@ function RtlExample() {
         إعادة ضبط الأرصدة
       </Button>
       <Modal
-        checkboxLabel="لا تُظهر هذا مجددًا"
         description="لم يُرسل طلبك ليومي 24 و25 نوفمبر بعد. إذا أغلقت الآن فستفقده، وستحتاج إلى تعبئة الطلب وإرساله من جديد."
         dir="rtl"
         messages={arabicModalMessages}
@@ -446,8 +459,7 @@ function RtlExample() {
         title="تجاهل طلب الإجازة؟"
       />
       <ConfirmModal
-        cancelLabel="إلغاء"
-        confirmLabel="تأكيد"
+        messages={arabicConfirmModalMessages}
         description="يعود رصيد الإجازات للجميع إلى 21 يومًا. راجع التفاصيل قبل التأكيد، فلا يمكن التراجع عن ذلك بعد تنفيذه."
         dir="rtl"
         intent="danger"
@@ -834,12 +846,12 @@ return (
   {
     id: "rtl",
     title: "Right to left",
-    code: `import { arabicModalMessages, ConfirmModal, Modal } from "@/components/ui/modal"
+    code: `import { arabicConfirmModalMessages, arabicModalMessages, ConfirmModal, Modal } from "@/components/ui/modal"
 
 const [open, setOpen] = React.useState<"modal" | "confirm" | null>(null)
 
 return (
-  <div className="flex flex-wrap gap-3" dir="rtl">
+  <div className="flex flex-wrap gap-3" dir="rtl" lang="ar">
     <Button onClick={() => setOpen("modal")} variant="outline">
       تجاهل الطلب
     </Button>
@@ -847,7 +859,6 @@ return (
       إعادة ضبط الأرصدة
     </Button>
     <Modal
-      checkboxLabel="لا تُظهر هذا مجددًا"
       description="لم يُرسل طلبك ليومي 24 و25 نوفمبر بعد. إذا أغلقت الآن فستفقده، وستحتاج إلى تعبئة الطلب وإرساله من جديد."
       dir="rtl"
       messages={arabicModalMessages}
@@ -861,8 +872,7 @@ return (
       title="تجاهل طلب الإجازة؟"
     />
     <ConfirmModal
-      cancelLabel="إلغاء"
-      confirmLabel="تأكيد"
+      messages={arabicConfirmModalMessages}
       description="يعود رصيد الإجازات للجميع إلى 21 يومًا. راجع التفاصيل قبل التأكيد، فلا يمكن التراجع عن ذلك بعد تنفيذه."
       dir="rtl"
       intent="danger"
@@ -952,7 +962,7 @@ function ModalPreviewSurface({
           <ModalFooterCheckbox
             label={
               isRtl
-                ? "لا تُظهر هذا مجددًا"
+                ? arabicModalMessages.checkboxLabel
                 : "Don't show me again"
             }
           />
