@@ -6,19 +6,14 @@ import { CodeBlock, DocsDisclosure, DocsExampleCard, InlineCode } from "../pages
 import { ComponentPageHeader } from "../playground/shared"
 import type { Direction } from "./types"
 
-const managers = [
-  { name: "npm", runner: "npx", install: "npm install" },
-  { name: "pnpm", runner: "pnpm dlx", install: "pnpm install" },
-  { name: "Yarn", runner: "yarn dlx", install: "yarn install" },
-  { name: "Bun", runner: "bunx", install: "bun install" },
-]
+import { AppearanceContext } from "./appearance"
+import { managers, usePackageManager } from "./package-manager"
 
 export function InstallationPage({ direction }: { direction: Direction }) {
-  const arabic = direction === "rtl"
+  const arabic = React.useContext(AppearanceContext).language === "ar"
   const t = (en: string, ar: string) => arabic ? ar : en
-  const [manager, setManager] = React.useState(managers[0])
+  const { manager, choose, cli } = usePackageManager()
   const [framework, setFramework] = React.useState("Vite")
-  const cli = `${manager.runner} banhaten`
   const vite = framework === "Vite"
   const entry = vite ? "src/main.tsx" : "app/layout.tsx"
   const stylesheet = vite ? "./index.css" : "./globals.css"
@@ -49,13 +44,20 @@ export function InstallationPage({ direction }: { direction: Direction }) {
             value={manager.name}
             onValueChange={(value) => {
               const next = managers.find((option) => option.name === value)
-              if (next) setManager(next)
+              if (next) choose(next)
             }}
           >
             {managers.map(({ name }) => (
               <SegmentedControlItem key={name} value={name}>{name}</SegmentedControlItem>
             ))}
           </SegmentedControl>
+          <DocsDisclosure summary={t("Preview the files that will change", "معاينة الملفات التي ستتغير")}>
+            <p className="mb-3">{t(
+              "The CLI can also update package.json, your CSS and build configuration, and add instructions to AGENTS.md and CLAUDE.md. Preview the changes without writing files.",
+              "قد تُحدّث الأداة ملفات الحزم والأنماط وإعدادات البناء وتضيف تعليمات إلى AGENTS.md وCLAUDE.md. عاين التغييرات دون تعديل الملفات."
+            )}</p>
+            <CodeBlock compact language="bash" code={`${cli} init --dry-run`} />
+          </DocsDisclosure>
           <CodeBlock compact language="bash" code={`${cli} init`} />
         </Step>
         <Step number={2} id="installation-add" title={t("Add a button", "إضافة زر")}>
@@ -109,11 +111,16 @@ export function InstallationPage({ direction }: { direction: Direction }) {
             <CodeBlock compact language="bash" code={`${cli} doctor`} />
           </DocsDisclosure>
           <div className="mt-2 flex flex-wrap gap-3">
-            <Button asChild><a href="#overview-components">{t("View components", "تصفّح المكوّنات")}</a></Button>
+            <Button asChild><a href="#examples-forms-clinic-patient-sign-in">{t("Build a sign-in form", "إنشاء نموذج تسجيل الدخول")}</a></Button>
+            <Button asChild variant="secondary"><a href="#overview-components">{t("View components", "تصفّح المكوّنات")}</a></Button>
             <Button asChild variant="secondary"><a href="#button">{t("Button docs", "دليل الزر")}</a></Button>
           </div>
         </Step>
       </ol>
+      <DocsDisclosure summary={t("Check for updates", "البحث عن تحديثات")}>
+        <p className="mb-3 text-sm">{t("Compare your installed files with the registry before updating.", "قارن ملفاتك المثبتة بملفات السجل قبل التحديث.")}</p>
+        <CodeBlock compact language="bash" code={`${cli} diff`} />
+      </DocsDisclosure>
     </section>
   )
 }
