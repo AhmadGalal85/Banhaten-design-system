@@ -31,9 +31,11 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 <Pagination page={3} pages={[1, 2, 3, "ellipsis", 12]} type="numeric" />
 <Pagination
   dir="rtl"
-  messages={{ previous: "السابق", next: "التالي" }}
+  messages={arabicPaginationMessages}
   page={2}
-  type="summary"
+  pageSize={10}
+  totalItems={97}
+  type="simple"
 />
 ```
 
@@ -41,10 +43,14 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 | --- | --- | --- |
 | `type` | `numeric`, `simple`, `summary` | `numeric` |
 | `variant` | `soft`, `ghost` | `soft` |
-| `page` | number | `2` |
-| `pages` | page numbers, page descriptors, `ellipsis` | built-in demo sequence |
+| `page` | current page, starting at one | `1` when counts are supplied, otherwise `2` |
+| `pageCount` | total page count when the number of items is unknown | none |
+| `pageSize`, `totalItems` | items per page and total matching items | together determine the range and override `pageCount` |
+| `pages` | page numbers, page descriptors, `ellipsis` | generated from the count when known, otherwise the demo sequence |
 | `messages` | partial localized message catalog | English defaults |
 | `caption`, `summary`, previous/next label and ARIA props | direct overrides | matching message value |
+
+With a count, Pagination disables the previous and next controls at the boundaries unless explicitly overridden. The parent updates `page` through `onPageChange`. Pass `messages.formatRange(from, to, total)` or `messages.formatSummary(page, pageCount)` for custom wording. Static `messages.caption` and `messages.summary` take precedence over the formatters. Direct `caption` and `summary` props take precedence over both.
 
 ## Token Contract
 
@@ -54,6 +60,8 @@ Pagination uses Banhaten control height, radius, border, background, content, fo
 
 Passing `dir="rtl"` mirrors previous/next directional icons with `data-rtl-flip="true"` and leaves the selected message catalog unchanged. Use `arabicPaginationMessages` or product-owned messages when the locale is Arabic.
 
+The Arabic example above displays “عرض 11 إلى 20 من أصل 97”. Switching to `type="summary"` displays “الصفحة 2 من 10”. Without a count, the Arabic catalog shows “الصفحة 2” because a visible set of page links may cover only part of the results.
+
 <!-- accessibility-status:start -->
 ## Accessibility status
 
@@ -61,10 +69,10 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 
 | Check | Status | Evidence |
 | --- | --- | --- |
-| Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
+| Automated scan | Covered by CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
 | Keyboard | Not tested | No component test presses keys yet. |
-| Roles, names and states | Not tested | No component test checks roles, accessible names or ARIA states yet. |
-| Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. |
+| Roles, names and states | Tested, 1 test | `playground/src/test/pagination.test.tsx` (1) |
+| Right to left | Covered by CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. Plus `playground/src/test/pagination.test.tsx` (1). |
 | Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
 <!-- accessibility-status:end -->
 
@@ -96,6 +104,10 @@ Open the live component page or run `npx banhaten docs pagination` to inspect so
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
+### Next release
+
+- **Fixed:** `Pagination` calculates Arabic captions and summaries from the current page, `totalItems` and `pageSize` or a supplied `pageCount`.
+
 ### 0.14.0 (2026-11-30)
 
 - **Fixed:** Pagination and horizontal Timeline no longer set `overscroll-behavior-inline: contain`, which forced the layer. A trackpad swipe that reaches the end of the row can now carry on to the page.
@@ -123,6 +135,9 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `supportedExports` | `components/pagination.tsx: Pagination, arabicPaginationMessages, paginationControlVariants, paginationItemVariants, paginationVariants` |
 | `parts` | `Pagination` |
 | `registryDependencies` | None |
+| `props.pageCount` | `number; default null; Total pages when the number of items is unknown. Sets page controls and the localized page summary.; since unreleased` |
+| `props.pageSize` | `number; default null; Items per page. Use with totalItems to calculate result ranges and page count.; since unreleased` |
+| `props.totalItems` | `number; default null; Total matching items across all pages. With pageSize, takes precedence over pageCount.; since unreleased` |
 | `features` | `container-aware compact numeric pages`, `contained horizontal control scrolling`, `wrapping captions and summaries` |
 | `tokens` | `--bh-border-brand-strong`, `--bh-content-disabled`, `--bh-pagination-action-gap`, `--bh-pagination-active-bg`, `--bh-pagination-active-border`, `--bh-pagination-active-content`, `--bh-pagination-caption-content`, `--bh-pagination-caption-font-weight`, `--bh-pagination-caption-width`, `--bh-pagination-control-content`, `--bh-pagination-control-font-size`, `--bh-pagination-control-font-weight`, `--bh-pagination-control-gap`, `--bh-pagination-control-ghost-bg`, `--bh-pagination-control-ghost-hover`, `--bh-pagination-control-ghost-pressed`, `--bh-pagination-control-label-padding-x`, `--bh-pagination-control-label-rtl-padding-x`, `--bh-pagination-control-letter-spacing`, `--bh-pagination-control-line-height`, `--bh-pagination-control-soft-bg`, `--bh-pagination-control-soft-hover`, `--bh-pagination-control-soft-pressed`, `--bh-pagination-control-text-gap`, `--bh-pagination-control-text-padding-x`, `--bh-pagination-control-text-rtl-gap`, `--bh-pagination-control-text-rtl-padding-x`, `--bh-pagination-font-size`, `--bh-pagination-icon-size`, `--bh-pagination-icon-slot-size`, `--bh-pagination-item-size`, `--bh-pagination-label-font-weight`, `--bh-pagination-letter-spacing`, `--bh-pagination-line-height`, `--bh-pagination-numeric-gap`, `--bh-pagination-numeric-width`, `--bh-pagination-page-bg`, `--bh-pagination-page-content`, `--bh-pagination-page-gap`, `--bh-pagination-page-hover`, `--bh-pagination-page-pressed`, `--bh-pagination-radius`, `--bh-pagination-root-gap`, `--bh-pagination-simple-width`, `--bh-space-md-8`, `--elevation-pagination-active`, `--elevation-pagination-control`, `--elevation-pagination-focus` |
 | `types` | `numeric`, `simple`, `summary` |

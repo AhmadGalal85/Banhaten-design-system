@@ -28,6 +28,7 @@ Design-system components use semantic props and tokens. Appearance presets may c
 - [Collapsible](./collapsible.md): deprecated, removal planned for 0.15.0; use a one-item Accordion.
 - [Command](./command.md): cmdk-backed command menu with search, groups, shortcuts, separators, and empty state.
 - [Company Logo](./company-logo.md): ten fictional company marks and a neutral placeholder for vendors, customers, and workspaces.
+- [Confetti](./confetti.md) celebrates a milestone with a replayable burst of paper and streamers in four intensities.
 - [Context Menu](./context-menu.md): Radix ContextMenu-backed right-click menu with labels, separators, submenus, checks, radios, and shortcuts.
 - [Date Picker](./date-picker.md): calendar and range-picker suite with presets, open states, triggers, time rows, and RTL support.
 - [Divider](./divider.md): horizontal and vertical separator with solid or dotted rules.
@@ -67,6 +68,7 @@ Design-system components use semantic props and tokens. Appearance presets may c
 - [Slideout](./slideout.md): overlay side panel from the Figma Slideout, floating or full, with a header action, scrolling body, stacked footer actions, and RTL support.
 - [Scroll Area](./scroll-area.md): Radix ScrollArea wrapper with tokenized viewport, scrollbar, thumb, and corner styling.
 - [Slider](./slider.md): accessible value and range control with single, range, multi-thumb, vertical, ticked, pill, tone, size, disabled, and RTL variants.
+- [Sounds](./sounds.md) adds optional, locally synthesized interaction feedback to Banhaten controls.
 - [Skeleton](./skeleton.md): token-built loading placeholders for text, avatars, actions, forms, cards, lists, tables, shimmer motion, and RTL surfaces.
 - [Social Button](./social-button.md): deprecated, removal planned for 0.15.0; use Button with the provider's logo.
 - [Sparkline](./sparkline.md): a small trend line with an area fade in a chart series color, for table rows and stat cards.

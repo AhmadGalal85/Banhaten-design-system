@@ -37,8 +37,11 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 | --- | --- |
 | `value`, `defaultValue` | controlled or uncontrolled string |
 | `length` | slot count |
-| `groupPattern` | array of slot group sizes |
-| `masked` | `boolean` |
+| `groupSize` | slots per group, defaults to 3 |
+| `mask` | `boolean` |
+| `pattern` | native pattern for each slot, defaults to `[0-9٠-٩۰-۹]*` |
+| `messages.slotLabel` | `(position, total) => string` for the accessible name of each slot, counting from 1 |
+| `onComplete` | receives the code when all slots are filled and match the pattern |
 | `variant` | `default`, `soft` |
 | `size` | `sm`, `md`, `lg` |
 | `state` | `default`, `filled`, `error`, `disabled` |
@@ -49,7 +52,15 @@ Input OTP uses Input field tokens for surfaces, typography, focus, border, error
 
 ## RTL
 
-Slot groups inherit direction. Arrow navigation mirrors in RTL so visual previous and next follow the rendered direction.
+Slot groups inherit direction. Arrow navigation mirrors in RTL so visual previous and next follow the rendered direction. Slot names default to English in either direction. Pass the Arabic messages to localize them.
+
+```tsx
+import { InputOTP, arabicInputOTPMessages } from "@/components/ui/input-otp"
+
+<InputOTP dir="rtl" label="رمز التحقق" messages={arabicInputOTPMessages} name="code" />
+```
+
+Typing and pasting accept Western (`123`), Arabic-Indic (`١٢٣`) and Eastern Arabic-Indic (`۱۲۳`) digits by default. The displayed slots, callbacks and submitted value preserve the digits as entered. If your server requires ASCII digits, convert them before verification or set `pattern="[0-9]*"` to require Western digits.
 
 <!-- accessibility-status:start -->
 ## Accessibility status
@@ -58,10 +69,10 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 
 | Check | Status | Evidence |
 | --- | --- | --- |
-| Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
+| Automated scan | Covered by CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
 | Keyboard | Not tested | No component test presses keys yet. |
-| Roles, names and states | Not tested | No component test checks roles, accessible names or ARIA states yet. |
-| Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. |
+| Roles, names and states | Tested, 2 tests | `playground/src/test/input-otp.test.tsx` (2) |
+| Right to left | Covered by CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. Plus `playground/src/test/input-otp.test.tsx` (1). |
 | Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
 <!-- accessibility-status:end -->
 
@@ -91,7 +102,11 @@ Open the live component page or run `npx banhaten docs input-otp` to inspect sou
 <!-- recent-changes:start -->
 ## Recent changes
 
-Generated from CHANGELOG.md by `npm run changes:build`. No changelog entry is about this component yet; see the [changelog](../../../CHANGELOG.md) for changes across the system.
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Fixed:** `InputOTP` accepts Western, Arabic-Indic and Eastern Arabic-Indic digits, preserves them through submission and checks the slot pattern before completion. Focus advances immediately during fast entry. Pass `arabicInputOTPMessages` for Arabic slot names.
 <!-- recent-changes:end -->
 
 <!-- registry-contract:start -->
@@ -104,7 +119,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | --- | --- |
 | `lifecycle` | `stable` |
 | `since` | `0.1.3` |
-| `supportedExports` | `components/input-otp.tsx: InputOTP, InputOTPSeparator` |
+| `supportedExports` | `components/input-otp.tsx: InputOTP, InputOTPSeparator, arabicInputOTPMessages` |
 | `parts` | `InputOTP`, `InputOTPSeparator` |
 | `registryDependencies` | `input` |
 | `features` | `controlled value`, `uncontrolled value`, `paste distribution`, `hidden form value`, `masked slots`, `custom length`, `custom grouping` |

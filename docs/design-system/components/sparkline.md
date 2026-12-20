@@ -2,6 +2,8 @@
 
 <!-- component-status:start -->
 > **Beta** component, not released yet. See the [release policy](../release-policy.md) for what each lifecycle promises.
+>
+> **Figma:** [library page](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6647-2174), main components [Chart / Sparkline](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=8208-5856).
 <!-- component-status:end -->
 
 `Sparkline` is a small trend line with a fade underneath, drawn in a chart series color. Use it beside a number in a table row, stat card or list where a full chart would be too much. It has no axes, labels or tooltip.
@@ -44,9 +46,7 @@ Other SVG attributes pass through to the `<svg>`.
 
 ## Install
 
-```bash
-npx banhaten add sparkline
-```
+Preview only. Installation will be available after the first npm release.
 
 ## Examples
 
@@ -69,10 +69,10 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 
 | Check | Status | Evidence |
 | --- | --- | --- |
-| Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
+| Automated scan | Covered by CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
 | Keyboard | Not tested | No component test presses keys yet. |
 | Roles, names and states | Tested, 2 tests | `playground/src/test/sparkline.test.tsx` (2) |
-| Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. Plus `playground/src/test/sparkline.test.tsx` (1). |
+| Right to left | Covered by CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. Plus `playground/src/test/sparkline.test.tsx` (1). |
 | Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
 <!-- accessibility-status:end -->
 

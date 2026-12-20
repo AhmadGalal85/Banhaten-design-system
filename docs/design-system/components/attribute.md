@@ -137,10 +137,10 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 
 | Check | Status | Evidence |
 | --- | --- | --- |
-| Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
+| Automated scan | Covered by CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
 | Keyboard | Not tested | No component test presses keys yet. |
 | Roles, names and states | Tested, 3 tests | `playground/src/test/attribute-label-icon.test.tsx` (1), `playground/src/test/attribute-option-a.test.tsx` (2) |
-| Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. |
+| Right to left | Covered by CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. |
 | Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
 <!-- accessibility-status:end -->
 
@@ -190,7 +190,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `props.AttributeItem.valueAlign` | `"start" \| "end" \| "stretch"; default "end in the end layout, start otherwise"; Where the value sits in its row. end uses logical alignment, so it is the left edge in RTL.; since 0.12.0` |
 | `props.AttributeHeader.action` | `ReactNode; default "none"; One action at the end of the header row, beside the title and description, such as an outline Button size="sm".; since 0.14.0` |
 | `props.AttributeItem.emptyLabel` | `string; default "Not set"; An empty value shows an em dash in content/muted; this is what screen readers hear instead.; since 0.14.0` |
-| `props.AttributeItem.icon` | `ReactNode; default "none"; A 16px icon before the label, in content/muted (one step lighter than the label) with 6px before the text. Decorative: hidden from screen readers. AttributeLabel takes the same prop.` |
+| `props.AttributeItem.icon` | `ReactNode; default "none"; A 16px icon before the label, in content/muted (one step lighter than the label) with 6px before the text. Decorative: hidden from screen readers. AttributeLabel takes the same prop.; since unreleased` |
 | `densities` | `compact`, `default`, `comfortable` |
 | `layouts` | `inline`, `end`, `stacked`, `two-column` |
 | `tokens` | `--bh-attribute-comfortable-label-width`, `--bh-attribute-header-icon-size`, `--bh-attribute-header-icon-size-lg`, `--bh-attribute-label-width`, `--bh-bg-default`, `--bh-bg-neutral-soft`, `--bh-border-subtle`, `--bh-content-default`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-icon-size-default`, `--bh-icon-slot-size-default`, `--bh-radius-2xl-12`, `--bh-radius-full`, `--bh-radius-lg-8`, `--bh-space-3xl-16`, `--bh-space-4xl-20`, `--bh-space-5xl-24`, `--bh-space-6xl-32`, `--bh-space-md-8`, `--bh-space-none`, `--bh-space-sm-6`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-text-heading-xs-semibold-font-size`, `--bh-text-heading-xs-semibold-font-weight`, `--bh-text-heading-xs-semibold-letter-spacing`, `--bh-text-heading-xs-semibold-line-height` |

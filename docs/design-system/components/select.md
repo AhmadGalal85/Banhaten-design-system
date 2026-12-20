@@ -135,10 +135,10 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 
 | Check | Status | Evidence |
 | --- | --- | --- |
-| Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
+| Automated scan | Covered by CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
 | Keyboard | Tested, 3 tests | `playground/src/test/select-multiple.test.tsx` (3) |
 | Roles, names and states | Tested, 17 tests | `playground/src/test/component-smoke.test.tsx` (2), `playground/src/test/select-accessible-name.test.tsx` (5), `playground/src/test/select-multiple.test.tsx` (9), `playground/src/test/select-uncontrolled-value.test.tsx` (1) |
-| Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. |
+| Right to left | Covered by CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. |
 | Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
 <!-- accessibility-status:end -->
 

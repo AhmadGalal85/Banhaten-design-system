@@ -46,6 +46,8 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 | `inputValue` / `defaultInputValue` | `string` | inferred from selected single value |
 | `open` / `defaultOpen` | `boolean` | `false` |
 | `filterOptions` | custom filtering function | label, value, and keywords filter |
+| `messages` | `emptyText` and `tagRemoveLabel(optionText)` | English |
+| `emptyText` | content when no options match | `messages.emptyText` or “No results found” |
 | `size` | `sm`, `md` | `md` |
 | `variant` | `default`, `soft` | `default` |
 | `state` | `default`, `filled`, `error`, `disabled` | inferred |
@@ -58,6 +60,8 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 - Use `selectionMode="multiple"` when selected options need removable chips; chips render with the xs `Tag` (24px) at every field size, as in the library Input Tags. Pass `tagSize` to change it. For a bounded list without search, use Select with `triggerType="tags"`, which keeps the tags inside the field.
 - Keep async fetching, debouncing, and remote loading in product code by controlling `inputValue`, `open`, and `options`.
 - Keep option labels concise. Use `addonText` for secondary metadata.
+- Pass `messages={arabicAutocompleteMessages}` for Arabic empty results and accessible names on remove buttons. A direct `emptyText` overrides the message.
+- Typing `احمد` finds `أَحمد`. The default filter ignores common Arabic vowel marks, tatweel and variations of alef during matching. It preserves the original label and selected value. Supply `filterOptions` for stricter matching.
 
 <!-- accessibility-status:start -->
 ## Accessibility status
@@ -66,10 +70,10 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 
 | Check | Status | Evidence |
 | --- | --- | --- |
-| Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
+| Automated scan | Covered by CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
 | Keyboard | Tested, 2 tests | `playground/src/test/listbox-navigation.test.tsx` (2) |
 | Roles, names and states | Tested, 5 tests | `playground/e2e/autocomplete-menu.spec.ts` (2), `playground/src/test/component-smoke.test.tsx` (1), `playground/src/test/listbox-navigation.test.tsx` (2) |
-| Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. |
+| Right to left | Covered by CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. |
 | Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
 <!-- accessibility-status:end -->
 
@@ -113,6 +117,10 @@ Open the live component page or run `npx banhaten docs autocomplete` to inspect 
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
+### Next release
+
+- **Fixed:** `Autocomplete` matches Arabic names across common vowel marks, tatweel and alef variants. Pass `arabicAutocompleteMessages` for empty results and remove buttons.
+
 ### 0.5.0 (2026-10-16)
 
 - **Changed:** Autocomplete moves the active option to the first enabled match when filtering removes the one that was active, instead of leaving no option active.
@@ -128,7 +136,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | --- | --- |
 | `lifecycle` | `stable` |
 | `since` | `0.1.3` |
-| `supportedExports` | `components/autocomplete.tsx: Autocomplete, defaultFilterOptions` |
+| `supportedExports` | `components/autocomplete.tsx: Autocomplete, arabicAutocompleteMessages, defaultFilterOptions` |
 | `parts` | `Autocomplete` |
 | `registryDependencies` | `input`, `popover`, `select`, `tag` |
 | `features` | `filtering`, `keyboard navigation`, `controlled value`, `controlled input value`, `controlled open state`, `selected tags`, `empty state` |

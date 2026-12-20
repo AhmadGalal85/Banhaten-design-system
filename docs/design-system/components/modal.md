@@ -39,17 +39,17 @@ The implementation covers the six-node Modal matrix from Figma:
 ## API
 
 ```tsx
-<Modal size="md" />
-<Modal dir="rtl" messages={arabicModalMessages} size="lg" />
-<ConfirmModal intent="danger" confirmLabel="Delete project" />
+<Modal title="Review changes" size="md" />
+<Modal dir="rtl" messages={arabicModalMessages} title="مراجعة التغييرات" size="lg" />
+<ConfirmModal dir="rtl" messages={arabicConfirmModalMessages} title="حذف المشروع؟" confirmLabel="حذف المشروع" />
 ```
 
 | Prop | Default |
 | --- | --- |
 | `size` | `sm` |
 | `dir` | inherited |
-| `title` | English default; overrides `messages.title` |
-| `description` | English default; overrides `messages.description` |
+| `title` | supplied by the app |
+| `description` | supplied by the app |
 | `messages` | partial localized Modal message catalog |
 | `closeLabel` | overrides `messages.closeLabel` |
 | `showIcon` | `false`; shows the 48px featured icon above the title |
@@ -80,6 +80,8 @@ Composed modals use the same options on the parts: `<ModalHeader layout="stacked
 | `preventOutsideDismiss` | `true` |
 | `closeOnConfirm` / `closeOnCancel` | `true` |
 | `onConfirm` / `onCancel` | none |
+
+Choose `arabicModalMessages` for the opt-out checkbox (“لا تُظهر هذا مجددًا”) and the default actions (“متابعة” and “إلغاء”). Use `arabicConfirmModalMessages` for confirmation, cancellation and the pending label. For actions that affect data, use a specific verb such as “حذف المشروع” in `confirmLabel`.
 
 ## Pixel Rules
 
@@ -127,10 +129,10 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 
 | Check | Status | Evidence |
 | --- | --- | --- |
-| Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
+| Automated scan | Covered by CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
 | Keyboard | Not tested | No component test presses keys yet. |
-| Roles, names and states | Tested, 8 tests | `playground/src/test/alert-dialog.test.tsx` (1), `playground/src/test/component-smoke.test.tsx` (1), `playground/src/test/direction-and-localization.test.tsx` (2), `playground/src/test/modal-command-parts.test.tsx` (4) |
-| Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. Plus `playground/src/test/direction-and-localization.test.tsx` (2). |
+| Roles, names and states | Tested, 10 tests | `playground/src/test/alert-dialog.test.tsx` (1), `playground/src/test/component-smoke.test.tsx` (1), `playground/src/test/direction-and-localization.test.tsx` (2), `playground/src/test/modal-command-parts.test.tsx` (4), `playground/src/test/modal-footer-actions.test.tsx` (2) |
+| Right to left | Covered by CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. Plus `playground/src/test/direction-and-localization.test.tsx` (2). |
 | Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
 <!-- accessibility-status:end -->
 
@@ -166,7 +168,11 @@ Open the live component page or run `npx banhaten docs modal` to inspect source 
 <!-- recent-changes:start -->
 ## Recent changes
 
-Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 8; the [changelog](../../../CHANGELOG.md) has the rest.
+Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 9; the [changelog](../../../CHANGELOG.md) has the rest.
+
+### Next release
+
+- **Fixed:** `Modal` and `ConfirmModal` use clearer Arabic labels for the opt-out checkbox, primary and secondary actions and pending confirmation.
 
 ### 0.14.0 (2026-11-30)
 
@@ -175,10 +181,6 @@ Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 
 - **Fixed:** `ModalHeaderIcon`, the icon beside a Modal title, is 24px, as in the Figma `_Modal Header` (Simple). It drew a 16px glyph inside its 24px slot, so the icon looked small next to the 20px title. A custom icon passed as its child is now sized to 24px too; it had no size rule. With `intent="danger"` or `"warning"` the icon is only colored: the 24px tinted circle behind it is gone, because the Figma header has none and the larger glyph would fill it. For a tinted circle, use the 48px `ModalFeaturedIcon` (`headerLayout="stacked"` or `"centered"`).
 - **Migration:** ConfirmModal icon: it no longer shows an icon unless you pass `showIcon`. To keep an icon, add `showIcon`; it now sits above the title. To keep the old white footer with a Soft Cancel, pass `footerAppearance="plain"`.
 - **Migration:** Modal icon: `Modal` no longer shows an icon unless you pass `showIcon`, and the icon sits above the title. To keep an icon, add `showIcon`; `showIcon={false}` is no longer needed.
-
-### 0.13.0 (2026-11-19)
-
-- **Fixed:** `Modal`'s built-in footer buttons do something. Before, they had no click handler and didn't close the modal, so a default Modal could only be closed with the X, Escape or a click outside. Both buttons now close it, and new props let you act on them: `onPrimaryAction` and `onSecondaryAction` run on click, `primaryActionProps` and `secondaryActionProps` pass `disabled`, `type` and other button props through, and `closeOnPrimaryAction` and `closeOnSecondaryAction` (both default `true`) keep the modal open. Calling `event.preventDefault()` in a handler also keeps it open, for example when validation fails. These match `ConfirmModal`'s `onConfirm`, `confirmButtonProps` and `closeOnConfirm`.
 <!-- recent-changes:end -->
 
 <!-- registry-contract:start -->

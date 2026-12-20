@@ -47,6 +47,7 @@ toast.danger("Payment failed", {
 | `Toaster` prop | Values |
 | --- | --- |
 | `dir` | `ltr`, `rtl` |
+| `messages` | `close` and `notifications` accessible names, English by default |
 | `side` | `start`, `end` |
 | `position` | Sonner position override |
 | `closeButton` | `boolean`, default `true` |
@@ -80,6 +81,8 @@ Toast uses `--bh-bg-raised`, `--elevation-05`, `--bh-radius-2xl-12`, body-sm typ
 
 `side="end"` resolves to top-right in LTR and top-left in RTL. Use `side="start"` for the opposite logical edge.
 
+Use `<Toaster dir="rtl" messages={arabicToastMessages} />` for Arabic close buttons and the notification region. If you previously relied on `dir="rtl"` to translate the close button, add the messages prop. Direct `containerAriaLabel` and `toastOptions.closeButtonAriaLabel` values take precedence.
+
 <!-- accessibility-status:start -->
 ## Accessibility status
 
@@ -87,10 +90,10 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 
 | Check | Status | Evidence |
 | --- | --- | --- |
-| Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
+| Automated scan | Covered by CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
 | Keyboard | Not tested | No component test presses keys yet. |
-| Roles, names and states | Tested, 1 test | `playground/src/test/component-smoke.test.tsx` (1) |
-| Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. |
+| Roles, names and states | Tested, 2 tests | `playground/src/test/component-smoke.test.tsx` (1), `playground/src/test/direction-and-localization.test.tsx` (1) |
+| Right to left | Covered by CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. Plus `playground/src/test/direction-and-localization.test.tsx` (1). |
 | Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
 <!-- accessibility-status:end -->
 
@@ -121,6 +124,10 @@ Open the live component page or run `npx banhaten docs toast` to inspect source 
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
+### Next release
+
+- **Fixed:** `Toaster` uses `messages={arabicToastMessages}` for the notification region and close button. RTL alone now leaves the close button in English.
+
 ### 0.14.0 (2026-11-30)
 
 - **Changed:** Toast has a new look, matching the new Toast component in the Figma library (page Toast). Each toast is now a Banhaten card built from library parts; Sonner only queues, stacks, times and swipes them. The card is 384px wide on `--bh-bg-raised` with `--elevation-05` (was a 1px border over the flat `--elevation-component-default` button shadow) and a 12px radius (was 10px). The intent icon uses the same icons and colors as Alert (was Sonner's own icons). The title and description are both 14/20, with the description in `--bh-content-subtle` (was a 13px semibold title and a 12px description). `action` and `cancel` are inline Link Buttons under the text, Primary then Neutral (were Sonner's 24px filled buttons at the end of the row). The close button is the library `CloseButton` (Ghost, `sm`) inside the top-end corner; it was Sonner's 20px round badge hanging off the opposite corner. New: a `loading` intent with `Spinner`, used by `toast.loading` and `toast.promise`; `closeButton` and `icon` options per toast. `richColors` and Sonner's `icons` no longer change anything.
@@ -141,7 +148,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | --- | --- |
 | `lifecycle` | `stable` |
 | `since` | `0.1.3` |
-| `supportedExports` | `components/toast.tsx: Toaster, toast` |
+| `supportedExports` | `components/toast.tsx: Toaster, arabicToastMessages, toast` |
 | `parts` | `Toaster` |
 | `registryDependencies` | `button`, `spinner` |
 | `features` | `semantic shortcuts`, `action and cancel links`, `close button`, `loading and promise toasts`, `logical placement` |

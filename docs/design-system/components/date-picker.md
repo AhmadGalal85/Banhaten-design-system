@@ -76,6 +76,23 @@ The calendar header row is 36px: the month title is `--bh-date-title-height` (36
 
 The trigger, calendar header, preset list, day cells, range fill, and time rows use logical spacing and borders. Range endpoints keep their visual start/end rounding in both LTR and RTL.
 
+### Arabic dates
+
+Set `locale` on `Calendar`, `RangeCalendar`, `DatePicker` or `DateRangePicker` to format dates for your audience. Set `dir` separately to control layout and keyboard navigation. With no locale, labels and dates stay in English even when the layout runs right to left.
+
+```tsx
+<DatePicker
+  dir="rtl"
+  locale="ar-SA-u-nu-arab"
+  appearance="field"
+  defaultValue={new Date(2026, 11, 17)}
+/>
+```
+
+The field above displays **١٧ ديسمبر ٢٠٢٦**. Choose `ar-SA-u-nu-latn` to display **17 ديسمبر 2026**. Both use the Gregorian calendar with a Sunday-first grid. Selection callbacks still receive JavaScript dates.
+
+Arabic locales also translate the picker prompts, navigation buttons, range presets and time label. The trigger passes its locale to the popup calendar. You can still supply your own `placeholder`, `formatValue` on `DatePicker`, or calendar labels through `calendarProps`. Other locales use the date formats available in `Intl` and English control labels.
+
 ## API
 
 Supported runtime exports: `Calendar`, `DatePicker`, `DatePickerTrigger`, `DateRangePicker`, `RangeCalendar`, `calendarSurface`, `pickerTrigger`, `addDays`, `addMonths`, `formatCalendarDate`, `formatCalendarFullDate`, `formatCalendarRange`, `formatMonthTitle`, `getCalendarCells`, `getCalendarDayState`, `getCalendarKeyboardTarget`, `getNextRange`, `isAfterOrSameDay`, `isBeforeDay`, `isBeforeOrSameDay`, `isSameDay`, `isSameMonth`, `normalizeRange`, `startOfDay`, `startOfMonth`, `toCalendarDateId`.
@@ -129,10 +146,10 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 
 | Check | Status | Evidence |
 | --- | --- | --- |
-| Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
+| Automated scan | Covered by CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
 | Keyboard | Tested, 2 tests | `playground/src/test/date-picker.test.tsx` (2) |
-| Roles, names and states | Tested, 12 tests | `playground/src/test/date-picker.test.tsx` (12) |
-| Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. Plus `playground/src/test/date-picker.test.tsx` (3). |
+| Roles, names and states | Tested, 15 tests | `playground/src/test/date-picker.test.tsx` (15) |
+| Right to left | Covered by CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. Plus `playground/src/test/date-picker.test.tsx` (4). |
 | Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
 <!-- accessibility-status:end -->
 
@@ -143,7 +160,11 @@ Keep native semantics, accessible names, keyboard reachability, focus-visible tr
 <!-- recent-changes:start -->
 ## Recent changes
 
-Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 9; the [changelog](../../../CHANGELOG.md) has the rest.
+Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 10; the [changelog](../../../CHANGELOG.md) has the rest.
+
+### Next release
+
+- **Fixed:** `DatePicker`, `DateRangePicker`, `Calendar` and `RangeCalendar` accept a `locale` for Gregorian dates. Arabic locales also translate weekday names, navigation, presets, time prompts and accessible date labels.
 
 ### 0.12.0 (2026-11-17)
 
@@ -152,7 +173,6 @@ Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 
 - **Changed:** **Date Picker**'s field showed the button halo, because Popover's trigger class won over its own. It shows the field ring.
 - **Changed:** **Calendar** selected days and range ends use the brand color with inverse text (`--bh-date-day-selected-bg`, `-color`), and hovered days use the brand subtle fill. In the Gray theme the selected day was a lighter gray.
 - **Changed:** **RangeCalendar** fits its months: 496px for two months, 656px with presets, instead of scrolling inside a 240px box.
-- **Changed:** **Calendar**: the header is 36px. Date picker triggers inset their value 40px.
 <!-- recent-changes:end -->
 
 <!-- registry-contract:start -->
@@ -168,6 +188,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `supportedExports` | `components/date-picker.tsx: Calendar, DatePicker, DatePickerTrigger, DateRangePicker, RangeCalendar, calendarSurface, pickerTrigger`, `components/date-picker-state.ts: addDays, addMonths, formatCalendarDate, formatCalendarFullDate, formatCalendarRange, formatMonthTitle, getCalendarCells, getCalendarDayState, getCalendarKeyboardTarget, getNextRange, isAfterOrSameDay, isBeforeDay, isBeforeOrSameDay, isSameDay, isSameMonth, normalizeRange, startOfDay, startOfMonth, toCalendarDateId` |
 | `parts` | `Calendar`, `RangeCalendar`, `DatePicker`, `DateRangePicker`, `DatePickerTrigger` |
 | `registryDependencies` | `popover` |
+| `props.locale` | `string; default null; BCP 47 locale for Gregorian dates on Calendar, RangeCalendar, DatePicker and DateRangePicker. Arabic locales also translate the built-in labels and presets. Defaults to English.; since unreleased` |
 | `props.appearance` | `"calendar" \| "select" \| "field"; default "calendar"; DatePicker only. calendar leads with the calendar icon and shows the day and long month; select reads like a Select field, with the date as day, short month and year (15 Nov 2026) and a trailing chevron; field reads like a text Input, with the date as day, long month and year (1 December 2026) and no icon.; since 0.12.0` |
 | `props.density` | `"compact" \| "default" \| "comfortable"; default "comfortable"; Aligns DatePicker and DateRangePicker triggers to the shared 32px, 36px, or 40px control contract.` |
 | `props.formatValue` | `(date: Date) => React.ReactNode; default null; DatePicker only. Replaces the trigger text with your own format of the selected date.; since 0.12.0` |
