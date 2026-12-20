@@ -14,5 +14,6 @@ When a report still has open items, move them to the roadmap or an issue rather 
 | [Component implementation quality audit](./2026-08-20-component-quality-audit.md) | 2026-08-20 |
 | [Launch comparison: Banhaten and shadcn/ui](./2026-08-21-launch-comparison-shadcn.md) | 2026-08-21 |
 | [Design QA records](./2026-09-06-design-qa-records.md) | last entry 2026-09-06 |
+| [Arabic in Banhaten and shadcn/ui](./2026-12-17-arabic-comparison-shadcn.md) | 2026-12-17 |
 
 The [gap promotion report](../design-system/gap-promotion-report.md) stays in the design system docs because it's generated and checked by the background tests.
