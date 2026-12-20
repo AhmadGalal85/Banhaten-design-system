@@ -94,9 +94,9 @@ export function Screen({ language = "en" }: { language?: "en" | "ar" }) {
                 value={password} disabled={pending} onChange={(e) => { setPassword(e.target.value); setPhase("idle") }}
                 state={attempted && (passwordInvalid || phase === "failed") ? "error" : undefined}
                 message={ar ? "استخدم ١٢٣٤٥٦ لتسجيل الدخول." : "Use 123456 to sign in."}
-                errorMessage={<span role="alert">{phase === "failed"
+                errorMessage={phase === "failed"
                   ? (ar ? "كلمة المرور غير صحيحة. حاول مجددًا باستخدام ١٢٣٤٥٦." : "Incorrect password. Try again with 123456.")
-                  : (ar ? "أدخل كلمة المرور التجريبية." : "Enter the demo password.")}</span>} />
+                  : (ar ? "أدخل كلمة المرور التجريبية." : "Enter the demo password.")} />
               <CheckboxField checked={remember} disabled={pending}
                 label={ar ? "تذكّر الرقم في هذه التجربة" : "Remember number in this demo"} onCheckedChange={setRemember} />
               <Button className="w-full" size="lg" type="submit" disabled={pending}>

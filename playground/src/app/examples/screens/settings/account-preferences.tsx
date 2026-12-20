@@ -86,7 +86,10 @@ export function Screen({ language = "en" }: { language?: "en" | "ar" }) {
       <section className="grid justify-items-start gap-3 border-t border-border pt-6" hidden={removed}>
         <h2 className="bh-text-body-md-medium">{ar ? "حذف الحساب" : "Delete account"}</h2>
         <p className="text-sm text-muted-foreground">{ar ? "ستفقد البيانات التجريبية المحفوظة." : "This removes the saved profile from this demo."}</p>
-        <AlertDialog>
+        <AlertDialog onOpenChange={(open) => {
+          // Dismiss the old form message so it is not read again when the page becomes active.
+          if (open && (status === "saved" || status === "discarded")) setStatus("idle")
+        }}>
           <AlertDialogTrigger asChild>
             <Button variant="soft-danger">{ar ? "حذف الحساب التجريبي" : "Delete demo account"}</Button>
           </AlertDialogTrigger>

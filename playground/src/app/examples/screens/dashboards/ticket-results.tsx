@@ -25,13 +25,9 @@ export function Screen({ language = "en" }: { language?: "en" | "ar" }) {
   const [phase, setPhase] = React.useState<"ready" | "loading" | "error">("ready")
   const [newest, setNewest] = React.useState(true)
   const search = React.useRef<HTMLInputElement>(null)
-  const retry = React.useRef<HTMLButtonElement>(null)
+  const [focusRetry, setFocusRetry] = React.useState(false)
   const feedbackId = React.useId()
 
-  React.useEffect(() => {
-    // The button that initiated loading is disabled or gone. Respect focus if the user moved on.
-    if (phase === "error" && document.activeElement === document.body) retry.current?.focus()
-  }, [phase])
   const labels = { all: ar ? "الكل" : "All", open: ar ? "مفتوحة" : "Open", solved: ar ? "محلولة" : "Solved" }
   const term = query.trim().toLowerCase().replace(/[٠-٩]/g, (n) => String(n.charCodeAt(0) - 1632))
   const rows = tickets.filter((row) =>
@@ -49,6 +45,8 @@ export function Screen({ language = "en" }: { language?: "en" | "ar" }) {
   function reload(fail: boolean) {
     setPhase("loading")
     window.setTimeout(() => {
+      // A focused Retry announces its description. Use an alert only if the user moved elsewhere.
+      setFocusRetry(fail && document.activeElement === document.body)
       setPhase(fail ? "error" : "ready")
       if (!fail) search.current?.focus()
     }, 650)
@@ -93,11 +91,11 @@ export function Screen({ language = "en" }: { language?: "en" | "ar" }) {
           <div className="h-32 animate-pulse rounded-xl bg-muted" />
         ) : phase === "error" || !rows.length ? (
           <div className="grid justify-items-center gap-4 rounded-xl border border-border px-4 py-10 text-center">
-            <p id={feedbackId} role={phase === "error" ? "alert" : "status"}>
+            <p id={feedbackId} role={phase !== "error" ? "status" : focusRetry ? undefined : "alert"}>
               {phase === "error" ? (ar ? "تعذّر تحميل التذاكر." : "Couldn’t load tickets.") : (ar ? "لا توجد تذاكر مطابقة." : "No matching tickets.")}
             </p>
             {phase === "error"
-              ? <Button ref={retry} aria-describedby={feedbackId} onClick={() => reload(false)}>{ar ? "إعادة المحاولة" : "Retry"}</Button>
+              ? <Button autoFocus={focusRetry} aria-describedby={feedbackId} onClick={() => reload(false)}>{ar ? "إعادة المحاولة" : "Retry"}</Button>
               : <Button variant="secondary" onClick={reset}>{ar ? "مسح عوامل التصفية" : "Clear filters"}</Button>}
           </div>
         ) : (
