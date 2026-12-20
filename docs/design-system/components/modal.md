@@ -170,7 +170,7 @@ Open the live component page or run `npx banhaten docs modal` to inspect source 
 
 Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 9; the [changelog](../../../CHANGELOG.md) has the rest.
 
-### Next release
+### 0.15.0 (2026-12-20)
 
 - **Fixed:** `Modal` and `ConfirmModal` use clearer Arabic labels for the opt-out checkbox, primary and secondary actions and pending confirmation.
 

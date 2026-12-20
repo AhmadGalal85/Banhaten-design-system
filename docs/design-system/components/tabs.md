@@ -129,7 +129,7 @@ Open the live component page or run `npx banhaten docs tabs` to inspect source f
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.15.0 (2026-12-20)
 
 - **Fixed:** `TabsTrigger` puts an icon on the label line (20px, 4px from the text, like the Figma Tab Item) instead of stacking it above the text.
 

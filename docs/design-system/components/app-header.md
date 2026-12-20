@@ -159,7 +159,7 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 | --- | --- | --- |
 | Automated scan | Covered by CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
 | Keyboard | Not tested | No component test presses keys yet. |
-| Roles, names and states | Tested, 4 tests | `playground/src/test/app-header.test.tsx` (4) |
+| Roles, names and states | Tested, 5 tests | `playground/src/test/app-header.test.tsx` (5) |
 | Right to left | Covered by CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. |
 | Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
 <!-- accessibility-status:end -->
@@ -172,6 +172,10 @@ The root is a `header` element. `AppHeaderNav` is a navigation landmark and need
 ## Recent changes
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### 0.15.0 (2026-12-20)
+
+- **Fixed:** `AppHeaderNav` forwards object and callback refs to the navigation element on React 18 and 19.
 
 ### 0.14.0 (2026-11-30)
 

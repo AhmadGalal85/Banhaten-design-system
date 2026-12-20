@@ -4,6 +4,8 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ## Unreleased
 
+## 0.15.0 - 2026-12-20
+
 ### Added
 
 - `SoundProvider` (beta) adds 21 original Web Audio cues for controls, typing, navigation and notifications. Sound is off by default. Try the controls in Foundation → Sounds, adjust the mix or mute individual cues.
@@ -43,6 +45,9 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ### Fixed
 
+- Quantity inputs retain the first step from an empty value in React 18.
+- `AppHeaderNav` forwards object and callback refs to the navigation element on React 18 and 19.
+- The CLI scans past generated tokens in one pass when checking for CSS overrides during setup, installation and diagnostics.
 - Patched the playground build dependencies and the CLI’s version parser. Workspace matching now uses picomatch to retain Node 18.18 support.
 - Matched the Gray starting theme and color roles across Figma and React. Increased contrast for enabled placeholders, dark danger actions and dark Blue and Purple links. The playground checks control states on page and raised surfaces.
 - The guide and CLI find components by Arabic names. Example links preserve appearance, language and direction. The Code tab includes local media and helpers, flags unreleased dependencies and offers three bilingual starters.
@@ -60,6 +65,16 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - `PopoverContent` takes a `container`, the element the popover is portalled into (default `document.body`), as Radix's portal does. The Popover docs keep their open examples in their cards this way, so they no longer lag a frame behind their trigger and shake while the page scrolls.
 - `Progress` at 0% no longer paints a dot at the start of the track; the fill keeps its round-cap minimum width only above 0.
 - `TabsTrigger` puts an icon on the label line (20px, 4px from the text, like the Figma Tab Item) instead of stacking it above the text.
+
+### Migration
+
+- `Collapsible` remains available in 0.15.0. Use one Accordion item for new disclosures.
+- `ProgressSlider` remains available in 0.15.0. Use `Scrubber` from Slider for new controls.
+- `Sheet` remains a deprecated alias of Slideout in 0.15.0. Move its parts to the matching Slideout exports.
+- `SocialButton` remains available in 0.15.0. Use Button with the provider's logo for new sign-in actions.
+- `Kbd` still accepts its deprecated size option and ignores it. The deprecated shortcut style export is retained. Use `kbdVariants` for new code.
+
+The removal dates proposed in 0.14.0 have been deferred. No new removal date has been set.
 
 ### Deprecated
 

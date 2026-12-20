@@ -405,6 +405,13 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       leadingIcon !== false &&
       (hasRenderableContent(leadingIcon) || showAtSign || Boolean(hasLeadingIcon))
     const isControlled = value !== undefined
+    // React 18 syncs the value attribute even for an explicit undefined.
+    // Omit unused props so an uncontrolled number keeps its native step.
+    const valueProps = isControlled
+      ? { value }
+      : inferredDefaultValue !== undefined
+        ? { defaultValue: inferredDefaultValue }
+        : {}
     const [hasUncontrolledValue, setHasUncontrolledValue] = React.useState(
       () => hasInputValue(inferredDefaultValue)
     )
@@ -576,7 +583,6 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                 aria-required={isSemanticallyRequired || undefined}
                 data-slot="input-control"
                 data-state={visualState}
-                defaultValue={inferredDefaultValue}
                 disabled={isDisabled}
                 id={inputId}
                 placeholder={inferredPlaceholder}
@@ -584,7 +590,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                 ref={setInputRef}
                 required={required}
                 type={isQuantity ? "number" : type}
-                value={value}
+                {...valueProps}
                 className={cn(
                   inputControl(),
                   isQuantity && "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none",

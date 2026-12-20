@@ -158,7 +158,7 @@ export function CollapsiblePage() {
     <ComponentDocPage
       componentId="collapsible"
       title="Collapsible"
-      description="Deprecated: use a one-item Accordion instead. Collapsible will be removed in 0.15.0."
+      description="Deprecated: use a one-item Accordion instead. Collapsible remains available in 0.15.0."
       base={{
         children: (
           <Collapsible className={panelClassName}>

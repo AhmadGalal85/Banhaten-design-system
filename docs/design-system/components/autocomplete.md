@@ -117,7 +117,7 @@ Open the live component page or run `npx banhaten docs autocomplete` to inspect 
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.15.0 (2026-12-20)
 
 - **Fixed:** `Autocomplete` matches Arabic names across common vowel marks, tatweel and alef variants. Pass `arabicAutocompleteMessages` for empty results and remove buttons.
 

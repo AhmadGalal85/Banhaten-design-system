@@ -181,7 +181,7 @@ This component relies on `@radix-ui/react-slider` for its base accessibility beh
 
 Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 9; the [changelog](../../../CHANGELOG.md) has the rest.
 
-### Next release
+### 0.15.0 (2026-12-20)
 
 - **Changed:** `Scrubber` keeps the label and value readable by splitting the handle into two short marks above and below the text. They rejoin as the handle moves clear.
 

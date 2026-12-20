@@ -104,7 +104,7 @@ Open the live component page or run `npx banhaten docs pagination` to inspect so
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.15.0 (2026-12-20)
 
 - **Fixed:** `Pagination` calculates Arabic captions and summaries from the current page, `totalItems` and `pageSize` or a supplied `pageCount`.
 
@@ -135,9 +135,9 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `supportedExports` | `components/pagination.tsx: Pagination, arabicPaginationMessages, paginationControlVariants, paginationItemVariants, paginationVariants` |
 | `parts` | `Pagination` |
 | `registryDependencies` | None |
-| `props.pageCount` | `number; default null; Total pages when the number of items is unknown. Sets page controls and the localized page summary.; since unreleased` |
-| `props.pageSize` | `number; default null; Items per page. Use with totalItems to calculate result ranges and page count.; since unreleased` |
-| `props.totalItems` | `number; default null; Total matching items across all pages. With pageSize, takes precedence over pageCount.; since unreleased` |
+| `props.pageCount` | `number; default null; Total pages when the number of items is unknown. Sets page controls and the localized page summary.; since 0.15.0` |
+| `props.pageSize` | `number; default null; Items per page. Use with totalItems to calculate result ranges and page count.; since 0.15.0` |
+| `props.totalItems` | `number; default null; Total matching items across all pages. With pageSize, takes precedence over pageCount.; since 0.15.0` |
 | `features` | `container-aware compact numeric pages`, `contained horizontal control scrolling`, `wrapping captions and summaries` |
 | `tokens` | `--bh-border-brand-strong`, `--bh-content-disabled`, `--bh-pagination-action-gap`, `--bh-pagination-active-bg`, `--bh-pagination-active-border`, `--bh-pagination-active-content`, `--bh-pagination-caption-content`, `--bh-pagination-caption-font-weight`, `--bh-pagination-caption-width`, `--bh-pagination-control-content`, `--bh-pagination-control-font-size`, `--bh-pagination-control-font-weight`, `--bh-pagination-control-gap`, `--bh-pagination-control-ghost-bg`, `--bh-pagination-control-ghost-hover`, `--bh-pagination-control-ghost-pressed`, `--bh-pagination-control-label-padding-x`, `--bh-pagination-control-label-rtl-padding-x`, `--bh-pagination-control-letter-spacing`, `--bh-pagination-control-line-height`, `--bh-pagination-control-soft-bg`, `--bh-pagination-control-soft-hover`, `--bh-pagination-control-soft-pressed`, `--bh-pagination-control-text-gap`, `--bh-pagination-control-text-padding-x`, `--bh-pagination-control-text-rtl-gap`, `--bh-pagination-control-text-rtl-padding-x`, `--bh-pagination-font-size`, `--bh-pagination-icon-size`, `--bh-pagination-icon-slot-size`, `--bh-pagination-item-size`, `--bh-pagination-label-font-weight`, `--bh-pagination-letter-spacing`, `--bh-pagination-line-height`, `--bh-pagination-numeric-gap`, `--bh-pagination-numeric-width`, `--bh-pagination-page-bg`, `--bh-pagination-page-content`, `--bh-pagination-page-gap`, `--bh-pagination-page-hover`, `--bh-pagination-page-pressed`, `--bh-pagination-radius`, `--bh-pagination-root-gap`, `--bh-pagination-simple-width`, `--bh-space-md-8`, `--elevation-pagination-active`, `--elevation-pagination-control`, `--elevation-pagination-focus` |
 | `types` | `numeric`, `simple`, `summary` |

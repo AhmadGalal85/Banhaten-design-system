@@ -80,6 +80,7 @@ export function App() {
     () => getFilteredNavGroups(navQuery, { showInternal: navShowsInternal }),
     [navQuery, navShowsInternal]
   )
+  const matchCount = filteredNavGroups.reduce((total, group) => total + group.pages.length, 0)
   const toggleInternalPages = () => {
     const next = !showInternalPages
     writeShowInternalPages(next)
@@ -226,11 +227,20 @@ export function App() {
               onChange={(event) => setNavQuery(event.currentTarget.value)}
             />
 
-            {filteredNavGroups.length === 0 ? (
-              <p role="status" lang={language} className="break-words rounded-md border border-border bg-muted/25 p-3 text-sm text-muted-foreground">
-                {language === "ar" ? <>لا توجد صفحات مطابقة لعبارة «<bdi>{navQuery}</bdi>».</> : <>No documentation pages match “<bdi>{navQuery}</bdi>”.</>}
-              </p>
-            ) : null}
+            <p
+              role="status"
+              aria-atomic="true"
+              lang={language}
+              className={matchCount === 0
+                ? "break-words rounded-md border border-border bg-muted/25 p-3 text-sm text-muted-foreground"
+                : "sr-only"}
+            >
+              {matchCount === 0 ? (
+                language === "ar" ? <>لا توجد صفحات مطابقة لعبارة «<bdi>{navQuery}</bdi>».</> : <>No documentation pages match “<bdi>{navQuery}</bdi>”.</>
+              ) : navQuery.trim() ? (
+                language === "ar" ? `عدد الصفحات المطابقة ${matchCount}` : `${matchCount} matching ${matchCount === 1 ? "page" : "pages"}`
+              ) : null}
+            </p>
 
             <details className="group lg:hidden">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-md border border-border bg-muted/25 px-3 py-2 text-sm outline-none focus-visible:border-[var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring)] [&::-webkit-details-marker]:hidden">

@@ -6,6 +6,12 @@ import { getExample, starterIds } from "./catalog"
 import { ExampleCanvas } from "./example-frame"
 import type { ExampleCategoryId } from "./types"
 
+const arabicTitles: Record<string, string> = {
+  "clinic-patient-sign-in": "تسجيل الدخول إلى العيادة",
+  "ticket-results": "تذاكر الدعم",
+  "account-preferences": "إعدادات الحساب",
+}
+
 /**
  * #example-view/<category>/<id>: one example alone at its native size, with
  * no docs chrome. Used by "Open full screen" and by visual review captures.
@@ -17,7 +23,17 @@ export default function ExampleViewPage({ hash }: { hash: string }) {
 
   const settings = React.useMemo(readAppearance, [hash])
   const { theme, direction, brandTheme, radiusMode, englishFont, arabicFont } = settings
-  useDocumentMode(theme, direction, brandTheme, radiusMode, englishFont, arabicFont)
+  const responsive = !!meta && starterIds.includes(meta.id)
+  const language = responsive ? settings.language : "en"
+  useDocumentMode(theme, direction, brandTheme, radiusMode, englishFont, arabicFont, language)
+
+  React.useLayoutEffect(() => {
+    if (!meta) return
+    const previous = document.title
+    const title = language === "ar" ? arabicTitles[meta.id] ?? meta.title : meta.title
+    document.title = `${title} · Banhaten`
+    return () => { document.title = previous }
+  }, [meta, language])
 
   if (!meta) {
     return (
@@ -27,7 +43,6 @@ export default function ExampleViewPage({ hash }: { hash: string }) {
     )
   }
 
-  const responsive = starterIds.includes(meta.id)
   return (
     <div
       className={

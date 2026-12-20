@@ -23,10 +23,10 @@ const baseCode = `import {
 
 export function CardsPerRow() {
   return (
-    <SegmentedControl aria-label="Cards per row" defaultValue="4">
+    <SegmentedControl tabIndex={-1} aria-label="Cards per row" defaultValue="4">
       <SegmentedControlLabel>Cards / row</SegmentedControlLabel>
       {[3, 4, 5, 6].map((count) => (
-        <SegmentedControlItem key={count} value={String(count)}>
+        <SegmentedControlItem key={count} data-slot="toggle-group-item" value={String(count)}>
           {count}
         </SegmentedControlItem>
       ))}
@@ -108,10 +108,10 @@ return (
 )`
 
 const rtlCode = `<div dir="rtl">
-  <SegmentedControl aria-label="عدد البطاقات في الصف" defaultValue="4">
+  <SegmentedControl tabIndex={-1} aria-label="عدد البطاقات في الصف" defaultValue="4">
     <SegmentedControlLabel>بطاقات / صف</SegmentedControlLabel>
     {[3, 4, 5, 6].map((count) => (
-      <SegmentedControlItem key={count} value={String(count)}>
+      <SegmentedControlItem key={count} data-slot="toggle-group-item" value={String(count)}>
         {count}
       </SegmentedControlItem>
     ))}
@@ -152,7 +152,7 @@ export function SegmentedControlPage() {
         children: <CardsPerRowPreview />,
         code: baseCode,
         description:
-          "Content-width values and an optional visible label share one connected, keyboard-navigable surface.",
+          "In 0.15.0, set data-slot=\"toggle-group-item\" on each option for arrow keys, Home and End. Press Space to select the focused option.",
       }}
       componentId="segmented-control"
       description="A row of joined options for switching between views or settings."
@@ -163,10 +163,10 @@ export function SegmentedControlPage() {
 
 function CardsPerRowPreview() {
   return (
-    <SegmentedControl aria-label="Cards per row" defaultValue="4">
+    <SegmentedControl tabIndex={-1} aria-label="Cards per row" defaultValue="4">
       <SegmentedControlLabel>Cards / row</SegmentedControlLabel>
       {[3, 4, 5, 6].map((count) => (
-        <SegmentedControlItem key={count} value={String(count)}>
+        <SegmentedControlItem key={count} data-slot="toggle-group-item" value={String(count)}>
           {count}
         </SegmentedControlItem>
       ))}
@@ -300,10 +300,10 @@ const alternatives: DocAlternative[] = [
     code: rtlCode,
     children: (
       <div dir="rtl">
-        <SegmentedControl aria-label="عدد البطاقات في الصف" defaultValue="4">
+        <SegmentedControl tabIndex={-1} aria-label="عدد البطاقات في الصف" defaultValue="4">
           <SegmentedControlLabel>بطاقات / صف</SegmentedControlLabel>
           {[3, 4, 5, 6].map((count) => (
-            <SegmentedControlItem key={count} value={String(count)}>
+            <SegmentedControlItem key={count} data-slot="toggle-group-item" value={String(count)}>
               {count}
             </SegmentedControlItem>
           ))}

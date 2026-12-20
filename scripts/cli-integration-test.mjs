@@ -121,8 +121,9 @@ export default defineConfig({
 
   const arabicSearch = JSON.parse((await runCli("search", "زِرّ", "--json")).stdout)
   assert.ok(arabicSearch.matches.some((component) => component.name === "button"))
-  const preview = JSON.parse((await runCli("docs", "status-dot", "--json")).stdout)
-  if (preview.since === "unreleased") assert.equal(preview.install, null)
+  const statusDot = JSON.parse((await runCli("docs", "status-dot", "--json")).stdout)
+  assert.equal(statusDot.since, "0.15.0")
+  assert.equal(statusDot.install, "npx banhaten add status-dot")
 
   const exportSearchJson = JSON.parse(
     (await runCli("search", "getCalendarCells", "--json")).stdout

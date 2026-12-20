@@ -1,4 +1,4 @@
-import type { FormEvent } from "react"
+import { createRef, type FormEvent } from "react"
 import { fireEvent, render, screen, within } from "@testing-library/react"
 import { expect, it, vi } from "vitest"
 
@@ -16,6 +16,21 @@ import {
   AppHeaderStart,
 } from "@/components/ui/app-header"
 import { Input } from "@/components/ui/input"
+
+it("forwards the navigation element to object and callback refs and clears them", () => {
+  const navRef = createRef<HTMLElement>()
+  const callback = vi.fn((_node: HTMLElement | null) => {})
+  const { rerender, unmount } = render(<AppHeaderNav ref={navRef} />)
+  const nav = screen.getByRole("navigation")
+  expect(navRef.current).toBe(nav)
+
+  rerender(<AppHeaderNav ref={callback} />)
+  expect(navRef.current).toBeNull()
+  expect(callback).toHaveBeenLastCalledWith(nav)
+
+  unmount()
+  expect(callback).toHaveBeenLastCalledWith(null)
+})
 
 it("renders the brand, the sections with the current one marked, and the tools", () => {
   const onMenu = vi.fn()

@@ -125,7 +125,7 @@ Open the live component page or run `npx banhaten docs popover` to inspect sourc
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.15.0 (2026-12-20)
 
 - **Added:** **Popover**: `PopoverIcon`, a decorative 20px icon beside the heading (`--bh-popover-icon-size`), and `PopoverHeading`, which wraps the title and description, 2px apart, so they fill the row between the icon and the close button. The Popover page shows `PopoverBody` holding other parts: a checklist, a progress bar with a count and a Cancel link, and a usage estimate with a small bar chart.
 - **Changed:** `PopoverDescription`, the Tooltip support text and the small Tooltip label wrap with `text-wrap: pretty`, so a wrapped paragraph never ends on a single word. Browsers without it (Firefox) wrap as before.

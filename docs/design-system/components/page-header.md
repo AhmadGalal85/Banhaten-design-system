@@ -158,7 +158,7 @@ The header layout inherits document direction and uses logical spacing. The titl
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.15.0 (2026-12-20)
 
 - **Changed:** Page Header has no block padding in either size. The default size used to add 20px above and below the header (16px under 640px); now it hugs its content like `size="comfortable"`, and the page layout sets the space around it, about 24px above and 16 to 24px below. The Figma library's Page Header matches.
 

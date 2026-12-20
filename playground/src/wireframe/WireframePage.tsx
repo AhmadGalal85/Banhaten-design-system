@@ -1,4 +1,5 @@
 import * as React from "react"
+import { inertProps } from "@/lib/inert-props"
 import {
   ArrowForward as ArrowForwardIcon,
   Pause as PauseIcon,
@@ -216,7 +217,7 @@ export default function WireframePage() {
             ref={stageRef}
             role="img"
           >
-            <div className="bh-wf__canvas" inert style={{ "--k": scale } as React.CSSProperties}>
+            <div className="bh-wf__canvas" {...inertProps} style={{ "--k": scale } as React.CSSProperties}>
               <div className="bh-wf__beams" />
               {dust.map((speck, index) => (
                 <span

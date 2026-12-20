@@ -225,6 +225,10 @@
       "semantics": [
         {
           "file": "playground/src/test/app-header.test.tsx",
+          "test": "forwards the navigation element to object and callback refs and clears them"
+        },
+        {
+          "file": "playground/src/test/app-header.test.tsx",
           "test": "renders a header with a location trail, a search landmark, and actions"
         },
         {

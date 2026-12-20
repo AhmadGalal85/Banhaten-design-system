@@ -1,4 +1,5 @@
 import * as React from "react"
+import { inertProps } from "@/lib/inert-props"
 import {
   ArrowForward as ArrowForwardIcon,
   Pause as PauseIcon,
@@ -206,7 +207,7 @@ export default function ColePage() {
             ref={stageRef}
             role="img"
           >
-            <div className="bh-cole__canvas" inert ref={canvasRef} style={{ "--k": scale } as React.CSSProperties}>
+            <div className="bh-cole__canvas" {...inertProps} ref={canvasRef} style={{ "--k": scale } as React.CSSProperties}>
               <div className="bh-cole__paper" />
               <div key={run} className="bh-cole__film">
                 <div className="bh-cole__wall">

@@ -1,4 +1,5 @@
 import * as React from "react"
+import { inertProps } from "@/lib/inert-props"
 import {
   ArrowForward as ArrowForwardIcon,
   Pause as PauseIcon,
@@ -90,7 +91,7 @@ export default function WallPage() {
           {/* A film of the components, so it is one image to assistive technology and takes no focus. */}
           <WallClock.Provider value={clock}>
             <div aria-label={`${wallTileCount} Banhaten components playing a football booking`} className="bh-wall" data-slot="wall" role="img">
-              <div className="contents" inert>
+              <div className="contents" {...inertProps}>
                 {wallColumns.map((column, columnIndex) => (
                   <div key={columnIndex} className="bh-wall__column">
                     {column.map((tile) => (

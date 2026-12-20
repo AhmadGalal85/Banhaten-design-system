@@ -43,7 +43,8 @@ export function useDocumentMode(
   brandTheme: BrandTheme,
   radiusMode: RadiusMode,
   englishFont: EnglishFont,
-  arabicFont: ArabicFont
+  arabicFont: ArabicFont,
+  language: "en" | "ar" = "en"
 ) {
   React.useLayoutEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark")
@@ -52,9 +53,9 @@ export function useDocumentMode(
     document.documentElement.setAttribute("data-english-font", englishFont)
     document.documentElement.setAttribute("data-arabic-font", arabicFont)
     document.documentElement.setAttribute("dir", direction)
-    // The documentation shell is English. Localized sections set their own language.
-    document.documentElement.lang = "en"
-  }, [theme, direction, brandTheme, radiusMode, englishFont, arabicFont])
+    // Standalone starters can use a localized root. The guide shell defaults to English.
+    document.documentElement.lang = language
+  }, [theme, direction, brandTheme, radiusMode, englishFont, arabicFont, language])
 }
 
 export function useTokenValues(

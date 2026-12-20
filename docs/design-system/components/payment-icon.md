@@ -1,7 +1,7 @@
 # Payment Icon
 
 <!-- component-status:start -->
-> **Beta** component, not released yet. See the [release policy](../release-policy.md) for what each lifecycle promises.
+> **Beta** component, available since 0.15.0. See the [release policy](../release-policy.md) for what each lifecycle promises.
 >
 > **Figma:** [library page](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-9550), main components [Payment Icon](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=168-1872).
 <!-- component-status:end -->
@@ -42,7 +42,9 @@ import { PaymentIcon } from "@/components/ui/payment-icon"
 
 ## Install
 
-Preview only. Installation will be available after the first npm release.
+```bash
+npx banhaten add payment-icon
+```
 
 ## Examples
 
@@ -81,7 +83,7 @@ Unlike the other asset components, the icon is a named `img` by default: "Visa",
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.15.0 (2026-12-20)
 
 - **Added:** `PaymentIcon` (beta): Visa, Mastercard, American Express, Apple Pay, PayPal and a generic card on a card-shaped tile, `sm` 34×24, `md` 46×32 or `lg` 58×40. It is a named image by default ("Visa"); pass `aria-hidden` when text beside it names the method. It matches the Payment Icon component on the Figma Assets page.
 <!-- recent-changes:end -->
@@ -95,7 +97,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | Field | Values |
 | --- | --- |
 | `lifecycle` | `beta` |
-| `since` | `unreleased` |
+| `since` | `0.15.0` |
 | `supportedExports` | `components/payment-icon.tsx: PaymentIcon, paymentIconVariants` |
 | `parts` | `PaymentIcon` |
 | `registryDependencies` | None |

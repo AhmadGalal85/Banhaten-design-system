@@ -8,7 +8,7 @@ Progress Slider is an adjustable, start-anchored progress control. It is built o
 
 ## Deprecation
 
-Progress Slider is deprecated and will be removed in 0.15.0, along with its `--bh-progress-slider-*` and `--elevation-progress-slider-thumb-focus` tokens. It never had a Figma design, and its fill was lighter than its track, its grip hid under the fill above 50%, and its fill grew from the left in right-to-left pages. It still works until then.
+Progress Slider remains available in 0.15.0 for existing projects. Use Scrubber from Slider for new code. The planned removal has been deferred.
 
 Use `Scrubber` from Slider instead. It does the same job with the label and value inside the bar, ticks while you interact, and a value you can type:
 
@@ -31,7 +31,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 ### Use it for
 
-- Existing code only, until it moves to Scrubber before 0.15.0
+- Maintaining existing projects while migrating to Scrubber from Slider
 
 ### Avoid
 
@@ -103,6 +103,10 @@ Open the live component page or run `npx banhaten docs progress-slider` to inspe
 ## Recent changes
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### 0.15.0 (2026-12-20)
+
+- **Migration:** `ProgressSlider` remains available in 0.15.0. Use `Scrubber` from Slider for new controls.
 
 ### 0.14.0 (2026-11-30)
 

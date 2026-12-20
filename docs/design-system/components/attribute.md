@@ -153,7 +153,7 @@ Keep native semantics, accessible names, keyboard reachability, focus-visible tr
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.15.0 (2026-12-20)
 
 - **Added:** **Attribute**: `AttributeItem` and `AttributeLabel` take an `icon`, a 16px icon before the label in `--bh-content-muted` (one step lighter than the label) with 6px before the text. It is decorative (`aria-hidden`). The Figma library's Attributes Item base 1.2 has the matching `Leading icon?` and `Icon` properties.
 
@@ -190,7 +190,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `props.AttributeItem.valueAlign` | `"start" \| "end" \| "stretch"; default "end in the end layout, start otherwise"; Where the value sits in its row. end uses logical alignment, so it is the left edge in RTL.; since 0.12.0` |
 | `props.AttributeHeader.action` | `ReactNode; default "none"; One action at the end of the header row, beside the title and description, such as an outline Button size="sm".; since 0.14.0` |
 | `props.AttributeItem.emptyLabel` | `string; default "Not set"; An empty value shows an em dash in content/muted; this is what screen readers hear instead.; since 0.14.0` |
-| `props.AttributeItem.icon` | `ReactNode; default "none"; A 16px icon before the label, in content/muted (one step lighter than the label) with 6px before the text. Decorative: hidden from screen readers. AttributeLabel takes the same prop.; since unreleased` |
+| `props.AttributeItem.icon` | `ReactNode; default "none"; A 16px icon before the label, in content/muted (one step lighter than the label) with 6px before the text. Decorative: hidden from screen readers. AttributeLabel takes the same prop.; since 0.15.0` |
 | `densities` | `compact`, `default`, `comfortable` |
 | `layouts` | `inline`, `end`, `stacked`, `two-column` |
 | `tokens` | `--bh-attribute-comfortable-label-width`, `--bh-attribute-header-icon-size`, `--bh-attribute-header-icon-size-lg`, `--bh-attribute-label-width`, `--bh-bg-default`, `--bh-bg-neutral-soft`, `--bh-border-subtle`, `--bh-content-default`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-icon-size-default`, `--bh-icon-slot-size-default`, `--bh-radius-2xl-12`, `--bh-radius-full`, `--bh-radius-lg-8`, `--bh-space-3xl-16`, `--bh-space-4xl-20`, `--bh-space-5xl-24`, `--bh-space-6xl-32`, `--bh-space-md-8`, `--bh-space-none`, `--bh-space-sm-6`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-text-heading-xs-semibold-font-size`, `--bh-text-heading-xs-semibold-font-weight`, `--bh-text-heading-xs-semibold-letter-spacing`, `--bh-text-heading-xs-semibold-line-height` |

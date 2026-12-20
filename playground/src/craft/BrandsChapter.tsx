@@ -1,4 +1,5 @@
 import * as React from "react"
+import { inertProps } from "@/lib/inert-props"
 
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
@@ -18,7 +19,7 @@ function Screen({ brand, mode, live, sceneRef }: { brand: (typeof lookBrands)[nu
       data-slot="craft-brands-screen"
       // Only one copy is reachable; the other is the same screen in the other mode.
       aria-hidden={live ? undefined : true}
-      inert={live ? undefined : true}
+      {...(live ? {} : inertProps)}
       className={cn(
         "absolute top-0 w-[100cqw] bg-[var(--bh-bg-muted)] p-[var(--bh-space-3xl-16)] md:p-[var(--bh-space-6xl-32)]",
         mode === "light" ? "left-0" : "right-0 min-h-full"

@@ -1,7 +1,7 @@
 # Sparkline
 
 <!-- component-status:start -->
-> **Beta** component, not released yet. See the [release policy](../release-policy.md) for what each lifecycle promises.
+> **Beta** component, available since 0.15.0. See the [release policy](../release-policy.md) for what each lifecycle promises.
 >
 > **Figma:** [library page](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6647-2174), main components [Chart / Sparkline](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=8208-5856).
 <!-- component-status:end -->
@@ -46,7 +46,9 @@ Other SVG attributes pass through to the `<svg>`.
 
 ## Install
 
-Preview only. Installation will be available after the first npm release.
+```bash
+npx banhaten add sparkline
+```
 
 ## Examples
 
@@ -85,7 +87,7 @@ Without `label` or `aria-label` the sparkline is decorative (`aria-hidden`); say
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.15.0 (2026-12-20)
 
 - **Added:** `Sparkline` (beta): a small trend line for table rows, stat cards and lists, drawn as a smooth curve that never overshoots the data, with a fade underneath (`area`, on by default). `color` is one of the eight chart categorical colors or `neutral`; `width` and `height` default to 96×28. It is decorative unless it gets a `label` or `aria-label`, and it mirrors right to left like the chart time axis.
 <!-- recent-changes:end -->
@@ -99,7 +101,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | Field | Values |
 | --- | --- |
 | `lifecycle` | `beta` |
-| `since` | `unreleased` |
+| `since` | `0.15.0` |
 | `supportedExports` | `components/sparkline.tsx: Sparkline` |
 | `parts` | `Sparkline` |
 | `registryDependencies` | None |

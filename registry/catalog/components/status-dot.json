@@ -1,7 +1,7 @@
 {
   "description": "A small colored dot centered in a 16, 20, or 24px slot so it lines up with icons, for a status that a label beside it names.",
   "lifecycle": "beta",
-  "since": "unreleased",
+  "since": "0.15.0",
   "figma": {
     "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-9550",
     "components": [

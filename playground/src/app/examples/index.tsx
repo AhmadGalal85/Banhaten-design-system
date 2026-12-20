@@ -1,4 +1,5 @@
 import * as React from "react"
+import { inertProps } from "@/lib/inert-props"
 import {
   ArrowBack as ArrowBackIcon,
   OpenInFull as OpenInFullIcon,
@@ -228,7 +229,7 @@ function ExampleTile({ meta, columnWidth }: { meta: ExampleMeta; columnWidth: nu
       className="relative overflow-hidden rounded-[var(--bh-radius-2xl-12)] border border-border bg-[var(--bh-bg-subtle)] transition-shadow has-[a:hover]:shadow-[var(--elevation-03)] has-[a:focus-visible]:outline-solid has-[a:focus-visible]:outline-[length:var(--bh-border-width-default)] has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-[color:var(--bh-border-focus)]"
       data-example-thumb={meta.id}
     >
-      <div aria-hidden="true" className="pointer-events-none" inert>
+      <div aria-hidden="true" className="pointer-events-none" {...inertProps}>
         <WhenVisible minHeight={layout.height}>
           {meta.frame === "desktop" ? (
             <ScaledFrame width={size.width}>

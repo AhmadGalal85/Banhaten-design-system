@@ -1,7 +1,7 @@
 # Status Dot
 
 <!-- component-status:start -->
-> **Beta** component, not released yet. See the [release policy](../release-policy.md) for what each lifecycle promises.
+> **Beta** component, available since 0.15.0. See the [release policy](../release-policy.md) for what each lifecycle promises.
 >
 > **Figma:** [library page](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-9550), main components [Dot](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=188-64133).
 <!-- component-status:end -->
@@ -43,7 +43,9 @@ import { StatusDot } from "@/components/ui/status-dot"
 
 ## Install
 
-Preview only. Installation will be available after the first npm release.
+```bash
+npx banhaten add status-dot
+```
 
 ## Examples
 
@@ -82,7 +84,7 @@ The dot is always `aria-hidden`. Say the status in the label beside it; the colo
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.15.0 (2026-12-20)
 
 - **Added:** `StatusDot` (beta): a 6, 8 or 10px status dot centered in a 16, 20 or 24px slot (`size` `sm`, `md`, `lg`) so it lines up with icons, in ten `color`s from the status and accent backgrounds. It is always decorative; the label beside it says the status. It matches the Dot component on the Figma Assets page.
 <!-- recent-changes:end -->
@@ -96,7 +98,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | Field | Values |
 | --- | --- |
 | `lifecycle` | `beta` |
-| `since` | `unreleased` |
+| `since` | `0.15.0` |
 | `supportedExports` | `components/status-dot.tsx: StatusDot, statusDotVariants` |
 | `parts` | `StatusDot` |
 | `registryDependencies` | None |

@@ -1,4 +1,5 @@
 import * as React from "react"
+import { inertProps } from "@/lib/inert-props"
 
 import tokenCatalogJson from "../../../tokens/banhaten.tokens.json"
 import { Badge } from "@/components/ui/badge"
@@ -640,7 +641,7 @@ function ElevationTile({ family, value }: { family: ElevationFamily; value?: str
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-2 top-2 flex h-28 items-center justify-center"
-        inert
+        {...inertProps}
       >
         <SpecimenDemo demo={specimen.demo} />
       </span>

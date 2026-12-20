@@ -1,7 +1,7 @@
 {
   "description": "A small trend line with a fade underneath, in a chart series color, for table rows, stat cards, and lists where a full chart is too much.",
   "lifecycle": "beta",
-  "since": "unreleased",
+  "since": "0.15.0",
   "figma": {
     "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6647-2174",
     "components": [

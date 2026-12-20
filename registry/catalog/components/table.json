@@ -34,13 +34,13 @@
       "type": "boolean",
       "default": true,
       "description": "false drops the table's own 1px border and radius so it sits flush inside a Card or panel that already draws the edge, with no nested outline. DataTable passes it to its Table.",
-      "since": "unreleased"
+      "since": "0.15.0"
     },
     "Table.minWidth": {
       "type": "number",
       "default": 960,
       "description": "Width in px before the table scrolls sideways. 0 lets a few columns fit a narrow card or side panel. DataTable passes it to its Table.",
-      "since": "unreleased"
+      "since": "0.15.0"
     },
     "TableItem.caption": {
       "type": "string",

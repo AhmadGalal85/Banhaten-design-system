@@ -701,14 +701,14 @@ return (
   {
     id: "rtl",
     title: "Right to left",
-    code: `<div dir="rtl">
+    code: `<div dir="rtl" lang="ar">
   <AlertDialog>
     <AlertDialogTrigger asChild>
       <Button size="md" variant="danger">
         حذف المشروع
       </Button>
     </AlertDialogTrigger>
-    <AlertDialogContent dir="rtl" intent="danger">
+    <AlertDialogContent dir="rtl" lang="ar" intent="danger">
       <AlertDialogHeader>
         <AlertDialogIcon />
         <AlertDialogTitle>هل تريد حذف هذا المشروع؟</AlertDialogTitle>
@@ -726,14 +726,14 @@ return (
   </AlertDialog>
 </div>`,
     children: (
-      <div dir="rtl">
+      <div dir="rtl" lang="ar">
         <AlertDialog>
           <AlertDialogTrigger asChild>
             <Button size="md" variant="danger">
               حذف المشروع
             </Button>
           </AlertDialogTrigger>
-          <AlertDialogContent dir="rtl" intent="danger">
+          <AlertDialogContent dir="rtl" lang="ar" intent="danger">
             <AlertDialogHeader>
               <AlertDialogIcon />
               <AlertDialogTitle>هل تريد حذف هذا المشروع؟</AlertDialogTitle>
