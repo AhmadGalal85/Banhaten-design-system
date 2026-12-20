@@ -13,8 +13,8 @@
     },
     "content/muted": {
       "type": "color",
-      "value": "#627084",
-      "alias": null
+      "value": "#5E6C80",
+      "alias": "derived/slate/750-muted"
     },
     "content/disabled": {
       "type": "color",

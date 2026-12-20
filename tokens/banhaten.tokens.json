@@ -766,8 +766,8 @@
         },
         "content/muted": {
           "type": "color",
-          "value": "#627084",
-          "alias": null
+          "value": "#5E6C80",
+          "alias": "derived/slate/750-muted"
         },
         "content/disabled": {
           "type": "color",
@@ -1943,8 +1943,8 @@
         },
         "content/muted": {
           "type": "color",
-          "value": "#808080",
-          "alias": null
+          "value": "#929292",
+          "alias": "derived/gray/650-muted"
         },
         "content/disabled": {
           "type": "color",
@@ -1958,7 +1958,7 @@
         },
         "content/link": {
           "type": "color",
-          "value": "#3276FF",
+          "value": "#5B97FF",
           "alias": "colors/brand/link-dark"
         },
         "content/link-hover": {
@@ -1988,7 +1988,7 @@
         },
         "content/brand/default": {
           "type": "color",
-          "value": "#3276FF",
+          "value": "#5B97FF",
           "alias": "colors/brand/content-dark"
         },
         "content/brand/strong": {
@@ -2008,8 +2008,8 @@
         },
         "content/danger/default": {
           "type": "color",
-          "value": "#E8172C",
-          "alias": "red/500"
+          "value": "#FC5666",
+          "alias": "red/400"
         },
         "content/danger/strong": {
           "type": "color",
@@ -2662,8 +2662,8 @@
         },
         "colors/brand/link-dark": {
           "type": "color",
-          "value": "#3276FF",
-          "alias": "blue/500"
+          "value": "#5B97FF",
+          "alias": "blue/400"
         },
         "colors/brand/link-hover-dark": {
           "type": "color",
@@ -2677,8 +2677,8 @@
         },
         "colors/brand/content-dark": {
           "type": "color",
-          "value": "#3276FF",
-          "alias": "blue/500"
+          "value": "#5B97FF",
+          "alias": "blue/400"
         },
         "colors/brand/content-strong-light": {
           "type": "color",
@@ -4572,8 +4572,8 @@
         },
         "colors/brand/link-dark": {
           "type": "color",
-          "value": "#8B5CF6",
-          "alias": "violet/500"
+          "value": "#A78BFA",
+          "alias": "violet/400"
         },
         "colors/brand/link-hover-dark": {
           "type": "color",
@@ -4587,8 +4587,8 @@
         },
         "colors/brand/content-dark": {
           "type": "color",
-          "value": "#8B5CF6",
-          "alias": "violet/500"
+          "value": "#A78BFA",
+          "alias": "violet/400"
         },
         "colors/brand/content-strong-light": {
           "type": "color",

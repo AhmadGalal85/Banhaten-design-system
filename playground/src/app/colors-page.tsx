@@ -18,6 +18,8 @@ import {
 } from "@/components/ui/segmented-control"
 import { cn } from "@/lib/utils"
 import { ComponentPageHeader, SectionHeader } from "../playground/shared"
+import { AppearanceContext } from "./appearance"
+import { pairContrast } from "./color-contrast-audit"
 import { copyTextToClipboard } from "./token-pages"
 import type { Theme } from "./types"
 
@@ -378,24 +380,37 @@ function Swatch({
 /* Details popover                                                             */
 /* -------------------------------------------------------------------------- */
 
+function controlPair(path: string) {
+  if (/^interactive\/brand\/(default|hover|pressed)$/.test(path)) return { text: "content/on-brand", label: "Save", page: "button" }
+  if (/^interactive\/danger\/(default|hover|pressed)$/.test(path)) return { text: "content/on-color", label: "Delete", page: "button" }
+  if (/^interactive\/danger\/soft-(default|hover|pressed)$/.test(path)) return { text: "content/danger/default", label: "Delete", page: "button" }
+  if (/^interactive\/ghost\/(default|hover|pressed)$/.test(path)) return { text: "content/brand/default", label: "Details", page: "button" }
+  if (/^interactive\/input\/(default|soft)$/.test(path)) return { text: "content/muted", label: "Your name", page: "input" }
+}
+
 function TokenDetails({ path }: { path: string }) {
+  const { brandTheme } = React.useContext(AppearanceContext)
+  const pair = controlPair(path)
   const cssVar = toCssVar(path)
   const kind = kindOf(path)
   const utility = `${kind === "fill" ? "bg" : kind}-[var(${cssVar})]`
   const [resolved, setResolved] = React.useState<Record<Mode, string>>({ light: "", dark: "" })
-  const [copied, setCopied] = React.useState(false)
+  const [copied, setCopied] = React.useState<"pair" | "token" | null>(null)
 
   React.useEffect(() => {
     setResolved({
       light: resolveColor(modeColor(path, "light")),
       dark: resolveColor(modeColor(path, "dark")),
     })
-  }, [path])
+  }, [path, brandTheme])
 
-  async function handleCopy() {
-    await copyTextToClipboard(`var(${cssVar})`)
-    setCopied(true)
-    window.setTimeout(() => setCopied(false), 1500)
+  async function handleCopy(kind: "pair" | "token") {
+    const value = `var(${cssVar})`
+    await copyTextToClipboard(kind === "pair" && pair
+      ? `background-color: ${value};\ncolor: var(${toCssVar(pair.text)});`
+      : value)
+    setCopied(kind)
+    window.setTimeout(() => setCopied(null), 1500)
   }
 
   return (
@@ -403,7 +418,7 @@ function TokenDetails({ path }: { path: string }) {
       <PopoverHeader>
         <PopoverTitle className="break-all">{path}</PopoverTitle>
       </PopoverHeader>
-      <PopoverBody className="grid gap-4">
+      <PopoverBody className="grid min-w-0 gap-3 overflow-y-auto" dir="ltr">
         <div className="grid grid-cols-2 gap-2">
           {modes.map((mode) => (
             <div
@@ -418,12 +433,20 @@ function TokenDetails({ path }: { path: string }) {
                 ["--canvas-muted" as string]: modeColor("content/subtle", mode),
               }}
             >
-              <Swatch className="h-12" mode={mode} path={path} />
+              {pair ? (
+                <div className="grid gap-2">
+                  <span className="grid h-10 place-items-center rounded-md text-sm font-medium"
+                    style={{ background: modeColor(path, mode), color: modeColor(pair.text, mode) }}>
+                    {pair.label}
+                  </span>
+                  <span className="text-xs font-semibold tabular-nums">{pairContrast(pair.text, path, brandTheme, mode).toFixed(2)}∶1</span>
+                </div>
+              ) : <Swatch className="h-12" mode={mode} path={path} />}
               <div className="min-w-0 text-xs">
                 <p className="text-[var(--canvas-muted)]">{modeLabels[mode]}</p>
                 <p className="font-medium tabular-nums">{resolved[mode] || "-"}</p>
                 {colorModes[mode][path]?.alias && (
-                  <p className="truncate text-[var(--canvas-muted)]" title={colorModes[mode][path]?.alias ?? undefined}>
+                  <p className="whitespace-normal break-all text-[var(--canvas-muted)]" title={colorModes[mode][path]?.alias ?? undefined}>
                     {colorModes[mode][path]?.alias}
                   </p>
                 )}
@@ -433,22 +456,33 @@ function TokenDetails({ path }: { path: string }) {
         </div>
         <div className="grid gap-2 border-t border-border pt-3">
           <div className="flex min-w-0 items-center gap-2">
-            <code className="min-w-0 flex-1 truncate text-xs" title={`var(${cssVar})`}>
+            <code className="min-w-0 flex-1 whitespace-normal break-all text-xs" title={`var(${cssVar})`}>
               var({cssVar})
             </code>
             <Button
               aria-label={`Copy var(${cssVar})`}
               size="sm"
               variant="secondary"
-              onClick={handleCopy}
+              onClick={() => handleCopy("token")}
             >
-              {copied ? "Copied" : "Copy"}
+              {copied === "token" ? "Copied" : "Copy"}
             </Button>
           </div>
-          <code className="truncate text-xs text-muted-foreground" title={utility}>
+          <code className="whitespace-normal break-all text-xs text-muted-foreground" title={utility}>
             {utility}
           </code>
         </div>
+        {pair && (
+          <div className="grid gap-2 border-t border-border pt-3 text-xs">
+            <p>Pair with <code className="break-all">{pair.text}</code> on <code>bg/default</code>. Aim for 4.5∶1 or more for normal text.</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button size="sm" onClick={() => handleCopy("pair")}>{copied === "pair" ? "Copied" : "Copy pair"}</Button>
+              <a className="underline" href={`#${pair.page}`}>React</a>
+              <a className="underline" target="_blank" rel="noreferrer"
+                href={`https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt?node-id=${pair.page === "button" ? "138-2753" : "465-7061"}`}>Figma ↗</a>
+            </div>
+          </div>
+        )}
       </PopoverBody>
     </>
   )

@@ -1,6 +1,15 @@
 import { describe, expect, test } from "vitest"
 
-import { buildContrastAudit } from "../app/color-contrast-audit"
+import { buildContrastAudit, contrastScenarios } from "../app/color-contrast-audit"
+
+test("all audited pairs pass on their intended surfaces in every theme and mode", () => {
+  const results = buildContrastAudit()
+  expect(new Set(results.map((row) => row.id)).size).toBe(contrastScenarios.length * 20)
+  expect(results.filter((row) => row.id.startsWith("input-placeholder-"))).toHaveLength(80)
+  expect(results.filter((row) => row.id.startsWith("button-soft-danger-"))).toHaveLength(120)
+  expect(results.filter(({ ratio, threshold }) => !(ratio >= threshold))
+    .map(({ id, ratio, threshold }) => ({ id, ratio, threshold }))).toEqual([])
+})
 
 describe("checkbox contrast audit", () => {
   test("keeps checked indicators above the non-text contrast threshold", () => {

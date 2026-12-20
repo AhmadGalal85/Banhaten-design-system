@@ -13,8 +13,8 @@
     },
     "content/muted": {
       "type": "color",
-      "value": "#808080",
-      "alias": null
+      "value": "#929292",
+      "alias": "derived/gray/650-muted"
     },
     "content/disabled": {
       "type": "color",
@@ -28,7 +28,7 @@
     },
     "content/link": {
       "type": "color",
-      "value": "#3276FF",
+      "value": "#5B97FF",
       "alias": "colors/brand/link-dark"
     },
     "content/link-hover": {
@@ -58,7 +58,7 @@
     },
     "content/brand/default": {
       "type": "color",
-      "value": "#3276FF",
+      "value": "#5B97FF",
       "alias": "colors/brand/content-dark"
     },
     "content/brand/strong": {
@@ -78,8 +78,8 @@
     },
     "content/danger/default": {
       "type": "color",
-      "value": "#E8172C",
-      "alias": "red/500"
+      "value": "#FC5666",
+      "alias": "red/400"
     },
     "content/danger/strong": {
       "type": "color",

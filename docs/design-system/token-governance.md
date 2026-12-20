@@ -52,6 +52,20 @@ keep their reviewed neutral ramps unless their source is explicitly changed.
 
 Color values are design-owned. The contrast audit (`playground/src/app/color-contrast-audit.ts`, checked by its unit test) measures component color combinations, but automation must not silently change source colors. A color change requires an explicit design review.
 
+## Launch review · 20 December 2026
+
+The approved starting instance uses Gray, default radius and a text-only 36 px Button. Standalone forms opt into 40 px controls. React also offers 52 px. The main Figma set stops at 48 px.
+
+| Roles | Decision |
+| --- | --- |
+| `interactive/brand/default`, `hover`, `pressed` | Match the theme aliases in React for each state. Pair filled actions with `content/on-brand`. Blue light starts at `#2B6BED`, Brown at `#AC4C03` in both modes. |
+| `border/focus`, `content/brand/strong` | Keep the reviewed code aliases for the affected themes and match the library. |
+| `content/brand/default`, `content/link` | Use Blue 400 and Violet 400 in the Blue and Purple dark modes. Check Ghost Primary and Link on hover and press. |
+| `content/muted` | Use `#5E6C80` in light mode and `#929292` in dark mode. Include the translucent field fill when measuring placeholder contrast. |
+| `content/danger/default` | Use Red 400 in dark mode for Soft Danger actions, including destructive confirmation dialogs. |
+
+Compare the resolved Figma values with both code modes across all ten themes before publishing. The automated checks apply a minimum of 4.5∶1 for ordinary text and 3∶1 for the tested focus rings and non-text indicators. Review custom surfaces separately.
+
 ## Exception Ledger
 
 The following exceptions are allowed only in token generation or documented alias source, not directly in component implementation:

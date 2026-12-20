@@ -54,6 +54,7 @@ export type ContrastAuditResult = {
 }
 
 type ContrastScenario = {
+  surfaceToken?: string
   backgroundValue?: string
   backgroundToken: string
   component: string
@@ -92,6 +93,45 @@ const buttonScenarios: ContrastScenario[] = [
     ]
   ),
 ]
+
+// A transparent control sits on a surface. Checking the text against the
+// canvas alone misses the white tint of a dark field and the red tint of a CTA.
+const controlScenarios: ContrastScenario[] = ["bg/default", "bg/raised"].flatMap(
+  (surfaceToken) => {
+    const states = ["default", "hover", "pressed"]
+    const variants = [
+      ["soft-danger", "content/danger/default", "interactive/danger/soft-"],
+      ["ghost-primary", "content/brand/default", "interactive/ghost/"],
+      ["link", "content/link", "interactive/ghost/"],
+      ["danger-link", "content/danger/default", "interactive/ghost/"],
+      ["ghost", "content/default", "interactive/ghost/"],
+      ["secondary", "content/default", "interactive/secondary/"],
+      ["soft", "content/default", "interactive/soft/"],
+      ["outline", "content/default", "interactive/outlined/"],
+    ]
+    const surface = surfaceToken.slice(3)
+    return [
+      ...variants.flatMap(([variant, foreground, prefix]) =>
+        buttonStates(variant, variant, foreground, states.map((state) => [state, prefix + state]))
+      ),
+      ...buttonStates("white", "White button", "content/on-light", [["default", "bg/always-white"]]),
+      ...["default", "soft"].map((variant) => ({
+        component: "Input",
+        backgroundToken: "interactive/input/" + variant,
+        foregroundToken: "content/muted",
+        id: "input-placeholder-" + variant,
+        name: "Enabled " + variant + " placeholder",
+        recommendation: "Check the placeholder against the composited input surface.",
+        state: "placeholder",
+      })),
+    ].map((scenario) => ({
+      ...scenario,
+      id: scenario.id + "-on-" + surface,
+      name: scenario.name + " on " + surface,
+      surfaceToken,
+    }))
+  }
+)
 
 const badgeColors = [
   ["neutral", "bg/neutral/bold", "content/on-neutral"],
@@ -354,6 +394,7 @@ const socialButtonScenarios: ContrastScenario[] = [
 export const contrastScenarios: readonly ContrastScenario[] = [
   ...contentScenarios,
   ...buttonScenarios,
+  ...controlScenarios,
   ...badgeScenarios,
   ...alertScenarios,
   ...focusScenarios,
@@ -361,6 +402,13 @@ export const contrastScenarios: readonly ContrastScenario[] = [
   ...implementationScenarios,
   ...socialButtonScenarios,
 ]
+
+/** Contrast on the page surface, including any alpha in the control fill or text. */
+export function pairContrast(text: string, fill: string, theme: string, mode: string) {
+  const surface = resolveColorToken("bg/default", theme, mode)
+  const background = composite(resolveColorToken(fill, theme, mode), surface)
+  return contrastRatio(composite(resolveColorToken(text, theme, mode), background), background)
+}
 
 export function buildContrastAudit(): ContrastAuditResult[] {
   const results: ContrastAuditResult[] = []
@@ -376,7 +424,10 @@ export function buildContrastAudit(): ContrastAuditResult[] {
         const foregroundRaw = scenario.foregroundValue
           ? parseColor(scenario.foregroundValue)
           : resolveColorToken(scenario.foregroundToken, theme, mode)
-        const background = composite(backgroundRaw, backgroundCanvas)
+        const surface = scenario.surfaceToken
+          ? composite(resolveColorToken(scenario.surfaceToken, theme, mode), backgroundCanvas)
+          : backgroundCanvas
+        const background = composite(backgroundRaw, surface)
         const foregroundOpacity = scenario.foregroundOpacity ?? 1
         const renderedForeground = composite(
           { ...foregroundRaw, a: foregroundRaw.a * foregroundOpacity },

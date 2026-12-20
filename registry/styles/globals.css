@@ -172,6 +172,8 @@
   --bh-date-today-color: var(--bh-content-brand-default);
   --bh-date-today-dot-bg: var(--bh-bg-brand-default);
   --bh-derived-blue-550-reviewed: #2B6BED;
+  --bh-derived-gray-650-muted: #929292;
+  --bh-derived-slate-750-muted: #5E6C80;
   --bh-fuchsia-100: #FED6FF;
   --bh-fuchsia-200: #FEB9FF;
   --bh-fuchsia-400: #FC54FF;
@@ -1960,7 +1962,7 @@
   --bh-content-inverse: var(--bh-base-white);
   --bh-content-link: var(--bh-colors-brand-link-light);
   --bh-content-link-hover: var(--bh-colors-brand-link-hover-light);
-  --bh-content-muted: #627084;
+  --bh-content-muted: var(--bh-derived-slate-750-muted);
   --bh-content-on-brand: var(--bh-colors-brand-color-on-brand-light);
   --bh-content-on-light: var(--bh-colors-neutral-950);
   --bh-content-on-neutral: var(--bh-base-white);
@@ -2084,7 +2086,7 @@
   --bh-colors-brand-checkbox-bg-default-dark: var(--bh-blue-500);
   --bh-colors-brand-checkbox-bg-hover: var(--bh-blue-600);
   --bh-colors-brand-checkbox-bg-hover-dark: var(--bh-blue-600);
-  --bh-colors-brand-content-dark: var(--bh-blue-500);
+  --bh-colors-brand-content-dark: var(--bh-blue-400);
   --bh-colors-brand-content-light: var(--bh-blue-600);
   --bh-colors-brand-content-strong-dark: var(--bh-blue-400);
   --bh-colors-brand-content-strong-light: var(--bh-blue-700);
@@ -2098,7 +2100,7 @@
   --bh-colors-brand-interactive-hover-dark: var(--bh-derived-blue-550-reviewed);
   --bh-colors-brand-interactive-pressed: var(--bh-blue-700);
   --bh-colors-brand-interactive-pressed-dark: var(--bh-blue-600);
-  --bh-colors-brand-link-dark: var(--bh-blue-500);
+  --bh-colors-brand-link-dark: var(--bh-blue-400);
   --bh-colors-brand-link-hover-dark: var(--bh-blue-400);
   --bh-colors-brand-link-hover-light: var(--bh-blue-700);
   --bh-colors-brand-link-light: var(--bh-blue-600);
@@ -2366,7 +2368,7 @@
   --bh-colors-brand-checkbox-bg-default-dark: var(--bh-violet-600);
   --bh-colors-brand-checkbox-bg-hover: var(--bh-violet-800);
   --bh-colors-brand-checkbox-bg-hover-dark: var(--bh-violet-700);
-  --bh-colors-brand-content-dark: var(--bh-violet-500);
+  --bh-colors-brand-content-dark: var(--bh-violet-400);
   --bh-colors-brand-content-light: var(--bh-violet-700);
   --bh-colors-brand-content-strong-dark: var(--bh-violet-400);
   --bh-colors-brand-content-strong-light: var(--bh-violet-800);
@@ -2380,7 +2382,7 @@
   --bh-colors-brand-interactive-hover-dark: var(--bh-violet-700);
   --bh-colors-brand-interactive-pressed: var(--bh-violet-900);
   --bh-colors-brand-interactive-pressed-dark: var(--bh-violet-600);
-  --bh-colors-brand-link-dark: var(--bh-violet-500);
+  --bh-colors-brand-link-dark: var(--bh-violet-400);
   --bh-colors-brand-link-hover-dark: var(--bh-violet-400);
   --bh-colors-brand-link-hover-light: var(--bh-violet-800);
   --bh-colors-brand-link-light: var(--bh-violet-700);
@@ -2775,7 +2777,7 @@
   --bh-content-accent-sky-strong: var(--bh-sky-400);
   --bh-content-brand-default: var(--bh-colors-brand-content-dark);
   --bh-content-brand-strong: var(--bh-colors-brand-content-strong-dark);
-  --bh-content-danger-default: var(--bh-red-500);
+  --bh-content-danger-default: var(--bh-red-400);
   --bh-content-danger-strong: var(--bh-red-400);
   --bh-content-default: var(--bh-colors-neutral-dark-950);
   --bh-content-disabled: var(--bh-colors-neutral-dark-500);
@@ -2784,7 +2786,7 @@
   --bh-content-inverse: var(--bh-colors-neutral-dark-50);
   --bh-content-link: var(--bh-colors-brand-link-dark);
   --bh-content-link-hover: var(--bh-colors-brand-link-hover-dark);
-  --bh-content-muted: #808080;
+  --bh-content-muted: var(--bh-derived-gray-650-muted);
   --bh-content-on-brand: var(--bh-colors-brand-color-on-brand-dark);
   --bh-content-on-light: var(--bh-colors-neutral-dark-50);
   --bh-content-on-neutral: var(--bh-colors-neutral-dark-50);

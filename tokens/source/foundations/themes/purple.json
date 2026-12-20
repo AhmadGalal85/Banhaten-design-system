@@ -183,8 +183,8 @@
     },
     "colors/brand/link-dark": {
       "type": "color",
-      "value": "#8B5CF6",
-      "alias": "violet/500"
+      "value": "#A78BFA",
+      "alias": "violet/400"
     },
     "colors/brand/link-hover-dark": {
       "type": "color",
@@ -198,8 +198,8 @@
     },
     "colors/brand/content-dark": {
       "type": "color",
-      "value": "#8B5CF6",
-      "alias": "violet/500"
+      "value": "#A78BFA",
+      "alias": "violet/400"
     },
     "colors/brand/content-strong-light": {
       "type": "color",
