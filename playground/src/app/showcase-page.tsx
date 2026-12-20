@@ -87,6 +87,11 @@ export const showcaseSections: ShowcaseSection[] = [
     intro: "Films and live walls that show the components playing themselves. Each opens full screen; use Back to return.",
     items: [
       fullScreenItem(
+        "#store-film",
+        "Store in motion",
+        "A 20-second tour of the Online store dashboard. The camera moves in on weekly orders as the view switches from light to dark."
+      ),
+      fullScreenItem(
         "#film",
         "Showcase film",
         "A 29-second tour of typography, components, surfaces, icons, ten brand themes and complete screens."
@@ -177,6 +182,10 @@ const arabicCopy: Record<string, [title: string, description: string]> = {
   "showcase-motion": [
     "المكوّنات أثناء الحركة",
     "شاهد كيف تتفاعل المكوّنات في عروض تملأ الشاشة. استخدم زر الرجوع للعودة إلى المعرض.",
+  ],
+  "store-film": [
+    "المتجر أثناء الحركة",
+    "جولة مدتها ٢٠ ثانية في لوحة تحكّم المتجر الإلكتروني. تقترب الكاميرا من طلبات الأسبوع مع انتقال الواجهة من الوضع الفاتح إلى الداكن.",
   ],
   film: [
     "فيلم تعريفي",
