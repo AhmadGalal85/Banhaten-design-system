@@ -5,6 +5,7 @@ import * as PopoverPrimitive from "@radix-ui/react-popover"
 import { Close as CloseIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { useInteractionSound } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 import { useResolvedDirection, type Direction } from "@/hooks/use-direction"
 
@@ -120,12 +121,14 @@ const Popover = React.forwardRef<HTMLDivElement, PopoverProps>(function Popover(
   const isControlled = open !== undefined
   const resolvedOpen = isControlled ? open : uncontrolledOpen
 
+  const play = useInteractionSound()
   const setOpen = React.useCallback(
     (nextOpen: boolean) => {
       if (!isControlled) setUncontrolledOpen(nextOpen)
       onOpenChange?.(nextOpen)
+      if (!openOnHover && resolvedOpen !== nextOpen) play?.(nextOpen ? "open" : "close")
     },
-    [isControlled, onOpenChange]
+    [isControlled, onOpenChange, openOnHover, play, resolvedOpen]
   )
 
   function setRootRef(node: HTMLDivElement | null) {

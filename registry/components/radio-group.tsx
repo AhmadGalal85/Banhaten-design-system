@@ -3,6 +3,7 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { useSoundChange } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 
 type RadioGroupOrientation = "vertical" | "horizontal"
@@ -107,6 +108,9 @@ const Radio = React.forwardRef<HTMLInputElement, RadioProps>(function Radio({
   invalid = false,
   ...props
 }, ref) {
+  const change = useSoundChange(props.onChange, (event) =>
+    event.currentTarget.checked && !event.currentTarget.readOnly ? "select" : undefined
+  )
   return (
     <span
       data-invalid={invalid ? "true" : undefined}
@@ -122,6 +126,7 @@ const Radio = React.forwardRef<HTMLInputElement, RadioProps>(function Radio({
           inputClassName
         )}
         {...props}
+        onChange={change}
       />
       <span
         aria-hidden="true"

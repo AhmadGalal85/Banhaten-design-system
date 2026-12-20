@@ -10,6 +10,7 @@ import {
 } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Button } from "@/components/ui/button"
+import { useInteractionSound } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 import { useResolvedDirection, type Direction } from "@/hooks/use-direction"
 
@@ -134,9 +135,11 @@ const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
 
     // Announce moves the person made. Stay quiet while an autoplay plugin
     // rotates the slides, so screen readers are not interrupted every few seconds.
+    const play = useInteractionSound()
     const onAnnounce = React.useCallback(
       (nextApi: CarouselApi) => {
         if (!nextApi || isAutoplaying(nextApi)) return
+        play?.("navigate")
         setAnnouncement(
           messages.slideLabel(
             nextApi.selectedScrollSnap() + 1,
@@ -144,7 +147,7 @@ const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
           )
         )
       },
-      [messages]
+      [messages, play]
     )
 
     const scrollPrev = React.useCallback(() => api?.scrollPrev(), [api])

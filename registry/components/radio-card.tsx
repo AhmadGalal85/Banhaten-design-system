@@ -7,6 +7,7 @@ import {
 } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { useResolvedDirection, type Direction } from "@/hooks/use-direction"
+import { useSoundChange } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 
 type RadioCardType =
@@ -142,6 +143,9 @@ const RadioCard = React.forwardRef<HTMLLabelElement, RadioCardProps>(
       (hasControlledChecked && inputProps?.onChange === undefined
         ? true
         : undefined)
+    const change = useSoundChange(inputProps?.onChange, (event) =>
+      event.currentTarget.checked && !inputReadOnly ? "select" : undefined
+    )
     const isDisabled = disabled ?? inputProps?.disabled ?? state === "disabled"
     // Only known-for-sure states go on data-state. An uncontrolled card's
     // selection lives in the DOM (defaultChecked can be unchecked by a sibling
@@ -166,6 +170,7 @@ const RadioCard = React.forwardRef<HTMLLabelElement, RadioCardProps>(
         <input
           aria-label={typeof label === "string" ? label : undefined}
           {...inputProps}
+          onChange={change}
           checked={hasControlledChecked ? controlledChecked : undefined}
           className={cn("sr-only", inputProps?.className)}
           data-slot="radio-card-input"

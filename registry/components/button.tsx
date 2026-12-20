@@ -1,7 +1,10 @@
+"use client"
+
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { useSoundChange } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 
 type ControlDensity = "compact" | "default" | "comfortable"
@@ -232,6 +235,12 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   ...props
 }, ref) {
   const Comp = asChild ? Slot : "button"
+  const click = useSoundChange(props.onClick, (event) => {
+    const button = event.currentTarget
+    if (event.defaultPrevented || button.disabled || button.getAttribute("aria-disabled") === "true" ||
+        button.hasAttribute("aria-haspopup")) return
+    return "press"
+  })
   const isLink = variant === "link"
   // Inline links keep their 24px text height (Figma Link Button md) when no size is given.
   // xs only exists for the inline Link Button; every other button renders it as sm.
@@ -263,6 +272,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
         })
       )}
       {...props}
+      onClick={click}
     >
       {asChild ? children : <ButtonChildren>{children}</ButtonChildren>}
     </Comp>

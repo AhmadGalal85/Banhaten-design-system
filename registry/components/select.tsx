@@ -5,6 +5,7 @@ import * as PopoverPrimitive from "@radix-ui/react-popover"
 import * as SelectPrimitive from "@radix-ui/react-select"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { useInteractionSound, useOpenSound } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 import { Tag } from "./tag"
 import {
@@ -363,7 +364,9 @@ const SelectSingleField = React.forwardRef<HTMLDivElement, SelectProps>(function
   const selectedValue =
     value ??
     (currentSelectValue ? getItemLabel(currentSelectValue) : undefined)
+  const play = useInteractionSound()
   const handleValueChange = (nextValue: string) => {
+    play?.("select")
     if (selectValue === undefined) setUncontrolledSelectValue(nextValue)
     onValueChange?.(nextValue)
   }
@@ -388,8 +391,7 @@ const SelectSingleField = React.forwardRef<HTMLDivElement, SelectProps>(function
     (!shouldRenderLabel && !ariaLabelledBy
       ? getAccessibleText(selectedLabel)
       : undefined)
-  const rootOpenProps =
-    open === undefined ? { onOpenChange } : { open, onOpenChange }
+  const handleOpen = useOpenSound(onOpenChange)
 
   return (
     <SelectPrimitive.Root
@@ -399,7 +401,8 @@ const SelectSingleField = React.forwardRef<HTMLDivElement, SelectProps>(function
       name={name}
       onValueChange={handleValueChange}
       value={selectValue}
-      {...rootOpenProps}
+      open={open}
+      onOpenChange={handleOpen}
     >
       <SelectRoot
         data-density={density}
@@ -574,12 +577,15 @@ const SelectMultipleField = React.forwardRef<HTMLDivElement, SelectProps>(functi
     ...triggerRest
   } = triggerProps ?? {}
 
+  const play = useInteractionSound()
   function setOpenState(nextOpen: boolean) {
+    if (isOpen !== nextOpen) play?.(nextOpen ? "open" : "close")
     if (open === undefined) setUncontrolledOpen(nextOpen)
     onOpenChange?.(nextOpen)
   }
 
   function commitValues(nextValues: string[]) {
+    play?.(nextValues.length < selectedValues.length ? "remove" : "select")
     if (values === undefined) setUncontrolledValues(nextValues)
     onValuesChange?.(nextValues)
   }

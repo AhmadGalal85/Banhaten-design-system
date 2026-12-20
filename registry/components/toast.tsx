@@ -14,6 +14,7 @@ import {
   type ToasterProps as SonnerToasterProps,
 } from "sonner"
 
+import { useInteractionSound } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 import { useResolvedDirection } from "@/hooks/use-direction"
 import { Button, CloseButton } from "@/components/ui/button"
@@ -49,8 +50,19 @@ type ToastPromiseMessages<Data> = Omit<ToastOptions, "intent"> & {
   success?: React.ReactNode | ((data: Data) => React.ReactNode)
 }
 
+type ToastMessages = {
+  close: string
+  notifications: string
+}
+
+const arabicToastMessages: ToastMessages = {
+  close: "إغلاق",
+  notifications: "الإشعارات",
+}
+
 type ToasterProps = Omit<SonnerToasterProps, "position"> & {
   dir?: "ltr" | "rtl"
+  messages?: Partial<ToastMessages>
   position?: SonnerToasterProps["position"]
   side?: ToastSide
 }
@@ -135,6 +147,17 @@ function ToastCard({
   title,
 }: ToastCardProps) {
   const config = React.useContext(ToastConfigContext)
+  const play = useInteractionSound()
+  const previous = React.useRef<Pick<ToastCardProps, "id" | "intent"> | null>(null)
+  React.useEffect(() => {
+    // An update from loading to success/error announces the result once.
+    // Re-renders, Strict Mode and enabling sound with a toast open stay quiet.
+    if (previous.current?.id === id && previous.current.intent === intent) return
+    previous.current = { id, intent }
+    if (intent !== "loading") {
+      play?.(intent === "danger" ? "error" : intent === "default" ? "info" : intent)
+    }
+  }, [id, intent, play])
   const showClose = (closeButton ?? config.closeButton) && intent !== "loading"
   // Default has no intent icon, so it gets no icon slot either: the text starts at the padding.
   const iconNode =
@@ -338,6 +361,7 @@ function Toaster({
   className,
   closeButton = true,
   dir,
+  messages,
   position,
   side = "end",
   style,
@@ -347,12 +371,10 @@ function Toaster({
   const directionBoundaryRef = React.useRef<HTMLSpanElement | null>(null)
   const resolvedDirection = useResolvedDirection(dir, directionBoundaryRef)
   const resolvedPosition = position ?? getToastPosition(resolvedDirection, side)
+  const closeLabel = toastOptions?.closeButtonAriaLabel ?? messages?.close ?? "Close"
   const config = React.useMemo<ToastConfig>(
-    () => ({
-      closeButton,
-      closeLabel: resolvedDirection === "rtl" ? "إغلاق" : "Close",
-    }),
-    [closeButton, resolvedDirection]
+    () => ({ closeButton, closeLabel }),
+    [closeButton, closeLabel]
   )
 
   return (
@@ -360,6 +382,7 @@ function Toaster({
       <ToastConfigContext.Provider value={config}>
         <SonnerToaster
           className={cn("toaster group", className)}
+          containerAriaLabel={messages?.notifications}
           dir={resolvedDirection}
           position={resolvedPosition}
           style={
@@ -399,5 +422,5 @@ function getToastPosition(
   return dir === "rtl" ? "top-left" : "top-right"
 }
 
-export { Toaster, toast }
-export type { ToastAction, ToastIntent, ToastOptions, ToasterProps }
+export { Toaster, arabicToastMessages, toast }
+export type { ToastAction, ToastIntent, ToastMessages, ToastOptions, ToasterProps }

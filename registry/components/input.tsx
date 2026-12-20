@@ -9,6 +9,7 @@ import {
   Remove as MaterialRemoveIcon,
 } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
+import { isSensitiveField, useInteractionSound, useTypingSound } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 import { Shortcut } from "@/components/ui/kbd"
 import {
@@ -438,6 +439,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         if (hasAnyStep) input.step = "any"
       }
       if (input.value !== previousValue) {
+        if (play && !isSensitiveField(input)) play("navigate")
         // stepUp/stepDown do not emit input events. Dispatch through the native
         // event path so React onChange and controlled-value restoration work.
         const EventConstructor = input.ownerDocument.defaultView?.Event ?? Event
@@ -445,15 +447,18 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       }
     }
 
+    const play = useInteractionSound()
+    const change = useTypingSound(onChange)
     function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
       if (!isControlled) setHasUncontrolledValue(event.currentTarget.value !== "")
-      onChange?.(event)
+      change?.(event)
     }
 
     function clearInput() {
       const input = inputRef.current
       if (!input || input.disabled || input.readOnly) return
       if (input.value !== "") {
+        if (play && !isSensitiveField(input)) play("remove")
         // Set the value through the native setter and dispatch an input event, as typing would,
         // so React onChange fires and a controlled value updates.
         const view = input.ownerDocument.defaultView

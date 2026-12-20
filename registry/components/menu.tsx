@@ -4,6 +4,7 @@ import { Slot } from "@radix-ui/react-slot"
 import { Check as CheckIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { useOpenSound, useSoundChange } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 import { useResolvedDirection } from "@/hooks/use-direction"
 
@@ -111,7 +112,11 @@ type MenuSubContentProps = React.ComponentProps<typeof DropdownMenuPrimitive.Sub
     asChild?: boolean
   }
 
-const MenuRoot = DropdownMenuPrimitive.Root
+function MenuRoot(props: MenuProps) {
+  const change = useOpenSound(props.onOpenChange)
+  return <DropdownMenuPrimitive.Root {...props} onOpenChange={change} />
+}
+
 const MenuSub = DropdownMenuPrimitive.Sub
 const MenuTrigger = DropdownMenuPrimitive.Trigger
 const MenuStaticContext = React.createContext(false)
@@ -291,6 +296,7 @@ const MenuItem = React.forwardRef<HTMLDivElement, MenuItemProps>(function MenuIt
   const isStaticMenu = React.useContext(MenuStaticContext)
   const selectedKind: MenuItemKind = kind ?? "default"
   const isDisabled = disabled
+  const select = useSoundChange(onSelect, "select")
   const switchState = findMenuItemSwitchState(children)
   const resolvedRole = role ??
     (switchState === undefined ? "menuitem" : "menuitemcheckbox")
@@ -326,7 +332,7 @@ const MenuItem = React.forwardRef<HTMLDivElement, MenuItemProps>(function MenuIt
         asChild
         checked={switchState}
         disabled={isDisabled}
-        onSelect={onSelect}
+        onSelect={select}
         textValue={textValue ?? getMenuItemTextValue(children)}
       >
         {item}
@@ -338,7 +344,7 @@ const MenuItem = React.forwardRef<HTMLDivElement, MenuItemProps>(function MenuIt
     <DropdownMenuPrimitive.Item
       asChild
       disabled={isDisabled}
-      onSelect={onSelect}
+      onSelect={select}
       textValue={textValue ?? getMenuItemTextValue(children)}
     >
       {item}
@@ -397,6 +403,7 @@ const MenuRadioItem = React.forwardRef<HTMLDivElement, MenuRadioItemProps>(funct
   ...props
 }, ref) {
   const isStaticMenu = React.useContext(MenuStaticContext)
+  const select = useSoundChange(onSelect, "select")
   const staticValue = React.useContext(MenuRadioStaticContext)
   const selectedKind: MenuItemKind = kind ?? "default"
   const staticChecked = staticValue === value
@@ -443,7 +450,7 @@ const MenuRadioItem = React.forwardRef<HTMLDivElement, MenuRadioItemProps>(funct
     <DropdownMenuPrimitive.RadioItem
       asChild
       disabled={disabled}
-      onSelect={onSelect}
+      onSelect={select}
       textValue={textValue ?? getMenuItemTextValue(children)}
       value={value}
     >

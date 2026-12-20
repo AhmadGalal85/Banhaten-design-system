@@ -8,6 +8,7 @@ import {
 } from "@nine-thirty-five/material-symbols-react/rounded/500"
 import { Circle as CircleFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
 
+import { useSoundChange } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 
 type MenubarProps = React.ComponentProps<typeof MenubarPrimitive.Root>
@@ -71,6 +72,7 @@ const Menubar = React.forwardRef<
   React.ElementRef<typeof MenubarPrimitive.Root>,
   MenubarProps
 >(function Menubar({ className, style, ...props }, ref) {
+  const change = useSoundChange(props.onValueChange, (value) => value ? "open" : "close")
   return (
     <MenubarPrimitive.Root
       data-slot="menubar"
@@ -85,6 +87,7 @@ const Menubar = React.forwardRef<
       // outline here replaces it, so the classes above apply. A caller's own style still wins.
       style={{ outline: undefined, ...style }}
       {...props}
+      onValueChange={change}
     />
   )
 })
@@ -148,6 +151,7 @@ const MenubarItem = React.forwardRef<
   React.ElementRef<typeof MenubarPrimitive.Item>,
   MenubarItemProps
 >(function MenubarItem({ className, inset, ...props }, ref) {
+  const select = useSoundChange(props.onSelect, "select")
   return (
     <MenubarPrimitive.Item
       data-inset={inset ? "true" : undefined}
@@ -155,6 +159,7 @@ const MenubarItem = React.forwardRef<
       ref={ref}
       className={cn(menuItemClassName, inset && "ps-[var(--bh-space-8xl-48)]", className)}
       {...props}
+      onSelect={select}
     />
   )
 })
@@ -163,6 +168,7 @@ const MenubarCheckboxItem = React.forwardRef<
   React.ElementRef<typeof MenubarPrimitive.CheckboxItem>,
   MenubarCheckboxItemProps
 >(function MenubarCheckboxItem({ children, className, checked, ...props }, ref) {
+  const select = useSoundChange(props.onSelect, "select")
   return (
     <MenubarPrimitive.CheckboxItem
       checked={checked}
@@ -170,6 +176,7 @@ const MenubarCheckboxItem = React.forwardRef<
       ref={ref}
       className={cn(menuItemClassName, "ps-[var(--bh-space-8xl-48)]", className)}
       {...props}
+      onSelect={select}
     >
       <span className="absolute start-[var(--bh-menu-item-content-padding)] inline-flex size-[var(--bh-space-5xl-24)] items-center justify-center">
         <MenubarPrimitive.ItemIndicator>
@@ -185,12 +192,14 @@ const MenubarRadioItem = React.forwardRef<
   React.ElementRef<typeof MenubarPrimitive.RadioItem>,
   MenubarRadioItemProps
 >(function MenubarRadioItem({ children, className, ...props }, ref) {
+  const select = useSoundChange(props.onSelect, "select")
   return (
     <MenubarPrimitive.RadioItem
       data-slot="menubar-radio-item"
       ref={ref}
       className={cn(menuItemClassName, "ps-[var(--bh-space-8xl-48)]", className)}
       {...props}
+      onSelect={select}
     >
       <span className="absolute start-[var(--bh-menu-item-content-padding)] inline-flex size-[var(--bh-space-5xl-24)] items-center justify-center">
         <MenubarPrimitive.ItemIndicator>

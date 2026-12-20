@@ -4,6 +4,7 @@ import * as React from "react"
 import { Command as CommandPrimitive } from "cmdk"
 import { Search as SearchIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
+import { useSoundChange, useTypingSound } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 
 type CommandProps = React.ComponentProps<typeof CommandPrimitive>
@@ -104,6 +105,7 @@ const CommandInput = React.forwardRef<HTMLInputElement, CommandInputProps>(
     { className, placeholder = "Search or type a command", shortcut, ...props },
     ref
   ) {
+    const edit = useTypingSound(props.onInput)
     return (
       <div
         data-slot="command-input-wrapper"
@@ -125,6 +127,7 @@ const CommandInput = React.forwardRef<HTMLInputElement, CommandInputProps>(
             className
           )}
           {...props}
+          onInput={edit}
         />
         {shortcut != null ? (
           <kbd
@@ -274,6 +277,7 @@ const CommandItem = React.forwardRef<HTMLDivElement, CommandItemProps>(
     ref
   ) {
     const hasDescription = description != null && description !== false
+    const select = useSoundChange(props.onSelect, "select")
     const setItemRef = React.useCallback(
       (node: HTMLDivElement | null) => {
         keepScrollInsideList(node)
@@ -293,6 +297,7 @@ const CommandItem = React.forwardRef<HTMLDivElement, CommandItemProps>(
           className
         )}
         {...props}
+        onSelect={select}
       >
         {icon != null ? (
           <span

@@ -7,6 +7,7 @@ import {
 } from "@nine-thirty-five/material-symbols-react/rounded/500"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { useSoundChange } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 
 const accordionVariants = cva("w-full", {
@@ -85,6 +86,11 @@ function AccordionTrigger({
   badge,
   ...props
 }: AccordionTriggerProps) {
+  const click = useSoundChange(props.onClick, (event) => {
+    const trigger = event.currentTarget
+    if (event.defaultPrevented || trigger.getAttribute("aria-disabled") === "true") return
+    return trigger.getAttribute("aria-expanded") === "true" ? "collapse" : "expand"
+  })
   const triggerDirection = dir ?? getTextDirection(children)
 
   return (
@@ -97,6 +103,7 @@ function AccordionTrigger({
           className
         )}
         {...props}
+        onClick={click}
       >
         {icon != null ? (
           <span

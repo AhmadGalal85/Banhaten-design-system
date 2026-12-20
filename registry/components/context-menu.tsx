@@ -8,6 +8,7 @@ import {
 } from "@nine-thirty-five/material-symbols-react/rounded/500"
 import { Circle as CircleFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
 
+import { useOpenSound, useSoundChange } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 
 type ContextMenuProps = React.ComponentProps<typeof ContextMenuPrimitive.Root>
@@ -46,7 +47,10 @@ type ContextMenuSubContentProps = React.ComponentPropsWithoutRef<
 >
 type ContextMenuShortcutProps = React.ComponentProps<"span">
 
-const ContextMenu = ContextMenuPrimitive.Root
+function ContextMenu(props: ContextMenuProps) {
+  const change = useOpenSound(props.onOpenChange)
+  return <ContextMenuPrimitive.Root {...props} onOpenChange={change} />
+}
 const ContextMenuTrigger = ContextMenuPrimitive.Trigger
 const ContextMenuGroup = ContextMenuPrimitive.Group
 const ContextMenuPortal = ContextMenuPrimitive.Portal
@@ -79,6 +83,7 @@ const ContextMenuItem = React.forwardRef<
   React.ElementRef<typeof ContextMenuPrimitive.Item>,
   ContextMenuItemProps
 >(function ContextMenuItem({ className, inset, ...props }, ref) {
+  const select = useSoundChange(props.onSelect, "select")
   return (
     <ContextMenuPrimitive.Item
       data-inset={inset ? "true" : undefined}
@@ -86,6 +91,7 @@ const ContextMenuItem = React.forwardRef<
       ref={ref}
       className={cn(menuItemClassName, inset && "ps-[var(--bh-space-8xl-48)]", className)}
       {...props}
+      onSelect={select}
     />
   )
 })
@@ -94,6 +100,7 @@ const ContextMenuCheckboxItem = React.forwardRef<
   React.ElementRef<typeof ContextMenuPrimitive.CheckboxItem>,
   ContextMenuCheckboxItemProps
 >(function ContextMenuCheckboxItem({ children, className, checked, ...props }, ref) {
+  const select = useSoundChange(props.onSelect, "select")
   return (
     <ContextMenuPrimitive.CheckboxItem
       checked={checked}
@@ -101,6 +108,7 @@ const ContextMenuCheckboxItem = React.forwardRef<
       ref={ref}
       className={cn(menuItemClassName, "ps-[var(--bh-space-8xl-48)]", className)}
       {...props}
+      onSelect={select}
     >
       <span className="absolute start-[var(--bh-menu-item-content-padding)] inline-flex size-[var(--bh-space-5xl-24)] items-center justify-center">
         <ContextMenuPrimitive.ItemIndicator>
@@ -116,12 +124,14 @@ const ContextMenuRadioItem = React.forwardRef<
   React.ElementRef<typeof ContextMenuPrimitive.RadioItem>,
   ContextMenuRadioItemProps
 >(function ContextMenuRadioItem({ children, className, ...props }, ref) {
+  const select = useSoundChange(props.onSelect, "select")
   return (
     <ContextMenuPrimitive.RadioItem
       data-slot="context-menu-radio-item"
       ref={ref}
       className={cn(menuItemClassName, "ps-[var(--bh-space-8xl-48)]", className)}
       {...props}
+      onSelect={select}
     >
       <span className="absolute start-[var(--bh-menu-item-content-padding)] inline-flex size-[var(--bh-space-5xl-24)] items-center justify-center">
         <ContextMenuPrimitive.ItemIndicator>

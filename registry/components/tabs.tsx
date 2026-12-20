@@ -3,6 +3,7 @@
 import * as React from "react"
 import * as TabsPrimitive from "@radix-ui/react-tabs"
 
+import { useSoundChange } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 import { useResolvedDirection } from "@/hooks/use-direction"
 
@@ -60,7 +61,12 @@ type TabsProps = Omit<
   variant?: TabsVariant
 }
 
-const TabsRoot = TabsPrimitive.Root
+const TabsRoot = React.forwardRef<React.ElementRef<typeof TabsPrimitive.Root>, TabsRootProps>(
+  function TabsRoot(props, ref) {
+    const change = useSoundChange(props.onValueChange, "navigate")
+    return <TabsPrimitive.Root {...props} ref={ref} onValueChange={change} />
+  }
+)
 
 const TabsList = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.List>,

@@ -4,6 +4,7 @@ import * as React from "react"
 import * as SwitchPrimitive from "@radix-ui/react-switch"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { useSoundChange } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 
 type ToggleSize = "sm" | "md"
@@ -64,12 +65,14 @@ const Toggle = React.forwardRef<
   React.ElementRef<typeof SwitchPrimitive.Root>,
   ToggleProps
 >(function Toggle({ className, size, ...props }, ref) {
+  const change = useSoundChange(props.onCheckedChange, (value) => value ? "switchOn" : "switchOff")
   return (
     <SwitchPrimitive.Root
       data-slot="toggle"
       ref={ref}
       className={cn(toggleVariants({ size, className }))}
       {...props}
+      onCheckedChange={change}
     >
       <SwitchPrimitive.Thumb
         data-slot="toggle-thumb"

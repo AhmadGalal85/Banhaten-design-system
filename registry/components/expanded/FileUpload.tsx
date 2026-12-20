@@ -1,5 +1,6 @@
 import { useRef, useState, type CSSProperties, type ChangeEvent, type DragEvent, type MouseEvent, type ReactNode } from "react";
 
+import { useInteractionSound } from "@/hooks/use-interaction-sound";
 import { Button } from "@/components/ui/button";
 import { Divider } from "@/components/ui/divider";
 import { Progress } from "@/components/ui/progress";
@@ -86,6 +87,7 @@ export function FileUpload({
   title,
   variant = "default",
 }: FileUploadProps) {
+  const play = useInteractionSound();
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const isHover = dropzoneState === "hover" || isDragging;
@@ -108,7 +110,8 @@ export function FileUpload({
 
   function handleInputChange(event: ChangeEvent<HTMLInputElement>) {
     const selectedFiles = event.currentTarget.files;
-    if (selectedFiles?.length) {
+    if (!disabled && selectedFiles?.length) {
+      play?.("attach");
       onDrop?.(selectedFiles);
     }
     event.currentTarget.value = "";
@@ -125,6 +128,7 @@ export function FileUpload({
     event.preventDefault();
     setIsDragging(false);
     if (event.dataTransfer.files.length) {
+      play?.("attach");
       onDrop?.(event.dataTransfer.files);
     }
   }
@@ -189,7 +193,10 @@ export function FileUpload({
               moreLabel={moreLabel}
               onCancel={onCancel}
               onMore={onMore}
-              onRemove={onRemove}
+              onRemove={onRemove && ((id) => {
+                onRemove(id);
+                play?.("remove");
+              })}
               onRetry={onRetry}
               removeLabel={removeLabel}
               retryLabel={retryLabel}

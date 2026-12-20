@@ -8,6 +8,7 @@ import {
   Remove as RemoveIcon,
 } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
+import { useInteractionSound, useSoundChange } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 
 type CheckboxCheckedState = NonNullable<
@@ -48,12 +49,14 @@ const Checkbox = React.forwardRef<
   React.ElementRef<typeof CheckboxPrimitive.Root>,
   CheckboxProps
 >(function Checkbox({ className, ...props }, ref) {
+  const change = useSoundChange(props.onCheckedChange, (value) => value ? "check" : "uncheck")
   return (
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       ref={ref}
       className={cn(checkboxVariants({ className }))}
       {...props}
+      onCheckedChange={change}
     >
       <span
         aria-hidden="true"
@@ -104,6 +107,7 @@ const CheckboxCard = React.forwardRef<HTMLButtonElement, CheckboxCardProps>(func
   type = "button",
   ...props
 }, ref) {
+  const play = useInteractionSound()
   const [uncontrolledChecked, setUncontrolledChecked] =
     React.useState(defaultChecked)
   const checkedState = checked ?? uncontrolledChecked
@@ -134,6 +138,7 @@ const CheckboxCard = React.forwardRef<HTMLButtonElement, CheckboxCardProps>(func
         const nextChecked = !isChecked
         if (!isControlled) setUncontrolledChecked(nextChecked)
         onCheckedChange?.(nextChecked)
+        play?.(nextChecked ? "check" : "uncheck")
       }}
       role="checkbox"
       ref={ref}

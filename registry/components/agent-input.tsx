@@ -10,6 +10,7 @@ import {
 } from "@nine-thirty-five/material-symbols-react/rounded/500"
 import { Stop as StopFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
 
+import { useInteractionSound, useTypingSound } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { ModelSelector } from "@/components/ui/model-selector"
@@ -159,6 +160,8 @@ const AgentInput = React.forwardRef<HTMLDivElement, AgentInputProps>(
     ref
   ) {
     const labels = { ...defaultLabels, ...labelOverrides }
+    const play = useInteractionSound()
+    const typing = useTypingSound()
     const [value, setValue] = useControllableState({
       defaultValue,
       onChange: onValueChange,
@@ -234,6 +237,7 @@ const AgentInput = React.forwardRef<HTMLDivElement, AgentInputProps>(
       )
     )
     const addFiles = (files: File[], pickerKind: AgentInputAttachment["kind"]) => {
+      if (files.length) play?.("attach")
       setAttachments([
         ...attachments,
         ...files.map((file) => ({
@@ -286,6 +290,7 @@ const AgentInput = React.forwardRef<HTMLDivElement, AgentInputProps>(
 
     const removeChip = (key: string) => {
       const chip = presence.leave(key)
+      if (chip) play?.("remove")
       if (chip?.kind === "skill") {
         setSelectedSkills(selectedSkills.filter((id) => id !== chip.skillId))
       } else if (chip?.kind === "attachment") {
@@ -312,6 +317,7 @@ const AgentInput = React.forwardRef<HTMLDivElement, AgentInputProps>(
 
     const send = () => {
       if (!sendActive) return
+      play?.("send")
       onSend?.({ attachments, model, skills: selectedSkills, text: value.trim() })
       setValue("")
       if (attachments.length > 0) setAttachments([])
@@ -391,6 +397,7 @@ const AgentInput = React.forwardRef<HTMLDivElement, AgentInputProps>(
                 disabled={disabled}
                 onBlur={slash.close}
                 onChange={(event) => {
+                  typing?.(event)
                   setValue(event.target.value)
                   if (enhancement.phase === "enhanced") enhancement.reset()
                   slash.detect(event.target.value, event.target.selectionStart)

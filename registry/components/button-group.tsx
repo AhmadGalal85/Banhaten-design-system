@@ -2,6 +2,7 @@ import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { useInteractionSound } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 
 type ButtonGroupSize = "sm" | "md" | "lg"
@@ -413,6 +414,7 @@ const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>(
     },
     ref
   ) {
+    const play = useInteractionSound()
     const controlled = value !== undefined
     const [internalValue, setInternalValue] = React.useState<ToggleGroupValue>(
       defaultValue ?? (type === "multiple" ? [] : "")
@@ -426,8 +428,9 @@ const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>(
       (nextValue: ToggleGroupValue) => {
         if (!controlled) setInternalValue(nextValue)
         onValueChange?.(nextValue)
+        play?.("navigate")
       },
-      [controlled, onValueChange]
+      [controlled, onValueChange, play]
     )
 
     const context = React.useMemo<ToggleGroupContextValue>(

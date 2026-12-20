@@ -6,6 +6,7 @@ import {
   Close as MaterialCloseIcon,
 } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
+import { useTypingSound } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 
 type TextareaState = "placeholder" | "filled" | "disabled"
@@ -189,6 +190,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     },
     ref
   ) => {
+    const change = useTypingSound(props.onChange)
     const generatedId = React.useId()
     const textareaId = id || generatedId
     const helperId = `${textareaId}-helper`
@@ -289,6 +291,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
             defaultValue={inferredDefaultValue}
             className={cn(textareaControl({ type }), textareaClassName)}
             {...props}
+            onChange={change}
           />
         </div>
 

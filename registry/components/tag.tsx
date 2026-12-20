@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import {
@@ -6,6 +8,7 @@ import {
 } from "@nine-thirty-five/material-symbols-react/rounded/500"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { useSoundChange } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 
 type TagType = "simple" | "dot" | "flag" | "avatar" | "icon"
@@ -412,6 +415,7 @@ function TagCloseButton({
   label?: string
   offset?: boolean
 }) {
+  const click = useSoundChange(props.onClick, (event) => event.defaultPrevented ? undefined : "remove")
   return (
     <button
       aria-label={label}
@@ -425,6 +429,7 @@ function TagCloseButton({
         className
       )}
       {...props}
+      onClick={click}
     >
       <CloseIcon
         aria-hidden="true"

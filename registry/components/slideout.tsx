@@ -6,6 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { Close as CloseIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Button } from "@/components/ui/button"
+import { useOpenSound } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 
 type SlideoutSide = "start" | "end" | "top" | "bottom"
@@ -147,7 +148,10 @@ const SlideoutContext = React.createContext<SlideoutContextValue>({
   showCloseButton: true,
 })
 
-const Slideout = DialogPrimitive.Root
+function Slideout(props: SlideoutProps) {
+  const change = useOpenSound(props.onOpenChange)
+  return <DialogPrimitive.Root {...props} onOpenChange={change} />
+}
 const SlideoutTrigger = DialogPrimitive.Trigger
 const SlideoutClose = DialogPrimitive.Close
 const SlideoutPortal = DialogPrimitive.Portal

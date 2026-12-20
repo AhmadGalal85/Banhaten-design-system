@@ -8,6 +8,7 @@ import {
 } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Label } from "@/components/ui/label"
+import { useSoundChange } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 
 type NativeSelectSize = "sm" | "md"
@@ -120,6 +121,7 @@ const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProps>(
     },
     ref
   ) {
+    const change = useSoundChange(props.onChange, "select")
     const generatedId = React.useId()
     const selectId = triggerId ?? generatedId
     const helperId = `${selectId}-helper`
@@ -166,6 +168,7 @@ const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProps>(
               selectClassName
             )}
             {...props}
+            onChange={change}
           >
             {options?.map((option) => (
               <option
