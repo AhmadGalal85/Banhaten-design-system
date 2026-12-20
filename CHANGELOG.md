@@ -6,6 +6,8 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ### Added
 
+- `SoundProvider` (beta) adds 21 original Web Audio cues for controls, typing, navigation and notifications. Sound is off by default. Try the controls in Foundation → Sounds, adjust the mix or mute individual cues.
+- `Confetti` (beta) celebrates a milestone with a single burst. Choose `sm`, `md`, `lg` or `xl`, then adjust the launch point, colors, counts and motion. Increment `burst` to replay or set `progress` to hold a frame. The effect respects reduced motion and mirrors start and end in RTL.
 - CLI: `banhaten init` points coding agents at the usage rules. It adds a short Banhaten section to `AGENTS.md` and an `@.banhaten/USAGE.md` import to `CLAUDE.md`, creating either file if it is missing and leaving one that already mentions `.banhaten/USAGE.md` alone. Without a pointer, agents never read the rules.
 - CLI: `banhaten docs` takes several components (`banhaten docs input select date-picker`) and prints each page; `--json` returns an array. Agents used to loop over the command one name at a time. An unknown name no longer costs the other pages: they print, then the command fails naming it, with a hint when it is a file name (`table-elements` → `table`).
 - CLI: `banhaten view <component> --file examples/<name>.tsx` and the MCP `get_component_source` tool read a component's examples, such as the collection filter bar recipe. Asking for a file the component does not have now lists the files it does have.
@@ -29,6 +31,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ### Changed
 
+- `Scrubber` keeps the label and value readable by splitting the handle into two short marks above and below the text. They rejoin as the handle moves clear.
 - **Button** takes the Weaver padding: a leading or trailing icon sits 4px closer to the edge than a label, so a button keeps its shape when the icon is removed. A label sits 10, 12, 14 and 16px from the edge on `sm`, `md`, `default`/`lg` and `xl`/`2xl` (it was 12, 12, 16 and 16), and an icon 6, 8, 10 and 12px (new tokens `--bh-button-{sm,md,lg,xl}-icon-inset`). The icon-to-label gap stays 6px on `sm` and 8px elsewhere. Toolbar buttons follow. Pills keep their round-end offsets, so a `md` pill is still 16 / 16 with text and 8 / 16 with a leading icon. Icon-only sizes and the inline Link Button are unchanged. The Figma Button set matches.
 - Area charts start their fade at 30% instead of 15% (`--bh-chart-area-opacity`), and flat (non-gradient) area fills are 30% too. `EChartTheme.opacity` has a new `areaFill` for this; `opacity.area` stays 15% for pattern tiles, duotone bars, radar areas and the brush background.
 - Icons use Material Symbols Rounded at weight 500 instead of 400: every component, example and template imports from `@nine-thirty-five/material-symbols-react/rounded/500` (and `/rounded/500/filled`). The glyphs are drawn for 24px; at our 20px default the 400 strokes came out thin and, at 150% screen scaling, blurred, worst in the lighter icon colour beside text. Code you copied from earlier examples keeps working with `/rounded`, but mixing the two weights on one screen will look uneven.
@@ -40,6 +43,15 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ### Fixed
 
+- Patched the playground build dependencies and the CLI’s version parser. Workspace matching now uses picomatch to retain Node 18.18 support.
+- Matched the Gray starting theme and color roles across Figma and React. Increased contrast for enabled placeholders, dark danger actions and dark Blue and Purple links. The playground checks control states on page and raised surfaces.
+- The guide and CLI find components by Arabic names. Example links preserve appearance, language and direction. The Code tab includes local media and helpers, flags unreleased dependencies and offers three bilingual starters.
+- `InputOTP` accepts Western, Arabic-Indic and Eastern Arabic-Indic digits, preserves them through submission and checks the slot pattern before completion. Focus advances immediately during fast entry. Pass `arabicInputOTPMessages` for Arabic slot names.
+- `DatePicker`, `DateRangePicker`, `Calendar` and `RangeCalendar` accept a `locale` for Gregorian dates. Arabic locales also translate weekday names, navigation, presets, time prompts and accessible date labels.
+- `Pagination` calculates Arabic captions and summaries from the current page, `totalItems` and `pageSize` or a supplied `pageCount`.
+- `Modal` and `ConfirmModal` use clearer Arabic labels for the opt-out checkbox, primary and secondary actions and pending confirmation.
+- `Toaster` uses `messages={arabicToastMessages}` for the notification region and close button. RTL alone now leaves the close button in English.
+- `Autocomplete` matches Arabic names across common vowel marks, tatweel and alef variants. Pass `arabicAutocompleteMessages` for empty results and remove buttons.
 - `DataChart` and `EChart` honour a height class: `className="h-[240px]"` used to be ignored and every chart rendered 288px tall, because the default height lived in unlayered CSS. The 288px default is now a utility class that a caller's `h-*` replaces.
 - `Accordion` `default` and `bordered` variants draw their 1px row dividers again. tailwind-merge read the item's border color class as a border width and dropped the width class, so the dividers were 0px.
 - Small `Tooltip` text wraps after 240px (`--bh-tooltip-sm-max-width`). It never wrapped before, so a sentence ran out as one long line as wide as the viewport.

@@ -156,7 +156,7 @@ completeness.
 
 ## Documentation
 
-Primary docs live in the playground and render live registry-backed previews, install commands, source snippets, API tables, registry files, RTL behavior, and copyable code panels. The playground also includes a Templates tier with 60 searchable page, flow, and widget compositions built from current Banhaten tokens and components.
+Primary docs live in the playground and render live registry-backed previews, install commands, source snippets, API tables, registry files, RTL behavior, and copyable code panels. Open Showcase → Examples for screen compositions. Start with sign-in, filtered results or settings, then explore the visual references.
 
 Markdown docs live in `docs/design-system/components`. They are checked for install, API, examples, token contract, RTL rules, and accessibility sections.
 
@@ -174,11 +174,13 @@ npm run playground:dev
 
 ## Components
 
+Try [Sounds](docs/design-system/components/sounds.md) under **Foundation → Sounds** in the playground. Preview 21 locally synthesized cues or turn on **Interface sounds** to hear them in components. Feedback is off by default. Applications can opt in with `SoundProvider`.
+
 The registry includes core primitives such as Button, Input, Select, Field, Modal, Slideout, Sidebar, Menu, Tabs, Toast, Table, and Chart. It also includes Banhaten-specific and product-oriented components such as Attribute, Radio Card, Tag, Toolbar, Timeline, Banner, File Upload, Page Header, Command Bar, Activity Feed, and Steps.
 
 Expanded components are larger app compositions. They are installed through the same CLI but documented as a separate tier because their layout contracts are broader than primitive controls.
 
-Templates sit above those reusable components and patterns. They demonstrate realistic page, flow, and widget assemblies without claiming product behavior or generated-file ownership; candidates become installable blocks only after their APIs and state contracts stabilize.
+Showcase examples combine these components into screens. Each Code tab lists registry dependencies and provides self-contained screen source. Starters demonstrate interaction states with local example data. Connect real authentication and persistence in your application.
 
 ## Third-Party Libraries
 
