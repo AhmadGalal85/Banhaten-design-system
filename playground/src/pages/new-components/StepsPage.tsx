@@ -133,7 +133,7 @@ const baseItemsCode = `const items: StepItem[] = [
 
 `
 
-const baseCode = `import { Steps, type StepItem } from "@/banban-components/Steps"
+const baseCode = `import { Steps, type StepItem } from "@/components/ui/expanded/Steps"
 
 ${baseItemsCode}export function StepsBase() {
   return <Steps items={items} />

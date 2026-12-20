@@ -170,14 +170,14 @@ const variantMatrixCode = `<div className="grid gap-3 sm:grid-cols-2 xl:grid-col
       <Button data-size="md" data-variant={variant.id} variant={variant.id}>
         {variant.label}
       </Button>
-      <div dir="rtl" className="mt-4">
+      <div dir="rtl" lang="ar" className="mt-4">
         <Button variant={variant.id}>{variant.arabic}</Button>
       </div>
     </div>
   ))}
 </div>`
 
-const rtlCode = `<div dir="rtl" className="flex flex-wrap items-center gap-3">
+const rtlCode = `<div dir="rtl" lang="ar" className="flex flex-wrap items-center gap-3">
   <Button>إرسال</Button>
   <Button variant="secondary">حفظ</Button>
   <Button variant="outline">
@@ -569,7 +569,7 @@ const buttonAlternatives: DocAlternative[] = [
     title: "Right to left",
     code: rtlCode,
     children: (
-      <div dir="rtl" className="flex flex-wrap items-center gap-3">
+      <div dir="rtl" lang="ar" className="flex flex-wrap items-center gap-3">
         <Button data-audit-button data-variant="default" data-size="md">
           إرسال
         </Button>
@@ -639,8 +639,8 @@ const buttonAlternatives: DocAlternative[] = [
       "Default, hover, pressed, focused, and disabled for every variant, reproduced from the Figma button matrix.",
     code: statesCode,
     children: (
-      <div className="w-full min-w-0 overflow-x-auto rounded-md border border-border">
-        <div className="grid grid-cols-[8rem_repeat(5,minmax(0,1fr))] gap-px bg-border text-sm">
+      <div role="region" aria-label="Button states" tabIndex={0} className="w-full min-w-0 overflow-x-auto rounded-md border border-border">
+        <div className="grid min-w-max grid-cols-[8rem_repeat(5,minmax(7rem,1fr))] gap-px bg-border text-sm">
           <div className="bg-card px-3 py-2 font-medium">Style</div>
           {buttonStates.map((state) => (
             <div key={state.id} className="bg-card px-3 py-2 font-medium">
@@ -702,7 +702,7 @@ function VariantPreview({ variant }: { variant: ButtonVariant }) {
           {variant.label}
         </Button>
       </div>
-      <div dir="rtl" className="mt-4 flex items-center justify-between gap-3">
+      <div dir="rtl" lang="ar" className="mt-4 flex items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">{variant.arabic}</p>
         <Button variant={variant.id}>{variant.arabic}</Button>
       </div>

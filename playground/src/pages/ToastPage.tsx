@@ -1,8 +1,9 @@
 import * as React from "react"
 
 import { Button } from "@/components/ui/button"
-import { Toaster, toast } from "@/components/ui/toast"
+import { arabicToastMessages, Toaster, toast } from "@/components/ui/toast"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
+import type { Direction } from "./shared/inspector"
 
 // Rendered through the shared shell, which appends RegistryComponentDocs
 // (installation, usage, composition, API reference, RTL, live variants).
@@ -182,12 +183,14 @@ return (
   </>
 )`
 
-const rtlCode = `// A second Toaster next to your main one needs its own id.
+const rtlCode = `import { arabicToastMessages, Toaster, toast } from "@/components/ui/toast"
+
+// A second Toaster next to your main one needs its own id.
 const rtlToasterId = "rtl-toasts"
 
 return (
   <>
-    <div dir="rtl" className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
+    <div dir="rtl" lang="ar" className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
       <Button
         size="md"
         onClick={() =>
@@ -230,7 +233,7 @@ return (
         دعوة مالك
       </Button>
     </div>
-    <Toaster containerAriaLabel="الإشعارات" dir="rtl" id={rtlToasterId} />
+    <Toaster dir="rtl" id={rtlToasterId} messages={arabicToastMessages} />
   </>
 )`
 
@@ -272,12 +275,12 @@ function ToastDocsProvider({ children }: { children: React.ReactNode }) {
       {children}
       <Toaster side={side} />
       {/* Its own name, so the two notification landmarks stay distinct. */}
-      <Toaster containerAriaLabel="الإشعارات" dir="rtl" id={rtlToasterId} />
+      <Toaster dir="rtl" id={rtlToasterId} messages={arabicToastMessages} />
     </ToasterConfigContext.Provider>
   )
 }
 
-export function ToastPage() {
+export function ToastPage({ direction }: { direction: Direction }) {
   return (
     <ToastDocsProvider>
       <ComponentDocPage
@@ -285,8 +288,20 @@ export function ToastPage() {
         title="Toast"
         description="A short message that pops up to confirm an action, then goes away."
         base={{
-          children: <ToastBaseDemo />,
-          code: baseCode,
+          children: direction === "rtl" ? (
+            <Button onClick={() => toast("أُرسل طلب الإجازة", { toasterId: rtlToasterId })}>
+              عرض الإشعار
+            </Button>
+          ) : <ToastBaseDemo />,
+          code: direction === "rtl"
+            ? `import { Button } from "@/components/ui/button"
+import { arabicToastMessages, Toaster, toast } from "@/components/ui/toast"
+
+<>
+  <Button onClick={() => toast("أُرسل طلب الإجازة")}>عرض الإشعار</Button>
+  <Toaster dir="rtl" messages={arabicToastMessages} />
+</>`
+            : baseCode,
           description:
             "A default-intent toast fired from a single trigger. One Toaster is mounted for this page and every example below fires into that same stack.",
         }}
@@ -513,7 +528,7 @@ function ToastPlacementDemo() {
 
 function ToastRtlDemo() {
   return (
-    <div dir="rtl" className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
+    <div dir="rtl" lang="ar" className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
       <Button
         size="md"
         onClick={() =>

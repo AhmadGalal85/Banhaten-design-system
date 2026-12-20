@@ -18,7 +18,7 @@ const colors: SparklineColor[] = [
 
 const changeText: Partial<Record<SparklineColor, string>> = {
   danger: "text-[var(--bh-content-danger-default)]",
-  success: "text-[var(--bh-content-success-default)]",
+  success: "text-[var(--bh-content-success-strong)]",
 }
 
 const themes: { color: SparklineColor; change: string; data: number[]; mentions: string; name: string }[] = [
@@ -91,7 +91,7 @@ ${colors.map((color) => `  <Sparkline color="${color}" data={data} />`).join("\n
   <li className="flex items-center gap-[var(--bh-space-xl-12)] py-[var(--bh-space-md-8)]">
     <span className="flex-1 text-[var(--bh-content-default)]">Delivery speed</span>
     <span className="tabular-nums text-[var(--bh-content-muted)]">1,284</span>
-    <span className="tabular-nums text-[var(--bh-content-success-default)]">+18%</span>
+    <span className="tabular-nums text-[var(--bh-content-success-strong)]">+18%</span>
     <Sparkline color="success" data={[12, 18, 15, 22, 19, 27, 31, 29, 36]} height={20} width={64} />
   </li>
 </ul>`,

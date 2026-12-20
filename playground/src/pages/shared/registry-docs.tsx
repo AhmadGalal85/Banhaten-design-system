@@ -1,10 +1,6 @@
 /// <reference types="vite/client" />
 
 import * as React from "react"
-import {
-  Check as CheckIcon,
-  ContentCopy as ContentCopyIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -32,6 +28,7 @@ import {
   type RegistryExportFile,
   type RegistrySupportedExportModule,
 } from "./registry-export-contract"
+import { usePackageManager } from "../../app/package-manager"
 import { RegistryLivePreview } from "./registry-live-previews"
 
 type RegistryComponent = RegistryExportComponent & {
@@ -223,6 +220,7 @@ function RegistryPreviewContent({
 
 /** The CLI command and the import lines: everything needed to start using it. */
 export function RegistryInstallationSection({ componentId }: { componentId: string }) {
+  const { cli, manager } = usePackageManager()
   const component = getRegistryComponent(componentId)
 
   if (!component) {
@@ -232,8 +230,23 @@ export function RegistryInstallationSection({ componentId }: { componentId: stri
   return (
     <DocsSection id={`${componentId}-installation`} title="Installation">
       <div className="grid min-w-0 gap-3 [&>*]:min-w-0">
-        <CodeBlock compact code={`npx banhaten add ${componentId}`} language="bash" />
-        <CodeBlock compact code={buildRegistryImportSnippet(component)} />
+        {component.since === "unreleased" ? (
+          <p className="text-sm text-muted-foreground">
+            Preview only. This component will be available to install after its first npm release.
+          </p>
+        ) : (
+          <>
+            <CodeBlock compact code={`${cli} add ${componentId}\n${manager.install}`} language="bash" />
+            <CodeBlock compact code={buildRegistryImportSnippet(component)} />
+          </>
+        )}
+        {componentId === "button" && (
+          <p className="text-sm leading-6 text-muted-foreground">
+            Both libraries start at md (36 px), with icons off. Use sm (32 px) for compact rows,
+            lg (40 px) for standalone forms or xl (48 px) for prominent actions. The 2xl (52 px)
+            size is available in React only.
+          </p>
+        )}
       </div>
     </DocsSection>
   )
@@ -376,6 +389,14 @@ export function RegistryPageActions({ componentId }: { componentId: string }) {
           </Badge>
         </span>
       )}
+      {component.since === "unreleased" && <Badge color="amber">Unreleased</Badge>}
+      {component.figma?.page && (
+        <Button asChild size="sm" variant="outline">
+          <a href={component.figma.components?.[0]?.url ?? component.figma.page} rel="noreferrer" target="_blank">
+            Open in Figma
+          </a>
+        </Button>
+      )}
       <CopyPageButton markdownUrl={agentDocUrl(componentId)} />
     </div>
   )
@@ -397,9 +418,18 @@ function CopyPageButton({ markdownUrl }: { markdownUrl: string }) {
   const copyPage = async () => {
     let next: CopyState = "copied"
     try {
-      const response = await fetch(markdownUrl)
-      if (!response.ok) throw new Error(`${markdownUrl} returned ${response.status}`)
-      await window.navigator.clipboard.writeText(await response.text())
+      const markdown = fetch(markdownUrl).then((response) => {
+        if (!response.ok) throw new Error(`${markdownUrl} returned ${response.status}`)
+        return response.text()
+      })
+      // Safari needs the write to start inside the click, before the fetch settles.
+      if (typeof ClipboardItem !== "undefined" && navigator.clipboard?.write) {
+        await navigator.clipboard.write([new ClipboardItem({
+          "text/plain": markdown.then((value) => new Blob([value], { type: "text/plain" })),
+        })])
+      } else {
+        await navigator.clipboard.writeText(await markdown)
+      }
     } catch {
       next = "failed"
     }
@@ -419,7 +449,6 @@ function CopyPageButton({ markdownUrl }: { markdownUrl: string }) {
       type="button"
       variant="outline"
     >
-      {state === "copied" ? <CheckIcon aria-hidden="true" /> : <ContentCopyIcon aria-hidden="true" />}
       <span aria-live="polite">{label}</span>
     </Button>
   )
@@ -501,8 +530,8 @@ function getAccessibilityStatusRows(status: AccessibilityStatus): AccessibilityS
         </>
       ),
       key: "automated",
-      passes: true,
-      status: "Passes in CI",
+      passes: false,
+      status: "Covered by CI",
     },
     {
       check: "Keyboard",
@@ -529,8 +558,8 @@ function getAccessibilityStatusRows(status: AccessibilityStatus): AccessibilityS
         </div>
       ),
       key: "rtl",
-      passes: true,
-      status: "Passes in CI",
+      passes: false,
+      status: "Covered by CI",
     },
     {
       check: "Screen reader",

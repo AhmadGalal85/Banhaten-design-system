@@ -556,12 +556,15 @@ const codeTokenColors: Record<CodeTokenKind, string | undefined> = {
  */
 export function CodeBlock({
   code,
+  displayCode = code,
   collapsed = false,
   compact = false,
   embedded = false,
   language = "tsx",
 }: {
   code: string
+  /** Omit long embedded media from the preview. The clipboard keeps the full source. */
+  displayCode?: string
   /** Show only the first lines, clipped; the caller offers the way to expand. */
   collapsed?: boolean
   compact?: boolean
@@ -569,20 +572,23 @@ export function CodeBlock({
   language?: string
 }) {
   const [copied, setCopied] = React.useState(false)
+  const [copyFailed, setCopyFailed] = React.useState(false)
   const codeRef = React.useRef<HTMLElement>(null)
   const lines = React.useMemo(
-    () => splitTokenLines(tokenizeCode(code, language)),
-    [code, language]
+    () => splitTokenLines(tokenizeCode(displayCode, language)),
+    [displayCode, language]
   )
   const singleLine = lines.length === 1
   const numbered = !compact && lines.length > 1
   const gutterWidth = `${String(lines.length).length}ch`
 
   const copyCode = async () => {
+    setCopyFailed(false)
     try {
       await window.navigator.clipboard.writeText(code)
     } catch {
-      if (codeRef.current) window.getSelection()?.selectAllChildren(codeRef.current)
+      if (displayCode !== code) setCopyFailed(true)
+      else if (codeRef.current) window.getSelection()?.selectAllChildren(codeRef.current)
       return
     }
 
@@ -592,6 +598,7 @@ export function CodeBlock({
 
   return (
     <div className="relative min-w-0" dir="ltr">
+      {copyFailed && <p role="status" className="px-4 py-3 pe-14 text-sm">Clipboard blocked. Use Download TSX for the complete file.</p>}
       <Button
         aria-label={copied ? "Code copied" : "Copy code"}
         className={`absolute z-[var(--bh-z-raised)] size-7 bg-[var(--bh-bg-muted)] text-muted-foreground hover:text-foreground [&_svg]:size-4 ${

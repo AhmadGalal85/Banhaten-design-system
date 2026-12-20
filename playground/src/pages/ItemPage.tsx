@@ -254,7 +254,7 @@ const itemAlternatives: DocAlternative[] = [
   {
     id: "navigation",
     title: "Navigation",
-    code: `<ItemGroup aria-label="Settings">
+    code: `<ItemGroup role="group" aria-label="Settings">
   <Item asChild>
     <a href="#billing">
       <ItemMedia><CreditCardIcon /></ItemMedia>
@@ -290,7 +290,7 @@ const itemAlternatives: DocAlternative[] = [
   </Item>
 </ItemGroup>`,
     children: (
-      <ItemGroup aria-label="Settings" className="w-full max-w-[var(--bh-width-md-448)]">
+      <ItemGroup role="group" aria-label="Settings" className="w-full max-w-[var(--bh-width-md-448)]">
         <Item asChild>
           <a href="#billing">
             <ItemMedia><CreditCardIcon /></ItemMedia>
@@ -330,7 +330,7 @@ const itemAlternatives: DocAlternative[] = [
   {
     id: "title-only",
     title: "Title only",
-    code: `<ItemGroup aria-label="Account" size="sm">
+    code: `<ItemGroup role="group" aria-label="Account" size="sm">
   <Item asChild>
     <a href="#profile">
       <ItemMedia><PersonIcon /></ItemMedia>
@@ -353,7 +353,7 @@ const itemAlternatives: DocAlternative[] = [
   </Item>
 </ItemGroup>`,
     children: (
-      <ItemGroup aria-label="Account" className="w-full max-w-[var(--bh-width-md-448)]" size="sm">
+      <ItemGroup role="group" aria-label="Account" className="w-full max-w-[var(--bh-width-md-448)]" size="sm">
         <Item asChild>
           <a href="#profile">
             <ItemMedia><PersonIcon /></ItemMedia>
@@ -516,7 +516,7 @@ const itemAlternatives: DocAlternative[] = [
   {
     id: "checkbox-list",
     title: "Checkbox list",
-    code: `<ItemGroup aria-label="Notify me by">
+    code: `<ItemGroup role="group" aria-label="Notify me by">
   <Item asChild>
     <label>
       <ItemMedia variant="default"><Checkbox defaultChecked /></ItemMedia>
@@ -537,7 +537,7 @@ const itemAlternatives: DocAlternative[] = [
   </Item>
 </ItemGroup>`,
     children: (
-      <ItemGroup aria-label="Notify me by" className="w-full max-w-[var(--bh-width-md-448)]">
+      <ItemGroup role="group" aria-label="Notify me by" className="w-full max-w-[var(--bh-width-md-448)]">
         <Item asChild>
           <label>
             <ItemMedia variant="default"><Checkbox defaultChecked /></ItemMedia>
@@ -809,8 +809,8 @@ const itemAlternatives: DocAlternative[] = [
     id: "rtl",
     title: "Right to left",
     code: `<div dir="rtl">
-  <ItemGroup aria-label="الإعدادات">
-    <Item role="listitem">
+  <ItemGroup role="group" aria-label="الإعدادات" lang="ar">
+    <Item>
       <ItemMedia><RocketLaunchIcon /></ItemMedia>
       <ItemContent>
         <ItemTitle>إشعارات النشر</ItemTitle>
@@ -832,8 +832,8 @@ const itemAlternatives: DocAlternative[] = [
 </div>`,
     children: (
       <div className="w-full max-w-[var(--bh-width-md-448)]" dir="rtl">
-        <ItemGroup aria-label="الإعدادات">
-          <Item role="listitem">
+        <ItemGroup role="group" aria-label="الإعدادات" lang="ar">
+          <Item>
             <ItemMedia><RocketLaunchIcon /></ItemMedia>
             <ItemContent>
               <ItemTitle>إشعارات النشر</ItemTitle>

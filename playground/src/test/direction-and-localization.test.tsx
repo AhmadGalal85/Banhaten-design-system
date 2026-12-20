@@ -9,6 +9,11 @@ import {
   arabicAlertMessages,
 } from "@/components/ui/alert"
 import {
+  arabicAutocompleteMessages,
+  Autocomplete,
+  defaultFilterOptions,
+} from "@/components/ui/autocomplete"
+import {
   arabicCarouselMessages,
   Carousel,
   CarouselContent,
@@ -30,6 +35,7 @@ import {
   arabicSocialButtonMessages,
   SocialButton,
 } from "@/components/ui/social-button"
+import { arabicToastMessages, Toaster, toast } from "@/components/ui/toast"
 import {
   DirectionProvider,
   useResolvedDirection,
@@ -226,6 +232,55 @@ describe("direction resolution", () => {
 })
 
 describe("direction and localization boundaries", () => {
+  it("matches Arabic names without changing their spelling or submitted value", () => {
+    const person = { label: "أَحْــمَد جلال", value: "ahmed", keywords: ["الإدارة"] }
+    const options = [person, { label: "مريم", value: "maryam" }]
+    expect(defaultFilterOptions(options, "احمد")).toEqual([person])
+    expect(defaultFilterOptions(options, "اَلادارة")).toEqual([person])
+    expect(defaultFilterOptions(options, "مَرْيَم")).toEqual([options[1]])
+    expect(person.label).toBe("أَحْــمَد جلال")
+    expect(person.value).toBe("ahmed")
+  })
+
+  it("localizes empty results and selected tag actions independently of direction", () => {
+    render(
+      <Autocomplete
+        defaultInputValue="unknown"
+        defaultOpen
+        defaultValue={["ahmed"]}
+        dir="ltr"
+        label="المالك"
+        messages={arabicAutocompleteMessages}
+        options={[{ label: "أحمد جلال", value: "ahmed" }]}
+        selectionMode="multiple"
+      />
+    )
+    expect(screen.getByRole("status")).toHaveTextContent("لا توجد نتائج")
+    expect(screen.getByRole("button", { name: "إزالة أحمد جلال" })).toBeInTheDocument()
+  })
+
+  it("uses the toast catalog for both the landmark and the close button", async () => {
+    const { rerender } = render(<Toaster dir="rtl" />)
+    const id = toast("Saved")
+    try {
+      expect(await screen.findByRole("button", { name: "Close" })).toBeInTheDocument()
+      rerender(<Toaster dir="ltr" messages={arabicToastMessages} />)
+      expect(screen.getByRole("region", { name: /الإشعارات/ })).toBeInTheDocument()
+      expect(screen.getByRole("button", { name: "إغلاق" })).toBeInTheDocument()
+      rerender(
+        <Toaster
+          containerAriaLabel="التنبيهات"
+          messages={arabicToastMessages}
+          toastOptions={{ closeButtonAriaLabel: "إخفاء" }}
+        />
+      )
+      expect(screen.getByRole("region", { name: /التنبيهات/ })).toBeInTheDocument()
+      expect(screen.getByRole("button", { name: "إخفاء" })).toBeInTheDocument()
+    } finally {
+      toast.dismiss(id)
+    }
+  })
+
   it("keeps English defaults under RTL, including Hebrew-compatible surfaces", async () => {
     const { container } = render(
       <DirectionProvider dir="rtl">

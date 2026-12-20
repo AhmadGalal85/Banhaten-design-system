@@ -152,7 +152,8 @@ for (const pageId of documentedRegistryPages) {
 
   if (usesSharedDocs) {
     assert.ok(
-      registryDocsSource.includes("npx banhaten add ${componentId}"),
+      registryDocsSource.includes('component.since === "unreleased"') &&
+        registryDocsSource.includes("${cli} add ${componentId}"),
       `${pageId} docs must include a shared installation command`
     )
   } else {
