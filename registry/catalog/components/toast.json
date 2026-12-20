@@ -27,6 +27,7 @@
       "source": "components/toast.tsx",
       "values": [
         "Toaster",
+        "arabicToastMessages",
         "toast"
       ]
     }
@@ -61,6 +62,7 @@
   ],
   "rtl": {
     "inheritsDirection": true,
+    "messages": "Pass arabicToastMessages to Toaster for Arabic notification and close labels. Direction controls placement only.",
     "placement": "side=\"end\" resolves to top-right in LTR and top-left in RTL; side=\"start\" resolves to the opposite edge.",
     "textDirection": "Toast content inherits the Toaster direction and uses tokenized typography classes."
   },

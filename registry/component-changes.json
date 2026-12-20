@@ -319,6 +319,13 @@
     ],
     "autocomplete": [
       {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "`Autocomplete` matches Arabic names across common vowel marks, tatweel and alef variants. Pass `arabicAutocompleteMessages` for empty results and remove buttons.",
+        "details": []
+      },
+      {
         "version": "0.5.0",
         "date": "2026-10-16",
         "type": "Changed",
@@ -798,6 +805,15 @@
         "details": []
       }
     ],
+    "confetti": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`Confetti` (beta) celebrates a milestone with a single burst. Choose `sm`, `md`, `lg` or `xl`, then adjust the launch point, colors, counts and motion. Increment `burst` to replay or set `progress` to hold a frame. The effect respects reduced motion and mirrors start and end in RTL.",
+        "details": []
+      }
+    ],
     "context-menu": [
       {
         "version": "0.12.0",
@@ -826,6 +842,13 @@
       }
     ],
     "date-picker": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "`DatePicker`, `DateRangePicker`, `Calendar` and `RangeCalendar` accept a `locale` for Gregorian dates. Arabic locales also translate weekday names, navigation, presets, time prompts and accessible date labels.",
+        "details": []
+      },
       {
         "version": "0.12.0",
         "date": "2026-11-17",
@@ -1080,7 +1103,15 @@
         "details": []
       }
     ],
-    "input-otp": [],
+    "input-otp": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "`InputOTP` accepts Western, Arabic-Indic and Eastern Arabic-Indic digits, preserves them through submission and checks the slot pattern before completion. Focus advances immediately during fast entry. Pass `arabicInputOTPMessages` for Arabic slot names.",
+        "details": []
+      }
+    ],
     "item": [
       {
         "version": "0.2.0",
@@ -1175,6 +1206,13 @@
       }
     ],
     "modal": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "`Modal` and `ConfirmModal` use clearer Arabic labels for the opt-out checkbox, primary and secondary actions and pending confirmation.",
+        "details": []
+      },
       {
         "version": "0.14.0",
         "date": "2026-11-30",
@@ -1292,6 +1330,13 @@
       }
     ],
     "pagination": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "`Pagination` calculates Arabic captions and summaries from the current page, `totalItems` and `pageSize` or a supplied `pageCount`.",
+        "details": []
+      },
       {
         "version": "0.14.0",
         "date": "2026-11-30",
@@ -1682,6 +1727,13 @@
     ],
     "slider": [
       {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "`Scrubber` keeps the label and value readable by splitting the handle into two short marks above and below the text. They rejoin as the handle moves clear.",
+        "details": []
+      },
+      {
         "version": "0.14.0",
         "date": "2026-11-30",
         "type": "Changed",
@@ -1751,6 +1803,15 @@
         "date": "2026-11-17",
         "type": "Changed",
         "text": "**Social Button**: buttons fit their label instead of using fixed widths.",
+        "details": []
+      }
+    ],
+    "sounds": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`SoundProvider` (beta) adds 21 original Web Audio cues for controls, typing, navigation and notifications. Sound is off by default. Try the controls in Foundation → Sounds, adjust the mix or mute individual cues.",
         "details": []
       }
     ],
@@ -1963,6 +2024,13 @@
       }
     ],
     "toast": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "`Toaster` uses `messages={arabicToastMessages}` for the notification region and close button. RTL alone now leaves the close button in English.",
+        "details": []
+      },
       {
         "version": "0.14.0",
         "date": "2026-11-30",

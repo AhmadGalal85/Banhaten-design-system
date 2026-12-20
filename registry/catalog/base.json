@@ -20,6 +20,10 @@
       "target": "{{hooks}}/use-controllable-state.ts"
     },
     {
+      "source": "hooks/use-interaction-sound.ts",
+      "target": "{{hooks}}/use-interaction-sound.ts"
+    },
+    {
       "source": "hooks/use-listbox-navigation.ts",
       "target": "{{hooks}}/use-listbox-navigation.ts"
     },

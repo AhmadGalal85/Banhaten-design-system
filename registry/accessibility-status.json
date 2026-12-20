@@ -626,6 +626,16 @@
       ],
       "rtl": []
     },
+    "confetti": {
+      "keyboard": [],
+      "semantics": [
+        {
+          "file": "playground/src/test/confetti.test.tsx",
+          "test": "cancels the previous burst on replay and the pending frame on unmount"
+        }
+      ],
+      "rtl": []
+    },
     "context-menu": {
       "keyboard": [],
       "semantics": [],
@@ -717,7 +727,19 @@
         },
         {
           "file": "playground/src/test/date-picker.test.tsx",
+          "test": "keeps Arabic calendar names, days and the month list on the same Gregorian dates"
+        },
+        {
+          "file": "playground/src/test/date-picker.test.tsx",
+          "test": "keeps Arabic localization independent of direction and respects label overrides"
+        },
+        {
+          "file": "playground/src/test/date-picker.test.tsx",
           "test": "keeps DatePicker selection controlled while still reporting selected dates"
+        },
+        {
+          "file": "playground/src/test/date-picker.test.tsx",
+          "test": "localizes range endpoints and presets using the chosen numbering system"
         },
         {
           "file": "playground/src/test/date-picker.test.tsx",
@@ -760,6 +782,10 @@
         {
           "file": "playground/src/test/date-picker.test.tsx",
           "test": "inherits RTL from an ancestor when no direction prop is supplied"
+        },
+        {
+          "file": "playground/src/test/date-picker.test.tsx",
+          "test": "keeps Arabic calendar names, days and the month list on the same Gregorian dates"
         },
         {
           "file": "playground/src/test/date-picker.test.tsx",
@@ -947,6 +973,10 @@
         {
           "file": "playground/src/test/input-required.test.tsx",
           "test": "Input keeps visual and assistive required states aligned"
+        },
+        {
+          "file": "playground/src/test/sounds.test.tsx",
+          "test": "keeps sensitive edits, paste and composition silent without changing the input events"
         }
       ],
       "rtl": [
@@ -963,8 +993,22 @@
     },
     "input-otp": {
       "keyboard": [],
-      "semantics": [],
-      "rtl": []
+      "semantics": [
+        {
+          "file": "playground/src/test/input-otp.test.tsx",
+          "test": "custom patterns apply per slot on paste and override the default digits"
+        },
+        {
+          "file": "playground/src/test/input-otp.test.tsx",
+          "test": "InputOTP completes a mixed-digit paste only after an invalid slot is corrected"
+        }
+      ],
+      "rtl": [
+        {
+          "file": "playground/src/test/input-otp.test.tsx",
+          "test": "InputOTP completes a mixed-digit paste only after an invalid slot is corrected"
+        }
+      ]
     },
     "item": {
       "keyboard": [],
@@ -1098,6 +1142,14 @@
         {
           "file": "playground/src/test/modal-command-parts.test.tsx",
           "test": "uses a Soft Cancel on the plain footer"
+        },
+        {
+          "file": "playground/src/test/modal-footer-actions.test.tsx",
+          "test": "keeps Arabic confirmation actions distinct while confirming"
+        },
+        {
+          "file": "playground/src/test/modal-footer-actions.test.tsx",
+          "test": "names the Arabic opt-out and distinguishes the two actions"
         }
       ],
       "rtl": [
@@ -1243,8 +1295,18 @@
     },
     "pagination": {
       "keyboard": [],
-      "semantics": [],
-      "rtl": []
+      "semantics": [
+        {
+          "file": "playground/src/test/pagination.test.tsx",
+          "test": "updates Arabic captions and controls on the last partial page"
+        }
+      ],
+      "rtl": [
+        {
+          "file": "playground/src/test/pagination.test.tsx",
+          "test": "falls back to English for undefined formatters regardless of direction"
+        }
+      ]
     },
     "payment-icon": {
       "keyboard": [],
@@ -1530,6 +1592,10 @@
           "test": "follows an inherited right-to-left direction for left and right arrows"
         },
         {
+          "file": "playground/src/test/sounds.test.tsx",
+          "test": "uses the numeric slider value for pitch in RTL and limits rapid keyboard ticks"
+        },
+        {
           "file": "playground/src/test/stepped-slider-scrubber.test.tsx",
           "test": "follows the inherited direction"
         },
@@ -1542,6 +1608,10 @@
         {
           "file": "playground/src/test/slider-direction.test.tsx",
           "test": "follows an inherited right-to-left direction for left and right arrows"
+        },
+        {
+          "file": "playground/src/test/sounds.test.tsx",
+          "test": "uses the numeric slider value for pitch in RTL and limits rapid keyboard ticks"
         },
         {
           "file": "playground/src/test/stepped-slider-scrubber.test.tsx",
@@ -1582,6 +1652,10 @@
           "test": "follows an inherited right-to-left direction for left and right arrows"
         },
         {
+          "file": "playground/src/test/sounds.test.tsx",
+          "test": "uses the numeric slider value for pitch in RTL and limits rapid keyboard ticks"
+        },
+        {
           "file": "playground/src/test/stepped-slider-scrubber.test.tsx",
           "test": "follows the inherited direction"
         }
@@ -1591,6 +1665,46 @@
       "keyboard": [],
       "semantics": [],
       "rtl": []
+    },
+    "sounds": {
+      "keyboard": [
+        {
+          "file": "playground/src/test/sounds.test.tsx",
+          "test": "uses the numeric slider value for pitch in RTL and limits rapid keyboard ticks"
+        }
+      ],
+      "semantics": [
+        {
+          "file": "playground/src/test/sounds.test.tsx",
+          "test": "allows an explicit sample with automatic feedback turned off"
+        },
+        {
+          "file": "playground/src/test/sounds.test.tsx",
+          "test": "creates no audio device before opt-in, reuses it, and closes it on mute"
+        },
+        {
+          "file": "playground/src/test/sounds.test.tsx",
+          "test": "keeps sensitive edits, paste and composition silent without changing the input events"
+        },
+        {
+          "file": "playground/src/test/sounds.test.tsx",
+          "test": "plays a single result instead of a button press and honors per-sound mutes"
+        },
+        {
+          "file": "playground/src/test/sounds.test.tsx",
+          "test": "preserves the interaction if audio is unavailable"
+        },
+        {
+          "file": "playground/src/test/sounds.test.tsx",
+          "test": "uses the numeric slider value for pitch in RTL and limits rapid keyboard ticks"
+        }
+      ],
+      "rtl": [
+        {
+          "file": "playground/src/test/sounds.test.tsx",
+          "test": "uses the numeric slider value for pitch in RTL and limits rapid keyboard ticks"
+        }
+      ]
     },
     "sparkline": {
       "keyboard": [],
@@ -1855,9 +1969,18 @@
         {
           "file": "playground/src/test/component-smoke.test.tsx",
           "test": "Toast renders semantic intents and action callbacks"
+        },
+        {
+          "file": "playground/src/test/direction-and-localization.test.tsx",
+          "test": "uses the toast catalog for both the landmark and the close button"
         }
       ],
-      "rtl": []
+      "rtl": [
+        {
+          "file": "playground/src/test/direction-and-localization.test.tsx",
+          "test": "uses the toast catalog for both the landmark and the close button"
+        }
+      ]
     },
     "toggle": {
       "keyboard": [],

@@ -33,6 +33,11 @@
           "target": "@hooks/use-controllable-state.ts"
         },
         {
+          "path": "registry/hooks/use-interaction-sound.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-interaction-sound.ts"
+        },
+        {
           "path": "registry/hooks/use-listbox-navigation.ts",
           "type": "registry:hook",
           "target": "@hooks/use-listbox-navigation.ts"
@@ -1421,6 +1426,47 @@
           "path": "registry/components/spinner.tsx",
           "type": "registry:component",
           "target": "@ui/spinner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "confetti",
+      "type": "registry:component",
+      "title": "Confetti",
+      "description": "A burst of confetti and streamers over a card or page, with four intensity presets, directional launches and optional frame control.",
+      "author": "Ahmad Galal",
+      "registryDependencies": [
+        "base"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/confetti.tsx",
+          "type": "registry:component",
+          "target": "@ui/confetti.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sounds",
+      "type": "registry:component",
+      "title": "Sounds",
+      "description": "Optional interaction sounds for controls, editing, navigation and feedback. All 21 cues are synthesized locally with Web Audio.",
+      "author": "Ahmad Galal",
+      "registryDependencies": [
+        "base"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/sounds.tsx",
+          "type": "registry:component",
+          "target": "@ui/sounds.tsx"
+        },
+        {
+          "path": "registry/components/sound-synthesis.ts",
+          "type": "registry:component",
+          "target": "@ui/sound-synthesis.ts"
         }
       ]
     },
