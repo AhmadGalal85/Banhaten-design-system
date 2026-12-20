@@ -59,8 +59,8 @@ export function PaginationPage({
       description="Moves between the pages of a long list or table."
       tokens={tokens}
       base={{
-        children: <Pagination data-audit-pagination />,
-        code: baseCode,
+        children: direction === "rtl" ? <ArabicPagination /> : <Pagination data-audit-pagination />,
+        code: direction === "rtl" ? arabicCode : baseCode,
         description:
           "Numeric pagination with the soft control style, the default six-item page list, and the caption turned on. Everything below adds one axis of variation to this component.",
       }}
@@ -156,6 +156,39 @@ function PaginationMatrix({ direction }: { direction: Direction }) {
 /* ------------------------------------------------------------------ */
 /* Live previews that need state                                       */
 /* ------------------------------------------------------------------ */
+
+const arabicCode = `import * as React from "react"
+import { arabicPaginationMessages, Pagination } from "@/components/ui/pagination"
+
+export function ArabicPagination() {
+  const [page, setPage] = React.useState(2)
+  return (
+    <Pagination
+      dir="rtl"
+      messages={arabicPaginationMessages}
+      onPageChange={setPage}
+      page={page}
+      pageSize={10}
+      totalItems={97}
+    />
+  )
+}`
+
+function ArabicPagination({ type = "numeric" }: { type?: PaginationType }) {
+  const [page, setPage] = React.useState(2)
+  return (
+    <Pagination
+      data-audit-pagination
+      dir="rtl"
+      messages={arabicPaginationMessages}
+      onPageChange={setPage}
+      page={page}
+      pageSize={10}
+      totalItems={97}
+      type={type}
+    />
+  )
+}
 
 function ControlledExample() {
   const [page, setPage] = React.useState(1)
@@ -300,26 +333,11 @@ return (
   {
     id: "rtl",
     title: "Right to left",
-    code: `<div dir="rtl" className="grid w-full gap-6">
-  {(["numeric", "simple", "summary"] as const).map((type) => (
-    <Pagination
-      key={type}
-      dir="rtl"
-      messages={arabicPaginationMessages}
-      type={type}
-    />
-  ))}
-</div>`,
+    code: arabicCode,
     children: (
-      <div dir="rtl" className="grid w-full gap-6">
+      <div dir="rtl" lang="ar" className="grid w-full gap-6">
         {(["numeric", "simple", "summary"] as const).map((type) => (
-          <Pagination
-            data-audit-pagination
-            key={type}
-            dir="rtl"
-            messages={arabicPaginationMessages}
-            type={type}
-          />
+          <ArabicPagination key={type} type={type} />
         ))}
       </div>
     ),

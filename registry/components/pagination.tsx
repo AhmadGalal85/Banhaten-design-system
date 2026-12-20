@@ -5,6 +5,7 @@ import {
   ChevronRight as ChevronRightIcon,
 } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
+import { useSoundChange } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 import { useResolvedDirection } from "@/hooks/use-direction"
 
@@ -28,7 +29,9 @@ type PaginationPage =
     }
 
 type PaginationMessages = {
-  caption: React.ReactNode
+  caption?: React.ReactNode
+  formatRange?: (from: number, to: number, total: number) => React.ReactNode
+  formatSummary?: (page: number, pageCount: number) => React.ReactNode
   morePagesAriaLabel: string
   navigation: string
   next: React.ReactNode
@@ -36,13 +39,18 @@ type PaginationMessages = {
   pageAriaLabel: (page: number) => string
   previous: React.ReactNode
   previousAriaLabel: string
-  summary: React.ReactNode
+  summary?: React.ReactNode
 }
 
 const defaultPaginationPages: PaginationPage[] = [1, 2, 3, 4, "ellipsis", 10]
 
-const defaultPaginationMessages: PaginationMessages = {
-  caption: "Showing 1 to 10 of 20 results",
+const defaultPaginationMessages = {
+  formatRange: (from, to, total) => {
+    if (total === 0) return "No results"
+    if (total === 1) return "Showing 1 result"
+    return `Showing ${from} to ${to} of ${total} results`
+  },
+  formatSummary: (page, count) => `Page ${page} of ${count}`,
   morePagesAriaLabel: "More pages",
   navigation: "Pagination",
   next: "Next",
@@ -50,22 +58,19 @@ const defaultPaginationMessages: PaginationMessages = {
   pageAriaLabel: (page) => `Page ${page}`,
   previous: "Previous",
   previousAriaLabel: "Previous page",
-  summary: "Page 1 of 10",
-}
+} satisfies PaginationMessages
 
 const arabicPaginationMessages: PaginationMessages = {
-  caption:
-    "\u0639\u0631\u0636 1 \u0625\u0644\u0649 10 \u0645\u0646 20 \u0646\u062a\u064a\u062c\u0629",
-  morePagesAriaLabel: "\u0635\u0641\u062d\u0627\u062a \u0625\u0636\u0627\u0641\u064a\u0629",
-  navigation: "\u0627\u0644\u062a\u0631\u0642\u064a\u0645",
-  next: "\u0627\u0644\u062a\u0627\u0644\u064a",
-  nextAriaLabel:
-    "\u0627\u0644\u0635\u0641\u062d\u0629 \u0627\u0644\u062a\u0627\u0644\u064a\u0629",
-  pageAriaLabel: (page) => `\u0627\u0644\u0635\u0641\u062d\u0629 ${page}`,
-  previous: "\u0627\u0644\u0633\u0627\u0628\u0642",
-  previousAriaLabel:
-    "\u0627\u0644\u0635\u0641\u062d\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629",
-  summary: "\u0627\u0644\u0635\u0641\u062d\u0629 1 \u0645\u0646 10",
+  formatRange: (from, to, total) =>
+    total === 0 ? "لا توجد نتائج" : `عرض ${from} إلى ${to} من أصل ${total}`,
+  formatSummary: (page, count) => `الصفحة ${page} من ${count}`,
+  morePagesAriaLabel: "صفحات إضافية",
+  navigation: "الترقيم",
+  next: "التالي",
+  nextAriaLabel: "الصفحة التالية",
+  pageAriaLabel: (page) => `الصفحة ${page}`,
+  previous: "السابق",
+  previousAriaLabel: "الصفحة السابقة",
 }
 
 const paginationVariants = cva(
@@ -183,6 +188,12 @@ type PaginationProps = Omit<React.ComponentProps<"nav">, "children"> &
     type?: PaginationType
     variant?: PaginationVariant
     page?: number
+    /** Number of pages when the result count is unknown. */
+    pageCount?: number
+    /** Items per page. Pass totalItems as well for a measured range. */
+    pageSize?: number
+    /** Number of matching items across all pages. */
+    totalItems?: number
     pages?: PaginationPage[]
     messages?: Partial<PaginationMessages>
     showCaption?: boolean
@@ -201,8 +212,11 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(function Pagin
   className,
   type = "numeric",
   variant = "soft",
-  page = 2,
-  pages = defaultPaginationPages,
+  page: requestedPage,
+  pageCount,
+  pageSize,
+  totalItems,
+  pages: pageItems,
   messages: messageOverrides,
   showCaption = true,
   caption,
@@ -213,7 +227,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(function Pagin
   nextAriaLabel,
   previousDisabled,
   nextDisabled,
-  onPageChange,
+  onPageChange: onChange,
   "aria-label": ariaLabel,
   dir,
   ...props
@@ -233,9 +247,48 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(function Pagin
   )
   const selectedType = type || "numeric"
   const selectedVariant = variant || "soft"
-  const messages = { ...defaultPaginationMessages, ...messageOverrides }
-  const captionContent = caption ?? messages.caption
-  const summaryContent = summary ?? messages.summary
+  const messages = {
+    ...defaultPaginationMessages,
+    ...messageOverrides,
+    pageAriaLabel: messageOverrides?.pageAriaLabel ?? defaultPaginationMessages.pageAriaLabel,
+  }
+  const hasRange = isCount(totalItems) && isCount(pageSize) && pageSize > 0
+  const count = hasRange
+    ? Math.ceil(totalItems / pageSize)
+    : isCount(pageCount) ? pageCount : undefined
+  const page =
+    count === undefined
+      ? requestedPage ?? 2
+      : Math.max(1, Math.min(requestedPage ?? 1, count))
+  const onPageChange = useSoundChange(onChange, (next) => next !== page ? "navigate" : undefined)
+  const pages = pageItems ?? (
+    count === undefined ? defaultPaginationPages : getPaginationPages(page, count)
+  )
+
+  function pageText() {
+    const override = selectedType === "summary"
+      ? summary ?? messageOverrides?.summary
+      : caption ?? messageOverrides?.caption
+    if (override !== undefined) return override
+
+    const formatRange = messageOverrides?.formatRange ?? defaultPaginationMessages.formatRange
+    if (count === 0) return formatRange(0, 0, 0)
+    if (selectedType !== "summary" && hasRange) {
+      const from = (page - 1) * pageSize + 1
+      return formatRange(from, Math.min(page * pageSize, totalItems), totalItems)
+    }
+    if (count !== undefined) {
+      const format = messageOverrides?.formatSummary ?? defaultPaginationMessages.formatSummary
+      return format(page, count)
+    }
+    // Without counts, use a localized page label or retain the English demo defaults.
+    return messageOverrides?.pageAriaLabel?.(page) ?? (
+      selectedType === "summary" ? "Page 1 of 10" : "Showing 1 to 10 of 20 results"
+    )
+  }
+
+  const disablePrevious = previousDisabled ?? (count !== undefined && page <= 1)
+  const disableNext = nextDisabled ?? (count !== undefined && page >= count)
   const previousContent = previousLabel ?? messages.previous
   const nextContent = nextLabel ?? messages.next
 
@@ -260,12 +313,12 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(function Pagin
       {selectedType === "simple" ? (
         <>
           {showCaption ? (
-            <PaginationCaption type="simple">{captionContent}</PaginationCaption>
+            <PaginationCaption type="simple">{pageText()}</PaginationCaption>
           ) : null}
           <PaginationControls type="actions">
             <PaginationTextButton
               ariaLabel={previousAriaLabel ?? messages.previousAriaLabel}
-              disabled={previousDisabled}
+              disabled={disablePrevious}
               label={previousContent}
               onClick={() => onPageChange?.(Math.max(1, page - 1))}
               type="previous"
@@ -273,7 +326,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(function Pagin
             />
             <PaginationTextButton
               ariaLabel={nextAriaLabel ?? messages.nextAriaLabel}
-              disabled={nextDisabled}
+              disabled={disableNext}
               label={nextContent}
               onClick={() => onPageChange?.(page + 1)}
               type="next"
@@ -287,7 +340,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(function Pagin
         <>
           <PaginationTextButton
             ariaLabel={previousAriaLabel ?? messages.previousAriaLabel}
-            disabled={previousDisabled}
+            disabled={disablePrevious}
             label={previousContent}
             onClick={() => onPageChange?.(Math.max(1, page - 1))}
             type="previous"
@@ -298,11 +351,11 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(function Pagin
             dir="auto"
             className="shrink-0 whitespace-nowrap text-[color:var(--bh-pagination-caption-content)] font-[var(--bh-pagination-caption-font-weight)]"
           >
-            {summaryContent}
+            {pageText()}
           </span>
           <PaginationTextButton
             ariaLabel={nextAriaLabel ?? messages.nextAriaLabel}
-            disabled={nextDisabled}
+            disabled={disableNext}
             label={nextContent}
             onClick={() => onPageChange?.(page + 1)}
             type="next"
@@ -314,12 +367,12 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(function Pagin
       {selectedType === "numeric" ? (
         <>
           {showCaption ? (
-            <PaginationCaption type="numeric">{captionContent}</PaginationCaption>
+            <PaginationCaption type="numeric">{pageText()}</PaginationCaption>
           ) : null}
           <PaginationControls type="numeric">
             <PaginationIconButton
               ariaLabel={previousAriaLabel ?? messages.previousAriaLabel}
-              disabled={previousDisabled}
+              disabled={disablePrevious}
               onClick={() => onPageChange?.(Math.max(1, page - 1))}
               type="previous"
               variant={selectedVariant}
@@ -340,7 +393,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(function Pagin
             </div>
             <PaginationIconButton
               ariaLabel={nextAriaLabel ?? messages.nextAriaLabel}
-              disabled={nextDisabled}
+              disabled={disableNext}
               onClick={() => onPageChange?.(page + 1)}
               type="next"
               variant={selectedVariant}
@@ -522,6 +575,22 @@ function PaginationArrowIcon({ type }: { type: "previous" | "next" }) {
       />
     </span>
   )
+}
+
+function isCount(value: number | undefined): value is number {
+  return value !== undefined && Number.isSafeInteger(value) && value >= 0
+}
+
+function getPaginationPages(page: number, count: number): PaginationPage[] {
+  if (count <= 4) {
+    return Array.from({ length: count }, (_, index) => index + 1)
+  }
+
+  // The compact layout only shows the first three items and the last one.
+  if (page <= 3) return count === 5 ? [1, 2, 3, 4, 5] : [1, 2, 3, 4, "ellipsis", count]
+  if (page >= count - 1) return [1, "ellipsis", count - 1, count]
+  if (page === count - 2) return [1, "ellipsis", page, page + 1, count]
+  return [1, "ellipsis", page, page + 1, "ellipsis", count]
 }
 
 function normalizePaginationPage(item: PaginationPage) {
