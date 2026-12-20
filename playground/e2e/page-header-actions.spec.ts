@@ -90,11 +90,19 @@ test("renders Page Header actions with one canonical secondary Button edge", asy
 
   const focusedStyle = await button.evaluate((element) => {
     const style = getComputedStyle(element)
-    return { boxShadow: style.boxShadow, outlineStyle: style.outlineStyle }
+    return {
+      boxShadow: style.boxShadow,
+      outlineStyle: style.outlineStyle,
+      outlineWidth: style.outlineWidth,
+      outlineOffset: style.outlineOffset,
+    }
   })
 
   expect(focusedStyle.boxShadow).not.toBe(buttonStyle.boxShadow)
-  expect(focusedStyle.outlineStyle).toBe("none")
+  // Secondary uses a single inset outline for its edge and a shadow for the focus ring.
+  expect(focusedStyle.outlineStyle).toBe("solid")
+  expect(focusedStyle.outlineWidth).toBe("1px")
+  expect(focusedStyle.outlineOffset).toBe("-1px")
 
   await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab")
   await expect(disabled).toBeDisabled()

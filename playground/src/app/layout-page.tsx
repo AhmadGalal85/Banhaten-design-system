@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/table-elements"
 import { cn } from "@/lib/utils"
 import { ComponentPageHeader } from "../playground/shared"
+import { FirstForm } from "./first-form"
 import { FoundationCanvas, FoundationSection, TokenPopover } from "./foundation-kit"
 
 type NumberToken = { type: "number"; value: number }
@@ -117,6 +118,11 @@ export const layoutRules = [
 ] as const
 
 export function LayoutPage() {
+  React.useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (id.startsWith("layout-")) document.getElementById(id)?.scrollIntoView()
+  }, [])
+
   return (
     <section id="layout" className="@container/page pb-8">
       <ComponentPageHeader
@@ -125,6 +131,7 @@ export function LayoutPage() {
       />
       <BreakpointsSection />
       <GridSection />
+      <FormLayoutSection />
       <RegionsSection />
       <ContentWidthsSection />
       <WidthScaleSection />
@@ -223,6 +230,28 @@ function BreakpointsSection() {
             </TableBody>
           </TableRoot>
         </TableContainer>
+      </FoundationCanvas>
+    </FoundationSection>
+  )
+}
+
+function FormLayoutSection() {
+  const [phone, setPhone] = React.useState(true)
+  return (
+    <FoundationSection id="layout-form" title="A standalone form"
+      description="At 360 px, leave 16 px on each side for a 328 px form. On wider screens, stop at width/sm-384. Use lg (40 px) for the inputs and the main action.">
+      <FoundationCanvas tone="grouped" className="grid min-w-0 gap-4">
+        <SegmentedControl aria-label="Form layout" className="justify-self-center" density="compact"
+          value={phone ? "phone" : "desktop"} onValueChange={(value) => { if (value) setPhone(value === "phone") }}>
+          <SegmentedControlItem value="phone">Phone</SegmentedControlItem>
+          <SegmentedControlItem value="desktop">Desktop</SegmentedControlItem>
+        </SegmentedControl>
+        <div className={cn("mx-auto w-full min-w-0 rounded-xl bg-card py-8 shadow-[var(--elevation-01)]", phone ? "max-w-[360px] px-4" : "px-8")}>
+          <FirstForm />
+        </div>
+        <p className="mx-auto max-w-prose text-sm text-muted-foreground">
+          Keep a heading and its explanation close with <code>space/md-8</code>. Use <code>space/3xl-16</code> between controls and <code>space/5xl-24</code> before a new group.
+        </p>
       </FoundationCanvas>
     </FoundationSection>
   )

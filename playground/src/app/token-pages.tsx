@@ -2,9 +2,11 @@ import * as React from "react"
 
 import tokenCatalogJson from "../../../tokens/banhaten.tokens.json"
 import assetsManifest from "../assets/image-assets.json"
-import { CodeBlock, DocsSection } from "../pages/shared/docs"
+import { DocsSection } from "../pages/shared/docs"
 import { ComponentPageHeader } from "../playground/shared"
 import { typographyStyles } from "../typography-spec"
+import { AppearanceContext } from "./appearance"
+import { FirstForm, libraryHref } from "./first-form"
 import pageExampleCounts from "./page-example-counts.json"
 import {
   getNavItem,
@@ -425,6 +427,8 @@ export const catalogCssTokenNames = Array.from(
 )
 
 export function OverviewPage() {
+  const { language } = React.useContext(AppearanceContext)
+  const ar = language === "ar"
   // The landing page can link to a section before this lazy route has mounted.
   React.useEffect(() => {
     const id = window.location.hash.slice(1)
@@ -451,11 +455,32 @@ export function OverviewPage() {
         description="Arabic and English React components built on one set of tokens, with right-to-left support built in."
       />
 
-      <DocsSection id="overview-installation" title="Installation">
-        <div className="grid min-w-0 gap-3 [&>*]:min-w-0">
-          <CodeBlock compact code="npx banhaten init" language="bash" />
-          <CodeBlock compact code="npx banhaten add button input select" language="bash" />
-          <CodeBlock compact code="npx banhaten diff" language="bash" />
+      <DocsSection id="overview-installation" title="Build your first form">
+        <div lang={language} className="grid min-w-0 overflow-hidden rounded-2xl border border-border md:grid-cols-2">
+          <ol className="grid content-center gap-6 p-5 sm:p-7">
+            {[
+              ["#installation", ar ? "تثبيت المكوّنات" : "Follow the four installation steps",
+                ar ? "جهّز مشروعك وأضف زرًا وحمّل ملف الأنماط." : "Set up Banhaten, add a button, load the CSS and try it."],
+              [libraryHref, ar ? "فتح مكتبة فيجما" : "Start in Figma ↗",
+                ar ? "اختر السمة الرمادية وحجم ٤٠ بكسل للحقول والأزرار." : "Start with Gray. Use 40 px fields and buttons for a standalone form."],
+              ["#layout-form", ar ? "ضبط تخطيط النموذج" : "Size the form for a phone",
+                ar ? "قارن الهوامش والمسافات على الهاتف والحاسوب." : "See how margins and spacing change from phone to desktop."],
+            ].map(([href, title, note], i) => (
+              <li key={href}>
+                <a className="group flex items-start gap-3 rounded-md text-sm" href={href}
+                  {...(href === libraryHref ? { target: "_blank", rel: "noreferrer" } : {})}>
+                  <span aria-hidden="true" className="grid size-6 shrink-0 place-items-center rounded-full bg-muted text-xs font-semibold">{i + 1}</span>
+                  <span>
+                    <span className="block font-semibold group-hover:underline">{title}</span>
+                    <span className="mt-1 block text-muted-foreground">{note}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+          <div className="grid min-w-0 items-center bg-muted/50 p-5 sm:p-7">
+            <FirstForm />
+          </div>
         </div>
       </DocsSection>
 
@@ -551,7 +576,7 @@ function OverviewLinkGrid({
   items,
   title,
 }: {
-  /** One line under each card, such as "229 color tokens" or "19 examples". */
+  /** One line under each card, such as "235 color tokens" or "19 examples". */
   counts?: Partial<Record<PlaygroundPage, string>>
   items: { id: PlaygroundPage; label: string; href: string }[]
   title: string

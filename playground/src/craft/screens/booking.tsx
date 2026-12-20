@@ -115,6 +115,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
               <DatePicker
                 className="w-full"
                 dir={direction}
+                locale={direction === "rtl" ? "ar-EG" : undefined}
                 onSelect={setArrival}
                 placeholder={text.pickDate}
                 triggerClassName="w-full"
@@ -127,6 +128,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
               <DatePicker
                 className="w-full"
                 dir={direction}
+                locale={direction === "rtl" ? "ar-EG" : undefined}
                 onSelect={setDeparture}
                 placeholder={text.pickDate}
                 triggerClassName="w-full"

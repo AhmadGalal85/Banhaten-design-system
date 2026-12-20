@@ -40,6 +40,8 @@ const ChartComponentsPage = lazyPage(() => import("../pages/ChartPage"), (module
 const CheckboxComponentPage = lazyPage(() => import("../pages/CheckboxPage"), (module) => module.CheckboxPage)
 const CollapsibleComponentPage = lazyPage(() => import("../pages/CollapsiblePage"), (module) => module.CollapsiblePage)
 const CommandComponentPage = lazyPage(() => import("../pages/CommandPage"), (module) => module.CommandPage)
+const ConfettiComponentPage = lazyPage(() => import("../pages/ConfettiPage"), (module) => module.ConfettiPage)
+const SoundsComponentPage = lazyPage(() => import("../pages/SoundsPage"), (module) => module.SoundsPage)
 const ContextMenuComponentPage = lazyPage(() => import("../pages/ContextMenuPage"), (module) => module.ContextMenuPage)
 const DatePickerComponentPage = lazyPage(() => import("../pages/DatePickerPage"), (module) => module.DatePickerPage)
 const DividerComponentPage = lazyPage(() => import("../pages/DividerPage"), (module) => module.DividerPage)
@@ -203,6 +205,8 @@ const staticPageRoutes = {
   ),
   menubar: () => <MenubarComponentPage />,
   command: () => <CommandComponentPage />,
+  confetti: () => <ConfettiComponentPage />,
+  sounds: () => <SoundsComponentPage />,
   "context-menu": () => <ContextMenuComponentPage />,
   collapsible: () => <CollapsibleComponentPage />,
   tooltip: ({ direction, tokens }) => (
@@ -263,7 +267,7 @@ const staticPageRoutes = {
   textarea: ({ direction, tokens }) => (
     <TextareaComponentPage direction={direction} tokens={tokens} />
   ),
-  toast: () => <ToastComponentPage />,
+  toast: ({ direction }) => <ToastComponentPage direction={direction} />,
   badge: ({ tokens }) => <BadgeComponentPage tokens={tokens} />,
   "company-logo": () => <CompanyLogoComponentPage />,
   "featured-icon": () => <FeaturedIconComponentPage />,

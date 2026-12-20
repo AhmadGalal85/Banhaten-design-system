@@ -48,6 +48,15 @@ export const explorationSections: ExplorationSection[] = [
       "Full-screen experiments in presenting Banhaten with live components and tokens. Each opens on its own page; use Back to return here.",
     items: [
       {
+        date: "20 Dec 2026",
+        fullScreen: true,
+        href: "#store-film",
+        status: awaitingVerdict,
+        summary:
+          "A 20-second tour of the Online store dashboard. The camera moves in on weekly orders as the view switches from light to dark.",
+        title: "Store in motion",
+      },
+      {
         date: "28 Nov 2026",
         fullScreen: true,
         href: "#craft",

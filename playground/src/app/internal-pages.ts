@@ -1,36 +1,34 @@
 /**
  * Whether the sidebar shows the maintainer-only Internal group.
  *
- * On by default, so pages like the Coverage Matrix are listed right away.
- * Readers can hide the group with the sidebar toggle or by opening the site
- * with `?internal=0` (`?internal` turns it back on). The choice is remembered
- * per browser.
+ * Maintainers opt in using the sidebar or ?internal=1. A stored choice
+ * survives reloads. ?internal=0 always switches it off.
  */
 const storageKey = "banhaten-playground-show-internal"
 
 export function readShowInternalPages(): boolean {
-  if (typeof window === "undefined") return true
+  if (typeof window === "undefined") return false
 
   try {
     const flag = new URLSearchParams(window.location.search).get("internal")
     if (flag !== null) {
-      const enabled = flag !== "0" && flag !== "false" && flag !== "off"
+      const enabled = flag === "1" || flag === "true" || flag === "on"
       writeShowInternalPages(enabled)
       return enabled
     }
 
-    return window.localStorage.getItem(storageKey) !== "0"
+    return window.localStorage.getItem(storageKey) === "1"
   } catch {
-    return true
+    return false
   }
 }
 
 export function writeShowInternalPages(enabled: boolean) {
   try {
     if (enabled) {
-      window.localStorage.removeItem(storageKey)
+      window.localStorage.setItem(storageKey, "1")
     } else {
-      window.localStorage.setItem(storageKey, "0")
+      window.localStorage.removeItem(storageKey)
     }
   } catch {
     // Storage can be blocked; the toggle still works for this visit.

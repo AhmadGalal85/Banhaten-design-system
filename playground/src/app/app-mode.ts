@@ -52,10 +52,8 @@ export function useDocumentMode(
     document.documentElement.setAttribute("data-english-font", englishFont)
     document.documentElement.setAttribute("data-arabic-font", arabicFont)
     document.documentElement.setAttribute("dir", direction)
-    document.documentElement.setAttribute(
-      "lang",
-      direction === "rtl" ? "ar" : "en"
-    )
+    // The documentation shell is English. Localized sections set their own language.
+    document.documentElement.lang = "en"
   }, [theme, direction, brandTheme, radiusMode, englishFont, arabicFont])
 }
 

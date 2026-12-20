@@ -1,5 +1,10 @@
 import { expect, test } from "@playwright/test"
 import AxeBuilder from "@axe-core/playwright"
+import { readFileSync } from "node:fs"
+
+const catalog = JSON.parse(readFileSync(new URL("../../tokens/banhaten.tokens.json", import.meta.url), "utf8")) as {
+  tokens: { colorMode: Record<string, Record<string, unknown>> }
+}
 
 test.describe("control density and golden recipes", () => {
   test.beforeEach(async ({ page }) => {
@@ -586,7 +591,8 @@ test.describe("token and contrast documentation", () => {
     await page.goto("/#colors")
     const search = page.getByRole("searchbox", { name: "Search tokens" })
     await search.fill("--bh-bg-default")
-    await expect(page.getByText("2 of 229 tokens")).toBeVisible()
+    const tokenCount = new Set(Object.values(catalog.tokens.colorMode).flatMap((mode) => Object.keys(mode))).size
+    await expect(page.getByText(`2 of ${tokenCount} tokens`)).toBeVisible()
 
     // Values and the copy button live in the swatch's details popover.
     await page.getByRole("button", { name: "bg/default light details" }).click()

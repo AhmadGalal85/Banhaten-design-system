@@ -19,6 +19,8 @@ import {
   TableRowElement,
 } from "@/components/ui/table-elements"
 import { cn } from "@/lib/utils"
+import { AppearanceContext, UpdateAppearanceContext, appearanceLink } from "./appearance"
+import { getArabicFontOption, getEnglishFontOption } from "./font-options"
 import { ComponentPageHeader, parseShadowLayers } from "../playground/shared"
 import {
   typographyGroups,
@@ -36,6 +38,7 @@ import {
   matchesQuery,
 } from "./foundation-kit"
 import {
+  copyTextToClipboard,
   elevationFamilies,
   getElevationPreviewClassName,
   type ElevationFamily,
@@ -1034,7 +1037,26 @@ function themeTokenLabel(path: string) {
 }
 
 export function ThemesPage({ activeTheme }: { activeTheme: BrandTheme }) {
-  const [theme, setTheme] = React.useState<BrandTheme>(activeTheme)
+  const settings = React.useContext(AppearanceContext)
+  const update = React.useContext(UpdateAppearanceContext)
+  const { brandTheme: theme, direction, language, radiusMode } = settings
+  const [feedback, setFeedback] = React.useState("")
+  const en = getEnglishFontOption(settings.englishFont).cssFamily.split(",")[0]
+  const ar = getArabicFontOption(settings.arabicFont).cssFamily.split(",")[0]
+  const attributes = [
+    `lang="${language}"`, `dir="${direction}"`, `data-theme="${theme}"`, `data-radius="${radiusMode}"`,
+    ...(settings.theme === "dark" ? ['class="dark"'] : []),
+    `style='--bh-font-family-english: ${en}; --bh-font-family-arabic: ${ar}'`,
+  ]
+  async function copy(kind: "settings" | "link") {
+    try {
+      await copyTextToClipboard(kind === "settings" ? `<html ${attributes.join(" ")}>` : appearanceLink(settings))
+      setFeedback(kind === "settings" ? "Settings copied" : "Link copied")
+    } catch {
+      setFeedback("Clipboard unavailable. Check browser permissions.")
+    }
+  }
+  React.useEffect(() => setFeedback(""), [settings])
   const matches = Object.entries(catalog.tokens.theme[theme] ?? {}).filter(
     ([path]) => !isDarkThemeToken(path)
   )
@@ -1061,8 +1083,16 @@ export function ThemesPage({ activeTheme }: { activeTheme: BrandTheme }) {
       <FoundationSection
         id="themes-gallery"
         title="Themes side by side"
-        description="Real components in each theme. Select one to read its palette below."
+        description="Apply a theme to this guide, then copy the opening HTML tag into a project with the stylesheet and selected fonts loaded."
       >
+        <div className="mb-4 flex flex-wrap items-center gap-2 rounded-xl bg-muted/50 p-3">
+          <span className="me-auto text-sm font-medium">
+            {titleCase(theme)} · {titleCase(settings.theme)} · {titleCase(radiusMode)} corners · {language.toUpperCase()} · {direction.toUpperCase()}
+          </span>
+          <Button size="sm" onClick={() => copy("settings")}>Copy settings</Button>
+          <Button size="sm" variant="secondary" onClick={() => copy("link")}>Copy link</Button>
+          <span role="status" className="text-sm empty:hidden">{feedback}</span>
+        </div>
         <div className="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-3">
           {themeNames.map((name) => (
             <ThemeCard
@@ -1070,7 +1100,7 @@ export function ThemesPage({ activeTheme }: { activeTheme: BrandTheme }) {
               active={name === activeTheme}
               name={name}
               selected={name === theme}
-              onSelect={() => setTheme(name)}
+              onSelect={() => update({ brandTheme: name })}
             />
           ))}
         </div>
@@ -1157,7 +1187,7 @@ function ThemeCard({
         variant={selected ? "soft" : "ghost"}
         onClick={onSelect}
       >
-        {selected ? "Showing palette" : "Show palette"}
+        {selected ? "Applied" : "Apply theme"}
       </Button>
     </div>
   )

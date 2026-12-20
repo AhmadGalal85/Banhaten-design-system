@@ -130,15 +130,29 @@ test.describe("documentation consistency", () => {
     })
   }
 
-  test("Copy page copies the page's markdown", async ({ page, context }) => {
-    await context.grantPermissions(["clipboard-read", "clipboard-write"])
+  test("Copy page copies the page's markdown", async ({ page, context, browserName }) => {
+    if (browserName === "chromium") {
+      await context.grantPermissions(["clipboard-read", "clipboard-write"])
+    }
     await page.goto("/#button")
     const copyPage = page.locator("[data-copy-page]").first()
 
     await expect(copyPage).toHaveAccessibleName("Copy page")
     await copyPage.click()
     await expect(copyPage).toHaveAccessibleName("Copied")
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/^# Button/)
+    if (browserName === "chromium") {
+      expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/^# Button/)
+    } else {
+      // Exercise the native clipboard without a permission WebKit and Firefox lack.
+      await page.evaluate(() => {
+        const field = document.createElement("textarea")
+        field.setAttribute("aria-label", "Pasted documentation")
+        document.body.append(field)
+        field.focus()
+      })
+      await page.keyboard.press("ControlOrMeta+v")
+      await expect(page.getByLabel("Pasted documentation")).toHaveValue(/^# Button/)
+    }
   })
 
   test("the Changelog page lists every release in CHANGELOG.md", async ({ page }) => {

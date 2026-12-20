@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { CardSurface } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import { InputOTP } from "@/components/ui/input-otp"
+import { arabicInputOTPMessages, InputOTP } from "@/components/ui/input-otp"
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item"
 import { Progress } from "@/components/ui/progress"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
@@ -92,7 +92,7 @@ export function FocusCard() {
 }
 
 export function CodeCard() {
-  const { t } = useLanguage()
+  const { arabic, t } = useLanguage()
   const [verified, setVerified] = React.useState(false)
   const title = t("Confirm it is you", "تأكيد هويتك")
   return (
@@ -106,8 +106,9 @@ export function CodeCard() {
         aria-label={t("Six digit code", "رمز من ستة أرقام")}
         hasLabel={false}
         dir="ltr"
+        messages={arabic ? arabicInputOTPMessages : undefined}
         onComplete={() => setVerified(true)}
-        onValueChange={(value) => { if (value.length < 6) setVerified(false) }}
+        onValueChange={() => setVerified(false)}
       />
       <Button variant="link" inline className="self-start">{t("Send a new code", "أرسل رمزاً جديداً")}</Button>
     </SmallCard>

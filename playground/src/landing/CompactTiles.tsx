@@ -19,7 +19,7 @@ import { Input } from "@/components/ui/input"
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item"
 import { KbdShortcut } from "@/components/ui/kbd"
 import { NativeSelect } from "@/components/ui/native-select"
-import { Pagination } from "@/components/ui/pagination"
+import { arabicPaginationMessages, Pagination } from "@/components/ui/pagination"
 import { Progress } from "@/components/ui/progress"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
@@ -181,16 +181,19 @@ export function NoteTile() {
 }
 
 export function PaginationTile() {
-  const { t, n, dir } = useLanguage()
+  const { arabic, t, n, dir } = useLanguage()
+  const [page, setPage] = React.useState(2)
+  const pageCount = 10
   return (
     <Tile label={t("Pages", "الصفحات")} className="items-center">
       <Pagination
         dir={dir}
-        page={2}
+        page={page}
+        pageCount={pageCount}
+        onPageChange={setPage}
         type="summary"
-        messages={dir === "rtl"
-          ? { previous: "السابق", next: "التالي", previousAriaLabel: "الصفحة السابقة", nextAriaLabel: "الصفحة التالية", navigation: "الصفحات", summary: `صفحة ${n(2)} من ${n(10)}` }
-          : { summary: "Page 2 of 10" }}
+        messages={arabic ? arabicPaginationMessages : undefined}
+        summary={arabic ? `الصفحة ${n(page)} من ${n(pageCount)}` : undefined}
       />
     </Tile>
   )
@@ -288,10 +291,10 @@ const calendarToday = new Date(2026, 10, 27)
 const calendarPick = new Date(2026, 11, 4)
 
 export function CalendarTile() {
-  const { t, dir } = useLanguage()
+  const { t, dir, locale } = useLanguage()
   return (
     <Tile label={t("Calendar", "التقويم")} className="items-center p-[var(--bh-space-md-8)]">
-      <Calendar className="[--bh-date-surface-width-calendar:100%]" dir={dir} today={calendarToday} defaultValue={calendarPick} previousLabel={t("Previous month", "الشهر السابق")} nextLabel={t("Next month", "الشهر التالي")} />
+      <Calendar className="[--bh-date-surface-width-calendar:100%]" dir={dir} locale={locale} today={calendarToday} defaultValue={calendarPick} />
     </Tile>
   )
 }

@@ -2,6 +2,7 @@ import * as React from "react"
 import { createRoot } from "react-dom/client"
 
 import { App } from "./App"
+import { PlaygroundSounds } from "./app/sound-settings"
 import "./index.css"
 
 const LandingPage = React.lazy(() => import("./landing/LandingPage"))
@@ -13,6 +14,7 @@ const RevealPage = React.lazy(() => import("./reveal/RevealPage"))
 const WallPage = React.lazy(() => import("./wall/WallPage"))
 const ColePage = React.lazy(() => import("./cole/ColePage"))
 const FilmPage = React.lazy(() => import("./film/FilmPage"))
+const StoreFilmPage = React.lazy(() => import("./film/store/StoreFilmPage"))
 const WireframePage = React.lazy(() => import("./wireframe/WireframePage"))
 const MorphPage = React.lazy(() => import("./morph/MorphPage"))
 const DimensionalPage = React.lazy(() => import("./dimensional/DimensionalPage"))
@@ -53,7 +55,7 @@ function Root() {
   if (hash.startsWith("#example-view/")) {
     return (
       <React.Suspense fallback={<div role="status" className="p-8">Loading Banhaten…</div>}>
-        <ExampleViewPage hash={hash} />
+        <PlaygroundSounds><ExampleViewPage hash={hash} /></PlaygroundSounds>
       </React.Suspense>
     )
   }
@@ -127,6 +129,13 @@ function Root() {
       </React.Suspense>
     )
   }
+  if (hash === "#store-film") {
+    return (
+      <React.Suspense fallback={<div role="status" className="p-8">Loading Banhaten…</div>}>
+        <StoreFilmPage />
+      </React.Suspense>
+    )
+  }
   if (hash === "#film") {
     return (
       <React.Suspense fallback={<div role="status" className="p-8">Loading Banhaten…</div>}>
@@ -145,7 +154,7 @@ function Root() {
     <React.Suspense fallback={<div role="status" className="p-8">Loading Banhaten…</div>}>
       <LandingPage />
     </React.Suspense>
-  ) : <App />
+  ) : <PlaygroundSounds><App /></PlaygroundSounds>
 }
 
 createRoot(document.getElementById("root")!).render(

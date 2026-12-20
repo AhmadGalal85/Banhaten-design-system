@@ -1,4 +1,5 @@
 import * as React from "react"
+import { normalizeSearch, searchTerms } from "../../../src/cli/search-terms.js"
 
 import {
   newComponentPageDefinitions,
@@ -14,9 +15,9 @@ export type { StaticPlaygroundPage } from "./page-definitions"
 export type PlaygroundPage = StaticPlaygroundPage
 
 export const brandThemes: { id: BrandTheme; label: string; swatch: string }[] = [
-  { id: "blue", label: "Blue", swatch: "#3276FF" },
+  { id: "blue", label: "Blue", swatch: "#2B6BED" },
   { id: "gray", label: "Gray", swatch: "#1A1A1A" },
-  { id: "brown", label: "Brown", swatch: "#CD6103" },
+  { id: "brown", label: "Brown", swatch: "#AC4C03" },
   { id: "orange", label: "Orange", swatch: "#F97316" },
   { id: "green", label: "Green", swatch: "#07712C" },
   { id: "purple", label: "Purple", swatch: "#6D28D9" },
@@ -59,6 +60,11 @@ const staticNavItems = staticPageDefinitions.map((definition) => ({
 })) satisfies PlaygroundNavItem[]
 
 export const navItems = [...staticNavItems] satisfies PlaygroundNavItem[]
+
+const navSearch = new Map(staticPageDefinitions.map((page) => [
+  page.id,
+  normalizeSearch([page.id, page.label, searchTerms(page.id), ...("aliases" in page ? page.aliases : [])].join(" ")),
+]))
 
 const navItemsById = new Map(navItems.map((item) => [item.id, item]))
 
@@ -167,7 +173,7 @@ export function getFilteredNavGroups(
   query: string,
   { showInternal = false }: { showInternal?: boolean } = {}
 ): FilteredNavGroup[] {
-  const normalizedQuery = query.trim().toLowerCase()
+  const normalizedQuery = normalizeSearch(query)
   const groups = getVisibleNavGroups(showInternal)
 
   if (!normalizedQuery) {
@@ -183,7 +189,7 @@ export function getFilteredNavGroups(
       pages: group.pages
         .map(getNavItem)
         .filter((item) =>
-          `${item.id} ${item.label}`.toLowerCase().includes(normalizedQuery)
+          navSearch.get(item.id)?.includes(normalizedQuery)
         ),
     }))
     .filter((group) => group.pages.length > 0)

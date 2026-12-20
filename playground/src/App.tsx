@@ -13,12 +13,6 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Select, SelectMenuItem } from "@/components/ui/select"
 import {
-  getInitialBrandTheme,
-  getInitialArabicFont,
-  getInitialDirection,
-  getInitialEnglishFont,
-  getInitialRadiusMode,
-  getInitialTheme,
   useDocumentMode,
   usePlaygroundPage,
   useTokenValues,
@@ -40,7 +34,9 @@ import {
   isWideContentPage,
   shouldShowDocsToc,
 } from "./app/navigation"
+import { AppearanceContext, UpdateAppearanceContext, useAppearanceSettings, type Appearance } from "./app/appearance"
 import { DocsOnThisPage } from "./app/docs-on-this-page"
+import { useSoundSettings } from "./app/sound-settings"
 import {
   readShowInternalPages,
   writeShowInternalPages,
@@ -66,22 +62,8 @@ type DisplaySettingsPreview = Partial<{
 }>
 
 export function App() {
-  const [theme, setTheme] = React.useState<Theme>(() => getInitialTheme())
-  const [brandTheme, setBrandTheme] = React.useState<BrandTheme>(() =>
-    getInitialBrandTheme()
-  )
-  const [radiusMode, setRadiusMode] = React.useState<RadiusMode>(() =>
-    getInitialRadiusMode()
-  )
-  const [direction, setDirection] = React.useState<Direction>(() =>
-    getInitialDirection()
-  )
-  const [englishFont, setEnglishFont] = React.useState<EnglishFont>(() =>
-    getInitialEnglishFont()
-  )
-  const [arabicFont, setArabicFont] = React.useState<ArabicFont>(() =>
-    getInitialArabicFont()
-  )
+  const { settings, update } = useAppearanceSettings()
+  const { theme, brandTheme, radiusMode, direction, language, englishFont, arabicFont } = settings
   const [displayPreview, setDisplayPreview] =
     React.useState<DisplaySettingsPreview | null>(null)
   const [navQuery, setNavQuery] = React.useState("")
@@ -138,8 +120,6 @@ export function App() {
   const showDocsToc = shouldShowDocsToc(page)
 
   React.useEffect(() => {
-    // Templates pages set their own title, which names the open template.
-    if (page.startsWith("templates-")) return
     document.title = `${activeNavItem.label} – Banhaten design system`
   }, [activeNavItem.label, page])
 
@@ -195,19 +175,21 @@ export function App() {
           <DisplaySettingsMenu
             activeBrandTheme={activeBrandTheme}
             arabicFont={arabicFont}
-            onArabicFontChange={setArabicFont}
+            onArabicFontChange={(arabicFont) => update({ arabicFont })}
             brandTheme={brandTheme}
             direction={direction}
             englishFont={englishFont}
             radiusMode={radiusMode}
             theme={theme}
             previewedBrandTheme={displayPreview?.brandTheme}
-            onBrandThemeChange={setBrandTheme}
-            onDirectionChange={setDirection}
-            onEnglishFontChange={setEnglishFont}
+            onBrandThemeChange={(brandTheme) => update({ brandTheme })}
+            onDirectionChange={(direction) => update({ direction })}
+            language={language}
+            onLanguageChange={(language) => update({ language })}
+            onEnglishFontChange={(englishFont) => update({ englishFont })}
             onPreviewChange={setDisplayPreview}
-            onRadiusModeChange={setRadiusMode}
-            onThemeChange={setTheme}
+            onRadiusModeChange={(radiusMode) => update({ radiusMode })}
+            onThemeChange={(theme) => update({ theme })}
           />
 
           <Button asChild className="shrink-0" size="sm" variant="secondary">
@@ -230,22 +212,23 @@ export function App() {
           // painted after it is promoted too, which drops ClearType on that text.
           <aside className="docs-sidebar-scroll border-b border-border bg-background px-4 py-4 lg:sticky lg:top-14 lg:z-10 lg:h-[calc(100vh-3.5rem)] lg:overflow-y-auto lg:border-b-0 lg:border-e lg:px-6 lg:py-5">
             <Input
-              aria-label="Search documentation"
+              aria-label={language === "ar" ? "البحث في الدليل" : "Search documentation"}
+              lang={language}
               className="mb-4 w-full"
               hasHelperText={false}
               hasLabel={false}
               leadingIcon={<SearchIcon aria-hidden="true" />}
-              placeholder="Search docs"
+              placeholder={language === "ar" ? "ابحث في الدليل" : "Search docs"}
               state={navQuery ? "filled" : "default"}
               type="search"
               value={navQuery}
+              clearButtonLabel={language === "ar" ? "مسح البحث" : "Clear search"}
               onChange={(event) => setNavQuery(event.currentTarget.value)}
             />
 
-
             {filteredNavGroups.length === 0 ? (
-              <p className="rounded-md border border-border bg-muted/25 p-3 text-sm text-muted-foreground">
-                No documentation pages match “{navQuery}”.
+              <p role="status" lang={language} className="break-words rounded-md border border-border bg-muted/25 p-3 text-sm text-muted-foreground">
+                {language === "ar" ? <>لا توجد صفحات مطابقة لعبارة «<bdi>{navQuery}</bdi>».</> : <>No documentation pages match “<bdi>{navQuery}</bdi>”.</>}
               </p>
             ) : null}
 
@@ -312,14 +295,18 @@ export function App() {
                 : "mx-auto w-full max-w-[900px]"
             }
           >
-            <PlaygroundRoute
-              brandTheme={previewBrandTheme}
-              direction={direction}
-              page={page}
-              radiusMode={previewRadiusMode}
-              theme={previewTheme}
-              tokens={tokens}
-            />
+            <AppearanceContext.Provider value={settings}>
+              <UpdateAppearanceContext.Provider value={update}>
+                <PlaygroundRoute
+                  brandTheme={previewBrandTheme}
+                  direction={direction}
+                  page={page}
+                  radiusMode={previewRadiusMode}
+                  theme={previewTheme}
+                  tokens={tokens}
+                />
+              </UpdateAppearanceContext.Provider>
+            </AppearanceContext.Provider>
           </div>
         </main>
 
@@ -339,6 +326,8 @@ function DisplaySettingsMenu({
   onBrandThemeChange,
   onDirectionChange,
   onEnglishFontChange,
+  language,
+  onLanguageChange,
   onPreviewChange,
   onRadiusModeChange,
   onThemeChange,
@@ -353,6 +342,8 @@ function DisplaySettingsMenu({
   englishFont: EnglishFont
   onArabicFontChange: (font: ArabicFont) => void
   onBrandThemeChange: (theme: BrandTheme) => void
+  language: Appearance["language"]
+  onLanguageChange: (language: Appearance["language"]) => void
   onDirectionChange: (direction: Direction) => void
   onEnglishFontChange: (font: EnglishFont) => void
   onPreviewChange: (preview: DisplaySettingsPreview | null) => void
@@ -363,6 +354,7 @@ function DisplaySettingsMenu({
   theme: Theme
 }) {
   const [open, setOpen] = React.useState(false)
+  const { settings: sounds, update: updateSounds } = useSoundSettings()
   const rootRef = React.useRef<HTMLDivElement>(null)
   const panelRef = React.useRef<HTMLDivElement>(null)
   const triggerRef = React.useRef<HTMLButtonElement>(null)
@@ -510,6 +502,23 @@ function DisplaySettingsMenu({
               </div>
             </DisplayMenuSection>
 
+            <div className="flex items-center justify-between gap-2">
+              <a href="#sounds" onClick={closeMenu} className="text-sm font-medium underline underline-offset-4">
+                {language === "ar" ? "أصوات الواجهة" : "Interface sounds"}
+              </a>
+              <Button
+                aria-checked={sounds.enabled}
+                aria-label={language === "ar" ? "أصوات الواجهة" : "Interface sounds"}
+                onClick={() => updateSounds({ enabled: !sounds.enabled })}
+                role="switch"
+                size="sm"
+                type="button"
+                variant={sounds.enabled ? "default" : "outline"}
+              >
+                {language === "ar" ? (sounds.enabled ? "مفعّلة" : "متوقفة") : (sounds.enabled ? "On" : "Off")}
+              </Button>
+            </div>
+
             <DisplayMenuSection title="Theme">
               <div
                 className="grid grid-cols-2 gap-2 sm:grid-cols-4"
@@ -540,6 +549,7 @@ function DisplaySettingsMenu({
               >
                 {(["ltr", "rtl"] as const).map((item) => (
                   <Button
+                    aria-pressed={item === direction}
                     data-display-option={`direction-${item}`}
                     key={item}
                     size="md"
@@ -548,6 +558,23 @@ function DisplaySettingsMenu({
                     onClick={() => onDirectionChange(item)}
                   >
                     {item.toUpperCase()}
+                  </Button>
+                ))}
+              </div>
+            </DisplayMenuSection>
+
+            <DisplayMenuSection title="Guide and starter language">
+              <div className="grid grid-cols-2 gap-2" role="group" aria-label="Example language">
+                {(["en", "ar"] as const).map((locale) => (
+                  <Button
+                    key={locale}
+                    lang={locale}
+                    aria-pressed={language === locale}
+                    data-display-option={`language-${locale}`}
+                    variant={language === locale ? "default" : "outline"}
+                    onClick={() => onLanguageChange(locale)}
+                  >
+                    {locale === "en" ? "English" : "العربية"}
                   </Button>
                 ))}
               </div>

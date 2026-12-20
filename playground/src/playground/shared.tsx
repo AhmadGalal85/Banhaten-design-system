@@ -23,7 +23,7 @@ export function ComponentPageHeader({
           <h1 className="min-w-0 text-3xl font-semibold tracking-normal md:text-4xl">
             {title}
           </h1>
-          {actions && <div className="shrink-0">{actions}</div>}
+          {actions && <div className="min-w-0 max-w-full">{actions}</div>}
         </div>
         {description && (
           <p dir="auto" className="mt-3 max-w-3xl text-base leading-7 text-muted-foreground">
