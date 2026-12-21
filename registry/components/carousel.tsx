@@ -114,6 +114,13 @@ const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
     const [carouselRef, api] = useEmblaCarousel(
       {
         ...opts,
+        breakpoints: {
+          ...opts?.breakpoints,
+          "(prefers-reduced-motion: reduce)": {
+            ...opts?.breakpoints?.["(prefers-reduced-motion: reduce)"],
+            duration: 0,
+          },
+        },
         axis: orientation === "horizontal" ? "x" : "y",
         direction,
       },
