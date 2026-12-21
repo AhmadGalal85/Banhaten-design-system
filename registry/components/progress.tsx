@@ -71,7 +71,7 @@ const progressTrackVariants = cva(
 
 // Library _Progress line Color variants.
 const progressFillVariants = cva(
-  "absolute inset-y-0 start-0 block min-w-[var(--bh-progress-track-height-current)] rounded-[var(--bh-radius-full)]",
+  "absolute inset-y-0 start-0 block transition-[inline-size,min-width] rounded-[var(--bh-radius-full)]",
   {
     variants: {
       tone: {
@@ -374,14 +374,15 @@ function ProgressTrack({
       role="progressbar"
       className={progressTrackVariants({ size })}
     >
-      {/* The fill keeps a round-cap minimum width, so at 0% it is left out instead of showing a dot. */}
-      {percent > 0 ? (
-        <span
-          data-slot="progress-fill"
-          className={progressFillVariants({ tone })}
-          style={{ inlineSize: `${percent}%` }}
-        />
-      ) : null}
+      {/* Keep the fill mounted across zero, but only give positive values a round cap. */}
+      <span
+        data-slot="progress-fill"
+        className={cn(
+          progressFillVariants({ tone }),
+          percent > 0 ? "min-w-[var(--bh-progress-track-height-current)]" : "min-w-0"
+        )}
+        style={{ inlineSize: `${percent}%` }}
+      />
     </div>
   )
 }
