@@ -14,9 +14,9 @@ import { Screen as Copilot } from "../../app/examples/screens/ai/agent-run-appro
 import { Screen as Wallet } from "../../app/examples/screens/mobile/virtual-travel-card"
 import { Screen as Tracker } from "../../app/examples/screens/mobile/pharmacy-delivery-tracker"
 import { Screen as Plans } from "../../app/examples/screens/mobile/gym-membership-picker"
-import { Screen as Card } from "../../app/examples/screens/mobile/card-wallet"
+import { Screen as WaterGoal } from "../../app/examples/screens/mobile/daily-water-goal"
 import { Screen as Settings } from "../../app/examples/screens/settings/notification-settings"
-import { Screen as Patient } from "../../app/examples/screens/forms/clinic-patient-sign-in"
+import { Screen as SignIn } from "../../app/examples/screens/forms/sign-in"
 import { Screen as Audit } from "../../app/examples/screens/dashboards/settings-audit-log"
 import { Arabic, blue, Center, enter, ink, Layer, move, out, Pair, paper, Rosette, sides } from "./motion"
 
@@ -125,8 +125,8 @@ export function Themes({ t }: { t: number }) {
   )
 }
 
-const phones = [Plans, Wallet, Tracker, Card]
-const desktops = [Patient, Store, Copilot, Audit, Orders, Settings]
+const phones = [Plans, Wallet, Tracker, WaterGoal]
+const desktops = [SignIn, Store, Copilot, Audit, Orders, Settings]
 
 const Desktop = React.memo(function Desktop({ index }: { index: number }) {
   const Screen = desktops[index]

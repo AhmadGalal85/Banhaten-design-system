@@ -1,6 +1,6 @@
 import { flushSync } from "react-dom"
 import { createRoot } from "react-dom/client"
-import "../../index.css"
+import "../../../showcase/index.css"
 import "./stage.css"
 import { Invite } from "./invite"
 import { Pass } from "./pass"

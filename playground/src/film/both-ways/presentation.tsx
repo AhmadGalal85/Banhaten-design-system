@@ -2,11 +2,11 @@ import * as React from "react"
 import { createRoot } from "react-dom/client"
 import { Button } from "@/components/ui/button"
 import { DirectionProvider } from "@/hooks/use-direction"
-import { ShowcaseFeature } from "../../app/showcase-feature"
+import { ShowcaseFeature } from "../../../showcase/showcase-feature"
 import { exampleSeeds } from "../../app/examples/categories"
 import { staticPageDefinitions } from "../../app/page-definitions"
 import { brandThemes } from "../../app/navigation"
-import "../../index.css"
+import "../../../showcase/index.css"
 
 const logo = new URL("../../../../Logo/Banhaten logo.png", import.meta.url).href
 const components = staticPageDefinitions.filter(page => page.group === "Components").length

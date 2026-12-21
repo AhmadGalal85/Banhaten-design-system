@@ -117,7 +117,7 @@ export default function StoreFilmPage() {
         />
         <span className="mx-2 whitespace-nowrap bh-text-body-xs-regular tabular-nums">{stamp(time)} / {stamp(end)}</span>
         <Button asChild size="icon-sm" variant="ghost">
-          <a aria-label="Open interactive dashboard" title="Open interactive dashboard" href="#example-view/dashboards/online-store-dashboard"><OpenInNew /></a>
+          <a aria-label="Open interactive dashboard" title="Open interactive dashboard" href="#store-film/dashboard"><OpenInNew /></a>
         </Button>
       </div>
     </div>

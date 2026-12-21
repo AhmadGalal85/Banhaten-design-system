@@ -73,7 +73,7 @@ export default function CoversPage() {
           </AppHeaderStart>
           <AppHeaderEnd className="ms-auto">
             <Button asChild size="sm">
-              <a href="#overview">Playground<ArrowForwardIcon aria-hidden="true" data-icon="inline-end" data-rtl-flip="true" /></a>
+              <a href="#showcase">Showcase<ArrowForwardIcon aria-hidden="true" data-icon="inline-end" data-rtl-flip="true" /></a>
             </Button>
           </AppHeaderEnd>
         </AppHeader>
@@ -83,7 +83,7 @@ export default function CoversPage() {
             <div className="flex flex-col gap-[var(--bh-space-md-8)]">
               <h1 className="bh-text-heading-2xl-bold">Covers</h1>
               <p className="bh-text-body-md-regular max-w-[640px] text-[var(--bh-content-muted)]">
-                Each cover is drawn at {COVER_WIDTH} × {COVER_HEIGHT} from live components and real Examples screens. Pick a brand, then open one at full size to export it.
+                Each cover is drawn at {COVER_WIDTH} × {COVER_HEIGHT} from live components and product screens. Pick a brand, then open one at full size to export it.
               </p>
             </div>
             <div className="max-w-full overflow-x-auto">

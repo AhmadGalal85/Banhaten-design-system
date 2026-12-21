@@ -25,7 +25,7 @@ export function ProductCover({ brand }: CoverProps) {
       </div>
       <div className="absolute bottom-[64px] right-[64px] top-[64px] w-[1120px] overflow-hidden rounded-[40px] bg-[var(--bh-bg-brand-subtle)]">
         <Screen category="dashboards" id="clinic-dashboard" scale={0.74} className="absolute left-[96px] top-[88px]" />
-        <Screen category="mobile" id="card-wallet" scale={0.62} className="absolute left-[40px] top-[420px]" />
+        <Screen category="mobile" id="virtual-travel-card" scale={0.62} className="absolute left-[40px] top-[420px]" />
         <div className="absolute right-[48px] top-[500px]">
           <ExampleShot category="elements" id="team-goals" className="relative" />
         </div>
@@ -51,7 +51,7 @@ export function HeroCover({ brand }: CoverProps) {
         className="absolute top-[364px]"
         style={{ left: (COVER_WIDTH - 1440 * scale) / 2 }}
       />
-      <Screen category="mobile" id="card-wallet" scale={0.62} className="absolute left-[120px] top-[480px]" />
+      <Screen category="mobile" id="virtual-travel-card" scale={0.62} className="absolute left-[120px] top-[480px]" />
       <div className="absolute right-[110px] top-[540px]">
         <ExampleShot category="elements" id="team-goals" className="relative" />
       </div>
@@ -133,7 +133,7 @@ export function AgentsCover({ brand }: CoverProps) {
 
 /* D6 · Phones: four phone screens in a row, cropped by the bottom edge. */
 const phones: { id: string; top: number }[] = [
-  { id: "card-wallet", top: 340 },
+  { id: "pharmacy-delivery-tracker", top: 340 },
   { id: "gym-membership-picker", top: 290 },
   { id: "virtual-travel-card", top: 390 },
   { id: "plan-options", top: 310 },

@@ -100,7 +100,7 @@ export default function FilmPage() {
           </AppHeaderStart>
           <AppHeaderEnd className="ms-auto">
             <Button asChild size="sm">
-              <a href="#overview">Playground<ArrowForwardIcon aria-hidden="true" data-icon="inline-end" data-rtl-flip="true" /></a>
+              <a href="#showcase">Showcase<ArrowForwardIcon aria-hidden="true" data-icon="inline-end" data-rtl-flip="true" /></a>
             </Button>
           </AppHeaderEnd>
         </AppHeader>
