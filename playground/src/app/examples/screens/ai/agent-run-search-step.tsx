@@ -6,13 +6,14 @@ import {
   Pending as PendingIcon,
   Send as SendIcon,
   SubdirectoryArrowRight as SubdirectoryArrowRightIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Button } from "@/components/ui/button"
 import { Divider } from "@/components/ui/divider"
 import { Input } from "@/components/ui/input"
 import { Kbd } from "@/components/ui/kbd"
 import { Tag } from "@/components/ui/tag"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -80,8 +81,8 @@ function PlanDetail() {
   return (
     <ol className="m-0 flex list-none flex-col gap-[var(--bh-space-md-8)] p-0 pb-[var(--bh-space-md-8)]">
       {plan.map((line, index) => (
-        <li key={line} className="flex items-center gap-[var(--bh-space-xl-12)]">
-          <span className="w-[var(--bh-space-xl-12)] bh-text-body-2xs-regular text-[var(--bh-content-muted)]">
+        <li key={line} className="flex items-center gap-[var(--bh-space-xl-12)] @max-lg/block:items-start">
+          <span className="w-[var(--bh-space-xl-12)] bh-text-body-2xs-regular text-[var(--bh-content-muted)] shrink-0">
             {index + 1}
           </span>
           <span className="bh-text-body-sm-regular text-[var(--bh-content-subtle)]">{line}</span>
@@ -105,22 +106,22 @@ function SearchDetail() {
           ["query", "“SaaS competitor pricing changes Q3 2026”"],
           ["hits", "18 results · kept 3"],
         ].map(([term, value]) => (
-          <div key={term} className="flex items-center gap-[var(--bh-space-3xl-16)]">
-            <dt className="w-[var(--bh-space-7xl-40)] bh-text-body-xs-regular text-[var(--bh-content-subtle)]">{term}</dt>
+          <div key={term} className="flex items-center gap-[var(--bh-space-3xl-16)] @max-md/block:items-start @max-md/block:gap-2">
+            <dt className="w-[var(--bh-space-7xl-40)] bh-text-body-xs-regular text-[var(--bh-content-subtle)] shrink-0">{term}</dt>
             <dd className="m-0 bh-text-body-xs-medium text-[var(--bh-content-default)]">{value}</dd>
           </div>
         ))}
       </dl>
       <ul className="m-0 flex list-none flex-col gap-[var(--bh-space-md-8)] p-0">
         {hits.map((hit) => (
-          <li key={hit.name} className="flex items-center gap-[var(--bh-space-md-8)]">
+          <li key={hit.name} className="flex items-center gap-[var(--bh-space-md-8)] flex-wrap gap-y-1">
             <SubdirectoryArrowRightIcon
               aria-hidden="true"
               className="size-[var(--bh-space-3xl-16)] text-[var(--bh-content-muted)]"
             />
             <span className="bh-text-body-xs-medium text-[var(--bh-content-default)]">{hit.name}</span>
-            <span className="bh-text-body-xs-regular text-[var(--bh-content-subtle)]">{hit.note}</span>
-            <Button inline size="sm" variant="link">
+            <span className="bh-text-body-xs-regular text-[var(--bh-content-subtle)] @max-2xl/block:basis-full @max-2xl/block:ps-6">{hit.note}</span>
+            <Button className="@max-2xl/block:ms-6" inline size="sm" variant="link">
               {hit.source}
             </Button>
           </li>
@@ -136,8 +137,8 @@ function ApprovalDetail() {
       <p className="m-0 bh-text-body-sm-regular text-[var(--bh-content-default)]">
         The brief is ready. The agent wants to post it to #product-launch and notify 2 owners.
       </p>
-      <Tag size="md">Q3 Competitive Brief · Atlas · 4 competitors · 1 pricing table</Tag>
-      <div className="flex items-center gap-[var(--bh-space-md-8)]">
+      <Tag className="h-auto max-w-full py-1 [&_[data-slot=tag-label]]:whitespace-normal" size="md">Q3 Competitive Brief · Atlas · 4 competitors · 1 pricing table</Tag>
+      <div className="flex items-center gap-[var(--bh-space-md-8)] flex-wrap">
         <Button size="sm" variant="secondary">
           Adjust first
         </Button>
@@ -154,11 +155,12 @@ const details: Record<string, () => React.ReactElement> = {
 }
 
 export function Screen() {
+  const runId = React.useId()
   const [openId, setOpenId] = React.useState<string | null>("search")
 
   return (
-    <div className="flex flex-1 flex-col items-center justify-center bg-[var(--bh-bg-subtle)]">
-      <main className="flex w-[680px] flex-col gap-[var(--bh-space-5xl-24)]">
+    <div className={`${blockClass} flex flex-1 flex-col items-center justify-center bg-[var(--bh-bg-subtle)] px-4 py-10`}>
+      <main className="flex w-[680px] flex-col gap-[var(--bh-space-5xl-24)] max-w-full">
         <header className="flex flex-col gap-[var(--bh-space-xs-4)]">
           <h1 className="m-0 bh-text-body-sm-semibold text-[var(--bh-content-default)]">
             Prepare the Q3 competitive brief for the Atlas launch
@@ -175,7 +177,7 @@ export function Screen() {
             const open = openId === step.id
             const last = index === steps.length - 1
             const canOpen = step.kind !== "todo"
-            const detailId = `run-step-${step.id}`
+            const detailId = `${runId}-step-${step.id}`
             return (
               <li key={step.id} className="flex items-start gap-[var(--bh-space-xl-12)]">
                 <div className="flex w-[var(--bh-space-4xl-20)] flex-col items-center gap-[var(--bh-space-xxs-2)] self-stretch">
@@ -185,19 +187,19 @@ export function Screen() {
                   {!last && <span aria-hidden="true" className="w-px flex-1 bg-[var(--bh-border-default)]" />}
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col gap-[var(--bh-space-md-8)] pb-[var(--bh-space-xs-4)]">
-                  <div className="flex h-[var(--bh-space-6xl-32)] items-center gap-[var(--bh-space-xl-12)]">
+                  <div className="flex min-h-[var(--bh-space-6xl-32)] items-center gap-[var(--bh-space-xl-12)]">
                     {canOpen ? (
                       <button
                         aria-controls={open ? detailId : undefined}
                         aria-expanded={open}
-                        className={`m-0 min-w-0 flex-1 cursor-pointer truncate border-0 bg-transparent p-0 text-start text-[var(--bh-content-default)] ${open ? "bh-text-body-sm-medium" : "bh-text-body-sm-regular"}`}
+                        className={`m-0 min-w-0 flex-1 cursor-pointer @min-2xl/block:truncate @max-2xl/block:py-1 border-0 bg-transparent p-0 text-start text-[var(--bh-content-default)] ${open ? "bh-text-body-sm-medium" : "bh-text-body-sm-regular"}`}
                         onClick={() => setOpenId(open ? null : step.id)}
                         type="button"
                       >
                         {step.label}
                       </button>
                     ) : (
-                      <span className="min-w-0 flex-1 truncate bh-text-body-sm-regular text-[var(--bh-content-muted)]">
+                      <span className="min-w-0 flex-1 @min-2xl/block:truncate @max-2xl/block:py-1 bh-text-body-sm-regular text-[var(--bh-content-muted)]">
                         {step.label}
                       </span>
                     )}
@@ -230,7 +232,7 @@ export function Screen() {
             size="md"
             trailingIcon={<SendIcon aria-hidden="true" />}
           />
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between flex-wrap gap-2">
             <span className="bh-text-body-2xs-regular text-[var(--bh-content-subtle)]">
               The agent reads your message on its next step.
             </span>

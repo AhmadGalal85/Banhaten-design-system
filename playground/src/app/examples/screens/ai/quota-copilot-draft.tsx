@@ -2,114 +2,36 @@ import * as React from "react"
 import {
   Add as AddIcon,
   Apartment as ApartmentIcon,
-  Bolt as BoltIcon,
-  CheckCircle as CheckCircleIcon,
   ContentCopy as ContentCopyIcon,
   Crown as CrownIcon,
-  Eco as EcoIcon,
   Forum as ForumIcon,
-  Home as HomeIcon,
-  Hub as HubIcon,
   IdCard as IdCardIcon,
   Mail as MailIcon,
   Notifications as NotificationsIcon,
-  PartlyCloudyDay as PartlyCloudyDayIcon,
   ProgressActivity as ProgressActivityIcon,
   Schedule as ScheduleIcon,
   StickyNoteTwo as StickyNoteIcon,
   SubdirectoryArrowRight as SubdirectoryArrowRightIcon,
   Target as TargetIcon,
   Videocam as VideocamIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { TabsList, TabsRoot, TabsTrigger } from "@/components/ui/tabs"
 import { ChatBubble } from "@/components/ui/chat-bubble"
 import { Divider } from "@/components/ui/divider"
-import {
-  Sidebar,
-  SidebarBody,
-  SidebarGroup,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarHeaderWorkspaceSwitch,
-  SidebarInset,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarProvider,
-} from "@/components/ui/sidebar"
+import { SidebarInset } from "@/components/ui/sidebar"
 import { Tag } from "@/components/ui/tag"
 import { castPortrait } from "@/lib/portraits"
+import { ResponsiveShell } from "../../shared/responsive-shell"
+import { QuotaSidebar } from "../../shared/quota-sidebar"
 
 export const meta = {
   summary:
     "A quota copilot drafts a Slack message to a deal's champion, with her memory, sources and related records in a context card.",
   components: ["Sidebar", "Button", "Chat bubble", "Badge", "Avatar", "Tag", "Divider"],
-}
-
-type NavItem = { label: string; icon?: React.ReactNode; count?: string; active?: boolean }
-
-const nav: { label?: string; items: NavItem[]; sub?: boolean }[] = [
-  {
-    items: [
-      { label: "Home", icon: <HomeIcon /> },
-      { label: "Tasks", icon: <CheckCircleIcon />, count: "10" },
-      { label: "Skills", icon: <BoltIcon /> },
-    ],
-  },
-  {
-    label: "My workstreams",
-    items: [
-      { label: "Deal pipeline", icon: <HubIcon /> },
-      { label: "Monthly quota", icon: <TargetIcon />, active: true },
-    ],
-  },
-  {
-    label: "Shared workstreams",
-    items: [
-      { label: "Waitlist ICP monitor", icon: <ScheduleIcon /> },
-      { label: "Expansion outreach", icon: <EcoIcon /> },
-      { label: "DEAL-132", icon: <PartlyCloudyDayIcon />, count: "10K" },
-    ],
-  },
-  {
-    label: "Operate",
-    sub: true,
-    items: [{ label: "Special offers" }, { label: "Action items" }, { label: "Follow-up tasks" }],
-  },
-]
-
-function QuotaSidebar() {
-  return (
-    <Sidebar className="h-auto self-stretch">
-      <SidebarHeader>
-        <SidebarHeaderWorkspaceSwitch image={<img alt="" src={new URL("../../../../../../Logo/Banhaten logo.png", import.meta.url).href} />} label="Banha, Inc" />
-      </SidebarHeader>
-      <SidebarBody>
-        {nav.map((group, index) => (
-          <SidebarGroup key={group.label ?? index}>
-            {group.label && <SidebarGroupLabel>{group.label}</SidebarGroupLabel>}
-            <SidebarMenu>
-              {group.items.map((item) => (
-                <SidebarMenuItem key={item.label}>
-                  <SidebarMenuButton
-                    active={item.active}
-                    icon={item.icon}
-                    supportText={item.count}
-                    variant={group.sub ? "level2-line" : "default"}
-                  >
-                    {item.label}
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroup>
-        ))}
-      </SidebarBody>
-    </Sidebar>
-  )
 }
 
 const icon16 = "size-[var(--bh-space-3xl-16)] shrink-0"
@@ -144,24 +66,30 @@ function SourceRow({ icon, label, meta: detail }: { icon: React.ReactNode; label
 }
 
 export function Screen() {
+  const [panel, setPanel] = React.useState("chat")
   return (
-    <SidebarProvider className="flex h-[1000px] w-full items-stretch">
-      <QuotaSidebar />
-      <SidebarInset className="flex min-w-0 flex-1 bg-[var(--bh-bg-subtle)]">
-        <div className="flex min-w-0 flex-1 py-[var(--bh-space-md-8)]">
+    <ResponsiveShell sidebar={<QuotaSidebar whiteHeader />} className="min-h-[780px] overflow-hidden rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-subtle)]">
+      <SidebarInset className="flex min-w-0 flex-1 bg-[var(--bh-bg-subtle)] @max-6xl/block:flex-col">
+        <TabsRoot value={panel} onValueChange={setPanel} className="bg-[var(--bh-bg-default)] px-4 @min-6xl/block:hidden">
+          <TabsList aria-label="Copilot panels">
+            <TabsTrigger value="chat">Chat</TabsTrigger>
+            <TabsTrigger value="context">Contact</TabsTrigger>
+          </TabsList>
+        </TabsRoot>
+        <div className={`flex min-w-0 flex-1 py-[var(--bh-space-md-8)] ${panel !== "chat" ? "@max-6xl/block:hidden" : ""}`}>
           <section
             aria-label="Quota"
             className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)]"
           >
             <header className="flex items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-4xl-20)] py-[var(--bh-space-xl-12)]">
-              <TargetIcon aria-hidden="true" className="size-[var(--bh-space-4xl-20)] text-[var(--bh-content-subtle)]" />
+              <TargetIcon aria-hidden="true" className="size-[18px] text-[var(--bh-content-subtle)]" />
               <h1 className="m-0 flex-1 bh-text-body-sm-medium text-[var(--bh-content-default)]">Quota</h1>
               <Button aria-label="Notifications" size="icon-sm" variant="ghost">
                 <NotificationsIcon aria-hidden="true" />
               </Button>
             </header>
-            <div className="flex min-h-0 flex-1 flex-col items-center overflow-hidden px-[var(--bh-space-6xl-32)] py-[var(--bh-space-5xl-24)]">
-              <div className="flex w-[496px] flex-col gap-[var(--bh-space-4xl-20)]">
+            <div className="flex flex-1 flex-col items-center @max-[40rem]/block:p-3 px-[var(--bh-space-6xl-32)] py-[var(--bh-space-5xl-24)]">
+              <div className="flex w-[496px] flex-col gap-[var(--bh-space-4xl-20)] max-w-full">
                 <p className="m-0 bh-text-body-sm-regular text-[var(--bh-content-default)]">
                   Legal, security and procurement are clear, so we’re waiting on the signature and kickoff. Zeina is
                   your champion; an in-person catch-up could help surface anything still holding things up.
@@ -209,11 +137,11 @@ export function Screen() {
                       looking on your side, and whether there’s anything I can help move along before kickoff.
                     </p>
                   </div>
-                  <div className="flex items-center gap-[var(--bh-space-md-8)] border-t border-[var(--bh-border-subtle)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-md-8)]">
+                  <div className="flex items-center gap-[var(--bh-space-md-8)] border-t border-[var(--bh-border-subtle)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-md-8)] flex-wrap">
                     <Button aria-label="Add" size="icon-sm" variant="ghost">
                       <AddIcon aria-hidden="true" />
                     </Button>
-                    <span className="min-w-0 flex-1 bh-text-body-sm-regular text-[var(--bh-content-muted)]">
+                    <span className="min-w-0 flex-1 bh-text-body-sm-regular text-[var(--bh-content-muted)] min-w-[75px]">
                       e.g. Make it shorter…
                     </span>
                     <Button size="sm" variant="ghost">
@@ -227,12 +155,12 @@ export function Screen() {
           </section>
         </div>
 
-        <div className="flex shrink-0 items-start pb-0 pe-[var(--bh-space-5xl-24)] ps-[var(--bh-space-3xl-16)] pt-[var(--bh-space-9xl-64)]">
+        <div className={`flex shrink-0 items-start pb-0 pe-[var(--bh-space-5xl-24)] ps-[var(--bh-space-3xl-16)] pt-[var(--bh-space-9xl-64)] @max-6xl/block:justify-center @max-6xl/block:p-4 @max-md/block:p-2 ${panel !== "context" ? "@max-6xl/block:hidden" : ""}`}>
           <aside
             aria-label="Zeina Kamal"
-            className="flex w-[432px] flex-col gap-[var(--bh-space-4xl-20)] rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-4xl-20)] shadow-[var(--elevation-04)]"
+            className="flex w-[432px] flex-col gap-[var(--bh-space-4xl-20)] rounded-[var(--bh-radius-4xl-20)] bg-[var(--bh-bg-default)] p-[var(--bh-space-4xl-20)] shadow-[var(--elevation-04)] max-w-full"
           >
-            <div className="flex items-center gap-[var(--bh-space-xl-12)]">
+            <div className="flex items-center gap-[var(--bh-space-xl-12)] flex-wrap">
               <Avatar size="md">
                 <AvatarImage alt="" src={castPortrait("Zeina")} />
               </Avatar>
@@ -251,7 +179,7 @@ export function Screen() {
             </div>
             <section
               aria-label="Memory"
-              className="flex flex-col gap-[var(--bh-space-xl-12)] rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-subtle)] p-[var(--bh-space-3xl-16)]"
+              className="flex flex-col gap-[var(--bh-space-xl-12)] rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-grouped)] p-[var(--bh-space-3xl-16)]"
             >
               <div className="flex items-center gap-[var(--bh-space-md-8)]">
                 <StickyNoteIcon aria-hidden="true" className={`${icon16} text-[var(--bh-content-subtle)]`} />
@@ -289,6 +217,6 @@ export function Screen() {
           </aside>
         </div>
       </SidebarInset>
-    </SidebarProvider>
+    </ResponsiveShell>
   )
 }

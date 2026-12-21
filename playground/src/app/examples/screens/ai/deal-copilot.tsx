@@ -10,27 +10,30 @@ import {
   Circle as CircleIcon,
   Contrast as ContrastIcon,
   Event as EventIcon,
-  Forum as ForumIcon,
   Group as GroupIcon,
   PersonAdd as PersonAddIcon,
   RadioButtonChecked as RadioButtonCheckedIcon,
   UnfoldMore as UnfoldMoreIcon,
   VitalSigns as VitalSignsIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 import {
   CheckCircle as CheckCircleFilledIcon,
   Sell as SellFilledIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
+} from "@nine-thirty-five/material-symbols-react/sharp/500/filled"
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { TabsList, TabsRoot, TabsTrigger } from "@/components/ui/tabs"
 import { ChatBubble } from "@/components/ui/chat-bubble"
 import { CompanyLogo } from "@/components/ui/company-logo"
 import { Divider } from "@/components/ui/divider"
 import { Breadcrumbs } from "@/components/ui/expanded/Breadcrumbs"
 import { Tag } from "@/components/ui/tag"
 import { castPortrait } from "@/lib/portraits"
+
+import { GoogleMark } from "../../shared/google-mark"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -100,9 +103,13 @@ const people = [
   { name: "Naguib Samir", portrait: "Naguib", role: "SDR · Decision maker" },
 ]
 
+const discord = new URL("../../../../lib/brands/discord.svg", import.meta.url).href
+const linkedIn = new URL("../../../../lib/brands/linkedin.svg", import.meta.url).href
+const slack = new URL("../../../../lib/brands/slack.svg", import.meta.url).href
+
 const activity = [
   { icon: <GroupIcon />, label: "Malek set the size to 51–250", when: "17h" },
-  { icon: <ForumIcon />, label: "Slack channel #forerunner-sync linked", when: "8d" },
+  { icon: <img alt="" src={slack} className="size-4 object-contain" />, label: "Slack channel #forerunner-sync linked", when: "8d" },
   { icon: <GroupIcon />, label: "Malek set the size to 51–250", when: "10d" },
   { icon: <UnfoldMoreIcon />, label: "View all activities", when: "" },
   { icon: <PersonAddIcon />, label: "Farida created the deal", when: "1mo" },
@@ -140,10 +147,18 @@ function TaskRow({ label, logo, state }: { label: string; logo: LogoName; state:
 }
 
 export function Screen() {
+  const [panel, setPanel] = React.useState("chat")
   return (
-    <div className="flex h-[1000px] flex-col bg-[var(--bh-bg-subtle)] p-[var(--bh-space-5xl-24)]">
-      <div className="flex min-h-0 flex-1 overflow-hidden rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)]">
-        <nav aria-label="Tasks" className="flex w-[260px] shrink-0 flex-col items-start gap-[var(--bh-space-3xl-16)] p-[var(--bh-space-3xl-16)]">
+    <div className={`${blockClass} flex min-h-[780px] flex-col bg-[var(--bh-bg-subtle)] p-[clamp(8px,2%,24px)]`}>
+      <TabsRoot value={panel} onValueChange={setPanel} className="bg-[var(--bh-bg-default)] px-4 @min-6xl/block:hidden">
+        <TabsList aria-label="Copilot panels">
+          <TabsTrigger value="chat">Chat</TabsTrigger>
+          <TabsTrigger value="tasks">Tasks</TabsTrigger>
+          <TabsTrigger value="context">Deal</TabsTrigger>
+        </TabsList>
+      </TabsRoot>
+      <div className="flex min-h-0 flex-1 overflow-hidden rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] min-w-0 @max-6xl/block:flex-col">
+        <nav aria-label="Tasks" className={`flex w-[260px] shrink-0 flex-col items-start gap-[var(--bh-space-3xl-16)] p-[var(--bh-space-3xl-16)] @max-6xl/block:mx-auto @max-6xl/block:w-full @max-6xl/block:max-w-[560px] ${panel !== "tasks" ? "@max-6xl/block:hidden" : ""}`}>
           <Button size="sm" variant="ghost">
             <ArrowBackIcon aria-hidden="true" />
             Back to app
@@ -164,13 +179,13 @@ export function Screen() {
           ))}
         </nav>
 
-        <section aria-label="Momentum chat" className="flex min-w-0 flex-1 flex-col">
-          <div className="flex items-center gap-[var(--bh-space-md-8)] px-[var(--bh-space-5xl-24)] py-[var(--bh-space-xl-12)]">
-            <ContrastIcon aria-hidden="true" className={`${icon16} text-[var(--bh-content-default)]`} />
+        <section aria-label="Momentum chat" className={`flex min-w-0 flex-1 flex-col ${panel !== "chat" ? "@max-6xl/block:hidden" : ""}`}>
+          <div className="flex items-center gap-[var(--bh-space-md-8)] px-[var(--bh-space-5xl-24)] py-[var(--bh-space-xl-12)] @max-md/block:px-4">
+            <ContrastIcon aria-hidden="true" className={`${icon16} text-[var(--bh-content-subtle)]`} />
             <h1 className="m-0 bh-text-body-xs-semibold text-[var(--bh-content-default)]">Momentum</h1>
           </div>
-          <div className="flex min-h-0 flex-1 flex-col items-center justify-end overflow-hidden pb-[var(--bh-space-5xl-24)]">
-            <div className="flex w-[560px] flex-col gap-[var(--bh-space-4xl-20)]">
+          <div className="flex flex-1 px-4 flex-col items-center justify-end pt-4 pb-[var(--bh-space-5xl-24)]">
+            <div className="flex w-[560px] flex-col gap-[var(--bh-space-4xl-20)] max-w-full">
               <div className="flex justify-end">
                 <ChatBubble variant="sent">List the deals where I’m the owner.</ChatBubble>
               </div>
@@ -188,7 +203,7 @@ export function Screen() {
                 <h2 className="m-0 bh-text-body-xs-semibold text-[var(--bh-content-default)]">No due date set</h2>
                 <ul className="m-0 flex list-none flex-col gap-[var(--bh-space-xl-12)] rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-subtle)] p-[var(--bh-space-3xl-16)]">
                   {nextSteps.map((step) => (
-                    <li key={step.text} className="flex items-start gap-[var(--bh-space-xl-12)]">
+                    <li key={step.text} className="flex items-start gap-[var(--bh-space-xl-12)] @max-md/block:flex-wrap">
                       <span className="flex w-[120px] shrink-0 items-center gap-[var(--bh-space-md-8)]">
                         <CompanyLogo logo={step.logo} size="md" />
                         <span className="bh-text-body-xs-regular text-[var(--bh-content-subtle)]">{step.company}</span>
@@ -243,7 +258,7 @@ export function Screen() {
                     </p>
                   </div>
                 </div>
-                <div className="flex items-center gap-[var(--bh-space-md-8)] border-t border-[var(--bh-border-subtle)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-md-8)]">
+                <div className="flex items-center gap-[var(--bh-space-md-8)] border-t border-[var(--bh-border-subtle)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-md-8)] flex-wrap">
                   <Button aria-label="Add" size="icon-sm" variant="ghost">
                     <AddIcon aria-hidden="true" />
                   </Button>
@@ -259,11 +274,11 @@ export function Screen() {
           </div>
         </section>
 
-        <aside aria-label="Deal" className="flex w-[420px] shrink-0 flex-col gap-[var(--bh-space-xl-12)] p-[var(--bh-space-3xl-16)]">
+        <aside aria-label="Deal" className={`flex w-[420px] shrink-0 flex-col gap-[var(--bh-space-xl-12)] p-[var(--bh-space-3xl-16)] @max-6xl/block:mx-auto @max-6xl/block:w-full @max-6xl/block:max-w-[560px] ${panel !== "context" ? "@max-6xl/block:hidden" : ""}`}>
           <Breadcrumbs
             items={[
-              { href: "#", label: "Home" },
-              { href: "#", label: "Deals" },
+              { label: "Home" },
+              { label: "Deals" },
               { current: true, label: "DEAL-312" },
             ]}
             separator="chevron"
@@ -272,7 +287,7 @@ export function Screen() {
             <CompanyLogo logo="logo01" size="xl" />
             <h2 className="m-0 bh-text-body-md-semibold text-[var(--bh-content-default)]">Forerunner</h2>
           </div>
-          <div className="flex items-center gap-[var(--bh-space-xs-4)]">
+          <div className="flex items-center gap-[var(--bh-space-xs-4)] flex-wrap">
             <Tag size="xs" type="dot">
               Negotiation
             </Tag>
@@ -283,12 +298,10 @@ export function Screen() {
               6 Aug
             </Tag>
             <span className="flex-1" />
-            <span className="flex items-center gap-[var(--bh-space-xxs-2)]">
-              {["Google", "Discord", "LinkedIn"].map((service) => (
-                <abbr key={service} title={service} className="grid size-5 place-items-center rounded-full bg-muted bh-text-body-2xs-semibold no-underline">
-                  {service === "LinkedIn" ? "in" : service[0]}
-                </abbr>
-              ))}
+            <span className="flex items-center gap-[var(--bh-space-xs-4)]">
+              <span title="Google"><GoogleMark className="size-4" /></span>
+              <img alt="Discord" title="Discord" src={discord} className="size-4 object-contain" />
+              <img alt="LinkedIn" title="LinkedIn" src={linkedIn} className="size-4 object-contain" />
             </span>
           </div>
 

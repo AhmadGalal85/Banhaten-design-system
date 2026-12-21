@@ -1,24 +1,18 @@
 import * as React from "react"
 import {
-  Bolt as BoltIcon,
-  CheckCircle as CheckCircleIcon,
   DirectionsWalk as DirectionsWalkIcon,
-  Eco as EcoIcon,
   FindInPage as FindInPageIcon,
   Flag as FlagIcon,
   GraphicEq as GraphicEqIcon,
-  Home as HomeIcon,
-  Hub as HubIcon,
   Language as LanguageIcon,
   Notifications as NotificationsIcon,
-  PartlyCloudyDay as PartlyCloudyDayIcon,
   Radar as RadarIcon,
-  Schedule as ScheduleIcon,
   Target as TargetIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { AgentInput, type AgentInputModel, type AgentInputSkill } from "@/components/ui/agent-input"
 import { Button } from "@/components/ui/button"
+import { TabsList, TabsRoot, TabsTrigger } from "@/components/ui/tabs"
 import { CompanyLogo } from "@/components/ui/company-logo"
 import { ContextMeter } from "@/components/ui/context-meter"
 import { Divider } from "@/components/ui/divider"
@@ -31,22 +25,12 @@ import {
   ItemMedia,
   ItemTitle,
 } from "@/components/ui/item"
-import {
-  Sidebar,
-  SidebarBody,
-  SidebarGroup,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarHeaderWorkspaceSwitch,
-  SidebarInset,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarProvider,
-} from "@/components/ui/sidebar"
+import { SidebarInset } from "@/components/ui/sidebar"
 import { StatusDot } from "@/components/ui/status-dot"
 import { Tag } from "@/components/ui/tag"
 import { ToolButton } from "@/components/ui/tool-button"
+import { ResponsiveShell } from "../../shared/responsive-shell"
+import { QuotaSidebar } from "../../shared/quota-sidebar"
 
 export const meta = {
   summary:
@@ -64,69 +48,6 @@ export const meta = {
     "Item",
     "Company logo",
   ],
-}
-
-type NavItem = { label: string; icon?: React.ReactNode; count?: string; active?: boolean }
-
-const nav: { label?: string; items: NavItem[]; sub?: boolean }[] = [
-  {
-    items: [
-      { label: "Home", icon: <HomeIcon /> },
-      { label: "Tasks", icon: <CheckCircleIcon />, count: "10" },
-      { label: "Skills", icon: <BoltIcon /> },
-    ],
-  },
-  {
-    label: "My workstreams",
-    items: [
-      { label: "Deal pipeline", icon: <HubIcon /> },
-      { label: "Monthly quota", icon: <TargetIcon />, active: true },
-    ],
-  },
-  {
-    label: "Shared workstreams",
-    items: [
-      { label: "Waitlist ICP monitor", icon: <ScheduleIcon /> },
-      { label: "Expansion outreach", icon: <EcoIcon /> },
-      { label: "DEAL-132", icon: <PartlyCloudyDayIcon />, count: "10K" },
-    ],
-  },
-  {
-    label: "Operate",
-    sub: true,
-    items: [{ label: "Special offers" }, { label: "Action items" }, { label: "Follow-up tasks" }],
-  },
-]
-
-function QuotaSidebar() {
-  return (
-    <Sidebar className="h-auto self-stretch">
-      <SidebarHeader>
-        <SidebarHeaderWorkspaceSwitch image={<img alt="" src={new URL("../../../../../../Logo/Banhaten logo.png", import.meta.url).href} />} label="Banha, Inc" />
-      </SidebarHeader>
-      <SidebarBody>
-        {nav.map((group, index) => (
-          <SidebarGroup key={group.label ?? index}>
-            {group.label && <SidebarGroupLabel>{group.label}</SidebarGroupLabel>}
-            <SidebarMenu>
-              {group.items.map((item) => (
-                <SidebarMenuItem key={item.label}>
-                  <SidebarMenuButton
-                    active={item.active}
-                    icon={item.icon}
-                    supportText={item.count}
-                    variant={group.sub ? "level2-line" : "default"}
-                  >
-                    {item.label}
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroup>
-        ))}
-      </SidebarBody>
-    </Sidebar>
-  )
 }
 
 const icon16 = "size-[var(--bh-space-3xl-16)] shrink-0"
@@ -176,14 +97,14 @@ const bestCase: Deal[] = [
 function DealList({ label, total, deals }: { label: string; total: string; deals: Deal[] }) {
   return (
     <section aria-label={label} className="flex flex-col gap-[var(--bh-space-md-8)]">
-      <div className="flex items-center gap-[var(--bh-space-md-8)]">
+      <div className="flex items-center gap-[var(--bh-space-md-8)] flex-wrap">
         <h3 className="m-0 bh-text-body-sm-medium text-[var(--bh-content-default)]">{label}</h3>
         <span className="bh-text-body-xs-regular text-[var(--bh-content-subtle)]">{total}</span>
       </div>
-      <ItemGroup dividers={false} size="md" variant="plain">
+      <ItemGroup className="gap-0" dividers={false} size="md" variant="plain">
         {deals.map((deal) => (
           <Item key={deal.name} role="listitem">
-            <CompanyLogo className="self-start" logo={deal.logo} size="xl" />
+            <CompanyLogo className="size-9 self-start" logo={deal.logo} size="xl" />
             <ItemContent>
               <ItemTitle>{deal.name}</ItemTitle>
               <ItemDescription>{deal.detail}</ItemDescription>
@@ -199,26 +120,32 @@ function DealList({ label, total, deals }: { label: string; total: string; deals
 }
 
 export function Screen() {
+  const [panel, setPanel] = React.useState("chat")
   const [prompt, setPrompt] = React.useState("")
 
   return (
-    <SidebarProvider className="flex h-[1000px] w-full items-stretch">
-      <QuotaSidebar />
-      <SidebarInset className="flex min-w-0 flex-1 bg-[var(--bh-bg-subtle)]">
-        <div className="flex min-w-0 flex-1 py-[var(--bh-space-md-8)]">
+    <ResponsiveShell sidebar={<QuotaSidebar />} className="min-h-[780px] overflow-hidden rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-subtle)]">
+      <SidebarInset className="flex min-w-0 flex-1 bg-[var(--bh-bg-subtle)] @max-6xl/block:flex-col">
+        <TabsRoot value={panel} onValueChange={setPanel} className="bg-[var(--bh-bg-default)] px-4 @min-6xl/block:hidden">
+          <TabsList aria-label="Copilot panels">
+            <TabsTrigger value="chat">Chat</TabsTrigger>
+            <TabsTrigger value="context">Quota</TabsTrigger>
+          </TabsList>
+        </TabsRoot>
+        <div className={`flex min-w-0 flex-1 py-[var(--bh-space-md-8)] ${panel !== "chat" ? "@max-6xl/block:hidden" : ""}`}>
           <section
             aria-label="Quota"
             className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)]"
           >
             <header className="flex items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-4xl-20)] py-[var(--bh-space-xl-12)]">
-              <TargetIcon aria-hidden="true" className="size-[var(--bh-space-4xl-20)] text-[var(--bh-content-subtle)]" />
+              <TargetIcon aria-hidden="true" className="size-[18px] text-[var(--bh-content-subtle)]" />
               <h1 className="m-0 flex-1 bh-text-body-sm-medium text-[var(--bh-content-default)]">Quota</h1>
               <Button aria-label="Notifications" size="icon-sm" variant="ghost">
                 <NotificationsIcon aria-hidden="true" />
               </Button>
             </header>
-            <div className="flex min-h-0 flex-1 flex-col items-center justify-end overflow-hidden px-[var(--bh-space-6xl-32)] py-[var(--bh-space-5xl-24)]">
-              <div className="flex w-[496px] flex-col gap-[var(--bh-space-4xl-20)]">
+            <div className="flex flex-1 flex-col items-center justify-end @max-[40rem]/block:p-3 px-[var(--bh-space-6xl-32)] py-[var(--bh-space-5xl-24)]">
+              <div className="flex w-[496px] flex-col gap-[var(--bh-space-4xl-20)] max-w-full">
                 <div className="flex flex-col gap-[var(--bh-space-md-8)]">
                   <h2 className="m-0 bh-text-body-sm-semibold text-[var(--bh-content-default)]">Final stretch</h2>
                   <p className="m-0 bh-text-body-sm-regular text-[var(--bh-content-default)]">
@@ -240,9 +167,9 @@ export function Screen() {
                   ))}
                 </dl>
                 <div className="flex flex-col gap-[var(--bh-space-md-8)]">
-                  <div className="flex items-center gap-[var(--bh-space-md-8)]">
+                  <div className="flex items-center gap-[var(--bh-space-md-8)] flex-wrap">
                     {suggestions.map((suggestion) => (
-                      <Tag asChild key={suggestion} size="xs">
+                      <Tag asChild className="px-[calc(var(--bh-space-md-8)-var(--bh-border-width-default))]" key={suggestion} size="xs">
                         <button onClick={() => setPrompt(suggestion)} type="button">
                           {suggestion}
                         </button>
@@ -250,6 +177,7 @@ export function Screen() {
                     ))}
                   </div>
                   <AgentInput
+                    className="[&_[data-slot=agent-input-field]]:[--bh-space-sm-6:0px]"
                     labels={{ placeholder: "Ask about Quota…" }}
                     models={models}
                     onValueChange={setPrompt}
@@ -270,12 +198,12 @@ export function Screen() {
           </section>
         </div>
 
-        <div className="flex shrink-0 items-start pe-[var(--bh-space-5xl-24)] ps-[var(--bh-space-3xl-16)] pt-[var(--bh-space-9xl-64)]">
+        <div className={`flex shrink-0 items-start pe-[var(--bh-space-5xl-24)] ps-[var(--bh-space-3xl-16)] pt-[var(--bh-space-9xl-64)] @max-6xl/block:justify-center @max-6xl/block:p-4 @max-md/block:p-2 ${panel !== "context" ? "@max-6xl/block:hidden" : ""}`}>
           <aside
             aria-label="Monthly quota"
-            className="flex w-[432px] flex-col gap-[var(--bh-space-4xl-20)] rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-4xl-20)] shadow-[var(--elevation-04)]"
+            className="flex w-[432px] flex-col gap-[var(--bh-space-4xl-20)] rounded-[var(--bh-radius-4xl-20)] bg-[var(--bh-bg-default)] p-[var(--bh-space-4xl-20)] shadow-[var(--elevation-04)] max-w-full"
           >
-            <div className="flex items-center gap-[var(--bh-space-xl-12)]">
+            <div className="flex items-center gap-[var(--bh-space-xl-12)] flex-wrap">
               <ItemGroup role="none" size="sm" variant="plain">
                 <ItemMedia variant="tile">
                   <TargetIcon />
@@ -335,6 +263,6 @@ export function Screen() {
           </aside>
         </div>
       </SidebarInset>
-    </SidebarProvider>
+    </ResponsiveShell>
   )
 }
