@@ -156,7 +156,7 @@ completeness.
 
 ## Documentation
 
-Primary docs live in the playground and render live registry-backed previews, install commands, source snippets, API tables, registry files, RTL behavior, and copyable code panels. Open Showcase → Examples for screen compositions. Start with sign-in, filtered results or settings, then explore the visual references.
+Primary docs live in the playground and render live registry-backed previews, install commands, source snippets, API tables, registry files, RTL behavior, and copyable code panels. Open **Blocks** for screen compositions. The **Starters** tab includes sign-in and filtered support tickets.
 
 Markdown docs live in `docs/design-system/components`. They are checked for install, API, examples, token contract, RTL rules, and accessibility sections.
 
@@ -172,6 +172,12 @@ npm run docs:normalize
 npm run playground:dev
 ```
 
+The playground runs at [localhost:5173](http://localhost:5173/). Use [Blocks](http://localhost:5173/#blocks) to browse screen examples. Existing `#examples` bookmarks still work.
+
+For local design review, run `npm run showcase:dev` in a separate terminal. [Showcase](http://localhost:5174/) and [Covers](http://localhost:5174/#covers) run independently of the playground.
+
+Publish only `playground/dist/` from the playground build. The optional `npm run showcase:build` writes to `playground/showcase/dist/`. Keep that directory local.
+
 ## Components
 
 Try [Sounds](docs/design-system/components/sounds.md) under **Foundation → Sounds** in the playground. Preview 21 locally synthesized cues or turn on **Interface sounds** to hear them in components. Feedback is off by default. Applications can opt in with `SoundProvider`.
@@ -180,7 +186,7 @@ The registry includes core primitives such as Button, Input, Select, Field, Moda
 
 Expanded components are larger app compositions. They are installed through the same CLI but documented as a separate tier because their layout contracts are broader than primitive controls.
 
-Showcase examples combine these components into screens. Each Code tab lists registry dependencies and provides self-contained screen source. Starters demonstrate interaction states with local example data. Connect real authentication and persistence in your application.
+Blocks combine components into screens. Select **View** and use the device icons to preview a block on web, tablet or mobile. Phone-specific designs are labeled **Mobile only**. Select **Code** to view the source. **Copy code** includes the complete responsive TSX and embedded images. Blocks that use unreleased APIs need a matching Banhaten build. Starters demonstrate interaction states with local example data. Connect real authentication and persistence in your application.
 
 ## Third-Party Libraries
 
