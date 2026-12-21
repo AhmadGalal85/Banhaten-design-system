@@ -37,14 +37,14 @@ function lookOf(element: HTMLElement) {
   return [element.dataset.theme, element.dataset.radius, element.dir, element.classList.contains("dark"), element.style.getPropertyValue("--bh-font-family-english")].join("|")
 }
 
-it("shows the wordmark, the install command and a way into the playground", () => {
+it("shows the wordmark, the install command and links within the showcase", () => {
   mockReducedMotion(false)
   render(<HomePage />)
   expect(screen.getByRole("heading", { level: 1, name: "Banhaten" })).toBeInTheDocument()
   expect(screen.getByText("npx banhaten init")).toBeInTheDocument()
   expect(screen.getByRole("button", { name: "Package manager: npm" })).toBeInTheDocument()
-  expect(screen.getByRole("link", { name: /^Browse \d+ components$/ })).toHaveAttribute("href", "#button")
-  for (const link of screen.getAllByRole("link", { name: "Open the playground" })) expect(link).toHaveAttribute("href", "#overview")
+  expect(screen.getByRole("link", { name: "Try the studio" })).toHaveAttribute("href", "#bento/studio")
+  for (const link of screen.getAllByRole("link", { name: "Open the showcase" })) expect(link).toHaveAttribute("href", "#showcase")
 })
 
 it("changes one setting of the stage every beat and stops on Pause", () => {

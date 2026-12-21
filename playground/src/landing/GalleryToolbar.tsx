@@ -73,7 +73,7 @@ export function GalleryToolbar({ direction, theme, brand, radius, onDirectionCha
             {theme === "light" ? <DarkModeIcon aria-hidden="true" /> : <LightModeIcon aria-hidden="true" />}
           </Button>
           <Button asChild variant="outline" size="md">
-            <a href="#overview">Docs<ArrowOutwardIcon aria-hidden="true" /></a>
+            <a href="#showcase">Showcase<ArrowOutwardIcon aria-hidden="true" /></a>
           </Button>
         </AppHeaderEnd>
       </AppHeader>

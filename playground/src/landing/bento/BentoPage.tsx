@@ -66,7 +66,7 @@ function Header({ studio, flipLanguage }: { studio: boolean; flipLanguage: () =>
   const { arabic, t } = useLanguage()
   return (
     <header className="bento-head">
-      <a className="bento-brand" href="#overview">
+      <a className="bento-brand" href="#showcase">
         <img src={logo} width={32} height={32} alt="" />
         {t("Banhaten", "بنهاتن")}
       </a>
@@ -79,12 +79,12 @@ function Header({ studio, flipLanguage }: { studio: boolean; flipLanguage: () =>
         </a>
       </nav>
       <div className="bento-links">
-        <a className="bento-docs" href="#overview">{t("Docs", "الدليل")}</a>
+        <a className="bento-docs" href="#showcase">{t("Showcase", "المعرض")}</a>
         <button type="button" lang={arabic ? "en" : "ar"} onClick={flipLanguage}>
           {t("العربية", "English")}
         </button>
-        <a href="#installation" className="bento-start">
-          {t("Get started", "ابدأ الآن")} <ArrowForward aria-hidden data-rtl-flip="true" />
+        <a href="#covers" className="bento-start">
+          {t("Covers", "الأغلفة")} <ArrowForward aria-hidden data-rtl-flip="true" />
         </a>
       </div>
     </header>

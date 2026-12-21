@@ -14,7 +14,7 @@ import "./inspect.css"
 
 const logo = new URL("../../../Logo/Banhaten logo.png", import.meta.url).href
 
-// Hash links share the display settings that the docs read on entry.
+// Hash links share the display settings that the showcase reads on entry.
 function useDisplaySetting<T extends string>(key: string, initial: () => T) {
   const [value, setValue] = React.useState(initial)
   return [value, (next: T) => {
@@ -75,15 +75,15 @@ export default function InspectPage() {
       <LanguageProvider arabic={arabic}>
         <div className="inspect-page" dir={dir} data-guides={guides}>
           <header className="inspect-bar">
-            <a href="#overview" className="inspect-brand">
+            <a href="#showcase" className="inspect-brand">
               <img src={logo} alt="" width="32" height="32" />
               <span>{arabic ? "بنهاتن" : "Banhaten"}</span>
             </a>
-            <a href="#changelog" dir="ltr" className="inspect-version">v{version}</a>
+            <span dir="ltr" className="inspect-version">v{version}</span>
             <nav className="bh-text-body-sm-regular" aria-label={arabic ? "التنقّل" : "Main"}>
-              <a href="#overview-components">{arabic ? "المكوّنات" : "Components"}</a>
-              <a href="#examples">{arabic ? "أمثلة" : "Examples"}</a>
-              <a href="#overview">{arabic ? "الدليل" : "Docs"}</a>
+              <a href="#landing">{arabic ? "البطاقات" : "Gallery"}</a>
+              <a href="#covers">{arabic ? "الأغلفة" : "Covers"}</a>
+              <a href="#showcase">{arabic ? "المعرض" : "Showcase"}</a>
             </nav>
             <button type="button" className="inspect-locale" lang={arabic ? "en" : "ar"} onClick={switchLanguage}>
               {arabic ? "English" : <ArabicWord usage="header" />}
@@ -143,12 +143,12 @@ export default function InspectPage() {
               </div>
               <div className="inspect-actions">
                 <Button asChild size="xl" shape="pill">
-                  <a href="#installation">
-                    {arabic ? "ابدأ الآن" : "Get started"} <ArrowForward aria-hidden data-icon="inline-end" data-rtl-flip="true" />
+                  <a href="#bento/studio">
+                    {arabic ? "جرّب الاستوديو" : "Try the studio"} <ArrowForward aria-hidden data-icon="inline-end" data-rtl-flip="true" />
                   </a>
                 </Button>
                 <Button asChild size="xl" shape="pill" variant="secondary">
-                  <a href="#overview-components">{arabic ? "تصفّح المكوّنات" : "View components"}</a>
+                  <a href="#craft">{arabic ? "استكشف التفاصيل" : "Explore Craft"}</a>
                 </Button>
               </div>
             </div>

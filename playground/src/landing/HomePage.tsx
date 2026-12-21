@@ -16,7 +16,6 @@ import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmente
 import { DirectionProvider } from "@/hooks/use-direction"
 import { cn } from "@/lib/utils"
 import { useDocumentMode } from "../app/app-mode"
-import { staticPageDefinitions } from "../app/page-definitions"
 import { ProfileWidget } from "./PeopleWidgets"
 import { CourseCard, DeliveryCard, FarmCard, InvoiceCard, JobCard, LeaveRequestCard, PhotoStoryCard, PodcastCard, RoomCard, TicketCard, TripCard } from "./ShowcaseCards"
 import { BalanceCard, CodeCard, ContactCard, FocusCard, LunchPollCard, PayslipAlert, SearchCard } from "./SmallCards"
@@ -40,8 +39,6 @@ const logo = new URL("../../../Logo/Banhaten logo.png", import.meta.url).href
 
 /** How long each look holds before the next axis changes: one steady beat. */
 export const LOOK_INTERVAL_MS = 2000
-
-const componentCount = staticPageDefinitions.filter((page) => page.group === "Components").length
 
 const installCommands = [
   { id: "npm", command: "npx banhaten init" },
@@ -91,7 +88,7 @@ export default function HomePage() {
         <footer className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-[var(--bh-space-xl-12)] px-[var(--bh-space-3xl-16)] pb-[var(--bh-space-8xl-48)] bh-text-body-sm-regular text-[var(--bh-content-muted)] md:px-[var(--bh-space-6xl-32)]">
           <span>Banhaten · made in Banha, for Arabic and English</span>
           <Button asChild variant="link" size="sm">
-            <a href="#overview">Open the playground</a>
+            <a href="#showcase">Open the showcase</a>
           </Button>
         </footer>
       </DirectionProvider>
@@ -110,12 +107,12 @@ function HomeHeader() {
       </AppHeaderStart>
       <AppHeaderEnd className="ms-auto">
         <nav aria-label="Site" className="flex items-center gap-[var(--bh-space-xs-4)] max-sm:hidden">
-          <Button asChild variant="ghost" size="sm"><a href="#button">Components</a></Button>
-          <Button asChild variant="ghost" size="sm"><a href="#themes">Themes</a></Button>
+          <Button asChild variant="ghost" size="sm"><a href="#craft">Craft</a></Button>
+          <Button asChild variant="ghost" size="sm"><a href="#covers">Covers</a></Button>
           <Button asChild variant="ghost" size="sm"><a href="#landing">Gallery</a></Button>
         </nav>
         <Button asChild size="sm">
-          <a href="#overview">Playground<ArrowForwardIcon aria-hidden="true" data-icon="inline-end" data-rtl-flip="true" /></a>
+          <a href="#showcase">Showcase<ArrowForwardIcon aria-hidden="true" data-icon="inline-end" data-rtl-flip="true" /></a>
         </Button>
       </AppHeaderEnd>
     </AppHeader>
@@ -141,7 +138,7 @@ function Hero() {
       <div className="flex w-full flex-wrap items-center justify-center gap-[var(--bh-space-xl-12)]">
         <InstallCommand />
         <Button asChild size="lg" variant="secondary">
-          <a href="#button">Browse {componentCount} components</a>
+          <a href="#bento/studio">Try the studio</a>
         </Button>
       </div>
     </section>
