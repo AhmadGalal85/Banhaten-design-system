@@ -1,7 +1,6 @@
 /* Apps: catalogue, app pages, connect dialogs and toast. Tokens only (see
    one-more-test.css): every length is a --bh-* token or a calc() of tokens
-   (the comment gives the result); colours are semantic tokens, palette steps
-   for the decorative app glyphs, or a color-mix() of two tokens where the
+   (the comment gives the result). Colours are semantic tokens or a color-mix() where the
    reference grey sits between two steps. */
 
 .omt-ap {
@@ -380,14 +379,14 @@
   width: var(--omt-ap-s);
   height: var(--omt-ap-s);
   border-radius: var(--omt-ap-r);
-  background: var(--bh-bg-default);
+  background: var(--bh-bg-always-white);
   box-shadow: var(--elevation-02);
 }
 
-.omt-ap-tile svg {
+.omt-ap-tile img {
   width: var(--omt-ap-g);
   height: var(--omt-ap-g);
-  fill: var(--omt-ap-brand, var(--omt-text));
+  object-fit: contain;
 }
 
 .omt-ap-tile[data-size="14"] { --omt-ap-s: var(--bh-space-2xl-14); --omt-ap-g: var(--bh-space-lg-10); --omt-ap-r: var(--bh-radius-sm-4); }
@@ -399,24 +398,24 @@
 .omt-ap-tile[data-size="48"] { --omt-ap-s: var(--bh-space-8xl-48); --omt-ap-g: calc(var(--bh-space-5xl-24) + var(--bh-space-xs-4)); --omt-ap-r: calc(var(--bh-radius-2xl-12) + var(--bh-space-xxxs-1)); } /* 28 · 13 */
 .omt-ap-tile[data-size="52"] { --omt-ap-s: calc(var(--bh-space-8xl-48) + var(--bh-space-xs-4)); --omt-ap-g: calc(var(--bh-space-5xl-24) + var(--bh-space-xs-4)); --omt-ap-r: var(--omt-ap-r14); box-shadow: var(--elevation-03); } /* 52 · 28 */
 
-/* Stand-in brand tints (decorative palette steps) and each app's glow. */
-[data-app="slack"] { --omt-ap-brand: var(--bh-violet-600); --omt-ap-glow-a: var(--bh-bg-accent-rose-subtle); --omt-ap-glow-b: var(--bh-bg-accent-amber-subtle); }
-[data-app="gmail"] { --omt-ap-brand: var(--bh-red-500); --omt-ap-glow-a: var(--bh-bg-accent-red-subtle); --omt-ap-glow-b: var(--bh-bg-accent-amber-subtle); }
-[data-app="google-calendar"] { --omt-ap-brand: var(--bh-blue-500); --omt-ap-glow-a: var(--bh-bg-accent-blue-subtle); --omt-ap-glow-b: var(--bh-bg-accent-golden-subtle); }
-[data-app="zoom"] { --omt-ap-brand: var(--bh-blue-600); --omt-ap-glow-a: var(--bh-bg-accent-blue-subtle); --omt-ap-glow-b: var(--bh-bg-accent-purple-subtle); }
-[data-app="linear"] { --omt-ap-brand: var(--bh-violet-600); --omt-ap-glow-a: var(--bh-bg-accent-purple-subtle); --omt-ap-glow-b: var(--bh-bg-accent-blue-subtle); }
-[data-app="google-drive"] { --omt-ap-brand: var(--bh-green-600); --omt-ap-glow-a: var(--bh-bg-accent-green-subtle); --omt-ap-glow-b: var(--bh-bg-accent-golden-subtle); }
-[data-app="google-meet"] { --omt-ap-brand: var(--bh-golden-500); --omt-ap-glow-a: var(--bh-bg-accent-purple-subtle); --omt-ap-glow-b: var(--bh-bg-accent-golden-subtle); }
-[data-app="microsoft-teams"] { --omt-ap-brand: var(--bh-violet-500); --omt-ap-glow-a: var(--bh-bg-accent-purple-subtle); --omt-ap-glow-b: var(--bh-bg-accent-blue-subtle); }
-[data-app="intercom"] { --omt-ap-brand: var(--bh-blue-500); --omt-ap-glow-a: var(--bh-bg-accent-blue-subtle); --omt-ap-glow-b: var(--bh-bg-accent-sky-subtle); }
-[data-app="calendly"] { --omt-ap-brand: var(--bh-blue-600); --omt-ap-glow-a: var(--bh-bg-accent-blue-subtle); --omt-ap-glow-b: var(--bh-bg-accent-sky-subtle); }
-[data-app="loom"] { --omt-ap-brand: var(--bh-violet-500); --omt-ap-glow-a: var(--bh-bg-accent-purple-subtle); --omt-ap-glow-b: var(--bh-bg-accent-rose-subtle); }
-[data-app="hubspot"] { --omt-ap-brand: var(--bh-orange-500); --omt-ap-glow-a: var(--bh-bg-accent-amber-subtle); --omt-ap-glow-b: var(--bh-bg-accent-red-subtle); }
-[data-app="salesforce"] { --omt-ap-brand: var(--bh-sky-500); --omt-ap-glow-a: var(--bh-bg-accent-sky-subtle); --omt-ap-glow-b: var(--bh-bg-accent-blue-subtle); }
-[data-app="stripe"] { --omt-ap-brand: var(--bh-violet-500); --omt-ap-glow-a: var(--bh-bg-accent-purple-subtle); --omt-ap-glow-b: var(--bh-bg-accent-sky-subtle); }
-[data-app="linkedin"] { --omt-ap-brand: var(--bh-blue-700); --omt-ap-glow-a: var(--bh-bg-accent-blue-subtle); --omt-ap-glow-b: var(--bh-bg-accent-sky-subtle); }
-[data-app="notion"] { --omt-ap-brand: var(--omt-text); --omt-ap-glow-a: var(--bh-bg-muted); --omt-ap-glow-b: var(--bh-bg-accent-amber-subtle); }
-[data-app="zapier"] { --omt-ap-brand: var(--bh-orange-600); --omt-ap-glow-a: var(--bh-bg-accent-amber-subtle); --omt-ap-glow-b: var(--bh-bg-accent-red-subtle); }
+/* Each app’s background glow. */
+[data-app="slack"] { --omt-ap-glow-a: var(--bh-bg-accent-rose-subtle); --omt-ap-glow-b: var(--bh-bg-accent-amber-subtle); }
+[data-app="gmail"] { --omt-ap-glow-a: var(--bh-bg-accent-red-subtle); --omt-ap-glow-b: var(--bh-bg-accent-amber-subtle); }
+[data-app="google-calendar"] { --omt-ap-glow-a: var(--bh-bg-accent-blue-subtle); --omt-ap-glow-b: var(--bh-bg-accent-golden-subtle); }
+[data-app="zoom"] { --omt-ap-glow-a: var(--bh-bg-accent-blue-subtle); --omt-ap-glow-b: var(--bh-bg-accent-purple-subtle); }
+[data-app="linear"] { --omt-ap-glow-a: var(--bh-bg-accent-purple-subtle); --omt-ap-glow-b: var(--bh-bg-accent-blue-subtle); }
+[data-app="google-drive"] { --omt-ap-glow-a: var(--bh-bg-accent-green-subtle); --omt-ap-glow-b: var(--bh-bg-accent-golden-subtle); }
+[data-app="google-meet"] { --omt-ap-glow-a: var(--bh-bg-accent-purple-subtle); --omt-ap-glow-b: var(--bh-bg-accent-golden-subtle); }
+[data-app="microsoft-teams"] { --omt-ap-glow-a: var(--bh-bg-accent-purple-subtle); --omt-ap-glow-b: var(--bh-bg-accent-blue-subtle); }
+[data-app="intercom"] { --omt-ap-glow-a: var(--bh-bg-accent-blue-subtle); --omt-ap-glow-b: var(--bh-bg-accent-sky-subtle); }
+[data-app="calendly"] { --omt-ap-glow-a: var(--bh-bg-accent-blue-subtle); --omt-ap-glow-b: var(--bh-bg-accent-sky-subtle); }
+[data-app="loom"] { --omt-ap-glow-a: var(--bh-bg-accent-purple-subtle); --omt-ap-glow-b: var(--bh-bg-accent-rose-subtle); }
+[data-app="hubspot"] { --omt-ap-glow-a: var(--bh-bg-accent-amber-subtle); --omt-ap-glow-b: var(--bh-bg-accent-red-subtle); }
+[data-app="salesforce"] { --omt-ap-glow-a: var(--bh-bg-accent-sky-subtle); --omt-ap-glow-b: var(--bh-bg-accent-blue-subtle); }
+[data-app="stripe"] { --omt-ap-glow-a: var(--bh-bg-accent-purple-subtle); --omt-ap-glow-b: var(--bh-bg-accent-sky-subtle); }
+[data-app="linkedin"] { --omt-ap-glow-a: var(--bh-bg-accent-blue-subtle); --omt-ap-glow-b: var(--bh-bg-accent-sky-subtle); }
+[data-app="notion"] { --omt-ap-glow-a: var(--bh-bg-muted); --omt-ap-glow-b: var(--bh-bg-accent-amber-subtle); }
+[data-app="zapier"] { --omt-ap-glow-a: var(--bh-bg-accent-amber-subtle); --omt-ap-glow-b: var(--bh-bg-accent-red-subtle); }
 
 /* Fieldnote's orange mark. */
 .omt-ap-mark {

@@ -82,6 +82,7 @@ export default function OneMoreTestPage() {
     }
   }
   const toggleMode = () => setModeAndRemember(mode === "dark" ? "light" : "dark")
+  const clearAsk = React.useCallback(() => navigate({ ask: null }), [navigate])
 
   if (route.view === "settings") {
     return (
@@ -98,7 +99,6 @@ export default function OneMoreTestPage() {
   }
 
   const closeOverlay = () => setOverlay(null)
-  const clearAsk = React.useCallback(() => navigate({ ask: null }), [navigate])
   const accountIndex = rows.findIndex((account) => account.slug === route.account)
   const openAccount = (slug: string) => navigate({ account: slug })
 

@@ -1,7 +1,6 @@
 import {
   Add as AddIcon,
   ArrowOutward as ArrowOutwardIcon,
-  CreditCard as CreditCardIcon,
   Download as DownloadIcon,
   Remove as RemoveIcon,
   Warning as WarningIcon,
@@ -10,6 +9,8 @@ import {
 import { Button, Meter, PageHead, Section, useToast } from "./kit"
 import { PRICE, money } from "./settings-data"
 import type { Workspace } from "./SettingsView"
+
+const visaLogo = new URL("../../lib/brands/visa.svg", import.meta.url).href
 
 function Status() {
   return (
@@ -138,7 +139,7 @@ export function BillingPage({ workspace }: { workspace: Workspace }) {
           <span className="omt-se-k">Payment method</span>
           <div className="omt-se-cc">
             <span className="omt-se-cc-icon" aria-hidden="true">
-              <CreditCardIcon className="omt-icon" />
+              <img alt="" src={visaLogo} />
             </span>
             <span className="omt-se-cc-text">
               <b>Visa ending 3871</b>

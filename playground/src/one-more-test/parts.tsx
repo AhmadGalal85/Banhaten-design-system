@@ -1,19 +1,8 @@
 import * as React from "react"
-import {
-  Article as ArticleIcon,
-  Asterisk as AsteriskIcon,
-  Bolt as BoltIcon,
-  Brush as BrushIcon,
-  ChangeHistory as ChangeHistoryIcon,
-  Code as CodeIcon,
-  Contrast as ContrastIcon,
-  Gesture as GestureIcon,
-  Grain as GrainIcon,
-  Navigation as NavigationIcon,
-  Send as SendIcon,
-  Token as TokenIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { Asterisk as AsteriskIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
+import { accountLogos } from "@/lib/brands/account-logos"
+import { appLogos } from "@/lib/brands/app-logos"
 import { type Account, type OwnerId, type Stage, FIT_BARS, fitMeter, owners, stageTone } from "./data"
 
 /**
@@ -23,28 +12,14 @@ import { type Account, type OwnerId, type Stage, FIT_BARS, fitMeter, owners, sta
 
 export type Icon = React.ComponentType<React.SVGProps<SVGSVGElement>>
 
-/** Stand-in glyphs for the company logos (the real marks are not copied). */
-const logoGlyph: Record<string, Icon> = {
-  perplexity: AsteriskIcon,
-  cursor: CodeIcon,
-  linear: ContrastIcon,
-  supabase: BoltIcon,
-  resend: SendIcon,
-  framer: NavigationIcon,
-  figma: BrushIcon,
-  vercel: ChangeHistoryIcon,
-  notion: ArticleIcon,
-  clerk: TokenIcon,
-  raycast: GrainIcon,
-  arc: GestureIcon,
-}
+const logos = new Map(Object.entries({ ...accountLogos, stripe: appLogos.stripe }))
 
 /** Square logo tile. `size` picks the tile: sm 16, md 20 (default), lg 32, xl 40. */
 export function Logo({ account, size = "md" }: { account: Pick<Account, "slug" | "tone">; size?: "sm" | "md" | "lg" | "xl" }) {
-  const Glyph = logoGlyph[account.slug] ?? AsteriskIcon
+  const logo = logos.get(account.slug)
   return (
-    <span className="omt-logo" data-tone={account.tone} data-size={size} aria-hidden="true">
-      <Glyph />
+    <span className="omt-logo" data-tone={logo ? "brand" : account.tone} data-size={size} aria-hidden="true">
+      {logo ? <img alt="" src={logo} /> : <AsteriskIcon />}
     </span>
   )
 }

@@ -1417,9 +1417,12 @@
   width: var(--bh-space-7xl-40);
   height: var(--omt-control);
   border-radius: var(--bh-radius-md-6);
-  background: var(--bh-bg-muted);
-  color: var(--bh-content-subtle);
+  background: var(--bh-bg-always-white);
   box-shadow: inset 0 0 0 var(--bh-border-width-default) var(--bh-border-subtle);
+}
+
+.omt-se-cc-icon img {
+  width: var(--bh-space-5xl-24);
 }
 
 .omt-se-cc-text {

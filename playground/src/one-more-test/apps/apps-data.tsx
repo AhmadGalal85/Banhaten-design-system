@@ -6,70 +6,52 @@ import {
   Check as CheckIcon,
   CheckBox as CheckBoxGlyph,
   CheckCircle as CheckCircleIcon,
-  Cloud as CloudIcon,
-  CreditCard as CreditCardIcon,
   Description as DescriptionIcon,
   VitalSigns as TimelineGlyph,
   Edit as EditIcon,
-  EventAvailable as EventAvailableIcon,
-  FolderOpen as FolderOpenIcon,
-  Forum as ForumIcon,
   Group as GroupIcon,
-  Groups as GroupsIcon,
-  Hub as HubIcon,
   Mail as MailIcon,
   Notifications as NotificationsIcon,
   Person as PersonIcon,
   Schedule as ScheduleIcon,
-  SmartDisplay as SmartDisplayIcon,
-  Stacks as StacksIcon,
   Tag as TagIcon,
-  VideoCall as VideoCallIcon,
-  Videocam as VideocamIcon,
-  Work as WorkIcon,
 } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
+import type { appLogos } from "@/lib/brands/app-logos"
 import type { Icon } from "../parts"
 import { AccountChip } from "./apps-parts"
-
-/**
- * Apps catalogue and the per-app detail pages of Fieldnote's Apps screen.
- * Third-party marks are not copied: each app is a white tile with a generic
- * Material glyph tinted near the brand colour (`data-app` in apps.css).
- */
 
 export type Category = "Communication" | "Email & calendar" | "Meetings" | "Data & CRM" | "Workflow"
 export type Status = "connected" | "attention" | "available"
 
 export type AppInfo = {
-  id: string
+  id: keyof typeof appLogos
   name: string
   description: string
   category: Category
   status: Status
   /** Footer line on a connected card. */
   meta?: string
-  glyph: Icon
 }
 
 export const apps: AppInfo[] = [
-  { id: "slack", name: "Slack", description: "Deal alerts, a morning digest and @Copilot in your channels.", category: "Communication", status: "connected", meta: "#sales · 4 channels", glyph: TagIcon },
-  { id: "gmail", name: "Gmail", description: "Log every email to the right account and draft replies with Copilot.", category: "Email & calendar", status: "connected", meta: "1,204 emails synced", glyph: MailIcon },
-  { id: "google-calendar", name: "Google Calendar", description: "Pre-meeting briefs 15 minutes before every customer call.", category: "Email & calendar", status: "connected", meta: "Synced 4 min ago", glyph: CalendarMonthIcon },
-  { id: "zoom", name: "Zoom", description: "Record calls and add summaries and next steps to the account.", category: "Meetings", status: "connected", meta: "38 calls this month", glyph: VideocamIcon },
-  { id: "linear", name: "Linear", description: "Link customer requests to issues and see their status on accounts.", category: "Workflow", status: "connected", meta: "27 linked issues", glyph: StacksIcon },
-  { id: "google-drive", name: "Google Drive", description: "Attach proposals and contracts to deals automatically.", category: "Workflow", status: "attention", meta: "Access expired 2 days ago", glyph: FolderOpenIcon },
-  { id: "google-meet", name: "Google Meet", description: "Join, record and summarize Meet calls without a bot.", category: "Meetings", status: "available", glyph: VideoCallIcon },
-  { id: "microsoft-teams", name: "Microsoft Teams", description: "Get deal alerts and ask Copilot from any Teams channel.", category: "Communication", status: "available", glyph: GroupsIcon },
-  { id: "intercom", name: "Intercom", description: "See open conversations and CSAT next to every account.", category: "Communication", status: "available", glyph: ForumIcon },
-  { id: "calendly", name: "Calendly", description: "Create meetings and contacts when a prospect books time.", category: "Email & calendar", status: "available", glyph: EventAvailableIcon },
-  { id: "loom", name: "Loom", description: "Track who watched your videos and for how long.", category: "Meetings", status: "available", glyph: SmartDisplayIcon },
-  { id: "hubspot", name: "HubSpot", description: "Import companies, contacts and deals in one go.", category: "Data & CRM", status: "available", glyph: HubIcon },
-  { id: "salesforce", name: "Salesforce", description: "Two-way sync of accounts, opportunities and activity.", category: "Data & CRM", status: "available", glyph: CloudIcon },
-  { id: "stripe", name: "Stripe", description: "Show MRR, plan and unpaid invoices on every account.", category: "Data & CRM", status: "available", glyph: CreditCardIcon },
-  { id: "linkedin", name: "LinkedIn", description: "Enrich people with titles and get alerts on job changes.", category: "Data & CRM", status: "available", glyph: WorkIcon },
-  { id: "notion", name: "Notion", description: "Turn account notes and briefs into shared Notion pages.", category: "Workflow", status: "available", glyph: DescriptionIcon },
-  { id: "zapier", name: "Zapier", description: "Trigger 6,000+ apps when deals move between stages.", category: "Workflow", status: "available", glyph: BoltIcon },
+  { id: "slack", name: "Slack", description: "Deal alerts, a morning digest and @Copilot in your channels.", category: "Communication", status: "connected", meta: "#sales · 4 channels" },
+  { id: "gmail", name: "Gmail", description: "Log every email to the right account and draft replies with Copilot.", category: "Email & calendar", status: "connected", meta: "1,204 emails synced" },
+  { id: "google-calendar", name: "Google Calendar", description: "Pre-meeting briefs 15 minutes before every customer call.", category: "Email & calendar", status: "connected", meta: "Synced 4 min ago" },
+  { id: "zoom", name: "Zoom", description: "Record calls and add summaries and next steps to the account.", category: "Meetings", status: "connected", meta: "38 calls this month" },
+  { id: "linear", name: "Linear", description: "Link customer requests to issues and see their status on accounts.", category: "Workflow", status: "connected", meta: "27 linked issues" },
+  { id: "google-drive", name: "Google Drive", description: "Attach proposals and contracts to deals automatically.", category: "Workflow", status: "attention", meta: "Access expired 2 days ago" },
+  { id: "google-meet", name: "Google Meet", description: "Join, record and summarize Meet calls without a bot.", category: "Meetings", status: "available" },
+  { id: "microsoft-teams", name: "Microsoft Teams", description: "Get deal alerts and ask Copilot from any Teams channel.", category: "Communication", status: "available" },
+  { id: "intercom", name: "Intercom", description: "See open conversations and CSAT next to every account.", category: "Communication", status: "available" },
+  { id: "calendly", name: "Calendly", description: "Create meetings and contacts when a prospect books time.", category: "Email & calendar", status: "available" },
+  { id: "loom", name: "Loom", description: "Track who watched your videos and for how long.", category: "Meetings", status: "available" },
+  { id: "hubspot", name: "HubSpot", description: "Import companies, contacts and deals in one go.", category: "Data & CRM", status: "available" },
+  { id: "salesforce", name: "Salesforce", description: "Two-way sync of accounts, opportunities and activity.", category: "Data & CRM", status: "available" },
+  { id: "stripe", name: "Stripe", description: "Show MRR, plan and unpaid invoices on every account.", category: "Data & CRM", status: "available" },
+  { id: "linkedin", name: "LinkedIn", description: "Enrich people with titles and get alerts on job changes.", category: "Data & CRM", status: "available" },
+  { id: "notion", name: "Notion", description: "Turn account notes and briefs into shared Notion pages.", category: "Workflow", status: "available" },
+  { id: "zapier", name: "Zapier", description: "Trigger 6,000+ apps when deals move between stages.", category: "Workflow", status: "available" },
 ]
 
 /** Category pills (Workflow apps only show under All). */

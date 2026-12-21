@@ -824,21 +824,12 @@
   }
 }
 
-/* Third-party app marks: a glyph in the app's colour, not its logo. */
 .omt-pa-app {
-  display: inline-grid;
   flex: none;
-  place-items: center;
-}
-
-.omt-pa-app svg {
+  object-fit: contain;
   width: var(--bh-space-xl-12);
   height: var(--bh-space-xl-12);
-  fill: var(--omt-pa-app);
 }
-
-.omt-pa-app[data-app="gmail"] { --omt-pa-app: var(--bh-red-500); }
-.omt-pa-app[data-app="zoom"] { --omt-pa-app: var(--bh-blue-500); }
 
 .omt-pa-em-body {
   flex: 1;
@@ -1007,7 +998,7 @@
   }
 }
 
-.omt-pa-toast .omt-pa-app svg {
+.omt-pa-toast .omt-pa-app {
   width: var(--bh-space-3xl-16);
   height: var(--bh-space-3xl-16);
 }

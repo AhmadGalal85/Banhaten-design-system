@@ -320,6 +320,17 @@
   box-shadow: var(--elevation-01);
 }
 
+.omt-logo[data-tone="brand"] {
+  --omt-tone: var(--bh-bg-always-white);
+  grid-template: 100% / 100%;
+}
+
+.omt-logo img {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+}
+
 .omt-logo svg {
   width: var(--bh-space-xl-12);
   height: var(--bh-space-xl-12);

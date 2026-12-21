@@ -1,6 +1,7 @@
 import * as React from "react"
 import { Layers as LayersIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
+import { appLogos } from "@/lib/brands/app-logos"
 import { findAccount } from "../data"
 import { Logo } from "../parts"
 import type { AppInfo, Status } from "./apps-data"
@@ -9,12 +10,10 @@ import type { AppInfo, Status } from "./apps-data"
 
 export type TileSize = "14" | "18" | "20" | "22" | "24" | "32" | "36" | "48" | "52"
 
-/** White app tile with the app's stand-in glyph, tinted per app (see `[data-app]` in apps.css). */
-export function AppTile({ app, size }: { app: Pick<AppInfo, "id" | "glyph">; size: TileSize }) {
-  const Glyph = app.glyph
+export function AppTile({ app, size }: { app: Pick<AppInfo, "id">; size: TileSize }) {
   return (
     <span className="omt-ap-tile" data-app={app.id} data-size={size} aria-hidden="true">
-      <Glyph />
+      <img alt="" src={appLogos[app.id]} />
     </span>
   )
 }

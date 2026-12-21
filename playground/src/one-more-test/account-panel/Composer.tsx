@@ -3,11 +3,10 @@ import {
   Close as CloseIcon,
   Flag as FlagIcon,
   KeyboardArrowDown as KeyboardArrowDownIcon,
-  Mail as MailIcon,
   Refresh as RefreshIcon,
-  Videocam as VideocamIcon,
 } from "@nine-thirty-five/material-symbols-react/rounded/500"
 
+import { appLogos } from "@/lib/brands/app-logos"
 import { type Account, formatArr } from "../data"
 import { Logo } from "../parts"
 import { type AccountDetails, type Person, initialsOf } from "./details"
@@ -355,13 +354,9 @@ export function Composer({ account, info, docked, restore, onClose, onSend }: {
         {contextChips(account, info).map((chip) => (
           <span key={chip.kind} className="omt-pa-em-cx">
             {chip.kind === "mail" ? (
-              <span className="omt-pa-app" data-app="gmail" aria-hidden="true">
-                <MailIcon />
-              </span>
+              <img className="omt-pa-app" alt="" src={appLogos.gmail} />
             ) : chip.kind === "call" ? (
-              <span className="omt-pa-app" data-app="zoom" aria-hidden="true">
-                <VideocamIcon />
-              </span>
+              <img className="omt-pa-app" alt="" src={appLogos.zoom} />
             ) : (
               <FlagIcon className="omt-icon omt-icon--sm" aria-hidden="true" />
             )}
@@ -461,9 +456,7 @@ export function Toast({ email, onUndo, onDone }: { email: SentEmail; onUndo: () 
   }, [onDone])
   return (
     <div className="omt-pa-toast" role="status">
-      <span className="omt-pa-app" data-app="gmail" aria-hidden="true">
-        <MailIcon />
-      </span>
+      <img className="omt-pa-app" alt="" src={appLogos.gmail} />
       <span className="omt-pa-toast-msg">
         <b>Email sent</b> to {email.to}
       </span>
