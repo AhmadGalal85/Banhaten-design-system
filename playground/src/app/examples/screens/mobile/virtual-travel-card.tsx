@@ -2,13 +2,14 @@ import {
   Add as AddIcon,
   Lock as LockIcon,
   MoreHoriz as MoreHorizIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
-import { Verified as VerifiedFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { Verified as VerifiedFilledIcon } from "@nine-thirty-five/material-symbols-react/sharp/500/filled"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item"
 import { castPortrait } from "@/lib/portraits"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -27,7 +28,7 @@ const steps = [
 ]
 
 const cardFace =
-  "flex h-[203px] w-[356px] shrink-0 flex-col justify-between overflow-hidden rounded-[var(--bh-radius-3xl-16)] p-[var(--bh-space-4xl-20)] text-[var(--bh-content-on-color)]"
+  "flex h-[203px] w-full max-w-[356px] snap-center shrink-0 flex-col justify-between overflow-hidden rounded-[var(--bh-radius-3xl-16)] p-[var(--bh-space-4xl-20)] text-[var(--bh-content-on-color)]"
 
 function TrackerDot({ done }: { done: boolean }) {
   return (
@@ -40,9 +41,9 @@ function TrackerDot({ done }: { done: boolean }) {
 
 export function Screen() {
   return (
-    <div className="flex min-h-full flex-1 flex-col overflow-hidden rounded-[var(--bh-radius-6xl-28)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] py-[var(--bh-space-3xl-16)]">
-      <div className="flex gap-[var(--bh-space-lg-10)] px-[var(--bh-space-xl-12)] pb-[var(--bh-space-3xl-16)]">
-        <div className="flex flex-col items-center gap-[var(--bh-space-xl-12)]">
+    <div className={`${blockClass} flex mx-auto min-h-[874px] w-full max-w-[402px] flex-1 flex-col overflow-hidden rounded-[var(--bh-radius-6xl-28)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] py-[var(--bh-space-3xl-16)]`}>
+      <div className="flex snap-x snap-mandatory gap-[var(--bh-space-lg-10)] overflow-x-auto px-[var(--bh-space-xl-12)] pb-[var(--bh-space-3xl-16)]">
+        <div className="flex w-full max-w-[356px] shrink-0 snap-center flex-col items-center gap-[var(--bh-space-xl-12)]">
           <div className={`${cardFace} relative`}>
             <img alt="" className="absolute inset-0 size-full object-cover" src={cardImage} />
             <VerifiedFilledIcon aria-hidden="true" className="relative size-[var(--bh-space-7xl-40)]" />
@@ -87,7 +88,7 @@ export function Screen() {
               className="relative flex h-[18px] items-center justify-end rounded-[var(--bh-radius-full)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] pe-[var(--bh-space-xs-4)]"
               role="img"
             >
-              <div className="absolute inset-y-[-1px] left-[-1px] flex w-[220px] items-center justify-between rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-inverse)] px-[var(--bh-space-xs-4)]">
+              <div className="absolute inset-y-[-1px] left-[-1px] flex w-2/3 items-center justify-between rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-inverse)] px-[var(--bh-space-xs-4)]">
                 <TrackerDot done />
                 <TrackerDot done />
                 <TrackerDot done />

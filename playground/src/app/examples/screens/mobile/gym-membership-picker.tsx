@@ -3,12 +3,13 @@ import {
   Bolt as BoltIcon,
   Group as GroupIcon,
   Star as StarIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
-import { CheckCircle as CheckCircleFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { CheckCircle as CheckCircleFilledIcon } from "@nine-thirty-five/material-symbols-react/sharp/500/filled"
 
 import { Button, CloseButton } from "@/components/ui/button"
 import { RadioCard } from "@/components/ui/radio-card"
 import { TabsList, TabsRoot, TabsTrigger } from "@/components/ui/tabs"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -46,7 +47,7 @@ export function Screen() {
   const [plan, setPlan] = React.useState("plus")
 
   return (
-    <div className="flex min-h-full flex-1 flex-col overflow-hidden rounded-[var(--bh-radius-6xl-28)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-subtle)]">
+    <div className={`${blockClass} flex mx-auto min-h-[874px] w-full max-w-[402px] flex-1 flex-col overflow-hidden rounded-[var(--bh-radius-6xl-28)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-subtle)]`}>
       <img alt="" className="h-[220px] w-full shrink-0 object-cover" src={heroImage} />
 
       <section
@@ -89,7 +90,7 @@ export function Screen() {
             <div key={line} className="flex items-center gap-[var(--bh-space-md-8)]">
               <CheckCircleFilledIcon
                 aria-hidden="true"
-                className="size-[var(--bh-space-4xl-20)] shrink-0 text-[var(--bh-content-success-default)]"
+                className="size-[18px] shrink-0 text-[var(--bh-content-success-default)]"
               />
               <span className="bh-text-body-sm-regular text-[var(--bh-content-default)]">{line}</span>
             </div>

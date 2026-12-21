@@ -4,8 +4,8 @@ import {
   Alarm as AlarmIcon,
   Restaurant as RestaurantIcon,
   WaterDrop as WaterDropIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
-import { WaterDrop as WaterDropFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { WaterDrop as WaterDropFilledIcon } from "@nine-thirty-five/material-symbols-react/sharp/500/filled"
 
 import { Button } from "@/components/ui/button"
 import { FeaturedIcon } from "@/components/ui/featured-icon"
@@ -18,6 +18,7 @@ import {
   ItemTitle,
 } from "@/components/ui/item"
 import { Progress } from "@/components/ui/progress"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -38,7 +39,7 @@ export function Screen() {
   const [glasses, setGlasses] = React.useState(5)
 
   return (
-    <div className="flex min-h-full flex-1 flex-col justify-end overflow-hidden rounded-[var(--bh-radius-6xl-28)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-subtle)]">
+    <div className={`${blockClass} flex mx-auto min-h-[874px] w-full max-w-[402px] flex-1 flex-col justify-end overflow-hidden rounded-[var(--bh-radius-6xl-28)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-subtle)]`}>
       <section
         aria-label="Daily water goal"
         className="flex flex-col items-center gap-[var(--bh-space-4xl-20)] rounded-t-[var(--bh-radius-5xl-24)] bg-[var(--bh-bg-default)] px-[var(--bh-space-5xl-24)] pb-[var(--bh-space-6xl-32)] pt-[var(--bh-space-5xl-24)] shadow-[var(--elevation-05)]"

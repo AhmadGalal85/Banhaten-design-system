@@ -1,8 +1,9 @@
 import * as React from "react"
-import { Check as CheckIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { Check as CheckIcon } from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Button, CloseButton } from "@/components/ui/button"
 import { TabsContent, TabsList, TabsRoot, TabsTrigger } from "@/components/ui/tabs"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -55,12 +56,12 @@ export function Screen() {
   const current = packages.find((item) => item.value === tab) ?? packages[0]
 
   return (
-    <div className="relative flex min-h-full flex-1 flex-col overflow-hidden rounded-[40px] border border-[var(--bh-border-default)] bg-[var(--bh-bg-dim)]">
+    <div className={`${blockClass} relative flex mx-auto min-h-[874px] w-full max-w-[402px] flex-1 flex-col overflow-hidden rounded-[40px] border border-[var(--bh-border-default)] bg-[var(--bh-bg-dim)]`}>
       <img alt="" className="absolute inset-0 size-full object-cover" src={backgroundImage} />
 
       <section
         aria-label="Plan options"
-        className="absolute inset-x-0 bottom-0 flex h-[615px] flex-col gap-[var(--bh-space-5xl-24)] overflow-hidden rounded-t-[var(--bh-radius-3xl-16)] border-t border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] p-[var(--bh-space-5xl-24)]"
+        className="relative mt-auto flex min-h-[615px] flex-col gap-[var(--bh-space-5xl-24)] @max-sm/block:px-4 overflow-hidden rounded-t-[var(--bh-radius-3xl-16)] border-t border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] p-[var(--bh-space-5xl-24)]"
       >
         <header className="flex items-center justify-between">
           <h1 className="m-0 bh-text-heading-sm-semibold text-[var(--bh-content-default)]">Plan Options</h1>
@@ -95,7 +96,7 @@ export function Screen() {
                     >
                       <CheckIcon
                         aria-hidden="true"
-                        className={`size-[var(--bh-space-4xl-20)] shrink-0 ${on ? "text-[var(--bh-content-success-default)]" : "text-[var(--bh-content-disabled)]"}`}
+                        className={`size-[18px] shrink-0 ${on ? "text-[var(--bh-content-success-default)]" : "text-[var(--bh-content-disabled)]"}`}
                       />
                       <span
                         className={`bh-text-body-md-regular ${on ? "text-[var(--bh-content-default)]" : "text-[var(--bh-content-disabled)]"}`}
