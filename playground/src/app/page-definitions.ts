@@ -6,7 +6,6 @@ import {
   CalendarMonth as CalendarMonthIcon,
   Celebration as CelebrationIcon,
   Dashboard as DashboardIcon,
-  Experiment as ExperimentIcon,
   Category as CategoryIcon,
   Checklist as ChecklistIcon,
   Code as CodeIcon,
@@ -54,11 +53,11 @@ import {
   WandStars as WandStarsIcon,
   Warning as WarningIcon,
   Widgets as WidgetsIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 export type StaticPageGroup =
+  | "Top navigation"
   | "Foundation"
-  | "Showcase"
   | "Components"
   | "Charts"
   | "Patterns"
@@ -106,7 +105,6 @@ export type StaticPageDefinition = {
  */
 export const staticPageGroupDefinitions = [
   { icon: LayersIcon, id: "Foundation", title: "Foundation" },
-  { icon: WandStarsIcon, id: "Showcase", title: "Showcase" },
   { icon: CategoryIcon, id: "Components", sortByLabel: true, title: "Components" },
   { icon: MonitoringIcon, id: "Charts", title: "Charts" },
   { icon: WidgetsIcon, id: "Patterns", title: "Patterns" },
@@ -122,7 +120,7 @@ export const staticPageGroupDefinitions = [
 
 export const staticPageDefinitions = [
   {
-    aliases: ["home"],
+    aliases: ["home", "docs"],
     group: "Foundation",
     href: "#overview",
     icon: SpeedIcon,
@@ -149,18 +147,17 @@ export const staticPageDefinitions = [
     label: "Changelog",
   },
   {
-    // Everything that shows the system at work; full-screen pages live in main.tsx.
-    aliases: ["showcases", "gallery-overview"],
-    group: "Showcase",
-    href: "#showcase",
-    icon: WandStarsIcon,
-    id: "showcase",
+    group: "Top navigation",
+    href: "#components",
+    icon: CategoryIcon,
+    id: "components",
     kind: "foundation",
-    label: "Overview",
-    layout: { docsToc: false, wideContent: true },
+    label: "Components",
+    layout: { fullCanvas: true },
   },
   {
     aliases: [
+      "examples",
       "examples-overview",
       "screens",
       "examples-dashboards",
@@ -179,26 +176,15 @@ export const staticPageDefinitions = [
       "examples-cards",
       "examples-widgets",
     ],
-    group: "Showcase",
-    href: "#examples",
+    group: "Top navigation",
+    href: "#blocks",
     icon: DashboardIcon,
-    id: "examples",
+    id: "blocks",
     kind: "foundation",
-    label: "Examples",
-    layout: { docsToc: false, wideContent: true },
+    label: "Blocks",
+    layout: { fullCanvas: true },
   },
 
-  {
-    // Everything under review in one place; full-screen experiments live in main.tsx.
-    aliases: ["exploration", "experiments", "review"],
-    group: "Internal",
-    href: "#explorations",
-    icon: ExperimentIcon,
-    id: "explorations",
-    kind: "foundation",
-    label: "Explorations",
-    layout: { docsToc: false, wideContent: true },
-  },
   {
     aliases: ["ailab", "ai-test", "ai-playground"],
     group: "Internal",
@@ -289,7 +275,6 @@ export const staticPageDefinitions = [
       "lab-v2",
       "theme-test",
       "themetest",
-      "examples",
       "test-lab-old",
     ],
     group: "Internal",
@@ -677,7 +662,7 @@ export const staticPageDefinitions = [
     icon: WidgetsIcon,
     id: "chart-blocks",
     kind: "chart",
-    label: "Blocks",
+    label: "Chart blocks",
   },
   {
     group: "Charts",

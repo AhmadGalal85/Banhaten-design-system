@@ -26,8 +26,9 @@
 @import "@fontsource/noto-sans-arabic/arabic-700.css";
 @import "@fontsource/noto-sans-arabic/arabic-800.css";
 @import "@fontsource/noto-sans-arabic/arabic-900.css";
-@import "tailwindcss";
-@source "./**/*.{ts,tsx}";
+@import "tailwindcss" source(none);
+@source "./*.{ts,tsx}";
+@source "./{app,components,lib,pages,playground}/**/*.{ts,tsx}";
 @source "../../registry/**/*.{ts,tsx}";
 @import "../../registry/styles/globals.css";
 @import "./app/fonts.css";

@@ -1,8 +1,10 @@
 import react from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/vite"
+import { existsSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { defineConfig } from "vitest/config"
+import { createFilter } from "vite"
+import { defineConfig, mergeConfig } from "vitest/config"
 
 import { exampleSourcesPlugin } from "./scripts/example-sources.mjs"
 import { agentDocsPlugin } from "./scripts/agent-docs.mjs"
@@ -42,12 +44,10 @@ const packageEntryAliases = [
   ["tailwind-merge", "dist/bundle-mjs.mjs"],
 ] as const
 
-export default defineConfig({
+export const sharedConfig = defineConfig({
   plugins: [
     react(),
     tailwindcss(),
-    agentDocsPlugin(),
-    exampleSourcesPlugin(),
     // Build only: one module per Material Symbols icon, so icons ship with the
     // pages that use them instead of all landing in the initial bundle.
     splitMaterialIconsPlugin({
@@ -186,13 +186,50 @@ export default defineConfig({
       ignored: ["**/output/**"],
     },
   },
+})
+
+// Keep the local showcase outside the docs server and its production bundle.
+const showcaseFiles = [
+  "**/playground/showcase/**",
+  "**/playground/src/{cole,covers,craft,dimensional,film,landing,morph,one-more-test,reveal,wall,wireframe}/**",
+]
+const isShowcaseFile = createFilter(showcaseFiles)
+
+export default mergeConfig(sharedConfig, defineConfig({
+  plugins: [
+    agentDocsPlugin(),
+    exampleSourcesPlugin(),
+    {
+      name: "playground-only",
+      apply: "build",
+      buildStart() {
+        if (existsSync(path.join(root, "public/showcase"))) {
+          this.error("Showcase media belongs in showcase/public, outside the playground's public directory.")
+        }
+      },
+      generateBundle() {
+        for (const id of this.getModuleIds()) {
+          if (isShowcaseFile(id)) {
+            this.error(`Showcase module in playground build: ${id}`)
+          }
+        }
+      },
+    },
+  ],
+  // The shared test runner also exercises the standalone showcase.
+  server: process.env.VITEST ? {} : {
+    fs: {
+      // Preserve Vite's defaults when extending the deny list.
+      deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", ...showcaseFiles],
+    },
+  },
   test: {
     css: true,
     environment: "jsdom",
     include: ["src/test/**/*.test.{ts,tsx}"],
     setupFiles: ["./src/test/setup.ts"],
   },
-})
+}))
 
 function escapeRegExp(value: string) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")

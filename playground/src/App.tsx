@@ -28,6 +28,8 @@ import {
   getNavItem,
   getFilteredNavGroups,
   NavGroupSection,
+  primaryNavigation,
+  primarySection,
   radiusModes,
   isFullCanvasPage,
   isInternalPage,
@@ -72,6 +74,7 @@ export function App() {
   )
   const { page, isPending: isPagePending } = usePlaygroundPage()
   usePreloadLinkedPages()
+  const section = primarySection(page)
   const isFullCanvas = isFullCanvasPage(page)
   // A direct link to an internal page still shows its group, so the reader
   // can see where they are.
@@ -153,24 +156,18 @@ export function App() {
             </span>
           </a>
 
-          <a className="-mx-0.5 rounded-sm px-0.5 text-sm text-muted-foreground hover:text-foreground outline-none focus-visible:outline-solid focus-visible:outline-[length:var(--bh-border-width-default)] focus-visible:outline-offset-0 focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-outline-halo)]" href="#landing">
-            Gallery
-          </a>
-
-          <a className="hidden sm:inline -mx-0.5 rounded-sm px-0.5 text-sm text-muted-foreground hover:text-foreground outline-none focus-visible:outline-solid focus-visible:outline-[length:var(--bh-border-width-default)] focus-visible:outline-offset-0 focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-outline-halo)]" href="#showcase">
-            Showcase
-          </a>
-
-          <a className="hidden sm:inline -mx-0.5 rounded-sm px-0.5 text-sm text-muted-foreground hover:text-foreground outline-none focus-visible:outline-solid focus-visible:outline-[length:var(--bh-border-width-default)] focus-visible:outline-offset-0 focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-outline-halo)]" href="#covers">
-            Covers
-          </a>
-
-          {/* Work under review; hidden with the other internal pages, and below 768px where the bar is full. */}
-          {showInternalPages ? (
-            <a className="hidden md:inline -mx-0.5 rounded-sm px-0.5 text-sm text-muted-foreground hover:text-foreground outline-none focus-visible:outline-solid focus-visible:outline-[length:var(--bh-border-width-default)] focus-visible:outline-offset-0 focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-outline-halo)]" href="#explorations">
-              Explorations
-            </a>
-          ) : null}
+          <nav aria-label="Main" className="flex h-full items-stretch gap-3 text-sm sm:ms-4 sm:gap-6">
+            {primaryNavigation.map((item) => (
+              <a
+                key={item.id}
+                aria-current={section === item.id ? "page" : undefined}
+                className="flex items-center border-b-2 border-transparent font-medium text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-[var(--bh-border-focus)] aria-[current=page]:border-foreground aria-[current=page]:text-foreground"
+                href={item.href}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
 
           <DisplaySettingsMenu
             activeBrandTheme={activeBrandTheme}
@@ -191,10 +188,6 @@ export function App() {
             onRadiusModeChange={(radiusMode) => update({ radiusMode })}
             onThemeChange={(theme) => update({ theme })}
           />
-
-          <Button asChild className="shrink-0" size="sm" variant="secondary">
-            <a href="#inspect">Landing page</a>
-          </Button>
         </div>
       </header>
 
@@ -247,7 +240,7 @@ export function App() {
                   Menu
                 </span>
               </summary>
-              <nav className="mt-3 grid max-h-[70vh] gap-6 overflow-y-auto rounded-md border border-border bg-background p-3 text-sm">
+              <nav aria-label="Documentation" className="mt-3 grid max-h-[70vh] gap-6 overflow-y-auto rounded-md border border-border bg-background p-3 text-sm">
                 {filteredNavGroups.map((group) => (
                   <NavGroupSection
                     activePage={page}
@@ -258,7 +251,7 @@ export function App() {
               </nav>
             </details>
 
-            <nav className="hidden gap-6 text-sm lg:grid">
+            <nav aria-label="Documentation" className="hidden gap-6 text-sm lg:grid">
               {filteredNavGroups.map((group) => (
                 <NavGroupSection
                   activePage={page}
@@ -428,7 +421,7 @@ function DisplaySettingsMenu({
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-label="Customize settings"
-        className="shrink-0 justify-between px-3"
+        className="shrink-0 justify-between px-2 sm:px-3"
         ref={triggerRef}
         size="md"
         title="Customize settings"

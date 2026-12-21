@@ -15,8 +15,8 @@ import { Select, SelectMenuItem } from "@/components/ui/select"
 import { Slider } from "@/components/ui/slider"
 import { TabsContent, TabsList, TabsRoot, TabsTrigger } from "@/components/ui/tabs"
 
-import { arabicBrandNames as brandNames, brandThemes, radiusModes } from "./navigation"
-import type { RadiusMode } from "./types"
+import { arabicBrandNames as brandNames, brandThemes, radiusModes } from "@/app/navigation"
+import type { RadiusMode } from "@/app/types"
 
 const film = `${import.meta.env.BASE_URL}showcase/both-ways`
 const chapters = [

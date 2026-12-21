@@ -111,9 +111,8 @@ const TypographyPage = lazyPage(() => import("./foundation-pages"), (module) => 
 const AiLabPage = lazyPage(() => import("../pages/ai-lab"), (module) => module.AiLabPage)
 const ThemeLabPage = lazyPage(() => import("./theme-lab"), (module) => module.ThemeLabPage)
 const TestLabV2Page = lazyPage(() => import("./test-lab-v2"), (module) => module.TestLabV2Page)
+const ComponentsPage = lazyPage(() => import("./components-page"), (module) => module.ComponentsPage)
 const ExamplesPage = lazyPage(() => import("./examples"), (module) => module.ExamplesPage)
-const ShowcasePage = lazyPage(() => import("./showcase-page"), (module) => module.ShowcasePage)
-const ExplorationsPage = lazyPage(() => import("./explorations-page"), (module) => module.ExplorationsPage)
 
 type RouteContext = {
   brandTheme: BrandTheme
@@ -130,9 +129,8 @@ const staticPageRoutes = {
   overview: () => <OverviewPage />,
   installation: ({ direction }) => <InstallationPage direction={direction} />,
   changelog: () => <ChangelogPage />,
-  examples: () => <ExamplesPage />,
-  showcase: () => <ShowcasePage />,
-  explorations: () => <ExplorationsPage />,
+  components: () => <ComponentsPage />,
+  blocks: () => <ExamplesPage />,
   "component-matrix": () => <ComponentMatrixPage />,
   colors: ({ theme, tokens }) => <ColorsPage activeMode={theme} tokens={tokens} />,
   spacing: () => <SpacingPage />,

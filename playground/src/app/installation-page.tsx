@@ -51,13 +51,6 @@ export function InstallationPage({ direction }: { direction: Direction }) {
               <SegmentedControlItem key={name} value={name}>{name}</SegmentedControlItem>
             ))}
           </SegmentedControl>
-          <DocsDisclosure summary={t("Preview the files that will change", "معاينة الملفات التي ستتغير")}>
-            <p className="mb-3">{t(
-              "The CLI can also update package.json, your CSS and build configuration, and add instructions to AGENTS.md and CLAUDE.md. Preview the changes without writing files.",
-              "قد تُحدّث الأداة ملفات الحزم والأنماط وإعدادات البناء وتضيف تعليمات إلى AGENTS.md وCLAUDE.md. عاين التغييرات دون تعديل الملفات."
-            )}</p>
-            <CodeBlock compact language="bash" code={`${cli} init --dry-run`} />
-          </DocsDisclosure>
           <CodeBlock compact language="bash" code={`${cli} init`} />
         </Step>
         <Step number={2} id="installation-add" title={t("Add a button", "إضافة زر")}>
@@ -110,11 +103,6 @@ export function InstallationPage({ direction }: { direction: Direction }) {
             )}</p>
             <CodeBlock compact language="bash" code={`${cli} doctor`} />
           </DocsDisclosure>
-          <div className="mt-2 flex flex-wrap gap-3">
-            <Button asChild><a href="#examples-forms-clinic-patient-sign-in">{t("Build a sign-in form", "إنشاء نموذج تسجيل الدخول")}</a></Button>
-            <Button asChild variant="secondary"><a href="#overview-components">{t("View components", "تصفّح المكوّنات")}</a></Button>
-            <Button asChild variant="secondary"><a href="#button">{t("Button docs", "دليل الزر")}</a></Button>
-          </div>
         </Step>
       </ol>
       <DocsDisclosure summary={t("Check for updates", "البحث عن تحديثات")}>
@@ -132,7 +120,7 @@ function Step({ children, id, number, title }: {
   title: string
 }) {
   return (
-    <li className="relative min-w-0 pb-9 ps-10 last:pb-0 before:absolute before:inset-y-0 before:start-3.5 before:border-s before:border-border last:before:hidden max-[380px]:ps-0 max-[380px]:before:hidden sm:ps-12">
+    <li className="relative min-w-0 pb-9 ps-10 before:absolute before:inset-y-0 before:start-3.5 before:border-s before:border-border last:before:hidden max-[380px]:ps-0 max-[380px]:before:hidden sm:ps-12">
       <span aria-hidden className="absolute start-0 top-0 grid size-7 place-items-center rounded-full bg-muted text-sm font-medium ring-4 ring-background">{number}</span>
       <h2 className="text-lg font-semibold leading-7 max-[380px]:ps-10" id={id}>{title}</h2>
       <div className="mt-2 grid min-w-0 gap-3 text-sm leading-6 text-muted-foreground [&>*]:min-w-0 max-[380px]:[&_pre]:text-xs">

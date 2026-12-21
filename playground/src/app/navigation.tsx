@@ -2,6 +2,7 @@ import * as React from "react"
 import { normalizeSearch, searchTerms } from "../../../src/cli/search-terms.js"
 
 import {
+  getStaticPageDefinition,
   newComponentPageDefinitions,
   staticPageDefinitions,
   staticPageGroupDefinitions,
@@ -139,6 +140,18 @@ export function getPageFromHash(hash: string): PlaygroundPage {
     .find((alias) => key.startsWith(`${alias}-`))
 
   return sectionOwner ? pageAliases[sectionOwner] : "overview"
+}
+
+export const primaryNavigation = [
+  { id: "overview", label: "Docs", href: "#overview" },
+  getNavItem("components"),
+  getNavItem("blocks"),
+]
+
+export function primarySection(page: PlaygroundPage) {
+  const group = getStaticPageDefinition(page).group
+  if (group === "Top navigation") return page
+  return group === "Foundation" || group === "Internal" ? "overview" : "components"
 }
 
 export function isFullCanvasPage(page: PlaygroundPage) {

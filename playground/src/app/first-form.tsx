@@ -4,8 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { AppearanceContext } from "./appearance"
 
-export const signInHref = "#examples-forms-clinic-patient-sign-in"
-export const libraryHref = "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt?node-id=7819-157877"
+export const signInHref = "#blocks-forms-sign-in"
 
 export function FirstForm() {
   const { language } = React.useContext(AppearanceContext)

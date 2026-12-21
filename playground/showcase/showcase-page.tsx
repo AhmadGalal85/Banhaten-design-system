@@ -2,19 +2,9 @@ import { Badge } from "@/components/ui/badge"
 import { CardMedia, CardSurface } from "@/components/ui/card"
 import { useDirection } from "@/hooks/use-direction"
 
-import { ComponentPageHeader } from "../pages/shared/inspector"
-import { DocsAnchorNav, DocsSection } from "../pages/shared/docs"
-import { exampleSeeds } from "./examples/categories"
-import { staticPageDefinitions } from "./page-definitions"
-import { getNavItem, type PlaygroundPage } from "./navigation"
+import { ComponentPageHeader } from "@/pages/shared/inspector"
+import { DocsAnchorNav, DocsSection } from "@/pages/shared/docs"
 import { ShowcaseFeature } from "./showcase-feature"
-
-/**
- * Everything that shows Banhaten at work, in one place. Docs pages are linked
- * through their nav items; full-screen pages are routed in main.tsx and linked
- * by hash. Thumbnails live in public/showcase and are captured from the running
- * app with `node playground/scripts/capture-showcase-thumbnails.mjs`.
- */
 
 export type ShowcaseItem = {
   /** Thumbnail file name in public/showcase, without the extension. */
@@ -22,8 +12,6 @@ export type ShowcaseItem = {
   title: string
   href: string
   summary: string
-  /** Opens on its own page, outside the docs shell. */
-  fullScreen?: boolean
 }
 
 export type ShowcaseSection = {
@@ -33,30 +21,11 @@ export type ShowcaseSection = {
   items: ShowcaseItem[]
 }
 
-const componentCount = staticPageDefinitions.filter((page) => page.group === "Components").length
-
-function docsItem(page: PlaygroundPage, summary: string, title?: string): ShowcaseItem {
-  const item = getNavItem(page)
-  return { href: item.href, id: page, summary, title: title ?? item.label }
-}
-
 function fullScreenItem(href: `#${string}`, title: string, summary: string): ShowcaseItem {
-  return { fullScreen: true, href, id: href.slice(1), summary, title }
+  return { href, id: href.slice(1), summary, title }
 }
 
 export const showcaseSections: ShowcaseSection[] = [
-  {
-    id: "showcase-screens",
-    title: "Screens and blocks",
-    intro: "Whole product screens and chart blocks, built only from library components. These open here in the docs.",
-    items: [
-      docsItem(
-        "examples",
-        `${exampleSeeds.length} product screens: dashboards, tables, records, settings, forms, AI and mobile, filterable by category.`
-      ),
-      docsItem("chart-blocks", "Chart cards for dashboards: KPIs, trends, breakdowns and comparisons.", "Chart blocks"),
-    ],
-  },
   {
     id: "showcase-landing",
     title: "Landing pages and covers",
@@ -78,7 +47,7 @@ export const showcaseSections: ShowcaseSection[] = [
         "A profile card with big and small showcase cards, and a Cards / Components switch that changes look every 2 seconds."
       ),
       fullScreenItem("#landing", "Component gallery", "Widgets for money, people, work and settings, side by side."),
-      fullScreenItem("#covers", "Covers", "Product covers made from real Examples screens, ready to export."),
+      fullScreenItem("#covers", "Covers", "Product covers made from live product screens, ready to export."),
     ],
   },
   {
@@ -145,22 +114,8 @@ export const showcaseSections: ShowcaseSection[] = [
 
 export const showcaseItems = showcaseSections.flatMap((section) => section.items)
 
-const arabicExampleCount = exampleSeeds.length.toLocaleString("ar-EG")
-
 // Keep the same routes, order and captured thumbnails in both languages.
 const arabicCopy: Record<string, [title: string, description: string]> = {
-  "showcase-screens": [
-    "الشاشات والرسوم البيانية",
-    "شاشات وبطاقات مبنية بالكامل من مكوّنات بنهاتن. يمكنك تصفّحها هنا في الدليل.",
-  ],
-  examples: [
-    "أمثلة على الواجهات",
-    `تصفّح ${arabicExampleCount} مثالًا حسب الفئة، من لوحات المعلومات والنماذج إلى تطبيقات الهاتف وأدوات الذكاء الاصطناعي.`,
-  ],
-  "chart-blocks": [
-    "بطاقات الرسوم البيانية",
-    "قارن مؤشرات الأداء وتتبّع تغيّرها بمرور الوقت واستعرض تفاصيل كل فئة.",
-  ],
   "showcase-landing": [
     "الصفحات التعريفية والأغلفة",
     "طرق مختلفة لتقديم بنهاتن لمن يتعرّف عليه لأول مرة.",
@@ -251,11 +206,9 @@ function ShowcaseCard({ arabic, item }: { arabic: boolean; item: ShowcaseItem })
         <span className="flex min-w-0 flex-1 flex-col gap-1 p-4">
           <span className="flex min-w-0 flex-wrap items-center justify-between gap-2">
             <span className="text-sm font-semibold text-[var(--bh-content-default)]">{item.title}</span>
-            {item.fullScreen ? (
-              <Badge badgeStyle="light" color="neutral" size="sm">
-                {arabic ? "ملء الشاشة" : "Full screen"}
-              </Badge>
-            ) : null}
+            <Badge badgeStyle="light" color="neutral" size="sm">
+              {arabic ? "ملء الشاشة" : "Full screen"}
+            </Badge>
           </span>
           <span className="text-sm leading-6 text-muted-foreground">{item.summary}</span>
         </span>
@@ -274,8 +227,8 @@ export function ShowcasePage() {
       <ComponentPageHeader
         title={arabic ? "معرض بنهاتن" : "Showcase"}
         description={arabic
-          ? `استكشف ${arabicExampleCount} مثالًا على الواجهات وتعرّف على تفاصيل ${componentCount.toLocaleString("ar-EG")} مكوّنًا.`
-          : `Explore ${exampleSeeds.length} product examples and the details behind ${componentCount} components.`}
+          ? "تصفّح الصفحات التعريفية والأغلفة والأفلام والتجارب التفاعلية لبنهاتن."
+          : "Explore landing pages, covers, films and interactive demos built with Banhaten."}
       />
 
       <ShowcaseFeature arabic={arabic} />
