@@ -14,29 +14,30 @@ import {
   TrendingUp as TrendingUpIcon,
   ViewKanban as ViewKanbanIcon,
   Widgets as WidgetsIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Divider } from "@/components/ui/divider"
-import { Table, type TableColumn, type TableRowBase } from "@/components/ui/expanded/Table"
+import type { TableColumn, TableRowBase } from "@/components/ui/expanded/Table"
+import { RecordTable } from "../../shared/record-table"
 import { Progress } from "@/components/ui/progress"
 import {
   Sidebar,
   SidebarBody,
   SidebarGroup,
   SidebarGroupLabel,
-  SidebarHeader,
-  SidebarHeaderWorkspaceSwitch,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
 import { StatusDot } from "@/components/ui/status-dot"
 import { TabsList, TabsRoot, TabsTrigger } from "@/components/ui/tabs"
+import { accountLogos } from "@/lib/brands/account-logos"
 import { castPortrait } from "@/lib/portraits"
 
 import { ExampleAppShell } from "../../shared/app-shell"
+import { WorkspaceSidebar } from "../../shared/workspace-sidebar"
 
 export const meta = {
   summary:
@@ -47,6 +48,7 @@ export const meta = {
 type Stage = "Closed won" | "Negotiation" | "Proposal" | "Discovery" | "Qualified"
 
 type AccountRow = TableRowBase & {
+  id: keyof typeof accountLogos
   account: string
   unread: boolean
   fit: number
@@ -86,9 +88,7 @@ const columns: TableColumn<AccountRow>[] = [
     header: "Account",
     renderCell: (row) => (
       <span className="flex items-center gap-[var(--bh-space-md-8)]">
-        <span aria-hidden="true" className="grid size-5 place-items-center rounded-md bg-muted bh-text-body-xs-medium">
-          {row.account[0]}
-        </span>
+        <img alt="" src={accountLogos[row.id]} className="size-5 shrink-0 rounded-md bg-[var(--bh-bg-always-white)] object-contain p-0.5 shadow-[var(--elevation-01)]" />
         <span className="min-w-0 flex-1 truncate bh-text-body-sm-medium text-[var(--bh-content-default)]">
           {row.account}
         </span>
@@ -145,28 +145,21 @@ const columns: TableColumn<AccountRow>[] = [
 const filters = ["Sort by: Fit score", "Owner: All owners", "Stage: Any", "ARR: Any", "Fit: Any", "Last touch: Any time"]
 
 const tabLabel = "inline-flex items-center gap-[var(--bh-space-sm-6)]"
-const tabIcon = "size-[var(--bh-space-4xl-20)]"
+const tabIcon = "size-[18px]"
 
 function FieldnoteSidebar() {
   const [section, setSection] = React.useState("overview")
 
   return (
-    <Sidebar className="h-auto self-stretch">
-      <SidebarHeader>
-        <SidebarHeaderWorkspaceSwitch
-          image={<img alt="" src={new URL("../../../../assets/images/art-05.jpg", import.meta.url).href} />}
-          label="Fieldnote"
-          variant="actions"
-        />
-      </SidebarHeader>
+    <WorkspaceSidebar label="Fieldnote" showSearch>
       <SidebarBody>
         <TabsRoot onValueChange={setSection} value={section}>
-          <TabsList aria-label="Sidebar section" fullWidth size="sm" variant="segment">
+          <TabsList className="group-data-[collapsed=true]/sidebar:hidden" aria-label="Sidebar section" fullWidth size="sm" variant="segment">
             <TabsTrigger value="overview">Overview</TabsTrigger>
             <TabsTrigger value="signals">Signals</TabsTrigger>
           </TabsList>
         </TabsRoot>
-        <SidebarGroup>
+        <SidebarGroup className="pt-[var(--bh-space-xl-12)] pb-0">
           <SidebarMenu>
             {[
               { icon: <ChatIcon />, label: "Copilot" },
@@ -183,7 +176,7 @@ function FieldnoteSidebar() {
             ))}
           </SidebarMenu>
         </SidebarGroup>
-        <SidebarGroup>
+        <SidebarGroup className="pt-7 pb-0">
           <SidebarGroupLabel>Pipelines</SidebarGroupLabel>
           <SidebarMenu>
             <SidebarMenuItem>
@@ -196,24 +189,24 @@ function FieldnoteSidebar() {
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarGroup>
-        <SidebarGroup>
+        <SidebarGroup className="pt-7 pb-0 group-data-[collapsed=true]/sidebar:hidden [&_[data-slot=sidebar-menu-label]]:ps-0">
           <SidebarGroupLabel>Threads</SidebarGroupLabel>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton trailingIcon={<StatusDot aria-label="Unread" color="blue" size="sm" />}>
+              <SidebarMenuButton className="font-medium text-[var(--bh-content-default)]" trailingIcon={<StatusDot aria-label="Unread" color="blue" size="sm" />}>
                 Draft outbound for top-fit accounts
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton>Summarize last week’s calls</SidebarMenuButton>
+              <SidebarMenuButton className="text-[var(--bh-content-default)]">Summarize last week’s calls</SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton>Why did Arc’s score drop</SidebarMenuButton>
+              <SidebarMenuButton className="text-[var(--bh-content-muted)]">Why did Arc’s score drop</SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarGroup>
       </SidebarBody>
-    </Sidebar>
+    </WorkspaceSidebar>
   )
 }
 
@@ -222,10 +215,10 @@ export function Screen() {
 
   return (
     <ExampleAppShell sidebar={<FieldnoteSidebar />}>
-      <div className="flex flex-1 flex-col bg-[var(--bh-bg-subtle)] py-[var(--bh-space-md-8)] pe-[var(--bh-space-md-8)]">
+      <div className="flex flex-1 flex-col bg-[var(--bh-bg-subtle)] py-[var(--bh-space-md-8)] pe-[var(--bh-space-md-8)] min-w-0 @max-[640px]/block:ps-2">
         <main className="flex flex-1 flex-col overflow-hidden rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)]">
-          <header className="flex items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-md-8)]">
-            <GridViewIcon aria-hidden="true" className="size-[var(--bh-space-4xl-20)] text-[var(--bh-content-default)]" />
+          <header className="flex items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-md-8)] flex-wrap">
+            <GridViewIcon aria-hidden="true" className="size-[18px] text-[var(--bh-content-subtle)]" />
             <h1 className="m-0 bh-text-body-sm-semibold text-[var(--bh-content-default)]">Accounts</h1>
             <Badge badgeStyle="light" color="green" size="sm">
               6 new
@@ -263,7 +256,7 @@ export function Screen() {
             </Button>
           </header>
 
-          <div className="flex items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-xl-12)]">
+          <div className="flex items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-xl-12)] flex-wrap @max-md/block:gap-1">
             {filters.map((filter) => (
               <Button key={filter} size="sm" variant="secondary">
                 {filter}
@@ -272,7 +265,18 @@ export function Screen() {
             ))}
           </div>
 
-          <Table columns={columns} framed={false} rows={accounts} size="sm" />
+          <RecordTable
+            columns={columns}
+            framed={false}
+            rows={accounts}
+            size="sm"
+            summarize={(row) => ({
+              title: row.account,
+              caption: row.stage,
+              value: row.arr,
+              details: [["Fit score", row.fit], ["Owner", row.owner], ["Last touch", row.lastTouch]],
+            })}
+          />
 
           <div className="border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-md-8)] py-[var(--bh-space-xs-4)]">
             <Button size="sm" variant="ghost">

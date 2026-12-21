@@ -6,7 +6,7 @@ import {
   KeyboardArrowDown as KeyboardArrowDownIcon,
   Search as SearchIcon,
   Sync as SyncIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
@@ -24,6 +24,7 @@ import {
 import { TabsList, TabsRoot, TabsTrigger } from "@/components/ui/tabs"
 import { Tag } from "@/components/ui/tag"
 import { castPortrait } from "@/lib/portraits"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -84,8 +85,8 @@ export function Screen() {
   const [open, setOpen] = React.useState<string | null>("e1")
 
   return (
-    <div className="flex flex-1 flex-col items-center bg-[var(--bh-bg-subtle)] py-[var(--bh-space-8xl-48)]">
-      <main className="flex w-[1040px] flex-col gap-[var(--bh-space-3xl-16)] rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-6xl-32)]">
+    <div className={`${blockClass} flex flex-1 flex-col items-center bg-[var(--bh-bg-subtle)] py-[var(--bh-space-8xl-48)]`}>
+      <main className="flex w-[1040px] flex-col gap-[var(--bh-space-3xl-16)] rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-6xl-32)] max-w-full @max-[640px]/block:p-4">
         <header className="flex flex-col gap-[var(--bh-space-xs-4)]">
           <h1 className="m-0 bh-text-heading-md-semibold text-[var(--bh-content-default)]">Settings</h1>
           <p className="m-0 bh-text-body-sm-regular text-[var(--bh-content-subtle)]">
@@ -113,10 +114,10 @@ export function Screen() {
             </p>
           </div>
 
-          <div className="flex items-center gap-[var(--bh-space-md-8)]">
+          <div className="flex items-center gap-[var(--bh-space-md-8)] flex-wrap">
             <Input
               aria-label="Search audit log"
-              className="w-[300px]"
+              className="w-[300px] @max-[640px]/block:w-full max-w-full"
               hasLabel={false}
               leadingIcon={<SearchIcon aria-hidden="true" />}
               placeholder="Search events, targets, IPs"
@@ -141,7 +142,7 @@ export function Screen() {
             </Button>
           </div>
 
-          <TableRoot aria-label="Audit log events" className="table-fixed">
+          <TableRoot aria-label="Audit log events" className="table-fixed @max-5xl/block:hidden">
             <TableHeader>
               <TableRowElement className="border-b border-[var(--bh-border-default)]">
                 <TableHead className="w-[44px]">
@@ -181,7 +182,7 @@ export function Screen() {
                         <TableCellText
                           leading={
                             event.system ? (
-                              <SyncIcon aria-hidden="true" className="size-[var(--bh-space-4xl-20)]" />
+                              <SyncIcon aria-hidden="true" className="size-[18px]" />
                             ) : (
                               <Avatar size="xs">
                                 <AvatarImage alt="" src={castPortrait(event.portrait ?? event.actor)} />
@@ -206,7 +207,7 @@ export function Screen() {
                         <TableCell className="pb-[var(--bh-space-4xl-20)] pe-[var(--bh-space-5xl-24)] ps-[var(--bh-space-8xl-48)]" colSpan={5}>
                           <div className="flex flex-col gap-[var(--bh-space-md-8)]">
                             <p className="m-0 bh-text-body-sm-medium text-[var(--bh-content-default)]">Event detail</p>
-                            <pre className="m-0 flex flex-col gap-[var(--bh-space-xxs-2)] rounded-[var(--bh-radius-xl-10)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-3xl-16)] font-[inherit] whitespace-pre bh-text-body-xs-regular text-[var(--bh-content-success-strong)]">
+                            <pre className="m-0 flex flex-col gap-[var(--bh-space-xxs-2)] rounded-[var(--bh-radius-xl-10)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-3xl-16)] font-[inherit] whitespace-pre bh-text-body-xs-regular text-[var(--bh-content-success-strong)] @max-5xl/block:whitespace-pre-wrap @max-5xl/block:[overflow-wrap:anywhere]">
                               {eventDetail(event).map((line, index) => (
                                 <span key={index}>{line}</span>
                               ))}
@@ -220,6 +221,31 @@ export function Screen() {
               })}
             </TableBody>
           </TableRoot>
+          <ul className="m-0 list-none divide-y divide-[var(--bh-border-subtle)] p-0 @min-5xl/block:hidden">
+            {events.map((event) => (
+              <li key={event.id} className="py-3">
+                <button
+                  type="button"
+                  aria-expanded={open === event.id}
+                  className="flex w-full items-center gap-3 text-start"
+                  onClick={() => setOpen(open === event.id ? null : event.id)}
+                >
+                  <StatusDot color={event.dot} size="sm" />
+                  <span className="grid min-w-0 flex-1 gap-1 [overflow-wrap:anywhere]">
+                    <span className="bh-text-body-sm-medium">{event.action}</span>
+                    <span className="bh-text-body-xs-regular text-[var(--bh-content-subtle)]">{event.actor} · {event.time}</span>
+                  </span>
+                  <KeyboardArrowDownIcon className={`size-[18px] text-[var(--bh-content-muted)] ${open === event.id ? "rotate-180" : ""}`} />
+                </button>
+                {open === event.id && (
+                  <div className="mt-3 rounded-lg bg-[var(--bh-bg-subtle)] p-3 bh-text-body-xs-regular [overflow-wrap:anywhere]">
+                    <p className="mb-2 font-medium">{event.target}</p>
+                    <pre className="whitespace-pre-wrap">{eventDetail(event).join("\n")}</pre>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
     </div>

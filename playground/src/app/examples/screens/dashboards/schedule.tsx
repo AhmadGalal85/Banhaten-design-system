@@ -1,42 +1,21 @@
 import * as React from "react"
 import {
   ArrowForward as ArrowForwardIcon,
-  Bolt as BoltIcon,
   CalendarToday as CalendarTodayIcon,
   Description as DescriptionIcon,
   Fingerprint as FingerprintIcon,
   Folder as FolderIcon,
   History as HistoryIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  ReceiptLong as ReceiptLongIcon,
-  Search as SearchIcon,
-  Settings as SettingsIcon,
-  Speed as SpeedIcon,
-  VitalSigns as VitalSignsIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
-import { Warning as WarningFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { Warning as WarningFilledIcon } from "@nine-thirty-five/material-symbols-react/sharp/500/filled"
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { FeaturedIcon } from "@/components/ui/featured-icon"
-import { Input } from "@/components/ui/input"
-import {
-  Sidebar,
-  SidebarBody,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarHeaderWorkspaceSwitch,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from "@/components/ui/sidebar"
 import { Tag } from "@/components/ui/tag"
-import { castPortrait } from "@/lib/portraits"
 
 import { ExampleAppShell } from "../../shared/app-shell"
+import { SeasonSidebar } from "../../shared/season-sidebar"
 
 export const meta = {
   summary:
@@ -83,100 +62,6 @@ const stats = [
   { label: "AI / system-owned", value: "16" },
 ]
 
-const agents = [
-  { name: "Salma", amount: "$24.9k" },
-  { name: "Seif", amount: "$19.3k" },
-  { name: "Zeina", amount: "$7.2k" },
-  { name: "Naguib", amount: "$5.4k" },
-  { name: "Malek", amount: "$119.8k" },
-]
-
-function PersonAvatar({ name, size }: { name: string; size: "xs" | "sm" }) {
-  return (
-    <Avatar aria-label={name} className="size-full" size={size}>
-      <AvatarImage alt="" src={castPortrait(name)} />
-      <AvatarFallback size={size}>{name[0]}</AvatarFallback>
-    </Avatar>
-  )
-}
-
-function ScheduleSidebar() {
-  return (
-    <Sidebar className="h-auto self-stretch">
-      <SidebarHeader className="flex flex-col gap-[var(--bh-space-md-8)]">
-        <SidebarHeaderWorkspaceSwitch
-          image={<img alt="" src={new URL("../../../../assets/images/art-05.jpg", import.meta.url).href} />}
-          label="Design Season"
-          searchAction={false}
-          variant="actions"
-        />
-        <Input
-          aria-label="Search or ask"
-          className="w-full"
-          hasLabel={false}
-          leadingIcon={<SearchIcon aria-hidden="true" />}
-          placeholder="Search or ask…"
-          size="sm"
-          type="search"
-          variant="soft"
-        />
-      </SidebarHeader>
-      <SidebarBody className="flex flex-col">
-        <SidebarMenu>
-          {[
-            { label: "Overview", icon: <SpeedIcon /> },
-            { label: "Schedule", icon: <CalendarTodayIcon />, active: true },
-            { label: "Activity", icon: <VitalSignsIcon /> },
-            { label: "Invoices", icon: <ReceiptLongIcon /> },
-          ].map((item) => (
-            <SidebarMenuItem key={item.label}>
-              <SidebarMenuButton active={item.active} icon={item.icon}>
-                {item.label}
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          ))}
-        </SidebarMenu>
-        <SidebarGroup>
-          <SidebarGroupLabel>Agents</SidebarGroupLabel>
-          <SidebarMenu>
-            {agents.map((agent) => (
-              <SidebarMenuItem key={agent.name}>
-                <SidebarMenuButton
-                  badge={<span className="bh-text-body-xs-medium text-[var(--bh-content-default)]">{agent.amount}</span>}
-                  icon={<PersonAvatar name={agent.name} size="xs" />}
-                  variant="avatar"
-                >
-                  {agent.name}
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
-        </SidebarGroup>
-        <div className="mt-auto pt-[var(--bh-space-3xl-16)]">
-          <Button className="w-full" size="md" variant="secondary">
-            <BoltIcon aria-hidden="true" data-icon="inline-start" />
-            Upgrade plan
-          </Button>
-        </div>
-      </SidebarBody>
-      <SidebarFooter className="flex items-center justify-between" divider={false}>
-        <span className="flex items-center gap-[var(--bh-space-xs-4)] text-[var(--bh-content-subtle)]">
-          <span className="size-[var(--bh-space-5xl-24)]">
-            <PersonAvatar name="Ahmed Galal" size="sm" />
-          </span>
-          <KeyboardArrowDownIcon aria-hidden="true" className="size-[var(--bh-space-3xl-16)]" />
-        </span>
-        <Badge badgeStyle="outline" color="neutral" size="sm">
-          What’s new
-        </Badge>
-        <Button aria-label="Settings" size="icon-xs" variant="ghost">
-          <SettingsIcon aria-hidden="true" />
-        </Button>
-      </SidebarFooter>
-    </Sidebar>
-  )
-}
-
 const cardClass =
   "rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)]"
 
@@ -184,11 +69,11 @@ export function Screen() {
   const [chips, setChips] = React.useState(["Hartwell Health", "Last quarter"])
 
   return (
-    <ExampleAppShell sidebar={<ScheduleSidebar />}>
+    <ExampleAppShell sidebar={<SeasonSidebar active="Schedule" />}>
       <div className="flex flex-1 flex-col bg-[var(--bh-bg-subtle)] py-[var(--bh-space-md-8)] pe-[var(--bh-space-md-8)]">
         <div className={`${cardClass} flex flex-1 flex-col`}>
-          <div className="flex items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-md-8)]">
-            <HistoryIcon aria-hidden="true" className="size-[var(--bh-space-4xl-20)] text-[var(--bh-content-subtle)]" />
+          <div className="flex items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-md-8)] flex-wrap">
+            <HistoryIcon aria-hidden="true" className="size-[18px] text-[var(--bh-content-subtle)]" />
             {chips.map((chip) => (
               <Tag
                 closeLabel={`Remove ${chip}`}
@@ -204,10 +89,10 @@ export function Screen() {
             ))}
           </div>
 
-          <main className="flex justify-center py-[var(--bh-space-8xl-48)]">
-            <div className="flex w-[720px] flex-col gap-[var(--bh-space-5xl-24)]">
-              <header className="flex items-end">
-                <div className="flex flex-1 flex-col gap-[var(--bh-space-xs-4)]">
+          <main className="flex justify-center py-[var(--bh-space-8xl-48)] min-w-0 @max-[640px]/block:py-6">
+            <div className="flex w-[720px] flex-col gap-[var(--bh-space-5xl-24)] max-w-full @max-6xl/block:px-6 @max-[640px]/block:px-4">
+              <header className="flex items-end flex-wrap gap-3">
+                <div className="flex flex-1 flex-col gap-[var(--bh-space-xs-4)] min-w-[155px]">
                   <h1 className="m-0 bh-text-heading-sm-semibold text-[var(--bh-content-default)]">Schedule</h1>
                   <p className="m-0 bh-text-body-sm-regular text-[var(--bh-content-subtle)]">
                     Shared execution calendar for humans and AI agents
@@ -216,9 +101,9 @@ export function Screen() {
                 <Button size="sm">Add new</Button>
               </header>
 
-              <section aria-label="Schedule totals" className="grid grid-cols-4 gap-[var(--bh-space-md-8)]">
+              <section aria-label="Schedule totals" className="grid grid-cols-4 gap-[var(--bh-space-md-8)] @max-[720px]/block:grid-cols-2">
                 {stats.map((stat) => (
-                  <div className={`${cardClass} flex flex-col gap-[var(--bh-space-5xl-24)] p-[var(--bh-space-3xl-16)]`} key={stat.label}>
+                  <div className={`${cardClass} flex flex-col gap-[var(--bh-space-5xl-24)] p-[var(--bh-space-3xl-16)] @max-md/block:p-3`} key={stat.label}>
                     <p className="m-0 bh-text-body-xs-regular text-[var(--bh-content-subtle)]">{stat.label}</p>
                     <div className="flex items-center justify-between">
                       <p className="m-0 bh-text-body-md-semibold text-[var(--bh-content-default)]">{stat.value}</p>
@@ -233,11 +118,11 @@ export function Screen() {
                 ))}
               </section>
 
-              <div className="flex items-center gap-[var(--bh-space-xl-12)] rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-brand-soft)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-xl-12)]">
+              <div className="flex items-center gap-[var(--bh-space-xl-12)] rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-brand-soft)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-xl-12)] flex-wrap">
                 <FeaturedIcon color="brand" size="sm" variant="circle-light">
                   <FingerprintIcon aria-hidden="true" />
                 </FeaturedIcon>
-                <div className="flex flex-1 flex-col">
+                <div className="flex flex-1 flex-col min-w-[150px]">
                   <p className="m-0 bh-text-body-xs-medium text-[var(--bh-content-default)]">Reconnect Mercury</p>
                   <p className="m-0 bh-text-body-xs-regular text-[var(--bh-content-subtle)]">
                     Mercury integration needs additional authorization
@@ -262,7 +147,7 @@ export function Screen() {
                   <ul className="m-0 flex list-none flex-col rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] p-[var(--bh-space-xs-4)]">
                     {day.items.map((item, index) => (
                       <li
-                        className={`flex h-[var(--bh-space-7xl-40)] items-center gap-[var(--bh-space-3xl-16)] rounded-[var(--bh-radius-lg-8)] px-[var(--bh-space-xl-12)] ${
+                        className={`flex min-h-[var(--bh-space-7xl-40)] flex-wrap @max-2xl/block:grid @max-2xl/block:grid-cols-[auto_1fr] @max-2xl/block:gap-x-3 @max-2xl/block:gap-y-2 @max-2xl/block:py-3 items-center gap-[var(--bh-space-3xl-16)] rounded-[var(--bh-radius-lg-8)] px-[var(--bh-space-xl-12)] ${
                           index % 2 === 1 || day.items.length === 1 ? "bg-[var(--bh-bg-subtle)]" : ""
                         }`}
                         key={item.time}
@@ -272,7 +157,7 @@ export function Screen() {
                         <Badge badgeStyle="light" color={statusColor[item.status]} size="sm">
                           {item.status}
                         </Badge>
-                        <span className="w-[80px] text-end bh-text-body-xs-semibold text-[var(--bh-content-default)]">{item.amount}</span>
+                        <span className="w-[80px] text-end bh-text-body-xs-semibold text-[var(--bh-content-default)] @max-2xl/block:justify-self-end">{item.amount}</span>
                       </li>
                     ))}
                   </ul>

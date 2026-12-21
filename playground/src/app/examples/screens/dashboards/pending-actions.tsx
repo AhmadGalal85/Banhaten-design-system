@@ -22,13 +22,14 @@ import {
   TrendingUp as TrendingUpIcon,
   UnfoldMore as UnfoldMoreIcon,
   WebTraffic as WebTrafficIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { CompanyLogo } from "@/components/ui/company-logo"
-import { Table, type TableColumn, type TableRowBase } from "@/components/ui/expanded/Table"
+import type { TableColumn, TableRowBase } from "@/components/ui/expanded/Table"
+import { RecordTable } from "../../shared/record-table"
 import { Input } from "@/components/ui/input"
 import {
   Item,
@@ -47,6 +48,7 @@ import {
 } from "@/components/ui/sidebar"
 import { TabsList, TabsRoot, TabsTrigger } from "@/components/ui/tabs"
 import { castPortrait } from "@/lib/portraits"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -162,9 +164,9 @@ export function Screen() {
   )
 
   return (
-    <div className="flex flex-1 flex-col overflow-hidden rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-subtle)]">
-      <header className="flex items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] px-[var(--bh-space-3xl-16)] pt-[var(--bh-space-md-8)]">
-        <div className="flex flex-1 items-center gap-[var(--bh-space-md-8)] pb-[var(--bh-space-md-8)]">
+    <div className={`${blockClass} flex flex-1 flex-col overflow-hidden rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-subtle)]`}>
+      <header className="flex items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] px-[var(--bh-space-3xl-16)] pt-[var(--bh-space-md-8)] flex-wrap @max-5xl/block:[&>div]:max-w-full">
+        <div className="flex flex-1 items-center gap-[var(--bh-space-md-8)] pb-[var(--bh-space-md-8)] min-w-[160px]">
           <CompanyLogo logo="logo03" size="lg" />
           <span className="bh-text-body-sm-medium text-[var(--bh-content-default)]">Banha main workspace</span>
           <UnfoldMoreIcon aria-hidden="true" className="size-4 text-[var(--bh-content-subtle)]" />
@@ -189,7 +191,7 @@ export function Screen() {
             </TabsTrigger>
           </TabsList>
         </TabsRoot>
-        <div className="flex flex-1 items-center justify-end gap-[var(--bh-space-md-8)] pb-[var(--bh-space-md-8)]">
+        <div className="flex flex-1 items-center justify-end gap-[var(--bh-space-md-8)] pb-[var(--bh-space-md-8)] @max-lg/block:justify-start">
           <Button aria-label="Settings" size="icon-sm" variant="secondary">
             <SettingsIcon aria-hidden="true" />
           </Button>
@@ -202,10 +204,10 @@ export function Screen() {
         </div>
       </header>
 
-      <div className="flex flex-1 gap-[var(--bh-space-md-8)] p-[var(--bh-space-md-8)]">
+      <div className="flex flex-1 gap-[var(--bh-space-md-8)] p-[var(--bh-space-md-8)] @max-5xl/block:flex-col">
         <nav
           aria-label="Inbox sections"
-          className="flex w-[220px] shrink-0 flex-col rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-md-8)]"
+          className="flex w-[220px] shrink-0 flex-col rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-md-8)] @max-5xl/block:w-full"
         >
           <SidebarProvider className="flex flex-1 flex-col">
             <SidebarMenu>
@@ -242,12 +244,12 @@ export function Screen() {
         </nav>
 
         <section className="flex min-w-0 flex-1 flex-col rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)]">
-          <div className="flex items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-xl-12)]">
-            <DockToRightIcon aria-hidden="true" className="size-5 text-[var(--bh-content-subtle)]" />
+          <div className="flex items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-xl-12)] flex-wrap">
+            <DockToRightIcon aria-hidden="true" className="size-[18px] text-[var(--bh-content-subtle)]" />
             <h1 className="m-0 bh-text-body-sm-medium text-[var(--bh-content-default)]">Pending actions</h1>
           </div>
 
-          <div className="flex flex-col gap-[var(--bh-space-4xl-20)] p-[var(--bh-space-4xl-20)]">
+          <div className="flex flex-col gap-[var(--bh-space-4xl-20)] p-[var(--bh-space-4xl-20)] @max-[640px]/block:p-4">
             <div className="flex flex-col gap-[var(--bh-space-xxs-2)]">
               <h2 className="m-0 bh-text-body-sm-semibold text-[var(--bh-content-default)]">Orders · Action needed</h2>
               <p className="m-0 bh-text-body-xs-regular text-[var(--bh-content-subtle)]">
@@ -255,10 +257,10 @@ export function Screen() {
               </p>
             </div>
 
-            <div className="flex items-center gap-[var(--bh-space-3xl-16)]">
+            <div className="flex items-center gap-[var(--bh-space-3xl-16)] flex-wrap [&>div]:max-w-full">
               <Input
                 aria-label="Search orders"
-                className="w-[320px]"
+                className="w-[320px] @max-[640px]/block:w-full max-w-full"
                 hasLabel={false}
                 leadingIcon={<SearchIcon />}
                 onChange={(event) => setQuery(event.currentTarget.value)}
@@ -288,14 +290,14 @@ export function Screen() {
               </TabsRoot>
             </div>
 
-            <div className="flex gap-[var(--bh-space-xl-12)]">
+            <div className="flex gap-[var(--bh-space-xl-12)] @max-3xl/block:grid @max-3xl/block:grid-cols-2 @max-sm/block:grid-cols-1">
               {counters.map((counter) => (
                 <div
                   key={counter.label}
                   className="flex min-w-0 flex-1 flex-col gap-[var(--bh-space-md-8)] rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-3xl-16)]"
                 >
                   <p className="m-0 bh-text-body-xs-regular text-[var(--bh-content-subtle)]">{counter.label}</p>
-                  <div className="flex items-end justify-between">
+                  <div className="flex items-end justify-between flex-wrap gap-2">
                     <span className="bh-text-heading-sm-semibold text-[var(--bh-content-default)]">{counter.value}</span>
                     {counter.bars ? (
                       <span aria-hidden="true" className="flex h-6 items-end gap-[var(--bh-space-xxs-2)]">
@@ -318,7 +320,23 @@ export function Screen() {
               ))}
             </div>
 
-            <Table columns={columns} minWidth={0} rows={rows} size="sm" />
+            <RecordTable
+              columns={columns}
+              rows={rows}
+              size="sm"
+              summarize={(row) => ({
+                title: row.action,
+                caption: row.date,
+                value: <Badge badgeStyle="light" color={statusBadge[row.status].color} size="sm">{row.status}</Badge>,
+                details: [["Order ID", row.order]],
+                actions: row.status === "Needs approval" && (
+                  <>
+                    <Button size="sm" variant="secondary">Reject</Button>
+                    <Button size="sm">Approve</Button>
+                  </>
+                ),
+              })}
+            />
           </div>
         </section>
       </div>

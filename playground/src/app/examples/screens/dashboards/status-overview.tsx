@@ -15,7 +15,7 @@ import {
   VitalSigns as VitalSignsIcon,
   Warning as WarningIcon,
   WebAsset as WebAssetIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -25,22 +25,20 @@ import { ActivityHeatmap, type ActivityHeatmapItem } from "@/components/ui/expan
 import { Breadcrumbs } from "@/components/ui/expanded/Breadcrumbs"
 import { Kbd } from "@/components/ui/kbd"
 import {
-  Sidebar,
   SidebarBody,
   SidebarFooter,
   SidebarFooterUser,
   SidebarGroup,
   SidebarGroupLabel,
-  SidebarHeader,
-  SidebarHeaderWorkspaceSwitch,
   SidebarInset,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarProvider,
 } from "@/components/ui/sidebar"
 import { StatusDot } from "@/components/ui/status-dot"
 import { castPortrait } from "@/lib/portraits"
+import { ResponsiveShell } from "../../shared/responsive-shell"
+import { WorkspaceSidebar } from "../../shared/workspace-sidebar"
 
 export const meta = {
   summary:
@@ -57,8 +55,6 @@ export const meta = {
     "Status dot",
   ],
 }
-
-const workspaceImage = new URL("../../../../assets/images/art-01.jpg", import.meta.url).href
 
 type NavItem = { label: string; icon: React.ReactNode; active?: boolean; support?: string; dot?: "success" | "warning" }
 
@@ -133,8 +129,8 @@ const heatmapItems: ActivityHeatmapItem[] = Array.from({ length: 53 * 7 }, (_, i
 })
 
 const heatmapStyle = {
-  "--activity-heatmap-cell-size": "15px",
-  "--activity-heatmap-gap": "var(--bh-space-xxs-2)",
+  "--activity-heatmap-cell-size": "calc((100cqw - 52 * var(--activity-heatmap-gap)) / 53)",
+  "--activity-heatmap-gap": "clamp(1px, 0.25cqw, 2px)",
   "--activity-heatmap-level-0": "var(--bh-bg-muted)",
   "--activity-heatmap-level-1": "var(--bh-bg-accent-amber-soft)",
   "--activity-heatmap-level-2": "var(--bh-bg-accent-amber-default)",
@@ -213,17 +209,10 @@ const resolved: Event[] = [
 
 function StatusSidebar() {
   return (
-    <Sidebar className="h-auto self-stretch">
-      <SidebarHeader>
-        <SidebarHeaderWorkspaceSwitch
-          image={<img alt="" className="size-full object-cover" src={workspaceImage} />}
-          label="Banha Status"
-          searchAction={false}
-        />
-      </SidebarHeader>
+    <WorkspaceSidebar label="Banha Status">
       <SidebarBody>
         {navGroups.map((group, index) => (
-          <SidebarGroup key={group.label ?? index}>
+          <SidebarGroup key={group.label ?? index} className={group.label ? "pt-[var(--bh-space-3xl-16)] pb-0" : "py-0"}>
             {group.label && <SidebarGroupLabel>{group.label}</SidebarGroupLabel>}
             <SidebarMenu>
               {group.items.map((item) => (
@@ -254,7 +243,7 @@ function StatusSidebar() {
           supportText="ahmed@ahmedgalal.com"
         />
       </SidebarFooter>
-    </Sidebar>
+    </WorkspaceSidebar>
   )
 }
 
@@ -264,16 +253,16 @@ function EventList({ events, footer }: { events: Event[]; footer?: React.ReactNo
       {events.map((event) => (
         <li
           key={`${event.date}-${event.title}`}
-          className={`flex items-center gap-[var(--bh-space-xl-12)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-md-8)] ${event.actions ? "min-h-[49px]" : "min-h-[45px]"}`}
+          className={`flex items-center gap-[var(--bh-space-xl-12)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-md-8)] ${event.actions ? "min-h-[49px]" : "min-h-[45px]"} flex-wrap @max-[640px]/block:gap-2`}
         >
           <span className="w-[56px] shrink-0 bh-text-body-2xs-regular text-[var(--bh-content-subtle)]">{event.date}</span>
-          <span className="flex w-[120px] shrink-0 items-center">
+          <span className="flex w-[120px] shrink-0 items-center @max-md/block:w-auto">
             <Badge badgeStyle="light" color={kindColor[event.kind]} size="sm" type="dot">
               {event.kind}
             </Badge>
           </span>
-          <span className="shrink-0 bh-text-body-xs-semibold text-[var(--bh-content-default)]">{event.title}</span>
-          <span className="min-w-0 flex-1 truncate bh-text-body-2xs-regular text-[var(--bh-content-subtle)]">
+          <span className="shrink-0 bh-text-body-xs-semibold text-[var(--bh-content-default)] @max-5xl/block:w-full @max-5xl/block:shrink">{event.title}</span>
+          <span className="min-w-0 flex-1 truncate bh-text-body-2xs-regular text-[var(--bh-content-subtle)] @max-5xl/block:basis-full @max-5xl/block:whitespace-normal">
             {event.detail}
           </span>
           {event.actions?.map((action) => (
@@ -312,22 +301,21 @@ function SectionHeading({ title, count, note }: { title: string; count: number; 
 
 export function Screen() {
   return (
-    <SidebarProvider className="flex min-h-full w-full flex-1 items-stretch overflow-hidden rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-subtle)]">
-      <StatusSidebar />
+    <ResponsiveShell sidebar={<StatusSidebar />} className="overflow-hidden rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-subtle)]">
       <SidebarInset className="flex min-w-0 flex-1 flex-col bg-[var(--bh-bg-subtle)] py-[var(--bh-space-md-8)] pe-[var(--bh-space-md-8)]">
         <div className="flex flex-1 flex-col overflow-hidden rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)]">
-          <div className="flex items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-xl-12)]">
-            <DockToRightIcon aria-hidden="true" className="size-5 text-[var(--bh-content-subtle)]" />
+          <div className="flex items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-xl-12)] flex-wrap">
+            <DockToRightIcon aria-hidden="true" className="size-[18px] text-[var(--bh-content-subtle)]" />
             <Breadcrumbs items={[{ label: "Overview", current: true }]} separator="chevron" size="sm" />
             <span className="flex-1" />
             <span className="bh-text-body-xs-regular text-[var(--bh-content-subtle)]">Feedback</span>
             <Kbd>F</Kbd>
           </div>
 
-          <main className="flex flex-1 justify-center py-[var(--bh-space-6xl-32)]">
-            <div className="flex w-[920px] flex-col gap-[var(--bh-space-6xl-32)]">
-              <div className="flex items-start gap-[var(--bh-space-3xl-16)]">
-                <div className="flex flex-1 flex-col gap-[var(--bh-space-xs-4)]">
+          <main className="flex flex-1 justify-center py-[var(--bh-space-6xl-32)] min-w-0">
+            <div className="flex w-[920px] flex-col gap-[var(--bh-space-6xl-32)] max-w-full @max-6xl/block:px-6 @max-[640px]/block:px-4">
+              <div className="flex items-start gap-[var(--bh-space-3xl-16)] flex-wrap">
+                <div className="flex flex-1 flex-col gap-[var(--bh-space-xs-4)] min-w-[205px]">
                   <h1 className="m-0 bh-text-heading-sm-medium text-[var(--bh-content-default)]">Overview</h1>
                   <p className="m-0 bh-text-body-xs-regular text-[var(--bh-content-subtle)]">
                     Sunday, Nov 15 · 1 event needs your attention
@@ -345,18 +333,22 @@ export function Screen() {
                 <p className="m-0 text-end bh-text-body-2xs-regular text-[var(--bh-content-subtle)]">
                   Last 12 months · next 1 week
                 </p>
-                <div className="flex justify-between px-[var(--bh-space-6xl-32)] bh-text-body-2xs-regular text-[var(--bh-content-subtle)]">
-                  {months.map((month) => (
-                    <span key={month}>{month}</span>
-                  ))}
+                <div className="@container">
+                  <div className="min-w-0">
+                    <div className="flex justify-between px-[var(--bh-space-6xl-32)] @max-lg/block:px-1 @max-lg/block:[&>span:nth-child(even)]:hidden bh-text-body-2xs-regular text-[var(--bh-content-subtle)]">
+                      {months.map((month) => (
+                        <span key={month}>{month}</span>
+                      ))}
+                    </div>
+                    <ActivityHeatmap
+                      ariaLabel="Incidents and maintenance over the last 12 months"
+                      className="w-full"
+                      style={heatmapStyle}
+                      items={heatmapItems}
+                    />
+                  </div>
                 </div>
-                <ActivityHeatmap
-                  ariaLabel="Incidents and maintenance over the last 12 months"
-                  className="w-[899px]"
-                  style={heatmapStyle}
-                  items={heatmapItems}
-                />
-                <ul className="m-0 flex list-none gap-[var(--bh-space-xl-12)] p-0">
+                <ul className="m-0 flex list-none gap-[var(--bh-space-xl-12)] p-0 flex-wrap">
                   {legend.map((entry) => (
                     <li
                       key={entry.label}
@@ -396,6 +388,6 @@ export function Screen() {
           </main>
         </div>
       </SidebarInset>
-    </SidebarProvider>
+    </ResponsiveShell>
   )
 }

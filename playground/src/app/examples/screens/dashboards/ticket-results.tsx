@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { Toolbar, ToolbarButton, ToolbarSearch, ToolbarText } from "@/components/ui/toolbar"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary: "Keep search and status visible when results disappear. Reset clears both filters. Retry preserves them.",
@@ -48,7 +49,7 @@ export function Screen({ language = "en" }: { language?: "en" | "ar" }) {
   }
 
   return (
-    <main lang={language} className="mx-auto grid w-full max-w-[var(--bh-width-3xl-768)] content-start gap-6 px-4 py-10">
+    <main lang={language} className={`${blockClass} mx-auto grid w-full max-w-[var(--bh-width-3xl-768)] content-start gap-6 px-4 py-10`}>
       <header className="grid gap-2">
         <h1 className="bh-text-heading-xl-bold">{ar ? "تذاكر الدعم" : "Support tickets"}</h1>
         <p className="bh-text-body-sm-regular text-muted-foreground">
@@ -95,7 +96,7 @@ export function Screen({ language = "en" }: { language?: "en" | "ar" }) {
         ) : (
           <ul className="divide-y divide-border rounded-xl border border-border">
             {rows.map((row) => (
-              <li key={row.id} className="flex items-center justify-between gap-3 p-4">
+              <li key={row.id} className="flex items-center justify-between gap-3 p-4 flex-wrap">
                 <div className="grid gap-1">
                   <bdi dir="ltr" className="bh-text-body-xs-regular text-muted-foreground">TCK-{row.id}</bdi>
                   <span className="bh-text-body-sm-medium">{row[language]}</span>

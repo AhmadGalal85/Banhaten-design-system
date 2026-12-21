@@ -4,7 +4,12 @@ import {
   Cancel as CancelIcon,
   Check as CheckIcon,
   CheckCircle as CheckCircleIcon,
+  Bolt as BoltIcon,
+  ConfirmationNumber as TicketIcon,
   Forum as ForumIcon,
+  Group as GroupIcon,
+  Help as HelpIcon,
+  Quickreply as MacroIcon,
   Inbox as InboxIcon,
   KeyboardArrowDown as KeyboardArrowDownIcon,
   MoreHoriz as MoreHorizIcon,
@@ -14,16 +19,16 @@ import {
   Search as SearchIcon,
   Settings as SettingsIcon,
   Table as TableIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Divider } from "@/components/ui/divider"
-import { Table, type TableColumn, type TableRowBase } from "@/components/ui/expanded/Table"
+import type { TableColumn, TableRowBase } from "@/components/ui/expanded/Table"
+import { RecordTable } from "../../shared/record-table"
 import { Timeline, type TimelineItemState } from "@/components/ui/expanded/Timeline"
 import { Input } from "@/components/ui/input"
 import { Pagination } from "@/components/ui/pagination"
-import { SidebarHeaderBrand } from "@/components/ui/sidebar"
 import { TabsList, TabsRoot, TabsTrigger } from "@/components/ui/tabs"
 import { castPortrait } from "@/lib/portraits"
 
@@ -73,16 +78,22 @@ const statusBadge: Record<Status, { color: "blue" | "amber" | "green" | "neutral
   Waiting: { color: "amber", icon: <ScheduleIcon aria-hidden="true" /> },
 }
 
+function progressText({ steps }: TicketRow) {
+  return `${steps.filter((step) => step === "f").length} of ${steps.length} complete`
+}
+
 const columns: TableColumn<TicketRow>[] = [
-  { id: "ticket", header: "Ticket", sortable: true, item: (row) => ({ type: "text", value: row.ticket }), width: 152 },
+  { id: "ticket", header: "Ticket", sortable: true, item: (row) => ({ type: "text", value: row.ticket }), width: 100 },
   {
     id: "progress",
     header: "Progress",
     sortable: true,
-    // Figma "Table item · Progress": four TimelineHorizontalItem (Icon type) steps, 62px apart.
+    // Let the timeline absorb width changes while keeping the actions in view.
     renderCell: (row) => (
-      <div className="w-[248px]">
+      <div className="w-full max-w-[248px]">
+        <span className="@min-[930px]/records:hidden">{progressText(row)}</span>
         <Timeline
+          className="@max-[930px]/records:hidden!"
           ariaLabel={`${row.ticket} progress`}
           orientation="horizontal"
           steps={row.steps.map((step, index) => {
@@ -98,7 +109,7 @@ const columns: TableColumn<TicketRow>[] = [
         />
       </div>
     ),
-    width: 282,
+    width: "fill",
   },
   {
     id: "status",
@@ -110,28 +121,28 @@ const columns: TableColumn<TicketRow>[] = [
         {row.status}
       </Badge>
     ),
-    width: 141,
+    width: 106,
   },
-  { id: "updated", header: "Updated", sortable: true, item: (row) => ({ type: "text", value: row.updated }), width: 140 },
-  { id: "subject", header: "Subject", sortable: true, item: (row) => ({ type: "text", value: row.subject }), width: 196 },
+  { id: "updated", header: "Updated", sortable: true, item: (row) => ({ type: "text", value: row.updated }), width: 112 },
+  { id: "subject", header: "Subject", sortable: true, item: (row) => ({ type: "text", value: row.subject }), width: 204 },
   {
     id: "customer",
     header: "Customer",
     sortable: true,
     item: (row) => ({ type: "avatarText", name: row.customer, src: castPortrait(row.customer, Number(row.id)) }),
-    width: 149,
+    width: 169,
   },
   {
     id: "actions",
     kind: "actions",
     item: (row) => ({ type: "action", icon: "more", label: `More for ${row.ticket}`, onAction: () => {} }),
-    width: 44,
+    width: 56,
   },
 ]
 
 // TabsTrigger does not lay out a leading icon itself; the Tabs docs wrap icon + label in an inline-flex span.
 const tabLabel = "inline-flex items-center gap-[var(--bh-space-md-8)]"
-const tabIcon = "size-[var(--bh-space-4xl-20)] text-[var(--bh-content-muted)]"
+const tabIcon = "size-[18px] text-[var(--bh-content-muted)]"
 
 export function Screen() {
   const [view, setView] = React.useState("all")
@@ -145,32 +156,33 @@ export function Screen() {
             {
               label: "Support",
               items: [
-                { label: "Inbox", icon: undefined },
-                { label: "Tickets", icon: undefined, active: true, badge: "New 2" },
-                { label: "Customers", icon: undefined },
+                { label: "Inbox", icon: <InboxIcon /> },
+                { label: "Tickets", icon: <TicketIcon />, active: true, badge: "New 2" },
+                { label: "Customers", icon: <GroupIcon /> },
               ],
             },
             {
               label: "Settings",
               items: [
-                { label: "Macros", icon: undefined },
-                { label: "Help center", icon: undefined },
-                { label: "Automations", icon: undefined },
+                { label: "Macros", icon: <MacroIcon /> },
+                { label: "Help center", icon: <HelpIcon /> },
+                { label: "Automations", icon: <BoltIcon /> },
               ],
             },
           ]}
-          header={<SidebarHeaderBrand searchAction={false} />}
+          labelsOnly
+          showSearch={false}
           user={false}
         />
       }
     >
-      <main className="flex flex-1 flex-col gap-[var(--bh-space-4xl-20)] p-[var(--bh-space-5xl-24)]">
-        <header className="flex items-center justify-between">
-          <div className="flex items-center gap-[var(--bh-space-xl-12)]">
+      <main className="flex flex-1 flex-col gap-[var(--bh-space-4xl-20)] p-[var(--bh-space-5xl-24)] min-w-0 @max-[640px]/block:p-4">
+        <header className="flex items-center justify-between flex-wrap gap-3">
+          <div className="flex items-center gap-[var(--bh-space-xl-12)] flex-wrap @max-md/block:gap-2">
             <h1 className="m-0 bh-text-heading-md-semibold text-[var(--bh-content-default)]">Tickets</h1>
-            <MoreHorizIcon aria-hidden="true" className="size-[var(--bh-space-5xl-24)] text-[var(--bh-content-default)]" />
+            <MoreHorizIcon aria-hidden="true" className="size-[18px] text-[var(--bh-content-subtle)]" />
           </div>
-          <div className="flex items-center gap-[var(--bh-space-xl-12)]">
+          <div className="flex items-center gap-[var(--bh-space-xl-12)] flex-wrap">
             <Button size="lg" variant="soft">
               <SettingsIcon aria-hidden="true" data-icon="inline-start" />
               View settings
@@ -182,7 +194,7 @@ export function Screen() {
           </div>
         </header>
 
-        <div className="flex flex-col gap-[var(--bh-space-3xl-16)]">
+        <div className="flex flex-col gap-[var(--bh-space-3xl-16)] min-w-0">
           <TabsRoot onValueChange={setView} value={view}>
             <TabsList aria-label="Ticket views" size="md" variant="underline">
               <TabsTrigger value="all">
@@ -212,11 +224,11 @@ export function Screen() {
             </TabsList>
           </TabsRoot>
 
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-[var(--bh-space-xl-12)]">
+          <div className="flex items-center justify-between flex-wrap gap-3">
+            <div className="flex items-center gap-[var(--bh-space-xl-12)] flex-wrap">
               <Input
                 aria-label="Search tickets"
-                className="w-[190px]"
+                className="w-[190px] @max-[640px]/block:w-full max-w-full"
                 hasLabel={false}
                 leadingIcon={<SearchIcon aria-hidden="true" />}
                 placeholder="Search"
@@ -247,9 +259,20 @@ export function Screen() {
           </div>
         </div>
 
-        <Table columns={columns} framed={false} rows={tickets} size="sm" />
+        <RecordTable
+          columns={columns}
+          framed={false}
+          rows={tickets}
+          size="sm"
+          summarize={(row) => ({
+            title: row.subject,
+            caption: row.customer,
+            value: row.status,
+            details: [["Ticket", row.ticket], ["Updated", row.updated], ["Progress", progressText(row)]],
+          })}
+        />
 
-        <Pagination aria-label="Tickets pagination" className="max-w-full" onPageChange={setPage} page={page} />
+        <Pagination aria-label="Tickets pagination" className="max-w-full @max-[640px]/block:overflow-x-auto" onPageChange={setPage} page={page} />
       </main>
     </ExampleAppShell>
   )

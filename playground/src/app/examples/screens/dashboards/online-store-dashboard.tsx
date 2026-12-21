@@ -10,13 +10,14 @@ import {
   OpenInNew as OpenInNewIcon,
   ShowChart as ShowChartIcon,
   SouthEast as SouthEastIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import {
   AppHeader,
   AppHeaderAction,
   AppHeaderBrand,
   AppHeaderEnd,
+  AppHeaderMenuButton,
   AppHeaderNav,
   AppHeaderNavItem,
   AppHeaderStart,
@@ -26,6 +27,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { DataChart } from "@/components/ui/data-chart"
 import { castPortrait } from "@/lib/portraits"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -88,24 +90,22 @@ const customers = [
 ]
 
 const cardClass =
-  "flex flex-1 flex-col gap-[var(--bh-space-4xl-20)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-3xl-16)]"
+  "flex min-w-0 flex-col @min-4xl/block:min-h-[512px] @max-md/block:p-3 gap-[var(--bh-space-4xl-20)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-3xl-16)]"
 
 function CardHeading({ title }: { title: string }) {
   return (
     <div className="flex items-center justify-between">
       <h2 className="m-0 bh-text-body-md-medium text-[var(--bh-content-default)]">{title}</h2>
-      <HelpIcon aria-label={`About ${title}`} className="size-5 text-[var(--bh-content-muted)]" role="img" />
+      <HelpIcon aria-label={`About ${title}`} className="size-[18px] text-[var(--bh-content-muted)]" role="img" />
     </div>
   )
 }
 
 function BarList({
   rows,
-  tall,
   tone,
 }: {
   rows: { label: string; value: string; width: number; share?: string }[]
-  tall?: boolean
   tone: "sky" | "purple"
 }) {
   const bar =
@@ -115,14 +115,14 @@ function BarList({
   return (
     <ul className="m-0 flex list-none flex-col gap-[var(--bh-space-sm-6)] p-0">
       {rows.map((row) => (
-        <li key={row.label} className="flex items-center justify-between pe-[var(--bh-space-xl-12)]">
+        <li key={row.label} className="flex items-center justify-between gap-2 pe-[var(--bh-space-xl-12)]">
           <span
-            className={`flex items-center rounded-[var(--bh-radius-lg-8)] px-[var(--bh-space-xl-12)] bh-text-body-md-regular ${bar} ${tall ? "h-16" : "h-10"}`}
-            style={{ width: row.width }}
+            className={`flex min-w-max items-center rounded-[var(--bh-radius-lg-8)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-md-8)] bh-text-body-md-regular ${bar}`}
+            style={{ width: `${(row.width / 492) * 100}%` }}
           >
             {row.label}
           </span>
-          <span className="flex items-center gap-[var(--bh-space-xl-12)]">
+          <span className="flex shrink-0 items-center gap-[var(--bh-space-xl-12)]">
             {row.share && <span className="bh-text-body-xs-regular text-[var(--bh-content-muted)]">{row.share}</span>}
             <span className="bh-text-body-md-medium text-[var(--bh-content-default)]">{row.value}</span>
           </span>
@@ -170,16 +170,24 @@ export function StoreDashboard({
   onStatChange?: (label: string) => void
   chart: React.ReactNode
 }) {
+  const [menuOpen, setMenuOpen] = React.useState(false)
+  const [sectionName, setSectionName] = React.useState(sections[0])
   return (
-    <div className="flex flex-1 flex-col overflow-hidden rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)]">
+    <div className={`${blockClass} flex flex-1 flex-col overflow-hidden rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)]`}>
       <AppHeader>
-        <AppHeaderStart>
+        <AppHeaderStart className="min-w-0">
+          <AppHeaderMenuButton aria-label="Store navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} />
           <AppHeaderBrand>
             <img alt="Banhaten" className="size-8" src={new URL("../../../../../../Logo/Banhaten logo.png", import.meta.url).href} />
           </AppHeaderBrand>
           <AppHeaderNav aria-label="Sections">
-            {sections.map((section, index) => (
-              <AppHeaderNavItem current={index === 0} href={`#${section.toLowerCase()}`} key={section}>
+            {sections.map((section) => (
+              <AppHeaderNavItem
+                current={sectionName === section}
+                href={`#${section.toLowerCase()}`}
+                onClick={(event) => { event.preventDefault(); setSectionName(section) }}
+                key={section}
+              >
                 {section}
               </AppHeaderNavItem>
             ))}
@@ -192,10 +200,20 @@ export function StoreDashboard({
           </Avatar>
         </AppHeaderEnd>
       </AppHeader>
+      {menuOpen && (
+        <nav className="flex flex-wrap gap-1 border-b border-[var(--bh-border-subtle)] p-2 @min-2xl/block:hidden" aria-label="Store sections">
+          {sections.map((section) => (
+            <Button key={section} variant={sectionName === section ? "soft" : "ghost"} size="sm"
+              onClick={() => { setSectionName(section); setMenuOpen(false) }}>
+              {section}
+            </Button>
+          ))}
+        </nav>
+      )}
 
-      <main className="flex flex-1 justify-center p-[var(--bh-space-8xl-48)]">
-        <div className="flex w-[1072px] flex-col gap-[var(--bh-space-4xl-20)]">
-          <div className="flex items-center justify-between">
+      <main className="flex flex-1 justify-center p-[var(--bh-space-8xl-48)] min-w-0 @max-6xl/block:p-6 @max-[40rem]/block:p-4">
+        <div className="flex w-[1072px] flex-col gap-[var(--bh-space-4xl-20)] max-w-full">
+          <div className="flex items-center justify-between flex-wrap gap-2">
             <Button size="lg" variant="secondary">
               <CalendarMonthIcon aria-hidden="true" />
               This week · 8 Mar
@@ -209,17 +227,17 @@ export function StoreDashboard({
 
           <section
             aria-label="This week"
-            className="flex flex-col gap-[var(--bh-space-5xl-24)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-3xl-16)]"
+            className="flex flex-col gap-[var(--bh-space-5xl-24)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-3xl-16)] @max-md/block:p-3"
           >
-            <div className="flex justify-between">
-              <div className="flex items-center gap-[var(--bh-space-3xl-16)]">
+            <div className="flex justify-between flex-wrap gap-3 @max-5xl/block:flex-col">
+              <div className="flex items-center gap-[var(--bh-space-3xl-16)] @max-5xl/block:grid @max-5xl/block:grid-cols-3 @max-[40rem]/block:grid-cols-1 @max-[40rem]/block:gap-1">
                 {stats.map((item) => {
                   const active = stat === item.label
                   return (
                     <button
                       key={item.label}
                       aria-pressed={active}
-                      className={`flex w-[224px] cursor-pointer gap-[var(--bh-space-lg-10)] rounded-[var(--bh-radius-lg-8)] border-0 p-[var(--bh-space-3xl-16)] text-start ${active ? "bg-[var(--bh-bg-subtle)]" : "bg-transparent"}`}
+                      className={`flex w-[224px] cursor-pointer gap-[var(--bh-space-lg-10)] rounded-[var(--bh-radius-lg-8)] border-0 p-[var(--bh-space-3xl-16)] text-start ${active ? "bg-[var(--bh-bg-subtle)]" : "bg-transparent"} @max-5xl/block:w-full @max-5xl/block:p-2`}
                       onClick={() => onStatChange?.(item.label)}
                       type="button"
                     >
@@ -229,9 +247,9 @@ export function StoreDashboard({
                           className="w-[3px] self-stretch rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-brand-default)]"
                         />
                       )}
-                      <span className="flex flex-col gap-[var(--bh-space-xl-12)]">
+                      <span className="flex flex-col gap-[var(--bh-space-xl-12)] @max-[40rem]/block:flex-1 @max-[40rem]/block:flex-row @max-[40rem]/block:flex-wrap @max-[40rem]/block:items-center @max-[40rem]/block:justify-between">
                         <span className="bh-text-body-xs-regular text-[var(--bh-content-subtle)]">{item.label}</span>
-                        <span className="flex items-center gap-[var(--bh-space-md-8)]">
+                        <span className="flex items-center gap-[var(--bh-space-md-8)] flex-wrap">
                           <span className="bh-text-heading-md-medium text-[var(--bh-content-default)]">
                             {active ? statValue ?? item.value : item.value}
                           </span>
@@ -245,7 +263,7 @@ export function StoreDashboard({
                   )
                 })}
               </div>
-              <div className="flex items-center gap-[var(--bh-space-md-8)]">
+              <div className="flex items-center gap-[var(--bh-space-md-8)] @max-5xl/block:self-end">
                 <Button
                   aria-label="Bar chart"
                   aria-pressed={family === "bar"}
@@ -269,24 +287,24 @@ export function StoreDashboard({
             {chart}
           </section>
 
-          <div className="flex gap-[var(--bh-space-4xl-20)]">
-            <section aria-label="Order log" className={`${cardClass} h-[512px]`}>
+          <div className="grid grid-cols-2 gap-[var(--bh-space-4xl-20)] @max-4xl/block:grid-cols-1">
+            <section aria-label="Order log" className={cardClass}>
               <div className="flex items-center justify-between">
                 <Button size="sm" variant="secondary">
                   Order log - All
                   <KeyboardArrowDownIcon aria-hidden="true" />
                 </Button>
-                <HelpIcon aria-label="About the order log" className="size-5 text-[var(--bh-content-muted)]" role="img" />
+                <HelpIcon aria-label="About the order log" className="size-[18px] text-[var(--bh-content-muted)]" role="img" />
               </div>
               <ul className="m-0 flex list-none flex-col gap-[var(--bh-space-sm-6)] p-0">
                 {orderLog.map((order, index) => (
                   <li
                     key={order.id}
-                    className={`flex items-center justify-between rounded-[var(--bh-radius-lg-8)] p-[var(--bh-space-xl-12)] ${index === 0 ? "bg-[var(--bh-bg-subtle)]" : ""}`}
+                    className={`flex items-center justify-between rounded-[var(--bh-radius-lg-8)] p-[var(--bh-space-xl-12)] ${index === 0 ? "bg-[var(--bh-bg-subtle)]" : ""} flex-wrap gap-1 @max-md/block:p-2`}
                   >
-                    <span className="flex items-center gap-[var(--bh-space-md-8)] bh-text-body-md-regular">
+                    <span className="flex items-center gap-[var(--bh-space-md-8)] bh-text-body-md-regular @max-md/block:flex-col @max-md/block:items-start @max-md/block:gap-0">
                       <span className="text-[var(--bh-content-subtle)]">{order.id}</span>
-                      <ArrowForwardIcon aria-hidden="true" className="size-4 text-[var(--bh-content-subtle)]" />
+                      <ArrowForwardIcon aria-hidden="true" className="size-4 text-[var(--bh-content-subtle)] @max-md/block:hidden" />
                       <span className="text-[var(--bh-content-link)]">{order.status}</span>
                     </span>
                     <span className="bh-text-body-md-medium text-[var(--bh-content-subtle)]">{order.time}</span>
@@ -299,7 +317,7 @@ export function StoreDashboard({
               </Button>
             </section>
 
-            <section aria-label="Orders by category" className={`${cardClass} h-[512px]`}>
+            <section aria-label="Orders by category" className={cardClass}>
               <CardHeading title="Orders by category" />
               <BarList rows={categories} tone="sky" />
               <div className="flex-1" />
@@ -309,23 +327,23 @@ export function StoreDashboard({
             </section>
           </div>
 
-          <div className="flex gap-[var(--bh-space-4xl-20)]">
-            <section aria-label="Orders by channel" className={`${cardClass} h-[512px]`}>
+          <div className="grid grid-cols-2 gap-[var(--bh-space-4xl-20)] @max-4xl/block:grid-cols-1">
+            <section aria-label="Orders by channel" className={cardClass}>
               <CardHeading title="Orders by channel" />
-              <BarList rows={channels} tall tone="purple" />
+              <BarList rows={channels} tone="purple" />
               <div className="flex-1" />
               <Button className="w-full" size="md" variant="secondary">
                 View all
               </Button>
             </section>
 
-            <section aria-label="Top customers" className={`${cardClass} h-[512px]`}>
+            <section aria-label="Top customers" className={cardClass}>
               <CardHeading title="Top customers" />
               <ol className="m-0 flex list-none flex-col gap-[var(--bh-space-sm-6)] p-0">
                 {customers.map((customer, index) => (
                   <li
                     key={customer.name}
-                    className={`flex items-center justify-between rounded-[var(--bh-radius-lg-8)] p-[var(--bh-space-xl-12)] ${index === 0 ? "bg-[var(--bh-bg-subtle)]" : ""}`}
+                    className={`flex items-center justify-between rounded-[var(--bh-radius-lg-8)] p-[var(--bh-space-xl-12)] ${index === 0 ? "bg-[var(--bh-bg-subtle)]" : ""} flex-wrap gap-1 @max-md/block:p-2`}
                   >
                     <span className="flex items-center gap-[var(--bh-space-md-8)]">
                       <Badge badgeStyle="light" color="purple" size="sm">
@@ -334,10 +352,12 @@ export function StoreDashboard({
                       <Avatar size="md">
                         <AvatarImage alt="" src={castPortrait(customer.name)} />
                       </Avatar>
-                      <span className="bh-text-body-md-regular text-[var(--bh-content-default)]">{customer.short}</span>
-                      <Badge badgeStyle="light" color="neutral" size="sm">
-                        {customer.orders}
-                      </Badge>
+                      <span className="flex items-center gap-2 @max-md/block:flex-col @max-md/block:items-start @max-md/block:gap-1">
+                        <span className="bh-text-body-md-regular text-[var(--bh-content-default)]">{customer.short}</span>
+                        <Badge badgeStyle="light" color="neutral" size="sm">
+                          {customer.orders}
+                        </Badge>
+                      </span>
                     </span>
                     <span className="bh-text-body-md-medium text-[var(--bh-content-default)]">{customer.total}</span>
                   </li>

@@ -19,20 +19,18 @@ import {
   Search as SearchIcon,
   ShoppingBag as ShoppingBagIcon,
   Storefront as StorefrontIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
-import { Sell as SellFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { Sell as SellFilledIcon } from "@nine-thirty-five/material-symbols-react/sharp/500/filled"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
-import { Table, type TableColumn, type TableRowBase } from "@/components/ui/expanded/Table"
+import type { TableColumn, TableRowBase } from "@/components/ui/expanded/Table"
+import { RecordTable } from "../../shared/record-table"
 import { Input } from "@/components/ui/input"
 import {
-  Sidebar,
   SidebarBody,
   SidebarFooter,
   SidebarFooterUser,
-  SidebarHeader,
-  SidebarHeaderWorkspaceSwitch,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
@@ -41,6 +39,8 @@ import { TabsList, TabsRoot, TabsTrigger } from "@/components/ui/tabs"
 import { castPortrait } from "@/lib/portraits"
 
 import { ExampleAppShell } from "../../shared/app-shell"
+import { blockClass } from "../../shared/block"
+import { WorkspaceSidebar } from "../../shared/workspace-sidebar"
 
 export const meta = {
   summary:
@@ -95,14 +95,14 @@ function statusItem(label: string) {
 
 const columns: TableColumn<OrderRow>[] = [
   { id: "select", kind: "selection", width: 48 },
-  { id: "order", header: "Order ID", item: (row) => ({ type: "text", value: row.order, weight: "medium" }), width: 120 },
-  { id: "date", header: "Date", item: (row) => ({ type: "text", value: row.date }), width: 130 },
+  { id: "order", header: "Order ID", item: (row) => ({ type: "text", value: row.order, weight: "medium" }), width: 104 },
+  { id: "date", header: "Date", item: (row) => ({ type: "text", value: row.date }), width: 112 },
   { id: "customer", header: "Customer", item: (row) => ({ type: "text", value: row.customer }), width: "fill" },
   { id: "items", header: "Items", item: (row) => ({ type: "text", value: String(row.items) }), width: 80 },
-  { id: "total", header: "Total", item: (row) => ({ type: "text", value: row.total }), width: 110 },
-  { id: "payment", header: "Payment status", item: (row) => statusItem(row.payment), width: 150 },
-  { id: "fulfillment", header: "Fulfillment", item: (row) => statusItem(row.fulfillment), width: 140 },
-  { id: "shipping", header: "Shipping status", item: (row) => statusItem(row.shipping), width: 160 },
+  { id: "total", header: "Total", item: (row) => ({ type: "text", value: row.total }), width: 100 },
+  { id: "payment", header: "Payment status", item: (row) => statusItem(row.payment), width: 136 },
+  { id: "fulfillment", header: "Fulfillment", item: (row) => statusItem(row.fulfillment), width: 129 },
+  { id: "shipping", header: "Shipping status", item: (row) => statusItem(row.shipping), width: 142 },
 ]
 
 const kpis: { title: string; caption: string; value: string; change?: string; note: string }[] = [
@@ -136,15 +136,7 @@ function StoreSidebar() {
   ]
 
   return (
-    <Sidebar className="h-auto self-stretch">
-      <SidebarHeader>
-        <SidebarHeaderWorkspaceSwitch
-          image={<img alt="" src={new URL("../../../../assets/images/art-05.jpg", import.meta.url).href} />}
-          label="Banha Store"
-          searchAction={false}
-          variant="actions"
-        />
-      </SidebarHeader>
+    <WorkspaceSidebar label="Banha Store">
       <SidebarBody>
         <SidebarMenu>
           {items.map((item) => (
@@ -168,7 +160,7 @@ function StoreSidebar() {
           supportText="ahmed@ahmedgalal.com"
         />
       </SidebarFooter>
-    </Sidebar>
+    </WorkspaceSidebar>
   )
 }
 
@@ -178,8 +170,8 @@ export function Screen() {
   const [selected, setSelected] = React.useState<string[]>([])
 
   return (
-    <div className="flex flex-1 flex-col bg-[var(--bh-bg-subtle)]">
-      <div className="flex items-center gap-[var(--bh-space-md-8)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-md-8)]">
+    <div className={`${blockClass} flex flex-1 flex-col bg-[var(--bh-bg-subtle)]`}>
+      <div className="flex items-center gap-[var(--bh-space-md-8)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-md-8)] min-w-0 [&>div]:min-w-0">
         <DockToRightIcon aria-hidden="true" className={stripIcon} />
         <SearchIcon aria-hidden="true" className={stripIcon} />
         <ArrowBackIcon aria-hidden="true" className={stripIcon} />
@@ -205,10 +197,10 @@ export function Screen() {
       </div>
 
       <ExampleAppShell sidebar={<StoreSidebar />}>
-        <div className="flex flex-1 flex-col bg-[var(--bh-bg-subtle)] pe-[var(--bh-space-md-8)] pb-[var(--bh-space-md-8)]">
-          <main className={`${cardClass} flex flex-1 flex-col gap-[var(--bh-space-4xl-20)] p-[var(--bh-space-5xl-24)]`}>
-            <header className="flex gap-[var(--bh-space-md-8)]">
-              <div className="flex flex-1 flex-col gap-[var(--bh-space-xxs-2)]">
+        <div className="flex flex-1 flex-col bg-[var(--bh-bg-subtle)] pe-[var(--bh-space-md-8)] pb-[var(--bh-space-md-8)] min-w-0 @max-[640px]/block:ps-2">
+          <main className={`${cardClass} flex flex-1 flex-col gap-[var(--bh-space-4xl-20)] p-[var(--bh-space-5xl-24)] min-w-0 @max-[640px]/block:p-3`}>
+            <header className="flex gap-[var(--bh-space-md-8)] flex-wrap">
+              <div className="flex flex-1 flex-col gap-[var(--bh-space-xxs-2)] min-w-[220px] @max-[640px]/block:basis-full">
                 <h1 className="m-0 bh-text-heading-sm-medium text-[var(--bh-content-default)]">All orders</h1>
                 <p className="m-0 bh-text-body-sm-regular text-[var(--bh-content-subtle)]">
                   Track and manage your customer orders.
@@ -223,16 +215,16 @@ export function Screen() {
               </Button>
             </header>
 
-            <section aria-label="Order totals" className="grid grid-cols-4 gap-[var(--bh-space-xl-12)]">
+            <section aria-label="Order totals" className="grid grid-cols-4 gap-[var(--bh-space-xl-12)] @max-5xl/block:grid-cols-2 @max-sm/block:gap-2">
               {kpis.map((kpi) => (
-                <div key={kpi.title} className={`${cardClass} flex flex-col gap-[var(--bh-space-xl-12)] p-[var(--bh-space-3xl-16)]`}>
+                <div key={kpi.title} className={`${cardClass} flex flex-col gap-[var(--bh-space-xl-12)] p-[var(--bh-space-3xl-16)] @max-md/block:p-3`}>
                   <div className="flex flex-col">
                     <p className="m-0 bh-text-body-sm-medium text-[var(--bh-content-default)]">{kpi.title}</p>
                     <p className="m-0 bh-text-body-xs-regular text-[var(--bh-content-subtle)]">{kpi.caption}</p>
                   </div>
                   <div className="flex flex-col gap-[var(--bh-space-xxs-2)]">
                     <p className="m-0 bh-text-heading-xs-semibold text-[var(--bh-content-default)]">{kpi.value}</p>
-                    <p className="m-0 flex items-center gap-[var(--bh-space-xs-4)]">
+                    <p className="m-0 flex items-center gap-[var(--bh-space-xs-4)] flex-wrap">
                       {kpi.change ? (
                         <span className="bh-text-body-xs-medium text-[var(--bh-content-success-default)]">{kpi.change}</span>
                       ) : null}
@@ -244,7 +236,7 @@ export function Screen() {
             </section>
 
             <section aria-label="Orders" className={`${cardClass} flex flex-1 flex-col overflow-hidden`}>
-              <div className="flex items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-default)] p-[var(--bh-space-xl-12)]">
+              <div className="flex items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-default)] p-[var(--bh-space-xl-12)] flex-wrap">
                 {quickFilters.map((name) => (
                   <Button
                     aria-pressed={filter === name}
@@ -265,7 +257,7 @@ export function Screen() {
                 </Button>
                 <Input
                   aria-label="Search orders"
-                  className="w-[280px]"
+                  className="w-[280px] @max-[640px]/block:w-full max-w-full"
                   hasLabel={false}
                   leadingIcon={<SearchIcon aria-hidden="true" />}
                   placeholder="Search orders, customers…"
@@ -273,13 +265,19 @@ export function Screen() {
                   type="search"
                 />
               </div>
-              <Table
+              <RecordTable
                 columns={columns}
                 framed={false}
                 onSelectedRowIdsChange={setSelected}
                 rows={orders}
                 selectedRowIds={selected}
                 size="sm"
+                summarize={(row) => ({
+                  title: row.order,
+                  caption: row.customer,
+                  value: row.total,
+                  details: [["Date", row.date], ["Items", row.items], ["Payment", row.payment], ["Fulfillment", row.fulfillment], ["Shipping", row.shipping]],
+                })}
               />
             </section>
           </main>

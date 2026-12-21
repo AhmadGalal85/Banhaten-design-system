@@ -5,13 +5,15 @@ import {
   ArrowForward as ArrowForwardIcon,
   FilterList as FilterListIcon,
   Search as SearchIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Table, type TableColumn, type TableRowBase } from "@/components/ui/expanded/Table"
+import type { TableColumn, TableRowBase } from "@/components/ui/expanded/Table"
+import { RecordTable } from "../../shared/record-table"
 import { Input } from "@/components/ui/input"
 import { Pagination } from "@/components/ui/pagination"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -87,8 +89,8 @@ export function Screen() {
   const [page, setPage] = React.useState(1)
 
   return (
-    <div className="flex flex-1 flex-col bg-[var(--bh-bg-default)]">
-      <div className="flex items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-subtle)] bg-[var(--bh-bg-subtle)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-md-8)]">
+    <div className={`${blockClass} flex flex-1 flex-col bg-[var(--bh-bg-default)]`}>
+      <div className="flex items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-subtle)] bg-[var(--bh-bg-subtle)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-md-8)] flex-wrap">
         <ArrowForwardIcon aria-hidden="true" className="size-[var(--bh-space-3xl-16)] text-[var(--bh-content-subtle)]" />
         <Button size="sm" variant="white">
           <AccountTreeIcon aria-hidden="true" data-icon="inline-start" />
@@ -99,7 +101,7 @@ export function Screen() {
         </Button>
       </div>
 
-      <main className="flex flex-col gap-[var(--bh-space-4xl-20)] px-[var(--bh-space-6xl-32)] py-[var(--bh-space-5xl-24)]">
+      <main className="flex flex-col gap-[var(--bh-space-4xl-20)] px-[var(--bh-space-6xl-32)] py-[var(--bh-space-5xl-24)] @max-[640px]/block:p-4">
         <header className="flex flex-col gap-[var(--bh-space-xxs-2)]">
           <h1 className="m-0 bh-text-heading-sm-medium text-[var(--bh-content-default)]">Automations</h1>
           <p className="m-0 bh-text-body-sm-regular text-[var(--bh-content-subtle)]">
@@ -108,7 +110,7 @@ export function Screen() {
         </header>
 
         <section aria-label="Automations" className={`${cardClass} flex flex-col overflow-hidden`}>
-          <div className="flex items-center gap-[var(--bh-space-xs-4)] border-b border-[var(--bh-border-subtle)] p-[var(--bh-space-xl-12)]">
+          <div className="flex items-center gap-[var(--bh-space-xs-4)] border-b border-[var(--bh-border-subtle)] p-[var(--bh-space-xl-12)] flex-wrap">
             {filters.map((name) => (
               <Button
                 aria-pressed={filter === name}
@@ -126,7 +128,7 @@ export function Screen() {
             </Button>
             <Input
               aria-label="Search automations"
-              className="w-[260px]"
+              className="w-[260px] @max-[640px]/block:w-full max-w-full"
               hasLabel={false}
               leadingIcon={<SearchIcon aria-hidden="true" />}
               placeholder="Search by name"
@@ -134,15 +136,21 @@ export function Screen() {
               type="search"
             />
           </div>
-          <Table
+          <RecordTable
             columns={columns}
             framed={false}
             onSelectedRowIdsChange={setSelected}
             rows={automations}
             selectedRowIds={selected}
             size="sm"
+            summarize={(row) => ({
+              title: row.name,
+              caption: row.trigger,
+              value: row.status,
+              details: [["Last run", row.lastRun], ["Runs", row.runs]],
+            })}
           />
-          <div className="flex items-center justify-between border-t border-[var(--bh-border-subtle)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-xl-12)]">
+          <div className="flex items-center justify-between border-t border-[var(--bh-border-subtle)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-xl-12)] flex-wrap gap-2">
             <p className="m-0 bh-text-body-xs-regular text-[var(--bh-content-subtle)]">Viewing 1 to 9 of 145 automations</p>
             <Pagination
               aria-label="Automations pagination"
@@ -166,7 +174,7 @@ export function Screen() {
               Get started quickly with ready-to-use workflows for your store.
             </p>
           </div>
-          <div className="grid grid-cols-3 gap-[var(--bh-space-xl-12)]">
+          <div className="grid grid-cols-3 gap-[var(--bh-space-xl-12)] @max-4xl/block:grid-cols-2 @max-xl/block:grid-cols-1">
             {templates.map((template) => (
               <article
                 className={`${cardClass} flex flex-col items-start gap-[var(--bh-space-md-8)] p-[var(--bh-space-3xl-16)]`}

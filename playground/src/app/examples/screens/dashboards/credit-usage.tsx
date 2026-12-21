@@ -3,16 +3,18 @@ import {
   Description as DescriptionIcon,
   FilterAlt as FilterAltIcon,
   Search as SearchIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Divider } from "@/components/ui/divider"
-import { Table, type TableColumn, type TableRowBase } from "@/components/ui/expanded/Table"
+import type { TableColumn, TableRowBase } from "@/components/ui/expanded/Table"
+import { RecordTable } from "../../shared/record-table"
 import { Input } from "@/components/ui/input"
 import { StatusDot } from "@/components/ui/status-dot"
 import { TabsList, TabsRoot, TabsTrigger } from "@/components/ui/tabs"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -89,7 +91,7 @@ export function Screen() {
   const [range, setRange] = React.useState("month")
   const [view, setView] = React.useState("agents")
   const [query, setQuery] = React.useState("")
-  const [active, setActive] = React.useState<Category | null>("Research")
+  const [active, setActive] = React.useState<Category | null>(null)
   const [stage, setStage] = React.useState<HTMLDivElement | null>(null)
 
   const rows = React.useMemo(
@@ -98,10 +100,10 @@ export function Screen() {
   )
 
   return (
-    <div className="flex flex-1 flex-col items-center overflow-hidden rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-subtle)] py-[var(--bh-space-8xl-48)]">
-      <div className="flex w-[920px] flex-col gap-[var(--bh-space-6xl-32)]">
-        <div className="flex items-start">
-          <div className="flex flex-1 flex-col gap-[var(--bh-space-xs-4)]">
+    <div className={`${blockClass} flex flex-1 flex-col items-center overflow-hidden rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-subtle)] py-[var(--bh-space-8xl-48)]`}>
+      <div className="flex w-[920px] flex-col gap-[var(--bh-space-6xl-32)] max-w-full @max-5xl/block:px-4">
+        <div className="flex items-start flex-wrap gap-3">
+          <div className="flex flex-1 flex-col gap-[var(--bh-space-xs-4)] min-w-[200px]">
             <h1 className="m-0 bh-text-heading-md-semibold text-[var(--bh-content-default)]">Credit usage</h1>
             <p className="m-0 bh-text-body-sm-regular text-[var(--bh-content-subtle)]">
               Where credits went, by category and agent.
@@ -118,11 +120,11 @@ export function Screen() {
 
         <section
           aria-label="Enterprise plan"
-          className="flex flex-col gap-[var(--bh-space-4xl-20)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-5xl-24)]"
+          className="flex flex-col gap-[var(--bh-space-4xl-20)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-5xl-24)] @max-[640px]/block:p-4"
         >
           <div ref={setStage} className="relative flex flex-col gap-[var(--bh-space-4xl-20)] [contain:layout]">
-            <div className="flex items-end gap-[var(--bh-space-xl-12)] pt-[22px]">
-              <div className="flex flex-1 flex-col gap-[var(--bh-space-xxs-2)]">
+            <div className="flex items-end gap-[var(--bh-space-xl-12)] pt-[22px] flex-wrap @max-lg/block:pt-0">
+              <div className="flex flex-1 flex-col gap-[var(--bh-space-xxs-2)] min-w-[180px]">
                 <h2 className="m-0 bh-text-body-sm-medium text-[var(--bh-content-default)]">Enterprise plan</h2>
                 <p className="m-0 bh-text-body-xs-regular text-[var(--bh-content-subtle)]">
                   487,300 of 600,000 credits used this month
@@ -146,6 +148,7 @@ export function Screen() {
                         <span
                           aria-label={`${category.name}: ${category.credits} credits`}
                           className={`h-3 rounded-[var(--bh-radius-full)] ${category.bar}`}
+                          onBlur={() => setActive(null)}
                           onFocus={() => setActive(category.name)}
                           onMouseEnter={() => setActive(category.name)}
                           style={{ width: category.width }}
@@ -170,7 +173,7 @@ export function Screen() {
                   <span className="h-3 flex-1 rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-muted)]" />
                 </div>
               </TooltipProvider>
-              <ul className="m-0 flex list-none items-center gap-[var(--bh-space-md-8)] p-0 bh-text-body-xs-regular">
+              <ul className="m-0 flex list-none items-center gap-[var(--bh-space-md-8)] p-0 bh-text-body-xs-regular flex-wrap">
                 {categories.map((category) => (
                   <li key={category.name} className="flex items-center gap-[var(--bh-space-sm-6)]">
                     <StatusDot color={category.dot} size="md" />
@@ -184,7 +187,7 @@ export function Screen() {
             </div>
           </div>
           <Divider className="w-full" />
-          <div className="flex gap-[var(--bh-space-4xl-20)]">
+          <div className="flex gap-[var(--bh-space-4xl-20)] @max-xl/block:grid @max-xl/block:grid-cols-2 @max-xl/block:gap-3 @max-xl/block:[&>[data-slot=divider]]:hidden">
             {kpis.map((kpi, index) => (
               <React.Fragment key={kpi.label}>
                 {index > 0 && <Divider className="h-auto self-stretch" direction="vertical" />}
@@ -198,7 +201,7 @@ export function Screen() {
         </section>
 
         <section aria-label="Usage by agent" className="flex flex-col gap-[var(--bh-space-3xl-16)]">
-          <div className="flex items-center gap-[var(--bh-space-md-8)]">
+          <div className="flex items-center gap-[var(--bh-space-md-8)] flex-wrap">
             <TabsRoot onValueChange={setView} value={view}>
               <TabsList aria-label="Group by" size="md" variant="segment">
                 <TabsTrigger value="agents">Agents</TabsTrigger>
@@ -208,7 +211,7 @@ export function Screen() {
             <span className="flex-1" />
             <Input
               aria-label="Search agents"
-              className="w-[280px]"
+              className="w-[280px] @max-[640px]/block:w-full max-w-full"
               hasLabel={false}
               leadingIcon={<SearchIcon />}
               onChange={(event) => setQuery(event.currentTarget.value)}
@@ -226,7 +229,19 @@ export function Screen() {
             </Button>
           </div>
           <div className="overflow-hidden rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)]">
-            <Table columns={columns} framed={false} minWidth={918} rows={rows} size="lg" />
+            <RecordTable
+              columns={columns}
+              framed={false}
+              minWidth={918}
+              rows={rows}
+              size="lg"
+              summarize={(row) => ({
+                title: row.agent,
+                caption: row.category,
+                value: row.credits,
+                details: [["Runs", row.runs], ["Hours saved", row.hours], ["Share", row.share]],
+              })}
+            />
           </div>
         </section>
       </div>

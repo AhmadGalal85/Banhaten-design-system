@@ -11,8 +11,8 @@ import {
   Pending as PendingIcon,
   Sort as SortIcon,
   ViewKanban as ViewKanbanIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
-import { Error as ErrorFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { Error as ErrorFilledIcon } from "@nine-thirty-five/material-symbols-react/sharp/500/filled"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -31,6 +31,7 @@ import {
 } from "@/components/ui/slideout"
 import { TabsList, TabsRoot, TabsTrigger } from "@/components/ui/tabs"
 import { castPortrait } from "@/lib/portraits"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -123,7 +124,7 @@ function PersonAvatar({ name }: { name: string }) {
 const propertyLabel = "w-[120px] shrink-0 bh-text-body-sm-regular text-[var(--bh-content-subtle)]"
 const propertyValue = "bh-text-body-sm-regular text-[var(--bh-content-default)]"
 const tabLabel = "inline-flex items-center gap-[var(--bh-space-md-8)]"
-const tabIcon = "size-[var(--bh-space-4xl-20)]"
+const tabIcon = "size-[18px]"
 
 export function Screen() {
   const [container, setContainer] = React.useState<HTMLDivElement | null>(null)
@@ -132,17 +133,17 @@ export function Screen() {
   const [done, setDone] = React.useState(() => subtasks.map((task) => task.done))
 
   return (
-    <div className="relative flex flex-1 flex-col bg-[var(--bh-bg-default)] [contain:layout]" ref={setContainer}>
-      <div className="border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-6xl-32)] py-[var(--bh-space-xl-12)]">
+    <div className={`${blockClass} relative flex min-h-[1024px] flex-1 flex-col bg-[var(--bh-bg-default)] [contain:layout]`} ref={setContainer}>
+      <div className="border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-6xl-32)] py-[var(--bh-space-xl-12)] @max-md/block:px-4">
         <Breadcrumbs
-          items={[{ label: "Projects", href: "#" }, { label: "Q4 data platform", current: true }]}
+          items={[{ label: "Projects" }, { label: "Q4 data platform", current: true }]}
           separator="chevron"
         />
       </div>
 
-      <main className="flex flex-col gap-[var(--bh-space-5xl-24)] px-[var(--bh-space-6xl-32)] py-[var(--bh-space-5xl-24)]">
+      <main className="flex flex-col gap-[var(--bh-space-5xl-24)] px-[var(--bh-space-6xl-32)] py-[var(--bh-space-5xl-24)] @max-[640px]/block:p-4">
         <header className="flex flex-col gap-[var(--bh-space-xl-12)]">
-          <div className="flex items-center gap-[var(--bh-space-xl-12)]">
+          <div className="flex items-center gap-[var(--bh-space-xl-12)] flex-wrap">
             {/* ItemMedia only takes its size from an Item, so a padding-free Item hosts the tile. */}
             <Item className="p-0" size="md">
               <ItemMedia variant="tile">
@@ -157,7 +158,7 @@ export function Screen() {
           <p className="m-0 bh-text-body-sm-regular text-[var(--bh-content-subtle)]">
             Warehouse backfills, the metrics layer and the dashboards that depend on them.
           </p>
-          <div className="flex items-center gap-[var(--bh-space-xl-12)]">
+          <div className="flex items-center gap-[var(--bh-space-xl-12)] flex-wrap">
             <Progress aria-label="Project progress" className="w-[176px]" labelPosition="none" size="sm" tone="green" value={60} />
             <span className="bh-text-body-sm-semibold text-[var(--bh-content-default)]">62%</span>
             <span className="bh-text-body-sm-regular text-[var(--bh-content-subtle)]">24 of 39 tasks</span>
@@ -193,7 +194,7 @@ export function Screen() {
           </TabsList>
         </TabsRoot>
 
-        <div className="flex items-center gap-[var(--bh-space-md-8)]">
+        <div className="flex items-center gap-[var(--bh-space-md-8)] flex-wrap">
           {["Assignee", "Label", "Priority", "Due date"].map((name) => (
             <Button key={name} size="sm" variant="secondary">
               <AddIcon aria-hidden="true" data-icon="inline-start" />
@@ -206,14 +207,14 @@ export function Screen() {
           {groups.map((group) => (
             <section aria-label={group.name} className="flex flex-col" key={group.name}>
               <div className="flex items-center gap-[var(--bh-space-md-8)] rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-subtle)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-md-8)]">
-                <KeyboardArrowDownIcon aria-hidden="true" className="size-[var(--bh-space-4xl-20)] text-[var(--bh-content-subtle)]" />
+                <KeyboardArrowDownIcon aria-hidden="true" className="size-[18px] text-[var(--bh-content-subtle)]" />
                 {group.icon}
                 <h2 className="m-0 bh-text-body-sm-medium text-[var(--bh-content-default)]">{group.name}</h2>
                 <span className="bh-text-body-sm-regular text-[var(--bh-content-subtle)]">{groupCounts[group.name]}</span>
               </div>
               {group.tasks.map((task) => (
                 <div
-                  className={`flex items-center gap-[var(--bh-space-xl-12)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-xl-12)] ${
+                  className={`flex flex-wrap items-center gap-[var(--bh-space-xl-12)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-xl-12)] ${
                     open && task.id === "DAT-145" ? "bg-[var(--bh-bg-subtle)]" : ""
                   }`}
                   key={task.id}
@@ -222,7 +223,7 @@ export function Screen() {
                   {priorityIcon(task.urgent)}
                   <span className="w-[64px] bh-text-body-2xs-regular text-[var(--bh-content-subtle)]">{task.id}</span>
                   {group.icon}
-                  <span className="bh-text-body-sm-medium text-[var(--bh-content-default)]">{task.title}</span>
+                  <span className="bh-text-body-sm-medium text-[var(--bh-content-default)] @max-md/block:w-full">{task.title}</span>
                 </div>
               ))}
               {group.canAdd ? (
@@ -257,28 +258,28 @@ export function Screen() {
               <p className="m-0 bh-text-body-2xs-regular text-[var(--bh-content-subtle)]">DAT-145 · in Q4 data platform</p>
 
               <dl className="m-0 flex flex-col gap-[var(--bh-space-md-8)]">
-                <div className="flex h-[28px] items-center gap-[var(--bh-space-xl-12)]">
+                <div className="flex min-h-[28px] flex-wrap items-center gap-[var(--bh-space-xl-12)]">
                   <dt className={propertyLabel}>Status</dt>
                   <dd className="m-0 flex items-center gap-[var(--bh-space-xl-12)]">
                     {statusIcon.backlog}
                     <span className={propertyValue}>Backlog</span>
                   </dd>
                 </div>
-                <div className="flex h-[28px] items-center gap-[var(--bh-space-xl-12)]">
+                <div className="flex min-h-[28px] flex-wrap items-center gap-[var(--bh-space-xl-12)]">
                   <dt className={propertyLabel}>Priority</dt>
                   <dd className="m-0 flex items-center gap-[var(--bh-space-xl-12)]">
                     {priorityIcon(true)}
                     <span className={propertyValue}>Urgent</span>
                   </dd>
                 </div>
-                <div className="flex h-[28px] items-center gap-[var(--bh-space-xl-12)]">
+                <div className="flex min-h-[28px] flex-wrap items-center gap-[var(--bh-space-xl-12)]">
                   <dt className={propertyLabel}>Assignee</dt>
                   <dd className="m-0 flex items-center gap-[var(--bh-space-xl-12)]">
                     <PersonAvatar name="Seif Mahmoud" />
                     <span className={propertyValue}>Seif Mansour</span>
                   </dd>
                 </div>
-                <div className="flex h-[28px] items-center gap-[var(--bh-space-xl-12)]">
+                <div className="flex min-h-[28px] flex-wrap items-center gap-[var(--bh-space-xl-12)]">
                   <dt className={propertyLabel}>Labels</dt>
                   <dd className="m-0 flex items-center gap-[var(--bh-space-xl-12)]">
                     <Badge badgeStyle="light" color="green" size="sm">
@@ -289,14 +290,14 @@ export function Screen() {
                     </Badge>
                   </dd>
                 </div>
-                <div className="flex h-[28px] items-center gap-[var(--bh-space-xl-12)]">
+                <div className="flex min-h-[28px] flex-wrap items-center gap-[var(--bh-space-xl-12)]">
                   <dt className={propertyLabel}>Due date</dt>
                   <dd className="m-0 flex items-center gap-[var(--bh-space-xl-12)]">
                     <span className={propertyValue}>Nov 18</span>
                     <span className="bh-text-body-sm-regular text-[var(--bh-content-subtle)]">in 15 days</span>
                   </dd>
                 </div>
-                <div className="flex h-[28px] items-center gap-[var(--bh-space-xl-12)]">
+                <div className="flex min-h-[28px] flex-wrap items-center gap-[var(--bh-space-xl-12)]">
                   <dt className={propertyLabel}>Blocks</dt>
                   <dd className="m-0 flex items-center gap-[var(--bh-space-xl-12)]">
                     <span className="bh-text-body-2xs-regular text-[var(--bh-content-subtle)]">DAT-142</span>
@@ -314,14 +315,14 @@ export function Screen() {
               </section>
 
               <section className="flex flex-col gap-[var(--bh-space-xs-4)]">
-                <div className="flex items-center gap-[var(--bh-space-md-8)]">
+                <div className="flex items-center gap-[var(--bh-space-md-8)] flex-wrap">
                   <h3 className="m-0 bh-text-body-sm-semibold text-[var(--bh-content-default)]">Subtasks</h3>
                   <span className="flex-1 bh-text-body-sm-regular text-[var(--bh-content-subtle)]">
                     {done.filter(Boolean).length} of {subtasks.length}
                   </span>
                   <Progress
                     aria-label="Subtasks done"
-                    className="w-[104px]"
+                    className="w-[104px] max-w-full"
                     labelPosition="none"
                     size="sm"
                     tone="green"
