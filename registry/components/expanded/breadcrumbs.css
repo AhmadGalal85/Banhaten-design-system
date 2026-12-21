@@ -166,6 +166,7 @@
 }
 
 .ds-breadcrumbs__separator {
+  flex-shrink: 0;
   width: var(--bh-space-3xl-16);
   height: var(--bh-space-3xl-16);
   display: inline-flex;
