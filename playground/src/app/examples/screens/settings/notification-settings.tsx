@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge"
 import { CheckboxField } from "@/components/ui/checkbox"
 import { Divider } from "@/components/ui/divider"
 import { ToggleField } from "@/components/ui/toggle"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -25,22 +26,22 @@ function ChannelRow({
   children: React.ReactNode
 }) {
   return (
-    <div className="flex gap-[var(--bh-space-4xl-20)] p-[var(--bh-space-6xl-32)]">
+    <div className="flex gap-[var(--bh-space-4xl-20)] p-[var(--bh-space-6xl-32)] @max-3xl/block:flex-col @max-3xl/block:p-5 @max-md/block:p-4">
       <div className="flex flex-1 flex-col gap-[var(--bh-space-xxs-2)]">
-        <div className="flex items-center gap-[var(--bh-space-md-8)]">
+        <div className="flex items-center gap-[var(--bh-space-md-8)] flex-wrap">
           <h2 className="m-0 bh-text-body-md-medium text-[var(--bh-content-default)]">{title}</h2>
           {badge}
         </div>
         <p className="m-0 bh-text-body-sm-regular text-[var(--bh-content-subtle)]">{description}</p>
       </div>
-      <div className="flex flex-1 flex-col gap-[var(--bh-space-3xl-16)]">{children}</div>
+      <div className="flex flex-1 flex-col gap-[var(--bh-space-3xl-16)] min-w-0">{children}</div>
     </div>
   )
 }
 
 function Options({ options, disabled }: { options: Option[]; disabled?: boolean }) {
   return (
-    <div className="flex flex-col gap-[var(--bh-space-3xl-16)] ps-[var(--bh-space-7xl-40)]">
+    <div className="flex flex-col gap-[var(--bh-space-3xl-16)] ps-[var(--bh-space-7xl-40)] @max-md/block:ps-5">
       {options.map((option) => (
         <CheckboxField
           defaultChecked={option.checked}
@@ -67,12 +68,12 @@ function ChannelSwitch({ defaultOn, options }: { defaultOn: boolean; options?: O
 
 export function Screen() {
   return (
-    <div className="flex flex-1 flex-col items-center bg-[var(--bh-bg-default)] py-[var(--bh-space-10xl-80)]">
+    <div className={`${blockClass} flex flex-1 flex-col items-center bg-[var(--bh-bg-default)] p-[clamp(12px,4%,64px)]`}>
       <section
         aria-labelledby="notifications-title"
-        className="flex w-[1238px] flex-col rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-subtle)] p-[var(--bh-space-xs-4)]"
+        className="flex w-[1238px] flex-col rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-subtle)] p-[var(--bh-space-xs-4)] max-w-full"
       >
-        <header className="flex flex-col gap-[var(--bh-space-xs-4)] px-[var(--bh-space-5xl-24)] py-[var(--bh-space-4xl-20)]">
+        <header className="flex flex-col gap-[var(--bh-space-xs-4)] px-[var(--bh-space-5xl-24)] py-[var(--bh-space-4xl-20)] @max-md/block:p-4">
           <h1
             className="m-0 bh-text-heading-xs-semibold text-[var(--bh-content-default)]"
             id="notifications-title"
