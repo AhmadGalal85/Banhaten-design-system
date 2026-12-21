@@ -358,10 +358,8 @@
     "examples/select-demo.tsx"
   ],
   "tokens": [
-    "--bh-bg-accent-blue-default",
     "--bh-bg-accent-blue-soft",
     "--bh-bg-accent-purple-soft",
-    "--bh-bg-accent-red-default",
     "--bh-bg-always-white",
     "--bh-bg-brand-default",
     "--bh-bg-danger-default",
@@ -420,7 +418,10 @@
     "--bh-select-menu-width",
     "--bh-select-payment-height",
     "--bh-select-payment-mark-offset",
+    "--bh-select-payment-mark-orange",
+    "--bh-select-payment-mark-red",
     "--bh-select-payment-mark-size",
+    "--bh-select-payment-mark-yellow",
     "--bh-select-payment-radius",
     "--bh-select-payment-width",
     "--bh-select-status-dot-size",

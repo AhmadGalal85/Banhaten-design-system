@@ -119,13 +119,16 @@ function SelectItemPaymentIcon({
     <span
       data-slot="select-item-payment"
       className={cn(
-        "relative isolate block h-[var(--bh-select-payment-height)] w-[var(--bh-select-payment-width)] shrink-0 rounded-[var(--bh-select-payment-radius)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-always-white)]",
+        "flex h-[var(--bh-select-payment-height)] w-[var(--bh-select-payment-width)] shrink-0 items-center justify-center rounded-[var(--bh-select-payment-radius)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-always-white)] px-[var(--bh-select-payment-mark-offset)]",
         className
       )}
       {...props}
     >
-      <span className="absolute start-[var(--bh-select-payment-mark-offset)] top-1/2 size-[var(--bh-select-payment-mark-size)] -translate-y-1/2 rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-accent-red-default)]" />
-      <span className="absolute end-[var(--bh-select-payment-mark-offset)] top-1/2 size-[var(--bh-select-payment-mark-size)] -translate-y-1/2 rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-accent-blue-default)] mix-blend-multiply" />
+      <svg aria-hidden="true" className="h-[var(--bh-select-payment-mark-size)] w-full" viewBox="0 0 32 20">
+        <circle cx="10" cy="10" r="10" fill="var(--bh-select-payment-mark-red)" />
+        <circle cx="22" cy="10" r="10" fill="var(--bh-select-payment-mark-yellow)" />
+        <path d="M16 2a10 10 0 0 1 0 16 10 10 0 0 1 0-16Z" fill="var(--bh-select-payment-mark-orange)" />
+      </svg>
     </span>
   )
 }
