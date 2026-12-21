@@ -1,5 +1,5 @@
-import { Info as InfoIcon, ProgressActivity as ProgressActivityIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
-import { CheckCircle as CheckCircleFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
+import { Info as InfoIcon, ProgressActivity as ProgressActivityIcon } from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { CheckCircle as CheckCircleFilledIcon } from "@nine-thirty-five/material-symbols-react/sharp/500/filled"
 
 import {
   Accordion,
@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -50,13 +51,13 @@ const cardClass =
 
 export function Screen() {
   return (
-    <main className="flex min-h-full flex-1 flex-col items-center justify-center bg-[var(--bh-bg-subtle)]">
-      <div className="flex w-[752px] flex-col gap-[var(--bh-space-5xl-24)]">
+    <main className={`${blockClass} flex min-h-full flex-1 flex-col items-center justify-center bg-[var(--bh-bg-subtle)] px-4 py-8`}>
+      <div className="flex w-[752px] flex-col gap-[var(--bh-space-5xl-24)] max-w-full">
         {groups.map((group) => (
           <section key={group.title} aria-label={group.title} className="flex flex-col gap-[var(--bh-space-3xl-16)]">
-            <div className="flex items-center gap-[var(--bh-space-xs-4)]">
+            <div className="flex items-center gap-[var(--bh-space-xs-4)] flex-wrap">
               <h2 className="m-0 bh-text-heading-sm-semibold text-[var(--bh-content-default)]">{group.title}</h2>
-              <InfoIcon aria-hidden="true" className="size-5 text-[var(--bh-content-subtle)]" />
+              <InfoIcon aria-hidden="true" className="size-[18px] text-[var(--bh-content-subtle)]" />
             </div>
             <div className={cardClass}>
               <Accordion collapsible defaultValue="payday" type="single">

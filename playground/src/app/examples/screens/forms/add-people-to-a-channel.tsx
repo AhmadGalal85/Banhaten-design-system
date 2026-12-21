@@ -4,7 +4,7 @@ import {
   Delete as DeleteIcon,
   Info as InfoIcon,
   Search as SearchIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button, CloseButton } from "@/components/ui/button"
@@ -17,6 +17,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 import { castPortrait } from "@/lib/portraits"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -59,11 +60,11 @@ export function Screen() {
   return (
     <div
       ref={setStage}
-      className="relative flex min-h-full flex-1 items-center justify-center bg-[var(--bh-bg-default)]"
+      className={`${blockClass} relative flex min-h-full flex-1 items-center justify-center bg-[var(--bh-bg-default)] px-3 py-6`}
     >
       <section
         aria-labelledby="add-people-title"
-        className="flex w-[560px] flex-col gap-[var(--bh-space-4xl-20)] overflow-hidden rounded-[var(--bh-radius-3xl-16)] bg-[var(--bh-bg-raised)] p-[var(--bh-space-5xl-24)] shadow-[var(--elevation-02)]"
+        className="flex w-[560px] flex-col gap-[var(--bh-space-4xl-20)] overflow-hidden rounded-[var(--bh-radius-3xl-16)] bg-[var(--bh-bg-raised)] p-[var(--bh-space-5xl-24)] shadow-[var(--elevation-02)] max-w-full @max-[40rem]/block:p-4"
         role="dialog"
       >
         <header className="flex items-center justify-between border-b border-[var(--bh-border-subtle)] pb-[var(--bh-space-md-8)]">
@@ -86,11 +87,11 @@ export function Screen() {
           <div className="flex flex-col gap-[var(--bh-space-6xl-32)]">
             <div className="flex flex-col gap-[var(--bh-space-3xl-16)]">
               <h2 className="m-0 bh-text-body-sm-regular text-[var(--bh-content-subtle)]">People you work with</h2>
-              <div className="flex gap-[var(--bh-space-md-8)]">
+              <div className="flex gap-[var(--bh-space-md-8)] snap-x overflow-x-auto pb-2">
                 {suggested.map((person) => (
                   <div
                     key={person.name}
-                    className="flex w-[160px] shrink-0 flex-col items-center gap-[var(--bh-space-lg-10)] rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] p-[var(--bh-space-4xl-20)] text-center"
+                    className="flex w-[160px] shrink-0 flex-col items-center gap-[var(--bh-space-lg-10)] rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] p-[var(--bh-space-4xl-20)] text-center snap-start @max-sm/block:w-36"
                   >
                     <PersonAvatar name={person.name} />
                     <div className="flex w-full min-w-0 flex-col">
@@ -118,7 +119,7 @@ export function Screen() {
                     </div>
                     {person.name === "Wesam Tarek" && (
                       <TooltipProvider>
-                        <TooltipRoot open>
+                        <TooltipRoot>
                           <TooltipTrigger asChild>
                             <span className="relative inline-flex">
                               <Button
@@ -153,9 +154,9 @@ export function Screen() {
 
         <Divider className="w-full" decorative />
 
-        <footer className="flex items-center justify-between">
+        <footer className="flex items-center justify-between flex-wrap gap-2">
           <span className="flex items-center gap-[var(--bh-space-xs-4)] bh-text-body-md-regular text-[var(--bh-content-subtle)]">
-            <InfoIcon aria-hidden="true" className="size-[var(--bh-space-4xl-20)]" />
+            <InfoIcon aria-hidden="true" className="size-[18px] text-[var(--bh-content-muted)]" />
             More about channels
           </span>
           <Button size="md" variant="secondary">

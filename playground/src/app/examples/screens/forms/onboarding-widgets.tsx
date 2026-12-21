@@ -6,11 +6,10 @@ import {
   Cloud as CloudIcon,
   Database as DatabaseIcon,
   Hexagon as HexagonIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { CompanyLogo } from "@/components/ui/company-logo"
 import { DataChart } from "@/components/ui/data-chart"
 import { Divider } from "@/components/ui/divider"
 import { Input } from "@/components/ui/input"
@@ -25,6 +24,7 @@ import {
 import { Radio } from "@/components/ui/radio-group"
 import { Select, SelectMenuItem } from "@/components/ui/select"
 import { Tag } from "@/components/ui/tag"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -35,7 +35,6 @@ export const meta = {
     "Radio",
     "Button",
     "Divider",
-    "Company logo",
     "Tag",
     "Data chart",
     "Input",
@@ -65,8 +64,8 @@ const products = [
 ]
 
 const connections = [
-  { name: "Commonwealth Bank", scope: "Accounts · Transactions", logo: "logo05" as const },
-  { name: "AGL Energy", scope: "Usage · Billing", logo: "logo09" as const },
+  { name: "Commonwealth Bank", scope: "Accounts · Transactions", logo: new URL("../../../../lib/brands/commbank.svg", import.meta.url).href },
+  { name: "AGL Energy", scope: "Usage · Billing", logo: new URL("../../../../lib/brands/agl.svg", import.meta.url).href },
 ]
 
 const primarySwatches = ["--bh-bg-neutral-bold", "--bh-bg-accent-purple-default", "--bh-bg-accent-red-default", "--bh-bg-accent-green-default"]
@@ -117,14 +116,14 @@ export function Screen() {
   )
 
   return (
-    <main className="flex min-h-full flex-1 justify-center gap-[var(--bh-space-3xl-16)] bg-[var(--bh-bg-subtle)] py-[var(--bh-space-9xl-64)]">
-      <div className="flex w-[352px] flex-col gap-[var(--bh-space-3xl-16)]">
+    <main className={`${blockClass} flex flex-wrap min-h-full flex-1 justify-center gap-[var(--bh-space-3xl-16)] bg-[var(--bh-bg-subtle)] p-[clamp(12px,3%,48px)]`}>
+      <div className="flex w-[352px] flex-col gap-[var(--bh-space-3xl-16)] max-w-full">
         <section aria-label="API requests" className={cardClass}>
           <div className="flex items-end p-[var(--bh-space-3xl-16)]">
             <div className="flex flex-1 flex-col gap-[var(--bh-space-xl-12)]">
               <p className="m-0 bh-text-body-sm-regular text-[var(--bh-content-subtle)]">API requests</p>
               <div className="flex flex-col gap-[var(--bh-space-xs-4)]">
-                <div className="flex items-center gap-[var(--bh-space-md-8)]">
+                <div className="flex items-center gap-[var(--bh-space-md-8)] flex-wrap">
                   <p className="m-0 bh-text-heading-lg-medium text-[var(--bh-content-default)]">12.4M</p>
                   <Badge badgeStyle="light" color="green" size="sm" type="leading-icon">
                     <ArrowUpwardIcon aria-hidden="true" />
@@ -172,7 +171,7 @@ export function Screen() {
               Start with Data API
             </Button>
           </div>
-          <div className="flex items-center justify-between border-t border-[var(--bh-border-subtle)] bg-[var(--bh-bg-subtle)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-md-8)]">
+          <div className="flex items-center justify-between border-t border-[var(--bh-border-subtle)] bg-[var(--bh-bg-subtle)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-md-8)] flex-wrap gap-2">
             <Button size="sm" variant="ghost">
               <ArrowBackIcon aria-hidden="true" data-icon="inline-start" />
               Back
@@ -184,7 +183,7 @@ export function Screen() {
         </section>
 
         <section aria-labelledby="connections-title" className={cardClass}>
-          <div className="flex items-center justify-between border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-xl-12)]">
+          <div className="flex items-center justify-between border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-xl-12)] flex-wrap gap-2">
             <h2 className="m-0 bh-text-body-sm-medium text-[var(--bh-content-default)]" id="connections-title">
               Your connections
             </h2>
@@ -196,7 +195,7 @@ export function Screen() {
             <React.Fragment key={connection.name}>
               {index > 0 && <Divider className="w-full" />}
               <Item size="md">
-                <CompanyLogo logo={connection.logo} size="xl" />
+                <img alt="" src={connection.logo} className="size-10 shrink-0 rounded-lg bg-[var(--bh-bg-always-white)] object-contain p-1 shadow-[var(--elevation-01)]" />
                 <ItemContent>
                   <ItemTitle>{connection.name}</ItemTitle>
                   <ItemDescription>{connection.scope}</ItemDescription>
@@ -213,7 +212,7 @@ export function Screen() {
           <div className="flex h-[220px] items-center justify-center bg-[var(--bh-bg-subtle)]">
             <div
               aria-hidden="true"
-              className="flex w-[280px] flex-col gap-[var(--bh-space-xl-12)] rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-3xl-16)] shadow-[var(--elevation-02)]"
+              className="flex w-[280px] flex-col gap-[var(--bh-space-xl-12)] rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-3xl-16)] shadow-[var(--elevation-02)] max-w-full"
             >
               {[
                 { accent: "bg-[var(--bh-bg-brand-default)]", widths: [200, 140] },
@@ -230,7 +229,7 @@ export function Screen() {
         </section>
       </div>
 
-      <div className="flex w-[352px] flex-col gap-[var(--bh-space-3xl-16)]">
+      <div className="flex w-[352px] flex-col gap-[var(--bh-space-3xl-16)] max-w-full">
         <section aria-labelledby="source-title" className={cardClass}>
           <div className="flex flex-col items-center gap-[var(--bh-space-xl-12)] p-[var(--bh-space-4xl-20)]">
             <p className="m-0 bh-text-body-sm-regular text-[var(--bh-content-subtle)]" id="source-title">
@@ -238,7 +237,7 @@ export function Screen() {
             </p>
             <div className="flex flex-col items-center gap-[var(--bh-space-md-8)]">
               {[sources.slice(0, 2), sources.slice(2)].map((row) => (
-                <div key={row[0]} className="flex items-center gap-[var(--bh-space-md-8)]">
+                <div key={row[0]} className="flex flex-wrap justify-center items-center gap-[var(--bh-space-md-8)]">
                   {row.map((source) => {
                     const active = picked.includes(source)
                     return (
@@ -305,14 +304,14 @@ export function Screen() {
           </FieldSection>
           <Divider className="w-full" />
           <FieldSection label="Primary color">
-            <div className="flex items-center gap-[var(--bh-space-xl-12)]">
+            <div className="flex items-center gap-[var(--bh-space-xl-12)] @max-sm/block:flex-wrap">
               <Swatches colors={primarySwatches} label="Primary color" />
               <Input aria-label="Primary color hex" className="w-full" defaultValue="#111827" size="sm" state="filled" variant="soft" />
             </div>
           </FieldSection>
           <Divider className="w-full" />
           <FieldSection label="Accent color">
-            <div className="flex items-center gap-[var(--bh-space-xl-12)]">
+            <div className="flex items-center gap-[var(--bh-space-xl-12)] @max-sm/block:flex-wrap">
               <Swatches colors={accentSwatches} label="Accent color" />
               <Input aria-label="Accent color hex" className="w-full" defaultValue="#C773FB" size="sm" state="filled" variant="soft" />
             </div>

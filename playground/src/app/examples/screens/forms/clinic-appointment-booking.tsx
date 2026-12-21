@@ -3,13 +3,14 @@ import {
   MedicalServices as MedicalServicesIcon,
   Search as SearchIcon,
   Stethoscope as StethoscopeIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Button } from "@/components/ui/button"
 import { Divider } from "@/components/ui/divider"
 import { Input } from "@/components/ui/input"
 import { Pagination } from "@/components/ui/pagination"
 import { RadioCard } from "@/components/ui/radio-card"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -52,7 +53,7 @@ const totals = [
 
 function SectionInfo({ title, description }: { title: string; description: string }) {
   return (
-    <div className="flex w-[384px] shrink-0 flex-col gap-[var(--bh-space-xxs-2)]">
+    <div className="flex w-[384px] shrink-0 flex-col gap-[var(--bh-space-xxs-2)] max-w-full @max-6xl/block:w-full">
       <h2 className="m-0 bh-text-body-md-medium text-[var(--bh-content-default)]">{title}</h2>
       <p className="m-0 bh-text-body-sm-regular text-[var(--bh-content-subtle)]">{description}</p>
     </div>
@@ -67,13 +68,13 @@ export function Screen() {
   const [page, setPage] = React.useState(1)
 
   return (
-    <div className="flex min-h-full flex-1 flex-col bg-[var(--bh-bg-default)]">
-      <header className="flex h-[64px] shrink-0 items-center border-b border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] px-[var(--bh-space-7xl-40)]">
+    <div className={`${blockClass} flex min-h-full flex-1 flex-col bg-[var(--bh-bg-default)]`}>
+      <header className="flex min-h-[64px] flex-wrap gap-y-2 py-3 @max-[40rem]/block:px-4 shrink-0 items-center border-b border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] px-[var(--bh-space-7xl-40)]">
         <div className="flex flex-1 items-center">
           <span className="bh-text-body-md-regular text-[var(--bh-content-default)]">Menu</span>
         </div>
         <span className="bh-text-body-xl-medium text-[var(--bh-content-default)]">CITY CLINIC</span>
-        <nav aria-label="Account" className="flex flex-1 items-center justify-end gap-[var(--bh-space-5xl-24)]">
+        <nav aria-label="Account" className="flex flex-1 items-center justify-end gap-[var(--bh-space-5xl-24)] @max-xl/block:basis-full @max-xl/block:justify-start">
           {["Doctors", "My visits", "Account"].map((item) => (
             <span key={item} className="bh-text-body-md-regular text-[var(--bh-content-default)]">
               {item}
@@ -82,8 +83,8 @@ export function Screen() {
         </nav>
       </header>
 
-      <div className="flex h-[960px] overflow-hidden">
-        <main className="flex w-[913px] shrink-0 flex-col gap-[var(--bh-space-5xl-24)] p-[var(--bh-space-7xl-40)]">
+      <div className="flex min-h-[960px] @max-4xl/block:flex-col">
+        <main className="flex min-w-0 flex-[1.7] @max-6xl/block:p-6 @max-[40rem]/block:p-4 flex-col gap-[var(--bh-space-5xl-24)] p-[var(--bh-space-7xl-40)]">
           <div className="flex flex-col gap-[var(--bh-space-5xl-24)]">
             <div className="flex flex-col gap-[var(--bh-space-6xl-32)]">
               <h1 className="m-0 bh-text-heading-md-medium text-[var(--bh-content-default)]">Book a visit</h1>
@@ -91,7 +92,7 @@ export function Screen() {
             </div>
 
             <div className="flex flex-col gap-[var(--bh-space-5xl-24)]">
-              <section className="flex gap-[var(--bh-space-6xl-32)]">
+              <section className="flex gap-[var(--bh-space-6xl-32)] @max-6xl/block:flex-col @max-6xl/block:gap-4">
                 <SectionInfo description="Who would you like to see?" title="Doctor" />
                 <div className="flex min-w-0 flex-1 flex-col gap-[var(--bh-space-xl-12)]">
                   {doctors.map((item) => (
@@ -111,7 +112,7 @@ export function Screen() {
 
               {dotted}
 
-              <section className="flex gap-[var(--bh-space-6xl-32)]">
+              <section className="flex gap-[var(--bh-space-6xl-32)] @max-6xl/block:flex-col @max-6xl/block:gap-4">
                 <SectionInfo description="Choose a branch near you" title="Branch" />
                 <div className="flex min-w-0 flex-1 flex-col gap-[var(--bh-space-6xl-32)]">
                   <div className="flex flex-col gap-[var(--bh-space-xl-12)]">
@@ -165,9 +166,9 @@ export function Screen() {
 
         <aside
           aria-label="Your visit"
-          className="flex min-w-0 flex-1 flex-col border-s border-[var(--bh-border-default)] bg-[var(--bh-bg-subtle)] p-[var(--bh-space-7xl-40)]"
+          className="flex min-w-0 flex-1 flex-col border-s border-[var(--bh-border-default)] bg-[var(--bh-bg-subtle)] p-[var(--bh-space-7xl-40)] @max-6xl/block:p-6 @max-4xl/block:items-center @max-4xl/block:border-s-0 @max-4xl/block:border-t @max-[40rem]/block:p-4"
         >
-          <div className="flex w-[456px] flex-col gap-[var(--bh-space-6xl-32)]">
+          <div className="flex w-[456px] flex-col gap-[var(--bh-space-6xl-32)] max-w-full">
             <div className="flex items-center justify-between">
               <h2 className="m-0 bh-text-heading-md-medium text-[var(--bh-content-default)]">Your visit</h2>
               <span className="bh-text-body-md-regular text-[var(--bh-content-subtle)]">Edit</span>
@@ -175,11 +176,11 @@ export function Screen() {
             {dotted}
             <div className="flex flex-col gap-[var(--bh-space-6xl-32)]">
               {visitItems.map((item) => (
-                <div key={item.title} className="flex gap-[var(--bh-space-4xl-20)]">
-                  <div className="flex size-[74px] shrink-0 items-center justify-center rounded-[var(--bh-radius-lg-8)] bg-[var(--bh-bg-muted)]">
-                    <item.icon aria-hidden="true" className="size-[28px] text-[var(--bh-content-subtle)]" />
+                <div key={item.title} className="flex gap-[var(--bh-space-4xl-20)] @max-6xl/block:gap-3">
+                  <div className="flex size-[74px] shrink-0 items-center justify-center rounded-[var(--bh-radius-lg-8)] bg-[var(--bh-bg-muted)] @max-6xl/block:size-12">
+                    <item.icon aria-hidden="true" className="size-[18px] text-[var(--bh-content-subtle)]" />
                   </div>
-                  <div className="flex min-w-0 flex-1 items-end justify-between">
+                  <div className="flex min-w-0 flex-1 items-end justify-between flex-wrap gap-2">
                     <div className="flex flex-col">
                       <p className="m-0 bh-text-body-md-medium text-[var(--bh-content-default)]">{item.title}</p>
                       {item.lines.map((line) => (
@@ -194,8 +195,8 @@ export function Screen() {
               ))}
             </div>
             {dotted}
-            <div className="flex items-end gap-[var(--bh-space-xl-12)]">
-              <Input className="min-w-0 flex-1" label="Insurance or promo code?" placeholder="Please enter code" />
+            <div className="flex items-end gap-[var(--bh-space-xl-12)] flex-wrap">
+              <Input className="min-w-0 flex-1 min-w-[155px]" label="Insurance or promo code?" placeholder="Please enter code" />
               <Button size="md" variant="secondary">
                 Apply
               </Button>

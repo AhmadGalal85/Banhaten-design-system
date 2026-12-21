@@ -7,7 +7,7 @@ import {
   KeyboardArrowUp as KeyboardArrowUpIcon,
   Payments as PaymentsIcon,
   PlayArrow as PlayArrowIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -20,6 +20,7 @@ import {
   ItemTitle,
 } from "@/components/ui/item"
 import { Progress } from "@/components/ui/progress"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -58,12 +59,12 @@ const steps = [
 
 export function Screen() {
   return (
-    <div className="relative flex min-h-full flex-1 flex-col items-end bg-[var(--bh-bg-default)] pt-[var(--bh-space-9xl-64)] pr-[var(--bh-space-8xl-48)]">
+    <div className={`${blockClass} relative flex min-h-full flex-1 flex-col items-end bg-[var(--bh-bg-default)] gap-5 p-[clamp(12px,4%,48px)]`}>
       <aside
         aria-labelledby="clinic-setup-title"
-        className="flex w-[440px] flex-col gap-[var(--bh-space-6xl-32)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-4xl-20)] shadow-[var(--elevation-04)]"
+        className="flex w-[440px] flex-col gap-[var(--bh-space-6xl-32)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-4xl-20)] shadow-[var(--elevation-04)] max-w-full"
       >
-        <header className="flex items-center justify-between">
+        <header className="flex items-center justify-between flex-wrap gap-2">
           <h1 className="m-0 bh-text-heading-sm-semibold text-[var(--bh-content-default)]" id="clinic-setup-title">
             Set up your clinic
           </h1>
@@ -113,7 +114,7 @@ export function Screen() {
           className="flex flex-col items-start gap-[var(--bh-space-3xl-16)] rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-subtle)] p-[var(--bh-space-3xl-16)]"
         >
           <div className="flex flex-col gap-[var(--bh-space-xl-12)]">
-            <HelpIcon aria-hidden="true" className="size-6 text-[var(--bh-content-default)]" />
+            <HelpIcon aria-hidden="true" className="size-[18px] text-[var(--bh-content-subtle)]" />
             <div className="flex flex-col gap-[var(--bh-space-xxs-2)]">
               <h2 className="m-0 bh-text-body-md-medium text-[var(--bh-content-default)]" id="clinic-help-title">
                 Need a hand?
@@ -131,7 +132,8 @@ export function Screen() {
 
       <Button
         aria-label="Back to top"
-        className="absolute top-[966px] left-[1326px]"
+        onClick={(event) => event.currentTarget.parentElement?.scrollIntoView({ block: "start" })}
+        className="me-2"
         shape="pill"
         size="icon-xl"
       >

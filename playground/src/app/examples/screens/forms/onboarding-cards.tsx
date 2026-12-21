@@ -3,13 +3,14 @@ import {
   ArrowForward as ArrowForwardIcon,
   Check as CheckIcon,
   ChevronRight as ChevronRightIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Button, CloseButton } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { FeaturedIcon } from "@/components/ui/featured-icon"
 import { Input } from "@/components/ui/input"
 import { Progress } from "@/components/ui/progress"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -41,8 +42,8 @@ export function Screen() {
   const [firstDone, setFirstDone] = React.useState(true)
 
   return (
-    <main className="flex min-h-full flex-1 flex-col items-center justify-center bg-[var(--bh-bg-subtle)]">
-      <div className="flex w-[368px] flex-col gap-[var(--bh-space-5xl-24)]">
+    <main className={`${blockClass} flex min-h-full flex-1 flex-col items-center justify-center bg-[var(--bh-bg-subtle)] px-3 py-6`}>
+      <div className="flex w-[368px] flex-col gap-[var(--bh-space-5xl-24)] max-w-full">
         <section aria-labelledby="profile-card-title" className={cardClass}>
           <CardHeader id="profile-card-title" title="Create your profile" />
           <div className="flex flex-col gap-[var(--bh-space-3xl-16)] p-[var(--bh-space-3xl-16)]">
@@ -82,7 +83,7 @@ export function Screen() {
                       {index + 1}
                     </span>
                     <span className="flex-1 bh-text-body-sm-regular text-[var(--bh-content-default)]">{step}</span>
-                    <ChevronRightIcon aria-hidden="true" className="size-5 text-[var(--bh-content-default)]" />
+                    <ChevronRightIcon aria-hidden="true" className="size-[18px] text-[var(--bh-content-subtle)]" />
                   </>
                 )}
               </li>
