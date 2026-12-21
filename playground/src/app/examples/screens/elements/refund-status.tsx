@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { VerticalStepItem } from "@/components/ui/expanded/Steps"
 import { Tabs } from "@/components/ui/tabs"
 import { castPortrait } from "@/lib/portraits"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -59,8 +60,8 @@ export function Screen() {
   const [tab, setTab] = React.useState("refund")
 
   return (
-    <div className="flex w-[1000px] items-start gap-[var(--bh-space-7xl-40)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] px-[90px] pt-[48px] pb-[60px]">
-      <section aria-label="Refund summary" className="flex w-[389px] flex-col gap-[var(--bh-space-4xl-20)]">
+    <div className={`${blockClass} flex w-full max-w-[1000px] flex-wrap items-start justify-center gap-[clamp(20px,4%,40px)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] p-[clamp(12px,4%,48px)]`}>
+      <section aria-label="Refund summary" className="flex min-w-0 max-w-[500px] flex-[1_1_320px] flex-col gap-[var(--bh-space-4xl-20)]">
         <div aria-hidden="true" className="h-[56px]" />
         <Person />
         <Button className="w-full" size="xl">
@@ -100,7 +101,7 @@ export function Screen() {
         </div>
       </section>
 
-      <section aria-label="Refund details" className="flex w-[389px] flex-col gap-[var(--bh-space-4xl-20)]">
+      <section aria-label="Refund details" className="flex min-w-0 max-w-[500px] flex-[1_1_320px] flex-col gap-[var(--bh-space-4xl-20)]">
         <Tabs
           ariaLabel="Refund"
           className="w-full"

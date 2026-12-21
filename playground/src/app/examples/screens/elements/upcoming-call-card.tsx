@@ -2,7 +2,7 @@ import {
   KeyboardArrowDown as KeyboardArrowDownIcon,
   MoreHoriz as MoreHorizIcon,
   Videocam as VideocamIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Avatar, AvatarGroup, AvatarGroupCount, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import { Divider } from "@/components/ui/divider"
 import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item"
 import { castPortrait } from "@/lib/portraits"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -35,7 +36,7 @@ const guests = [
 
 export function Screen() {
   return (
-    <div className="flex w-[320px] flex-col items-end gap-[var(--bh-space-md-8)]">
+    <div className={`${blockClass} flex w-full max-w-[320px] flex-col items-end gap-[var(--bh-space-md-8)]`}>
       <div className="flex items-center gap-[var(--bh-space-md-8)]">
         <Button size="lg" variant="secondary">
           <VideocamIcon aria-hidden="true" data-icon="inline-start" />

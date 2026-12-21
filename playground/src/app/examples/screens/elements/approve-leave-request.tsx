@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Check as CheckIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { Check as CheckIcon } from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Alert } from "@/components/ui/alert"
 import { Avatar, AvatarImage } from "@/components/ui/avatar"
@@ -18,6 +18,7 @@ import { Kbd } from "@/components/ui/kbd"
 import { Textarea } from "@/components/ui/textarea"
 import { ToggleField } from "@/components/ui/toggle"
 import { castPortrait } from "@/lib/portraits"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -37,7 +38,7 @@ export function Screen() {
   return (
     <section
       aria-label="Leave request"
-      className="flex w-[512px] flex-col rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] shadow-[var(--elevation-04)]"
+      className={`${blockClass} flex w-full max-w-[512px] flex-col rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] shadow-[var(--elevation-04)]`}
     >
       <header className="flex items-center justify-between px-[var(--bh-space-5xl-24)] py-[var(--bh-space-4xl-20)]">
         <h2 className="m-0 bh-text-heading-xs-semibold text-[var(--bh-content-default)]">Leave request</h2>

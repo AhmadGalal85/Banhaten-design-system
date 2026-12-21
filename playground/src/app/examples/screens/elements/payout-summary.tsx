@@ -3,6 +3,7 @@ import * as React from "react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { TabsList, TabsRoot, TabsTrigger } from "@/components/ui/tabs"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -16,9 +17,9 @@ export function Screen() {
   return (
     <section
       aria-label="Payout summary"
-      className="flex w-[550px] flex-col gap-[var(--bh-space-6xl-32)] overflow-hidden rounded-[var(--bh-radius-3xl-16)] bg-[var(--bh-bg-default)] p-[var(--bh-space-5xl-24)] shadow-[var(--elevation-01)]"
+      className={`${blockClass} flex w-full max-w-[550px] flex-col gap-[var(--bh-space-6xl-32)] overflow-hidden rounded-[var(--bh-radius-3xl-16)] bg-[var(--bh-bg-default)] p-[clamp(16px,5%,24px)] shadow-[var(--elevation-01)]`}
     >
-      <div className="flex items-center gap-[var(--bh-space-5xl-24)]">
+      <div className="flex items-center gap-[var(--bh-space-5xl-24)] @max-sm/block:flex-col @max-sm/block:items-start @max-sm/block:gap-3">
         <div className="flex min-w-0 flex-1 flex-col gap-[var(--bh-space-md-8)]">
           <h2 className="m-0 bh-text-heading-md-semibold text-[var(--bh-content-default)]">Payout Summary</h2>
           <p className="m-0 bh-text-body-md-regular text-[var(--bh-content-subtle)]">

@@ -1,9 +1,10 @@
-import { ArrowForward as ArrowForwardIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { ArrowForward as ArrowForwardIcon } from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { castPortrait } from "@/lib/portraits"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -39,7 +40,7 @@ export function Screen() {
   return (
     <section
       aria-label="Shift swap request"
-      className="flex w-[420px] flex-col gap-[var(--bh-space-4xl-20)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-5xl-24)] shadow-[var(--elevation-02)]"
+      className={`${blockClass} flex w-full max-w-[420px] flex-col gap-[var(--bh-space-4xl-20)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[clamp(16px,5%,24px)] shadow-[var(--elevation-02)]`}
     >
       <div className="flex items-start gap-[var(--bh-space-xl-12)]">
         <Avatar size="xl">
@@ -58,7 +59,7 @@ export function Screen() {
         <Shift shift={shifts[0]} />
         <ArrowForwardIcon
           aria-label="swaps to"
-          className="size-[var(--bh-space-4xl-20)] shrink-0 text-[var(--bh-content-subtle)]"
+          className="size-[18px] shrink-0 text-[var(--bh-content-subtle)]"
         />
         <Shift shift={shifts[1]} />
       </div>

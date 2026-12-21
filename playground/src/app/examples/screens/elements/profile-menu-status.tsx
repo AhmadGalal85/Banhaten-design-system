@@ -7,7 +7,7 @@ import {
   PersonAdd as PersonAddIcon,
   Schedule as ScheduleIcon,
   Settings as SettingsIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/menu"
 import { Select, SelectMenuItem } from "@/components/ui/select"
 import { castPortrait } from "@/lib/portraits"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary: "An open profile menu: who is signed in, a status picker and account actions with a do-not-disturb switch.",
@@ -34,7 +35,7 @@ export function Screen() {
   const [doNotDisturb, setDoNotDisturb] = React.useState(true)
 
   return (
-    <div className="flex w-[288px] flex-col overflow-hidden rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] shadow-[var(--elevation-03)]">
+    <div className={`${blockClass} flex w-full max-w-[288px] flex-col overflow-hidden rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] shadow-[var(--elevation-03)]`}>
       <div className="flex items-center gap-[var(--bh-space-xl-12)] p-[var(--bh-space-3xl-16)]">
         <Avatar size="xl">
           <AvatarImage alt="" src={castPortrait("Salma Nabil")} />

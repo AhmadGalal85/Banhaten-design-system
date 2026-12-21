@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button"
 import { CheckboxField } from "@/components/ui/checkbox"
 import { Divider } from "@/components/ui/divider"
 import { Input } from "@/components/ui/input"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -22,7 +23,7 @@ export function Screen() {
   return (
     <section
       aria-label="Course enrollment"
-      className="flex w-[448px] flex-col gap-[var(--bh-space-4xl-20)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-5xl-24)] shadow-[var(--elevation-02)]"
+      className={`${blockClass} flex w-full max-w-[448px] flex-col gap-[var(--bh-space-4xl-20)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[clamp(16px,5%,24px)] shadow-[var(--elevation-02)]`}
     >
       <div className="flex items-center gap-[var(--bh-space-3xl-16)]">
         <img alt="" className="size-[72px] shrink-0 rounded-[var(--bh-radius-2xl-12)] object-cover" src={cover} />

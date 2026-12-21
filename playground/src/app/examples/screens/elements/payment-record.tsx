@@ -1,8 +1,9 @@
-import { MoreHoriz as MoreHorizIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { MoreHoriz as MoreHorizIcon } from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Badge } from "@/components/ui/badge"
 import { Button, CloseButton } from "@/components/ui/button"
 import { CompanyLogo } from "@/components/ui/company-logo"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -20,7 +21,7 @@ export function Screen() {
   return (
     <section
       aria-label="Payment record"
-      className="flex w-[560px] flex-col gap-[var(--bh-space-5xl-24)] overflow-hidden rounded-[var(--bh-radius-3xl-16)] bg-[var(--bh-bg-raised)] p-[var(--bh-space-5xl-24)] shadow-[var(--elevation-03)]"
+      className={`${blockClass} flex w-full max-w-[560px] flex-col gap-[var(--bh-space-5xl-24)] overflow-hidden rounded-[var(--bh-radius-3xl-16)] bg-[var(--bh-bg-raised)] p-[clamp(16px,5%,24px)] shadow-[var(--elevation-03)]`}
     >
       <div className="flex items-center justify-between pb-[var(--bh-space-md-8)]">
         <h2 className="m-0 bh-text-heading-sm-semibold text-[var(--bh-content-default)]">Payment Record</h2>

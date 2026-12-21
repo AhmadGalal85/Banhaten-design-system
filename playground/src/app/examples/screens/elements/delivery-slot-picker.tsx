@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { ButtonGroup, ButtonGroupItem } from "@/components/ui/button-group"
 import { Divider } from "@/components/ui/divider"
 import { RadioCard } from "@/components/ui/radio-card"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -27,7 +28,7 @@ export function Screen() {
   return (
     <section
       aria-label="Choose a delivery slot"
-      className="flex w-[420px] flex-col gap-[var(--bh-space-4xl-20)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-5xl-24)] shadow-[var(--elevation-02)]"
+      className={`${blockClass} flex w-full max-w-[420px] flex-col gap-[var(--bh-space-4xl-20)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[clamp(16px,5%,24px)] shadow-[var(--elevation-02)]`}
     >
       <div className="flex items-start gap-[var(--bh-space-xl-12)]">
         <div className="flex min-w-0 flex-1 flex-col gap-[var(--bh-space-xxs-2)]">

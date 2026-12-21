@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/item"
 import { StatusDot } from "@/components/ui/status-dot"
 import { castPortrait } from "@/lib/portraits"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary: "A notifications panel: filter buttons, four recent notifications with unread dots and a view-all action.",
@@ -42,7 +43,7 @@ export function Screen() {
   return (
     <section
       aria-label="Notifications"
-      className="flex w-[420px] flex-col gap-[var(--bh-space-4xl-20)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-5xl-24)] shadow-[var(--elevation-02)]"
+      className={`${blockClass} flex w-full max-w-[420px] flex-col gap-[var(--bh-space-4xl-20)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[clamp(16px,5%,24px)] shadow-[var(--elevation-02)]`}
     >
       <header className="flex items-start gap-[var(--bh-space-xl-12)]">
         <h2 className="m-0 min-w-0 flex-1 bh-text-heading-sm-semibold text-[var(--bh-content-default)]">Notifications</h2>

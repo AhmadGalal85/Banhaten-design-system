@@ -4,13 +4,14 @@ import {
   Luggage as LuggageIcon,
   QrCodeTwo as QrCodeIcon,
   Wallet as WalletIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { AttributeItem, AttributeList } from "@/components/ui/attribute"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ContentDivider } from "@/components/ui/divider"
 import { Tag } from "@/components/ui/tag"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -41,7 +42,7 @@ export function Screen() {
   return (
     <article
       aria-label="Nile Jazz Night ticket"
-      className="flex w-[448px] flex-col overflow-hidden rounded-[var(--bh-radius-3xl-16)] bg-[var(--bh-bg-default)] shadow-[var(--elevation-02)]"
+      className={`${blockClass} flex w-full max-w-[448px] flex-col overflow-hidden rounded-[var(--bh-radius-3xl-16)] bg-[var(--bh-bg-default)] shadow-[var(--elevation-02)]`}
     >
       <img alt="" className="h-[160px] w-full object-cover" src={cover} />
       <div className="flex flex-col gap-[var(--bh-space-4xl-20)] p-[var(--bh-space-5xl-24)]">
@@ -81,12 +82,12 @@ export function Screen() {
           ))}
         </div>
 
-        <div className="flex items-center gap-[var(--bh-space-md-8)]">
-          <Button className="flex-1" size="lg" variant="secondary">
+        <div className="flex items-center gap-[var(--bh-space-md-8)] @max-[345px]/block:flex-col @max-[345px]/block:items-stretch">
+          <Button className="flex-1 @max-[345px]/block:flex-none" size="lg" variant="secondary">
             <WalletIcon aria-hidden="true" data-icon="inline-start" />
             Add to wallet
           </Button>
-          <Button className="flex-1" size="lg">
+          <Button className="flex-1 @max-[345px]/block:flex-none" size="lg">
             <QrCodeIcon aria-hidden="true" data-icon="inline-start" />
             Show QR code
           </Button>

@@ -10,7 +10,7 @@ import {
   MoreHoriz as MoreHorizIcon,
   OpenInNew as OpenInNewIcon,
   Star as StarIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -22,6 +22,7 @@ import {
   MenuItemTitle,
   MenuPreview,
 } from "@/components/ui/menu"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary: "A file's more-actions button with its menu open: open, rename, share, copy, move, offline and starred switches, delete.",
@@ -33,7 +34,7 @@ export function Screen() {
   const [starred, setStarred] = React.useState(false)
 
   return (
-    <div className="flex w-[224px] flex-col gap-[var(--bh-space-md-8)]">
+    <div className={`${blockClass} flex w-full max-w-[224px] flex-col gap-[var(--bh-space-md-8)]`}>
       <div className="flex items-center gap-[var(--bh-space-md-8)]">
         <span className="bh-text-body-sm-regular text-[var(--bh-content-default)]">Q1 budget.xlsx</span>
         <Button aria-expanded="true" aria-haspopup="menu" aria-label="More actions for Q1 budget.xlsx" size="icon-sm" variant="secondary">

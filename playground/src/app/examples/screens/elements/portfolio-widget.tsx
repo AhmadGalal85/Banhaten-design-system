@@ -6,13 +6,14 @@ import {
   ChevronRight as ChevronRightIcon,
   KeyboardArrowDown as KeyboardArrowDownIcon,
   ViewList as ViewListIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
-import { Dashboard as DashboardFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { Dashboard as DashboardFilledIcon } from "@nine-thirty-five/material-symbols-react/sharp/500/filled"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Divider } from "@/components/ui/divider"
 import { TabsList, TabsRoot, TabsTrigger } from "@/components/ui/tabs"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -33,7 +34,7 @@ const news = [
 const mono = "[--bh-font-family:var(--bh-font-family-mono)]"
 const panel =
   "flex flex-col overflow-hidden rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-muted)] outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-border-default)]"
-const iconClass = "size-[var(--bh-space-4xl-20)] shrink-0"
+const iconClass = "size-[18px] shrink-0"
 
 function Gain({ value }: { value: string }) {
   return (
@@ -48,7 +49,7 @@ export function Screen() {
   const [view, setView] = React.useState("cards")
 
   return (
-    <div className="flex w-[461px] flex-col gap-[var(--bh-space-3xl-16)]">
+    <div className={`${blockClass} flex w-full max-w-[461px] flex-col gap-[var(--bh-space-3xl-16)]`}>
       <section
         aria-label="Fleet performance"
         className="flex flex-col gap-[var(--bh-space-4xl-20)] rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-muted)] p-[var(--bh-space-3xl-16)]"
@@ -87,7 +88,7 @@ export function Screen() {
       <section aria-label="Holdings" className={panel}>
         <div className="flex items-center justify-between px-[var(--bh-space-3xl-16)] py-[var(--bh-space-md-8)]">
           <h2 className="m-0 bh-text-body-md-regular text-[var(--bh-content-subtle)]">Holdings</h2>
-          <AddIcon aria-hidden="true" className={`${iconClass} text-[var(--bh-content-default)]`} />
+          <AddIcon aria-hidden="true" className={`${iconClass} text-[var(--bh-content-subtle)]`} />
         </div>
         <div className="flex flex-col overflow-hidden rounded-[var(--bh-radius-2xl-12)]">
           {holdings.map((holding, index) => (
@@ -118,14 +119,14 @@ export function Screen() {
           <h2 className="m-0 bh-text-body-md-regular text-[var(--bh-content-subtle)]">Related news</h2>
           <div className="flex items-center gap-[var(--bh-space-md-8)]">
             <ChevronLeftIcon aria-hidden="true" className={`${iconClass} text-[var(--bh-content-disabled)]`} />
-            <ChevronRightIcon aria-hidden="true" className={`${iconClass} text-[var(--bh-content-default)]`} />
+            <ChevronRightIcon aria-hidden="true" className={`${iconClass} text-[var(--bh-content-subtle)]`} />
           </div>
         </div>
-        <div className="flex gap-[var(--bh-space-xxs-2)] overflow-hidden">
+        <div className="flex gap-[var(--bh-space-xxs-2)] snap-x overflow-x-auto">
           {news.map((story) => (
             <article
               key={story.tag}
-              className="flex w-[340px] shrink-0 flex-col gap-[var(--bh-space-xl-12)] rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-default)] p-[var(--bh-space-3xl-16)]"
+              className="flex w-[340px] shrink-0 flex-col gap-[var(--bh-space-xl-12)] rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-default)] p-[var(--bh-space-3xl-16)] max-w-full snap-start"
             >
               <div className="flex items-center justify-between gap-[var(--bh-space-4xl-20)]">
                 <div className="flex items-center gap-[var(--bh-space-md-8)]">

@@ -3,7 +3,7 @@ import {
   Lock as LockIcon,
   NotificationsActive as NotificationsActiveIcon,
   Sync as SyncIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Button } from "@/components/ui/button"
 import { CheckboxField } from "@/components/ui/checkbox"
@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/item"
 
 import { GoogleMark } from "../../shared/google-mark"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary: "A connect-your-calendar card: Banhaten and Google marks, three benefits, a connect action and a holidays option.",
@@ -35,11 +36,11 @@ export function Screen() {
   return (
     <section
       aria-label="Connect Google Calendar"
-      className="flex w-[448px] flex-col items-center gap-[var(--bh-space-5xl-24)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-6xl-32)] shadow-[var(--elevation-03)]"
+      className={`${blockClass} flex w-full max-w-[448px] flex-col items-center gap-[var(--bh-space-5xl-24)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[clamp(16px,6%,32px)] shadow-[var(--elevation-03)]`}
     >
       <div className="flex items-center gap-[var(--bh-space-xl-12)]">
         <img alt="Banhaten" className="size-8" src={new URL("../../../../../../Logo/Banhaten logo.png", import.meta.url).href} />
-        <SyncIcon aria-hidden="true" className="size-[var(--bh-space-4xl-20)] text-[var(--bh-content-muted)]" />
+        <SyncIcon aria-hidden="true" className="size-[18px] text-[var(--bh-content-muted)]" />
         <GoogleMark />
       </div>
 

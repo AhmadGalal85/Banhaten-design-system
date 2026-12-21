@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button"
 import { Divider } from "@/components/ui/divider"
+import { blockClass } from "../../shared/block"
 
 // Exported from the Figma frame ("Airpods pro" image fill).
 const earbudsImage = new URL("../../assets/earbuds.png", import.meta.url).href
@@ -24,12 +25,12 @@ export function Screen() {
   return (
     <section
       aria-label="Checkout summary"
-      className="flex w-[489px] flex-col gap-[var(--bh-space-4xl-20)] overflow-hidden rounded-[var(--bh-radius-3xl-16)] bg-[var(--bh-bg-default)] p-[var(--bh-space-6xl-32)] shadow-[var(--elevation-05)]"
+      className={`${blockClass} flex w-full max-w-[489px] flex-col gap-[var(--bh-space-4xl-20)] overflow-hidden rounded-[var(--bh-radius-3xl-16)] bg-[var(--bh-bg-default)] p-[clamp(16px,6%,32px)] shadow-[var(--elevation-05)]`}
     >
-      <div className="flex gap-[var(--bh-space-3xl-16)]">
+      <div className="flex gap-[var(--bh-space-3xl-16)] @max-sm/block:flex-col">
         <img
           alt=""
-          className="size-[91px] shrink-0 overflow-hidden rounded-[var(--bh-radius-lg-8)] bg-[var(--bh-bg-subtle)] object-cover"
+          className="size-[91px] shrink-0 overflow-hidden rounded-[var(--bh-radius-lg-8)] bg-[var(--bh-bg-subtle)] object-cover @max-sm/block:size-16"
           src={earbudsImage}
         />
         <dl className="m-0 flex min-w-0 flex-1 flex-col gap-[var(--bh-space-md-8)]">
@@ -71,7 +72,7 @@ export function Screen() {
       <p className="m-0 text-center bh-text-body-2xs-regular text-[var(--bh-content-subtle)]">
         By placing an order, you accept our{" "}
         <Button asChild inline size="xs" underline variant="link">
-          <a href="#terms">Terms and Conditions</a>
+          <a href="#terms" onClick={(event) => event.preventDefault()}>Terms and Conditions</a>
         </Button>
       </p>
     </section>

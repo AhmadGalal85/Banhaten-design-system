@@ -2,16 +2,17 @@ import * as React from "react"
 import {
   InkEraser as InkEraserIcon,
   Undo as UndoIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 import {
   Edit as EditFilledIcon,
   Error as ErrorFilledIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
+} from "@nine-thirty-five/material-symbols-react/sharp/500/filled"
 
 import { Button, CloseButton } from "@/components/ui/button"
 import { Divider } from "@/components/ui/divider"
 import { Kbd } from "@/components/ui/kbd"
 import { ToggleField } from "@/components/ui/toggle"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -29,9 +30,9 @@ export function Screen() {
   return (
     <section
       aria-label="Sign the contract"
-      className="flex w-[555px] flex-col items-center rounded-[var(--bh-radius-4xl-20)] bg-[var(--bh-bg-default)] p-[var(--bh-space-md-8)] shadow-[var(--elevation-03)]"
+      className={`${blockClass} flex w-full max-w-[555px] flex-col items-center rounded-[var(--bh-radius-4xl-20)] bg-[var(--bh-bg-default)] p-[var(--bh-space-md-8)] shadow-[var(--elevation-03)]`}
     >
-      <header className="flex w-full items-center justify-between px-[var(--bh-space-4xl-20)] pt-[var(--bh-space-4xl-20)] pb-[22px]">
+      <header className="flex w-full items-center justify-between px-[var(--bh-space-4xl-20)] pt-[var(--bh-space-4xl-20)] pb-[22px] flex-wrap gap-2 @max-md/block:px-3">
         <h2 className="m-0 bh-text-heading-xs-semibold text-[var(--bh-content-default)]">Sign the contract</h2>
         <div className="flex items-center gap-[var(--bh-space-md-8)]">
           <Kbd>ESC</Kbd>
@@ -44,7 +45,7 @@ export function Screen() {
           <div aria-label="Signature pad" className="relative h-[195px] w-full overflow-hidden" role="img">
             <svg
               aria-hidden="true"
-              className="absolute top-[63px] left-[146px] overflow-visible text-[var(--bh-border-strong)]"
+              className="absolute top-[63px] left-1/2 max-w-full -translate-x-1/2 overflow-visible text-[var(--bh-border-strong)]"
               fill="none"
               height="70"
               viewBox="0 0 214.3 69.8"
@@ -53,7 +54,7 @@ export function Screen() {
               <path d={signaturePath} stroke="currentColor" strokeLinecap="round" strokeWidth="3" />
             </svg>
           </div>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-[var(--bh-space-md-8)]">
               <Button size="sm" variant="ghost">
                 <UndoIcon aria-hidden="true" data-icon="inline-start" />
@@ -71,7 +72,7 @@ export function Screen() {
           </div>
         </div>
 
-        <div className="flex w-full flex-col gap-[var(--bh-space-5xl-24)] px-[var(--bh-space-4xl-20)] pb-[var(--bh-space-4xl-20)]">
+        <div className="flex w-full flex-col gap-[var(--bh-space-5xl-24)] px-[var(--bh-space-4xl-20)] pb-[var(--bh-space-4xl-20)] @max-md/block:px-2">
           <div className="flex flex-col gap-[var(--bh-space-3xl-16)]">
             <p className="m-0 bh-text-body-md-regular text-[var(--bh-content-subtle)]">
               This contract will be signed by and sent to the subsequent signee
@@ -87,19 +88,19 @@ export function Screen() {
               </div>
               {agreed ? null : (
                 <div
-                  className="flex items-center gap-[var(--bh-space-md-8)] bg-[var(--bh-bg-danger-subtle)] px-[var(--bh-space-4xl-20)] py-[var(--bh-space-xl-12)] text-[var(--bh-content-danger-strong)]"
+                  className="flex items-center gap-[var(--bh-space-md-8)] bg-[var(--bh-bg-danger-subtle)] px-[var(--bh-space-4xl-20)] py-[var(--bh-space-xl-12)] text-[var(--bh-content-danger-strong)] @max-md/block:px-3"
                   role="alert"
                 >
-                  <ErrorFilledIcon aria-hidden="true" className="size-[var(--bh-space-5xl-24)] shrink-0" />
+                  <ErrorFilledIcon aria-hidden="true" className="size-[18px] text-[var(--bh-content-danger-default)] shrink-0" />
                   <p className="m-0 bh-text-body-md-medium">Please confirm that you agree to all terms before signing</p>
                 </div>
               )}
             </div>
           </div>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between flex-wrap gap-3">
             <div className="flex items-center gap-[var(--bh-space-md-8)]">
-              <EditFilledIcon aria-hidden="true" className="size-[var(--bh-space-4xl-20)] shrink-0 text-[var(--bh-content-muted)]" />
-              <span className="bh-text-body-md-regular text-[var(--bh-content-subtle)]">Mange signatures</span>
+              <EditFilledIcon aria-hidden="true" className="size-[18px] shrink-0 text-[var(--bh-content-muted)]" />
+              <span className="bh-text-body-md-regular text-[var(--bh-content-subtle)]">Manage signatures</span>
             </div>
             <div className="flex items-center gap-[var(--bh-space-xl-12)]">
               <Button size="lg" variant="soft">

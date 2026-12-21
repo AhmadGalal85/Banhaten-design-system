@@ -1,8 +1,9 @@
 import * as React from "react"
-import { Add as AddIcon, Remove as RemoveIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { Add as AddIcon, Remove as RemoveIcon } from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -25,7 +26,7 @@ export function Screen() {
   return (
     <section
       aria-label="Allocate funds"
-      className="flex w-[500px] flex-col gap-[var(--bh-space-5xl-24)] overflow-hidden rounded-[var(--bh-radius-3xl-16)] bg-[var(--bh-bg-raised)] p-[var(--bh-space-5xl-24)] shadow-[var(--elevation-04)]"
+      className={`${blockClass} flex w-full max-w-[500px] flex-col gap-[var(--bh-space-5xl-24)] overflow-hidden rounded-[var(--bh-radius-3xl-16)] bg-[var(--bh-bg-raised)] p-[clamp(16px,5%,24px)] shadow-[var(--elevation-04)]`}
     >
       <div className="flex flex-col gap-[var(--bh-space-md-8)]">
         <h2 className="m-0 bh-text-heading-sm-semibold text-[var(--bh-content-default)]">Allocate Funds</h2>

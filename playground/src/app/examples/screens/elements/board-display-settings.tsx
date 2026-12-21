@@ -5,13 +5,14 @@ import {
   SwapVert as SwapVertIcon,
   ViewKanban as ViewKanbanIcon,
   ViewList as ViewListIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Button } from "@/components/ui/button"
 import { Divider } from "@/components/ui/divider"
 import { Select, SelectMenuItem } from "@/components/ui/select"
 import { TabsList, TabsRoot, TabsTrigger } from "@/components/ui/tabs"
 import { ToggleField } from "@/components/ui/toggle"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary: "A board display settings panel: layout switch, group and sort pickers, and which fields show on cards.",
@@ -35,7 +36,7 @@ export function Screen() {
   return (
     <section
       aria-label="Display"
-      className="flex w-[320px] flex-col gap-[var(--bh-space-3xl-16)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-3xl-16)] shadow-[var(--elevation-03)]"
+      className={`${blockClass} flex w-full max-w-[320px] flex-col gap-[var(--bh-space-3xl-16)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-3xl-16)] shadow-[var(--elevation-03)]`}
     >
       <header className="flex items-center justify-between">
         <h2 className="m-0 bh-text-body-md-semibold text-[var(--bh-content-default)]">Display</h2>
@@ -57,19 +58,19 @@ export function Screen() {
           {/* TabsTrigger has no icon slot; the docs ("With icons") wrap icon + label in an inline-flex span. */}
           <TabsTrigger value="board">
             <span className="flex items-center gap-[var(--bh-space-xs-4)]">
-              <ViewKanbanIcon aria-hidden="true" className="size-[var(--bh-space-4xl-20)]" />
+              <ViewKanbanIcon aria-hidden="true" className="size-[18px]" />
               Board
             </span>
           </TabsTrigger>
           <TabsTrigger value="list">
             <span className="flex items-center gap-[var(--bh-space-xs-4)]">
-              <ViewListIcon aria-hidden="true" className="size-[var(--bh-space-4xl-20)]" />
+              <ViewListIcon aria-hidden="true" className="size-[18px]" />
               List
             </span>
           </TabsTrigger>
           <TabsTrigger value="calendar">
             <span className="flex items-center gap-[var(--bh-space-xs-4)]">
-              <CalendarMonthIcon aria-hidden="true" className="size-[var(--bh-space-4xl-20)]" />
+              <CalendarMonthIcon aria-hidden="true" className="size-[18px]" />
               Calendar
             </span>
           </TabsTrigger>
