@@ -4693,8 +4693,8 @@
         "--bh-border-width-default",
         "--bh-content-default",
         "--bh-content-subtle",
-        "--bh-duration-moderate",
-        "--bh-easing-emphasized",
+        "--bh-duration-default",
+        "--bh-easing-out",
         "--bh-interactive-ghost-hover",
         "--bh-radius-lg-8",
         "--bh-space-3xl-16",
@@ -5430,7 +5430,6 @@
       "lifecycle": "deprecated",
       "since": "0.1.1",
       "dependencies": {
-        "@nine-thirty-five/material-symbols-react": "^2.7.0",
         "@radix-ui/react-slot": "^1.2.3",
         "class-variance-authority": "^0.7.1"
       },
@@ -5481,6 +5480,10 @@
         {
           "source": "components/social-button.tsx",
           "target": "{{ui}}/social-button.tsx"
+        },
+        {
+          "source": "assets/images/google-mark.png",
+          "target": "{{ui}}/assets/images/google-mark.png"
         }
       ],
       "examples": [
@@ -6886,10 +6889,8 @@
         "examples/select-demo.tsx"
       ],
       "tokens": [
-        "--bh-bg-accent-blue-default",
         "--bh-bg-accent-blue-soft",
         "--bh-bg-accent-purple-soft",
-        "--bh-bg-accent-red-default",
         "--bh-bg-always-white",
         "--bh-bg-brand-default",
         "--bh-bg-danger-default",
@@ -6948,7 +6949,10 @@
         "--bh-select-menu-width",
         "--bh-select-payment-height",
         "--bh-select-payment-mark-offset",
+        "--bh-select-payment-mark-orange",
+        "--bh-select-payment-mark-red",
         "--bh-select-payment-mark-size",
+        "--bh-select-payment-mark-yellow",
         "--bh-select-payment-radius",
         "--bh-select-payment-width",
         "--bh-select-status-dot-size",

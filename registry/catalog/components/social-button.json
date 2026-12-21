@@ -3,7 +3,6 @@
   "lifecycle": "deprecated",
   "since": "0.1.1",
   "dependencies": {
-    "@nine-thirty-five/material-symbols-react": "^2.7.0",
     "@radix-ui/react-slot": "^1.2.3",
     "class-variance-authority": "^0.7.1"
   },
@@ -54,6 +53,10 @@
     {
       "source": "components/social-button.tsx",
       "target": "{{ui}}/social-button.tsx"
+    },
+    {
+      "source": "assets/images/google-mark.png",
+      "target": "{{ui}}/assets/images/google-mark.png"
     }
   ],
   "examples": [
