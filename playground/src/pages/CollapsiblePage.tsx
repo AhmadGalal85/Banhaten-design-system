@@ -121,14 +121,14 @@ const stackedCode = `<div className="grid w-full max-w-md divide-y divide-[var(-
   ))}
 </div>`
 
-const customTriggerCode = `<Collapsible className="grid w-full max-w-md gap-3">
+const customTriggerCode = `<Collapsible className="grid w-full max-w-md">
   <CollapsibleTrigger asChild>
     <Button className="justify-self-start" size="md" variant="outline">
       Delivery notes
     </Button>
   </CollapsibleTrigger>
   <CollapsibleContent>
-    Ring the bell twice. The building has no lift.
+    <p className="pt-3">Ring the bell twice. The building has no lift.</p>
   </CollapsibleContent>
 </Collapsible>`
 
@@ -290,14 +290,14 @@ const collapsibleAlternatives: DocAlternative[] = [
     title: "Custom trigger",
     code: customTriggerCode,
     children: (
-      <Collapsible className="grid w-full max-w-md gap-3">
+      <Collapsible className="grid w-full max-w-md">
         <CollapsibleTrigger asChild>
           <Button className="justify-self-start" size="md" variant="outline">
             Delivery notes
           </Button>
         </CollapsibleTrigger>
         <CollapsibleContent>
-          Ring the bell twice. The building has no lift.
+          <p className="pt-3">Ring the bell twice. The building has no lift.</p>
         </CollapsibleContent>
       </Collapsible>
     ),

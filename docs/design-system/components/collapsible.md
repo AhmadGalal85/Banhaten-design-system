@@ -73,7 +73,7 @@ Components with their own disclosure design compose the unstyled pieces:
 </Collapsible>
 ```
 
-`CollapsiblePanel` animates on `--collapsible-panel-duration` (default `--bh-duration-moderate`) and `--collapsible-panel-easing` (default `--bh-easing-emphasized`); set them on the panel to tune the motion.
+`CollapsibleContent` and `CollapsiblePanel` animate with `--bh-duration-default` and `--bh-easing-out`. Set `--collapsible-panel-duration` and `--collapsible-panel-easing` on the root to tune the content and chevron together. Keep extra spacing inside the content so it collapses with the panel.
 
 ## Token Contract
 
@@ -147,5 +147,5 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `parts` | `Collapsible`, `CollapsibleTrigger`, `CollapsibleContent`, `CollapsiblePanel` |
 | `registryDependencies` | None |
 | `features` | `controlled state`, `uncontrolled state`, `keyboard trigger`, `RTL`, `animated panel`, `custom trigger with asChild` |
-| `tokens` | `--bh-border-focus`, `--bh-border-width-default`, `--bh-content-default`, `--bh-content-subtle`, `--bh-duration-moderate`, `--bh-easing-emphasized`, `--bh-interactive-ghost-hover`, `--bh-radius-lg-8`, `--bh-space-3xl-16`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-xl-12`, `--bh-text-body-md-medium-font-size`, `--bh-text-body-md-medium-font-weight`, `--bh-text-body-md-medium-letter-spacing`, `--bh-text-body-md-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--elevation-component-focus-ring` |
+| `tokens` | `--bh-border-focus`, `--bh-border-width-default`, `--bh-content-default`, `--bh-content-subtle`, `--bh-duration-default`, `--bh-easing-out`, `--bh-interactive-ghost-hover`, `--bh-radius-lg-8`, `--bh-space-3xl-16`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-xl-12`, `--bh-text-body-md-medium-font-size`, `--bh-text-body-md-medium-font-weight`, `--bh-text-body-md-medium-letter-spacing`, `--bh-text-body-md-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--elevation-component-focus-ring` |
 <!-- registry-contract:end -->

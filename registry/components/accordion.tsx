@@ -62,6 +62,8 @@ function AccordionItem({
     <AccordionPrimitive.Item
       data-slot="accordion-item"
       className={cn(
+        // Keep the answer anchored. The closed trigger extends into this inset for a full-row hit area.
+        "[--accordion-inset:calc(var(--accordion-padding-y,var(--bh-space-4xl-20))-var(--accordion-title-gap,var(--bh-space-sm-6)))] pb-[var(--accordion-inset)]",
         // With a leading icon the panel lines up under the title, as in Figma.
         "overflow-hidden transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-[var(--bh-opacity-50)] [&:has([data-slot=accordion-trigger-icon])>[data-slot=accordion-content]>div]:ps-[calc(var(--accordion-padding-x,var(--bh-space-4xl-20))+var(--accordion-icon-size,var(--bh-space-5xl-24))+var(--accordion-gap,var(--bh-space-xl-12)))]",
         className
@@ -99,7 +101,7 @@ function AccordionTrigger({
         dir={triggerDirection}
         data-slot="accordion-trigger"
         className={cn(
-          "flex flex-1 items-start justify-between gap-[var(--accordion-gap,var(--bh-space-xl-12))] rounded-[var(--bh-radius-md-6)] px-[var(--accordion-padding-x,var(--bh-space-4xl-20))] py-[var(--accordion-padding-y,var(--bh-space-4xl-20))] text-start text-[length:var(--bh-text-body-lg-semibold-font-size)] font-[var(--bh-text-body-lg-semibold-font-weight)] leading-[var(--bh-text-body-lg-semibold-line-height)] tracking-[var(--bh-text-body-lg-semibold-letter-spacing)] data-[state=open]:pb-[var(--accordion-title-gap,var(--bh-space-sm-6))] text-[var(--bh-content-default)] outline-none transition-[background-color,color,box-shadow] hover:text-[var(--bh-content-default)] focus-visible:outline-solid focus-visible:outline-[length:var(--bh-border-width-default)] focus-visible:outline-offset-[calc(var(--bh-border-width-default)*-1)] focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring)] disabled:pointer-events-none disabled:opacity-[var(--bh-opacity-50)] data-[disabled]:pointer-events-none data-[disabled]:opacity-[var(--bh-opacity-50)] [&[data-state=open]>svg]:rotate-180 [&_svg]:shrink-0 [&_svg]:size-[var(--accordion-icon-size,var(--bh-space-5xl-24))]",
+          "flex flex-1 items-start justify-between gap-[var(--accordion-gap,var(--bh-space-xl-12))] rounded-[var(--bh-radius-md-6)] px-[var(--accordion-padding-x,var(--bh-space-4xl-20))] py-[var(--accordion-padding-y,var(--bh-space-4xl-20))] text-start text-[length:var(--bh-text-body-lg-semibold-font-size)] font-[var(--bh-text-body-lg-semibold-font-weight)] leading-[var(--bh-text-body-lg-semibold-line-height)] tracking-[var(--bh-text-body-lg-semibold-letter-spacing)] data-[state=closed]:-mb-[var(--accordion-inset)] data-[state=open]:pb-[var(--accordion-title-gap,var(--bh-space-sm-6))] text-[var(--bh-content-default)] outline-none transition-[background-color,color,box-shadow] hover:text-[var(--bh-content-default)] focus-visible:outline-solid focus-visible:outline-[length:var(--bh-border-width-default)] focus-visible:outline-offset-[calc(var(--bh-border-width-default)*-1)] focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring)] disabled:pointer-events-none disabled:opacity-[var(--bh-opacity-50)] data-[disabled]:pointer-events-none data-[disabled]:opacity-[var(--bh-opacity-50)] [&[data-state=open]>svg]:rotate-180 [&_svg]:shrink-0 [&_svg]:size-[var(--accordion-icon-size,var(--bh-space-5xl-24))]",
           className
         )}
         {...props}
@@ -129,7 +131,7 @@ function AccordionTrigger({
         <KeyboardArrowDownIcon
           aria-hidden="true"
           data-slot="accordion-chevron"
-          className="pointer-events-none mt-[var(--bh-space-xxs-2)] shrink-0 text-[var(--bh-content-muted)] transition-transform duration-[var(--bh-duration-default)]"
+          className="pointer-events-none mt-[var(--bh-space-xxs-2)] shrink-0 text-[var(--bh-content-muted)] transition-transform duration-[var(--bh-duration-default)] ease-[var(--bh-easing-out)]"
         />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
@@ -147,7 +149,7 @@ function AccordionContent({
       className="overflow-hidden text-[length:var(--bh-text-body-md-regular-font-size)] font-[var(--bh-text-body-md-regular-font-weight)] leading-[var(--bh-text-body-md-regular-line-height)] tracking-[var(--bh-text-body-md-regular-letter-spacing)] text-[var(--bh-content-subtle)] data-[state=closed]:animate-[accordion-up_var(--bh-duration-accordion)_var(--bh-easing-out)] data-[state=open]:animate-[accordion-down_var(--bh-duration-accordion)_var(--bh-easing-out)]"
       {...props}
     >
-      <div dir="auto" className={cn("px-[var(--accordion-padding-x,var(--bh-space-4xl-20))] pt-0 pb-[var(--accordion-padding-y,var(--bh-space-4xl-20))]", className)}>
+      <div dir="auto" className={cn("px-[var(--accordion-padding-x,var(--bh-space-4xl-20))] pt-0 pb-[var(--accordion-title-gap,var(--bh-space-sm-6))]", className)}>
         {children}
       </div>
     </AccordionPrimitive.Content>

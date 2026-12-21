@@ -19,6 +19,9 @@ type CollapsiblePanelProps = CollapsibleContentProps
 
 const Collapsible = CollapsiblePrimitive.Root
 
+const collapsibleMotion =
+  "overflow-hidden data-[state=closed]:animate-[collapsible-up_var(--collapsible-panel-duration,var(--bh-duration-default))_var(--collapsible-panel-easing,var(--bh-easing-out))] data-[state=open]:animate-[collapsible-down_var(--collapsible-panel-duration,var(--bh-duration-default))_var(--collapsible-panel-easing,var(--bh-easing-out))]"
+
 const CollapsibleTrigger = React.forwardRef<
   React.ElementRef<typeof CollapsiblePrimitive.Trigger>,
   CollapsibleTriggerProps
@@ -55,7 +58,7 @@ const CollapsibleTrigger = React.forwardRef<
       </span>
       <KeyboardArrowDownIcon
         aria-hidden="true"
-        className="size-[var(--bh-space-3xl-16)] shrink-0 text-[var(--bh-content-subtle)] transition-transform group-data-[state=open]/collapsible-trigger:rotate-180"
+        className="size-[var(--bh-space-3xl-16)] shrink-0 text-[var(--bh-content-subtle)] transition-transform duration-[var(--collapsible-panel-duration,var(--bh-duration-default))] ease-[var(--collapsible-panel-easing,var(--bh-easing-out))] group-data-[state=open]/collapsible-trigger:rotate-180"
       />
     </CollapsiblePrimitive.Trigger>
   )
@@ -70,7 +73,8 @@ const CollapsibleContent = React.forwardRef<
       data-slot="collapsible-content"
       ref={ref}
       className={cn(
-        "overflow-hidden px-[var(--bh-space-xl-12)] pb-[var(--bh-space-xl-12)] text-start text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-subtle)]",
+        collapsibleMotion,
+        "px-[var(--bh-space-xl-12)] pb-[var(--bh-space-xl-12)] text-start text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-subtle)]",
         className
       )}
       {...props}
@@ -92,10 +96,7 @@ const CollapsiblePanel = React.forwardRef<
     <CollapsiblePrimitive.Content
       data-slot="collapsible-panel"
       ref={ref}
-      className={cn(
-        "overflow-hidden data-[state=closed]:animate-[collapsible-up_var(--collapsible-panel-duration,var(--bh-duration-moderate))_var(--collapsible-panel-easing,var(--bh-easing-emphasized))] data-[state=open]:animate-[collapsible-down_var(--collapsible-panel-duration,var(--bh-duration-moderate))_var(--collapsible-panel-easing,var(--bh-easing-emphasized))]",
-        className
-      )}
+      className={cn(collapsibleMotion, className)}
       {...props}
     />
   )
