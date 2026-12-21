@@ -556,15 +556,15 @@ const codeTokenColors: Record<CodeTokenKind, string | undefined> = {
  */
 export function CodeBlock({
   code,
-  displayCode = code,
+  copyable = true,
   collapsed = false,
   compact = false,
   embedded = false,
   language = "tsx",
 }: {
   code: string
-  /** Omit long embedded media from the preview. The clipboard keeps the full source. */
-  displayCode?: string
+  /** Set to false when the parent toolbar provides its own copy action. */
+  copyable?: boolean
   /** Show only the first lines, clipped; the caller offers the way to expand. */
   collapsed?: boolean
   compact?: boolean
@@ -572,23 +572,20 @@ export function CodeBlock({
   language?: string
 }) {
   const [copied, setCopied] = React.useState(false)
-  const [copyFailed, setCopyFailed] = React.useState(false)
   const codeRef = React.useRef<HTMLElement>(null)
   const lines = React.useMemo(
-    () => splitTokenLines(tokenizeCode(displayCode, language)),
-    [displayCode, language]
+    () => splitTokenLines(tokenizeCode(code, language)),
+    [code, language]
   )
   const singleLine = lines.length === 1
   const numbered = !compact && lines.length > 1
   const gutterWidth = `${String(lines.length).length}ch`
 
   const copyCode = async () => {
-    setCopyFailed(false)
     try {
       await window.navigator.clipboard.writeText(code)
     } catch {
-      if (displayCode !== code) setCopyFailed(true)
-      else if (codeRef.current) window.getSelection()?.selectAllChildren(codeRef.current)
+      if (codeRef.current) window.getSelection()?.selectAllChildren(codeRef.current)
       return
     }
 
@@ -598,29 +595,30 @@ export function CodeBlock({
 
   return (
     <div className="relative min-w-0" dir="ltr">
-      {copyFailed && <p role="status" className="px-4 py-3 pe-14 text-sm">Clipboard blocked. Use Download TSX for the complete file.</p>}
-      <Button
-        aria-label={copied ? "Code copied" : "Copy code"}
-        className={`absolute z-[var(--bh-z-raised)] size-7 bg-[var(--bh-bg-muted)] text-muted-foreground hover:text-foreground [&_svg]:size-4 ${
-          compact && singleLine ? "end-3 top-1/2 -translate-y-1/2" : "end-3 top-3"
-        }`}
-        size="icon-sm"
-        type="button"
-        variant="ghost"
-        onClick={copyCode}
-      >
-        {copied ? <CheckIcon className="!size-4" /> : <ContentCopyIcon className="!size-4" />}
-      </Button>
+      {copyable && (
+        <Button
+          aria-label={copied ? "Code copied" : "Copy code"}
+          className={`absolute z-[var(--bh-z-raised)] size-7 bg-[var(--bh-bg-muted)] text-muted-foreground hover:text-foreground [&_svg]:size-4 ${
+            compact && singleLine ? "end-3 top-1/2 -translate-y-1/2" : "end-3 top-3"
+          }`}
+          size="icon-sm"
+          type="button"
+          variant="ghost"
+          onClick={copyCode}
+        >
+          {copied ? <CheckIcon className="!size-4" /> : <ContentCopyIcon className="!size-4" />}
+        </Button>
+      )}
       <pre
         aria-hidden={collapsed || undefined}
         aria-label="Scrollable code example"
         className={`docs-code-scroll docs-code-font ${collapsed ? "max-h-36 overflow-hidden" : "max-h-[28rem] overflow-auto"} w-full max-w-full bg-muted text-[14px] text-foreground outline-none focus-visible:outline-1 focus-visible:-outline-offset-3 focus-visible:outline-solid focus-visible:outline-[var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring-inset)] ${
           embedded
-            ? "px-5 py-4 pe-12 leading-[26px]"
+            ? "px-5 py-4 leading-[26px]"
             : compact
-              ? `rounded-[var(--bh-radius-3xl-16)] p-3 pe-12 ${singleLine ? "leading-7" : "leading-[26px]"}`
-              : "rounded-[var(--bh-radius-3xl-16)] px-5 py-4 pe-12 leading-[26px]"
-        }`}
+              ? `rounded-[var(--bh-radius-3xl-16)] p-3 ${singleLine ? "leading-7" : "leading-[26px]"}`
+              : "rounded-[var(--bh-radius-3xl-16)] px-5 py-4 leading-[26px]"
+        } ${copyable ? "pe-12" : ""}`}
         dir="ltr"
         tabIndex={collapsed ? -1 : 0}
       >

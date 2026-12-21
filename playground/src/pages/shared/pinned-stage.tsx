@@ -26,7 +26,7 @@ export function PinnedStage({
   return (
     <div
       ref={setStage}
-      className={cn("relative w-full [contain:layout]", className)}
+      className={cn("relative w-full [contain:layout] [&_.bh-popup-motion]:animate-none", className)}
       data-pinned-stage=""
     >
       <PinnedStageContext.Provider value={stage}>
