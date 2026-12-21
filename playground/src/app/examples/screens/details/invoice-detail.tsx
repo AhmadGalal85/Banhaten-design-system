@@ -3,12 +3,13 @@ import {
   EventBusy as EventBusyIcon,
   QrCodeTwo as QrCode2Icon,
   Send as SendIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { CompanyLogo } from "@/components/ui/company-logo"
 import { Divider } from "@/components/ui/divider"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -39,13 +40,13 @@ const rowClass =
 
 export function Screen() {
   return (
-    <div className="flex min-h-full flex-1 items-center justify-center bg-[var(--bh-bg-subtle)]">
+    <div className={`${blockClass} flex min-h-full flex-1 items-center justify-center bg-[var(--bh-bg-subtle)] px-3 py-6`}>
       <article
         aria-label="Invoice C-23877"
-        className="flex w-[592px] flex-col overflow-hidden rounded-[var(--bh-radius-4xl-20)] bg-[var(--bh-bg-subtle)] shadow-[var(--elevation-02)]"
+        className="flex w-[592px] flex-col overflow-hidden rounded-[var(--bh-radius-4xl-20)] bg-[var(--bh-bg-subtle)] shadow-[var(--elevation-02)] max-w-full"
       >
         <div className="flex flex-col overflow-hidden rounded-[var(--bh-radius-3xl-16)] bg-[var(--bh-bg-default)] shadow-[var(--elevation-01)]">
-          <header className="flex items-center gap-[var(--bh-space-xl-12)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-5xl-24)] py-[var(--bh-space-4xl-20)]">
+          <header className="flex items-center gap-[var(--bh-space-xl-12)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-5xl-24)] py-[var(--bh-space-4xl-20)] flex-wrap @max-[40rem]/block:p-4">
             <CompanyLogo logo="logo09" size="xl" />
             <div className="flex min-w-0 flex-1 flex-col">
               <h1 className="m-0 bh-text-heading-xs-medium text-[var(--bh-content-default)]">Blue Ocean Media</h1>
@@ -59,8 +60,8 @@ export function Screen() {
             </div>
           </header>
 
-          <div className="flex flex-col gap-[var(--bh-space-4xl-20)] px-[var(--bh-space-5xl-24)] py-[var(--bh-space-4xl-20)]">
-            <div className="flex gap-[var(--bh-space-5xl-24)]">
+          <div className="flex flex-col gap-[var(--bh-space-4xl-20)] px-[var(--bh-space-5xl-24)] py-[var(--bh-space-4xl-20)] @max-[40rem]/block:p-4">
+            <div className="flex gap-[var(--bh-space-5xl-24)] @max-lg/block:flex-col @max-lg/block:gap-3">
               {parties.map((party) => (
                 <div key={party.label} className="flex min-w-0 flex-1 flex-col gap-[var(--bh-space-xxs-2)]">
                   <span className="bh-text-body-xs-regular text-[var(--bh-content-subtle)]">{party.label}</span>
@@ -74,7 +75,7 @@ export function Screen() {
               ))}
             </div>
 
-            <div role="table" aria-label="Line items" className="flex flex-col">
+            <div role="table" aria-label="Line items" className="flex flex-col @max-xl/block:[&>[role=row]]:grid @max-xl/block:[&>[role=row]]:grid-cols-[1fr_auto_auto] @max-xl/block:[&>[role=row]>:first-child]:col-span-3 @max-xl/block:[&>[role=row]]:gap-y-1">
               <div role="row" className={rowClass}>
                 <span role="columnheader" className="flex-1 bh-text-body-xs-regular text-[var(--bh-content-subtle)]">
                   Description
@@ -108,15 +109,15 @@ export function Screen() {
             </div>
 
             <dl className="m-0 flex flex-col items-end gap-[var(--bh-space-md-8)]">
-              <div className="flex w-[280px] items-end justify-between">
+              <div className="flex w-[280px] items-end justify-between max-w-full">
                 <dt className="bh-text-body-sm-regular text-[var(--bh-content-subtle)]">Subtotal</dt>
                 <dd className="m-0 bh-text-body-sm-medium text-[var(--bh-content-default)]">€8,750.00</dd>
               </div>
-              <div className="flex w-[280px] items-end justify-between">
+              <div className="flex w-[280px] items-end justify-between max-w-full">
                 <dt className="bh-text-body-sm-regular text-[var(--bh-content-subtle)]">VAT (reverse charged)</dt>
                 <dd className="m-0 bh-text-body-sm-medium text-[var(--bh-content-default)]">€0.00</dd>
               </div>
-              <div className="flex w-[280px] items-end justify-between">
+              <div className="flex w-[280px] items-end justify-between max-w-full">
                 <dt className="bh-text-body-sm-medium text-[var(--bh-content-default)]">Total due</dt>
                 <dd className="m-0 bh-text-heading-sm-semibold text-[var(--bh-content-default)]">€8,750.00</dd>
               </div>
@@ -124,16 +125,16 @@ export function Screen() {
 
             <Divider className="w-full" type="dotted" />
 
-            <div className="flex items-center gap-[var(--bh-space-xl-12)]">
+            <div className="flex items-center gap-[var(--bh-space-xl-12)] flex-wrap">
               <div className="flex min-w-0 flex-1 flex-col gap-[var(--bh-space-md-8)]">
                 <span className="bh-text-body-xs-regular text-[var(--bh-content-subtle)]">Scan or open to pay</span>
-                <div className="flex items-center gap-[var(--bh-space-md-8)]">
+                <div className="flex items-center gap-[var(--bh-space-md-8)] flex-wrap">
                   <span className="bh-text-body-lg-medium text-[var(--bh-content-default)]">banha.to/r/c23877</span>
                   <Button inline linkStyle="danger" size="sm" variant="link">
                     Copy
                   </Button>
                 </div>
-                <div className="flex items-center gap-[var(--bh-space-md-8)]">
+                <div className="flex items-center gap-[var(--bh-space-md-8)] flex-wrap">
                   <Badge badgeStyle="light" color="blue" size="sm" type="dot">
                     USDC
                   </Badge>
@@ -144,15 +145,15 @@ export function Screen() {
                 </div>
               </div>
               <div className="flex rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-default)] p-[var(--bh-space-xs-4)]">
-                <QrCode2Icon aria-label="QR code for banha.to/r/c23877" className="size-[var(--bh-space-9xl-64)] text-[var(--bh-content-default)]" role="img" />
+                <QrCode2Icon aria-label="QR code for banha.to/r/c23877" className="size-[var(--bh-space-9xl-64)] text-[var(--bh-content-subtle)]" role="img" />
               </div>
             </div>
           </div>
         </div>
 
-        <footer className="flex items-center gap-[var(--bh-space-md-8)] px-[var(--bh-space-5xl-24)] py-[var(--bh-space-3xl-16)]">
+        <footer className="flex items-center gap-[var(--bh-space-md-8)] px-[var(--bh-space-5xl-24)] py-[var(--bh-space-3xl-16)] flex-wrap @max-[40rem]/block:p-4">
           <EventBusyIcon aria-hidden="true" className="size-[var(--bh-space-3xl-16)] text-[var(--bh-content-danger-default)]" />
-          <span className="flex-1 bh-text-body-xs-regular text-[var(--bh-content-subtle)]">Payment is 12 days late</span>
+          <span className="flex-1 bh-text-body-xs-regular text-[var(--bh-content-subtle)] @max-xl/block:basis-[80%]">Payment is 12 days late</span>
           <Button size="sm" variant="secondary">
             Edit
           </Button>

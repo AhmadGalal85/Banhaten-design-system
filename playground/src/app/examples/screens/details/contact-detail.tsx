@@ -15,7 +15,7 @@ import {
   Tag as TagIcon,
   VitalSigns as VitalSignsIcon,
   Visibility as VisibilityIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { AttributeHeader, AttributeItem, AttributeList } from "@/components/ui/attribute"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
@@ -24,6 +24,7 @@ import { Button } from "@/components/ui/button"
 import { ActivityFeed, type ActivityFeedItemProps } from "@/components/ui/expanded/ActivityFeed"
 import { TabsList, TabsRoot, TabsTrigger } from "@/components/ui/tabs"
 import { Tag } from "@/components/ui/tag"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -31,11 +32,11 @@ export const meta = {
   components: ["Avatar", "Badge", "Button", "Attribute", "Tag", "Tabs", "Activity Feed"],
 }
 
-const gridClass = "items-start grid-cols-3 gap-x-[var(--bh-space-5xl-24)] gap-y-[var(--bh-space-md-8)]"
+const gridClass = "items-start grid-cols-3 @max-4xl/block:grid-cols-2 @max-[22rem]/block:grid-cols-1 gap-x-[var(--bh-space-5xl-24)] gap-y-[var(--bh-space-md-8)]"
 
 function Tags({ items }: { items: string[] }) {
   return (
-    <span className="flex items-center gap-[var(--bh-space-xl-12)] whitespace-nowrap">
+    <span className="flex items-center gap-[var(--bh-space-xl-12)] flex-wrap">
       {items.map((item) => (
         <Tag key={item} size="xs">
           {item}
@@ -115,9 +116,9 @@ export function Screen() {
   const [tab, setTab] = React.useState("activity")
 
   return (
-    <div className="flex min-h-full flex-1 flex-col items-center bg-[var(--bh-bg-default)] py-[var(--bh-space-8xl-48)]">
-      <div className="flex w-[784px] flex-col gap-[var(--bh-space-7xl-40)]">
-        <header className="flex items-center gap-[var(--bh-space-xl-12)]">
+    <div className={`${blockClass} flex min-h-full flex-1 flex-col items-center bg-[var(--bh-bg-default)] py-[var(--bh-space-8xl-48)]`}>
+      <div className="flex w-[784px] flex-col gap-[var(--bh-space-7xl-40)] max-w-full @max-4xl/block:px-6 @max-[40rem]/block:px-4">
+        <header className="flex items-center gap-[var(--bh-space-xl-12)] flex-wrap">
           <Avatar size="xl">
             <AvatarFallback>L</AvatarFallback>
           </Avatar>
@@ -126,7 +127,7 @@ export function Screen() {
             <CheckIcon aria-hidden="true" />
             Subscribed
           </Badge>
-          <div className="ms-auto flex items-center gap-[var(--bh-space-md-8)]">
+          <div className="ms-auto flex items-center gap-[var(--bh-space-md-8)] @max-xl/block:ms-0">
             <Button shape="pill" size="md" variant="secondary">
               Edit contact
             </Button>
@@ -148,7 +149,7 @@ export function Screen() {
             <AttributeItem icon={<CalendarTodayIcon />} label="Created">
               2mo ago
             </AttributeItem>
-            <AttributeItem icon={<TagIcon />} label="ID">
+            <AttributeItem className="@max-lg/block:col-span-full" icon={<TagIcon />} label="ID">
               <Badge badgeStyle="light" color="neutral" size="lg" type="trailing-icon">
                 con_ij4wyajc4wl9…
                 <ContentCopyIcon aria-label="Copy ID" data-icon="inline-end" />
@@ -185,11 +186,11 @@ export function Screen() {
             <div className="border-b border-[var(--bh-border-default)]">
               <TabsList aria-label="Contact history" size="md" variant="underline">
                 <TabsTrigger value="activity">
-                  <VitalSignsIcon aria-hidden="true" className="me-[var(--bh-space-sm-6)] inline-block size-[var(--bh-space-4xl-20)] align-middle" />
+                  <VitalSignsIcon aria-hidden="true" className="me-[var(--bh-space-sm-6)] inline-block size-[18px] align-middle text-[var(--bh-content-muted)]" />
                   Activity
                 </TabsTrigger>
                 <TabsTrigger value="emails">
-                  <MailIcon aria-hidden="true" className="me-[var(--bh-space-sm-6)] inline-block size-[var(--bh-space-4xl-20)] align-middle" />
+                  <MailIcon aria-hidden="true" className="me-[var(--bh-space-sm-6)] inline-block size-[18px] align-middle text-[var(--bh-content-muted)]" />
                   Emails
                 </TabsTrigger>
               </TabsList>

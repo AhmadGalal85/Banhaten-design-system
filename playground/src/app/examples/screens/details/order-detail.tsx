@@ -25,24 +25,22 @@ import {
   Search as SearchIcon,
   Storefront as StorefrontIcon,
   Undo as UndoIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
-import { Sell as SellFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { Sell as SellFilledIcon } from "@nine-thirty-five/material-symbols-react/sharp/500/filled"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Divider } from "@/components/ui/divider"
 import { Breadcrumbs } from "@/components/ui/expanded/Breadcrumbs"
-import { Table, type TableColumn, type TableRowBase } from "@/components/ui/expanded/Table"
+import type { TableColumn, TableRowBase } from "@/components/ui/expanded/Table"
+import { RecordTable } from "../../shared/record-table"
 import { Input } from "@/components/ui/input"
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item"
 import { Progress } from "@/components/ui/progress"
 import {
-  Sidebar,
   SidebarBody,
   SidebarGroup,
-  SidebarHeader,
-  SidebarHeaderWorkspaceSwitch,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
@@ -53,6 +51,7 @@ import { TabsList, TabsRoot, TabsTrigger } from "@/components/ui/tabs"
 import { castPortrait } from "@/lib/portraits"
 
 import { ExampleAppShell } from "../../shared/app-shell"
+import { WorkspaceSidebar } from "../../shared/workspace-sidebar"
 
 export const meta = {
   summary:
@@ -72,8 +71,6 @@ export const meta = {
   ],
 }
 
-const workspaceImage = new URL("../../../../assets/images/art-05.jpg", import.meta.url).href
-
 const topItems = [
   { label: "Dashboard", icon: <DashboardIcon /> },
   { label: "Products", icon: <SellFilledIcon /> },
@@ -91,29 +88,26 @@ const bottomItems = [
 
 function OrderSidebar() {
   return (
-    <Sidebar className="h-auto self-stretch">
-      <SidebarHeader>
-        <div className="flex w-full flex-col gap-[var(--bh-space-md-8)]">
-          <SidebarHeaderWorkspaceSwitch
-            image={<img alt="" className="object-cover" src={workspaceImage} />}
-            label="Banha Ops"
-            searchAction={false}
-          />
-          <Input
-            aria-label="Search"
-            className="w-full"
-            leadingIcon={<SearchIcon />}
-            placeholder="Search"
-            size="sm"
-            variant="soft"
-          />
-        </div>
-      </SidebarHeader>
+    <WorkspaceSidebar
+      label="Banha Ops"
+      searchField={
+        <Input
+          aria-label="Search"
+          className="w-full"
+          hasLabel={false}
+          leadingIcon={<SearchIcon aria-hidden="true" />}
+          placeholder="Search"
+          size="sm"
+          variant="soft"
+        />
+      }
+    >
       <SidebarBody>
-        <SidebarGroup>
+        <SidebarGroup className="py-0">
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton
+                className="font-medium text-[var(--bh-content-default)]"
                 icon={
                   <Avatar size="xs">
                     <AvatarFallback>Happy Mammoth</AvatarFallback>
@@ -134,7 +128,7 @@ function OrderSidebar() {
               <SidebarMenuSub>
                 {salesItems.map((label) => (
                   <SidebarMenuItem key={label}>
-                    <SidebarMenuSubButton active={label === "Orders"} showLine>
+                    <SidebarMenuSubButton active={label === "Orders"} className="[&_[data-slot=sidebar-menu-label]]:ps-7" showLine>
                       {label}
                     </SidebarMenuSubButton>
                   </SidebarMenuItem>
@@ -149,7 +143,7 @@ function OrderSidebar() {
           </SidebarMenu>
         </SidebarGroup>
       </SidebarBody>
-    </Sidebar>
+    </WorkspaceSidebar>
   )
 }
 
@@ -251,18 +245,18 @@ export function Screen() {
     <ExampleAppShell sidebar={<OrderSidebar />}>
       <div className="flex flex-1 flex-col bg-[var(--bh-bg-subtle)] py-[var(--bh-space-md-8)] pe-[var(--bh-space-md-8)]">
         <main className="flex flex-1 flex-col overflow-hidden rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)]">
-          <div className="flex items-center justify-between gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-5xl-24)] py-[var(--bh-space-xl-12)]">
+          <div className="flex items-center justify-between gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-5xl-24)] py-[var(--bh-space-xl-12)] flex-wrap @max-[40rem]/block:px-4">
             <div className="flex items-center gap-[var(--bh-space-md-8)]">
-              <ReceiptLongIcon aria-hidden="true" className="size-[var(--bh-space-4xl-20)] text-[var(--bh-content-subtle)]" />
+              <ReceiptLongIcon aria-hidden="true" className="size-[18px] text-[var(--bh-content-subtle)]" />
               <Breadcrumbs
                 items={[
-                  { label: "Orders", href: "#" },
+                  { label: "Orders" },
                   { label: "UK#2337", current: true },
                 ]}
                 separator="chevron"
               />
             </div>
-            <div className="flex items-center gap-[var(--bh-space-md-8)]">
+            <div className="flex items-center gap-[var(--bh-space-md-8)] flex-wrap">
               <Button aria-label="More actions" size="icon-sm" variant="ghost">
                 <MoreHorizIcon />
               </Button>
@@ -284,7 +278,7 @@ export function Screen() {
             </div>
           </div>
 
-          <div className="flex gap-[var(--bh-space-8xl-48)] px-[var(--bh-space-6xl-32)] py-[var(--bh-space-5xl-24)]">
+          <div className="flex gap-[var(--bh-space-8xl-48)] px-[var(--bh-space-6xl-32)] py-[var(--bh-space-5xl-24)] @max-6xl/block:flex-col @max-6xl/block:gap-6 @max-[40rem]/block:p-4">
             <div className="flex min-w-0 flex-1 flex-col gap-[var(--bh-space-5xl-24)]">
               <div className="flex flex-col gap-[var(--bh-space-xs-4)]">
                 <div className="flex items-center gap-[var(--bh-space-md-8)]">
@@ -309,7 +303,7 @@ export function Screen() {
                     <ItemDescription>1 of 3 checks complete · ETA Mar 8, 10:18 AM</ItemDescription>
                   </ItemContent>
                   <ItemActions>
-                    <ChevronRightIcon aria-hidden="true" className="size-[var(--bh-space-4xl-20)] text-[var(--bh-content-subtle)]" />
+                    <ChevronRightIcon aria-hidden="true" className="size-[18px] text-[var(--bh-content-subtle)]" />
                   </ItemActions>
                 </Item>
                 <div className="flex items-center gap-[var(--bh-space-md-8)]">
@@ -339,13 +333,25 @@ export function Screen() {
               <Divider className="w-full" />
 
               <section aria-label="Items" className="flex flex-col gap-[var(--bh-space-md-8)]">
-                <div className="flex items-center gap-[var(--bh-space-md-8)]">
+                <div className="flex items-center gap-[var(--bh-space-md-8)] flex-wrap">
                   <h2 className="m-0 bh-text-body-xs-semibold text-[var(--bh-content-default)]">Items</h2>
                   <Badge badgeStyle="light" color="neutral" size="sm">
                     5
                   </Badge>
                 </div>
-                <Table columns={lineColumns} framed={false} minWidth={0} rows={lineRows} size="sm" />
+                <RecordTable
+                  columns={lineColumns}
+                  compact
+                  framed={false}
+                  rows={lineRows}
+                  size="sm"
+                  summarize={(row) => ({
+                    title: row.name,
+                    caption: row.sku,
+                    value: "£69.99",
+                    details: [["Quantity", 1], ["Unit cost", "£69.99"], ["Discount", "0%"]],
+                  })}
+                />
               </section>
 
               <div className="flex flex-col gap-[var(--bh-space-md-8)] px-[var(--bh-space-xl-12)]">
@@ -357,8 +363,8 @@ export function Screen() {
               </div>
             </div>
 
-            <aside aria-label="Order details" className="flex w-[300px] shrink-0 flex-col gap-[var(--bh-space-4xl-20)]">
-              <TabsRoot className="self-start" onValueChange={setTab} value={tab}>
+            <aside aria-label="Order details" className="flex w-[300px] shrink-0 flex-col gap-[var(--bh-space-4xl-20)] @max-6xl/block:w-full">
+              <TabsRoot className="self-start max-w-full" onValueChange={setTab} value={tab}>
                 <TabsList aria-label="Order panels" size="sm" variant="segment">
                   <TabsTrigger value="details">Details</TabsTrigger>
                   <TabsTrigger value="timeline">Timeline</TabsTrigger>

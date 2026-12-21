@@ -1,10 +1,11 @@
 import * as React from "react"
-import { Check as CheckIcon, MoreHoriz as MoreHorizIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { Check as CheckIcon, MoreHoriz as MoreHorizIcon } from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { TabsList, TabsRoot, TabsTrigger } from "@/components/ui/tabs"
 import { castPortrait } from "@/lib/portraits"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -50,8 +51,8 @@ export function Screen() {
   const [decision, setDecision] = React.useState<"pending" | "approved" | "declined">("pending")
 
   return (
-    <div className="flex min-h-full flex-1 flex-col items-center bg-[var(--bh-bg-default)] py-[var(--bh-space-8xl-48)]">
-      <div className="flex w-[560px] flex-col gap-[var(--bh-space-7xl-40)]">
+    <div className={`${blockClass} flex min-h-full flex-1 flex-col items-center bg-[var(--bh-bg-default)] py-[var(--bh-space-8xl-48)]`}>
+      <div className="flex w-[560px] flex-col gap-[var(--bh-space-7xl-40)] max-w-full">
         <div className="flex flex-col gap-[var(--bh-space-3xl-16)]">
           <div className="relative h-[152px]">
             <div className="h-[112px] rounded-[var(--bh-radius-3xl-16)] bg-[var(--bh-bg-accent-rose-subtle)]" />
@@ -59,7 +60,7 @@ export function Screen() {
               <AvatarImage alt="Seif Mansour" src={castPortrait("Seif Mahmoud")} />
             </Avatar>
           </div>
-          <div className="flex flex-col gap-[var(--bh-space-xl-12)] px-[var(--bh-space-6xl-32)]">
+          <div className="flex flex-col gap-[var(--bh-space-xl-12)] px-[var(--bh-space-6xl-32)] @max-lg/block:px-4">
             <div className="flex flex-col gap-[var(--bh-space-xs-4)]">
               <h1 className="m-0 bh-text-heading-xs-medium text-[var(--bh-content-default)]">Seif Mansour</h1>
               <p className="m-0 flex gap-[var(--bh-space-xl-12)] bh-text-body-sm-regular text-[var(--bh-content-subtle)]">
@@ -79,7 +80,7 @@ export function Screen() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-[var(--bh-space-6xl-32)] px-[var(--bh-space-6xl-32)]">
+        <div className="flex flex-col gap-[var(--bh-space-6xl-32)] px-[var(--bh-space-6xl-32)] @max-lg/block:px-4">
           <TabsRoot onValueChange={setTab} value={tab}>
             <div className="border-b border-[var(--bh-border-default)]">
               <TabsList aria-label="Contractor sections" size="md" variant="underline">

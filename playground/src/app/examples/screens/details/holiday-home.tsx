@@ -10,13 +10,14 @@ import {
   Star as StarIcon,
   ThumbDown as ThumbDownIcon,
   ThumbUp as ThumbUpIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+} from "@nine-thirty-five/material-symbols-react/sharp/500"
 
 import { Button } from "@/components/ui/button"
 import { RangeCalendar } from "@/components/ui/date-picker"
 import { Input } from "@/components/ui/input"
 import { StatusDot } from "@/components/ui/status-dot"
 import { Tag } from "@/components/ui/tag"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -37,19 +38,29 @@ const facts = [
 ]
 
 const cardClass =
-  "flex flex-col rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-5xl-24)]"
+  "flex flex-col rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[var(--bh-space-5xl-24)] @max-md/block:p-3"
 
 const stay = { from: new Date(2050, 6, 15), to: new Date(2050, 7, 23) }
 
 export function Screen() {
+  const availability = React.useRef<HTMLElement>(null)
+  const [singleMonth, setSingleMonth] = React.useState(false)
+  React.useLayoutEffect(() => {
+    const node = availability.current
+    if (!node) return
+    const observer = new ResizeObserver(([entry]) => setSingleMonth(entry.contentRect.width < 660))
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+
   const [listName, setListName] = React.useState("Summer 2027")
   const [lists, setLists] = React.useState(["Beach", "Family", "July"])
   const [vote, setVote] = React.useState<"up" | "down" | null>(null)
 
   return (
-    <div className="flex min-h-full flex-1 items-start gap-[var(--bh-space-4xl-20)] bg-[var(--bh-bg-subtle)] p-[var(--bh-space-4xl-20)]">
-      <main className={`${cardClass} w-[980px] gap-[var(--bh-space-6xl-32)]`}>
-        <div className="flex items-center justify-between">
+    <div className={`${blockClass} flex flex-wrap min-h-full flex-1 items-start gap-[clamp(10px,2%,20px)] bg-[var(--bh-bg-subtle)] p-[var(--bh-space-4xl-20)]`}>
+      <main className={`${cardClass} min-w-0 flex-[2_1_780px] gap-[var(--bh-space-6xl-32)]`}>
+        <div className="flex items-center justify-between flex-wrap gap-2">
           <h1 className="m-0 bh-text-heading-md-semibold text-[var(--bh-content-default)]">Sea-view chalet</h1>
           <div className="flex items-center gap-[var(--bh-space-xl-12)]">
             <Button size="md">Superhost</Button>
@@ -59,11 +70,11 @@ export function Screen() {
           </div>
         </div>
 
-        <dl className="m-0 flex">
+        <dl className="m-0 flex @max-xl/block:flex-wrap @max-xl/block:gap-y-3">
           {metrics.map((metric) => (
             <div
               key={metric.label}
-              className="flex flex-1 flex-col gap-[var(--bh-space-sm-6)] border-s border-[var(--bh-border-default)] px-[var(--bh-space-6xl-32)] py-[var(--bh-space-xl-12)]"
+              className="flex flex-1 flex-col gap-[var(--bh-space-sm-6)] border-s border-[var(--bh-border-default)] px-[var(--bh-space-6xl-32)] py-[var(--bh-space-xl-12)] @max-xl/block:px-3 @max-md/block:min-w-[95px] @max-md/block:px-2"
             >
               <dt className="bh-text-body-xs-medium text-[var(--bh-content-subtle)]">{metric.label}</dt>
               <dd className="m-0 bh-text-heading-md-semibold text-[var(--bh-content-default)]">{metric.value}</dd>
@@ -73,14 +84,14 @@ export function Screen() {
 
         <section aria-label="About the place" className="flex flex-col gap-[var(--bh-space-xl-12)]">
           <h2 className="m-0 bh-text-heading-xs-semibold text-[var(--bh-content-default)]">About the place</h2>
-          <div className="flex gap-[var(--bh-space-5xl-24)]">
+          <div className="flex gap-[var(--bh-space-5xl-24)] @max-3xl/block:flex-col">
             <p className="m-0 flex-1 whitespace-pre-line bh-text-body-md-regular text-[var(--bh-content-subtle)]">
               {"• Two bedrooms and a living room with a sea view\n• Three minutes on foot to the beach in Ras El Bar\n• Kitchen, washing machine and fast Wi-Fi"}
             </p>
-            <ul className="m-0 flex w-[454px] list-none flex-col gap-[var(--bh-space-sm-6)] border-s border-[var(--bh-border-default)] p-0 ps-[var(--bh-space-4xl-20)]">
+            <ul className="m-0 flex min-w-0 flex-1 @max-3xl/block:border-s-0 @max-3xl/block:ps-0 list-none flex-col gap-[var(--bh-space-sm-6)] border-s border-[var(--bh-border-default)] p-0 ps-[var(--bh-space-4xl-20)]">
               {facts.map((fact) => (
                 <li key={fact.text} className="flex items-center gap-[var(--bh-space-sm-6)]">
-                  <fact.icon aria-hidden="true" className="size-[var(--bh-space-4xl-20)] text-[var(--bh-content-subtle)]" />
+                  <fact.icon aria-hidden="true" className="size-[18px] shrink-0 text-[var(--bh-content-subtle)]" />
                   <span className="bh-text-body-md-regular text-[var(--bh-content-subtle)]">{fact.text}</span>
                 </li>
               ))}
@@ -90,15 +101,16 @@ export function Screen() {
 
         <section
           aria-label="Availability"
-          className="flex items-start gap-[var(--bh-space-6xl-32)] rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-subtle)] p-[var(--bh-space-5xl-24)]"
+            ref={availability}
+          className="flex items-start gap-[var(--bh-space-6xl-32)] rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-subtle)] p-[var(--bh-space-5xl-24)] flex-wrap @max-md/block:gap-4 @max-md/block:border-0 @max-md/block:p-0"
         >
           <RangeCalendar
             defaultValue={stay}
-            displayMonth={new Date(2050, 6, 1)}
+            className="max-w-full"
             showToday={false}
-            type="double"
+            type={singleMonth ? "single" : "double"}
           />
-          <div className="flex min-w-0 flex-1 flex-col items-start gap-[var(--bh-space-3xl-16)]">
+          <div className="flex min-w-0 flex-1 flex-col items-start gap-[var(--bh-space-3xl-16)] min-w-[175px]">
             <div className="flex flex-col gap-[var(--bh-space-xxs-2)]">
               <h2 className="m-0 bh-text-heading-xs-semibold text-[var(--bh-content-default)]">Availability</h2>
               <p className="m-0 bh-text-body-md-regular text-[var(--bh-content-subtle)]">
@@ -127,8 +139,8 @@ export function Screen() {
         </section>
       </main>
 
-      <aside aria-label="Booking" className="flex w-[400px] flex-col gap-[var(--bh-space-3xl-16)]">
-        <section className={`${cardClass} gap-[var(--bh-space-5xl-24)]`}>
+      <aside aria-label="Booking" className="flex min-w-0 flex-[1_1_350px] @max-6xl/block:grid @max-6xl/block:grid-cols-2 @max-3xl/block:grid-cols-1 flex-col gap-[var(--bh-space-3xl-16)]">
+        <section className={`${cardClass} gap-[var(--bh-space-5xl-24)] @min-3xl/block:@max-6xl/block:row-span-2`}>
           <div className="flex flex-col gap-[var(--bh-space-md-8)]">
             <h2 className="m-0 bh-text-heading-sm-semibold text-[var(--bh-content-default)]">Want to book this chalet?</h2>
             <p className="m-0 bh-text-body-md-regular text-[var(--bh-content-subtle)]">
@@ -148,8 +160,8 @@ export function Screen() {
 
         <section className={`${cardClass} gap-[var(--bh-space-lg-10)]`}>
           <h2 className="m-0 bh-text-body-md-semibold text-[var(--bh-content-default)]">Saved to your trips!</h2>
-          <div className="flex items-center gap-[var(--bh-space-5xl-24)]">
-            <p className="m-0 flex-1 bh-text-body-md-regular text-[var(--bh-content-subtle)]">
+          <div className="flex items-center gap-[var(--bh-space-5xl-24)] flex-wrap @max-md/block:gap-3">
+            <p className="m-0 flex-1 bh-text-body-md-regular text-[var(--bh-content-subtle)] min-w-[125px]">
               Was this listing accurate? Your answer helps other travellers.
             </p>
             <div className="flex items-center gap-[var(--bh-space-xl-12)]">

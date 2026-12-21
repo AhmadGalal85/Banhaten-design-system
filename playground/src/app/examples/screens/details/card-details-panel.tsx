@@ -11,6 +11,7 @@ import { Select, SelectMenuItem } from "@/components/ui/select"
 import { TabsList, TabsRoot, TabsTrigger } from "@/components/ui/tabs"
 import { ToggleField } from "@/components/ui/toggle"
 import { castPortrait } from "@/lib/portraits"
+import { blockClass } from "../../shared/block"
 
 export const meta = {
   summary:
@@ -72,14 +73,14 @@ export function Screen() {
   const [limit, setLimit] = React.useState("€ 5,000")
 
   return (
-    <div className="flex min-h-full flex-1 items-center justify-center bg-[var(--bh-bg-subtle)]">
+    <div className={`${blockClass} flex min-h-full flex-1 items-center justify-center bg-[var(--bh-bg-subtle)] px-3 py-6`}>
       <section
         aria-label="Card details"
-        className="flex w-[540px] flex-col overflow-hidden rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] shadow-[var(--elevation-03)]"
+        className="flex w-[540px] flex-col overflow-hidden rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] shadow-[var(--elevation-03)] max-w-full"
       >
-        <header className="flex items-center gap-[var(--bh-space-xl-12)] px-[var(--bh-space-5xl-24)] pb-[var(--bh-space-xl-12)] pt-[var(--bh-space-5xl-24)]">
+        <header className="flex items-center gap-[var(--bh-space-xl-12)] px-[var(--bh-space-5xl-24)] pb-[var(--bh-space-xl-12)] pt-[var(--bh-space-5xl-24)] flex-wrap @max-[40rem]/block:p-4">
           <PaymentIcon size="lg" type="visa" />
-          <div className="flex min-w-0 flex-1 flex-col">
+          <div className="flex min-w-0 flex-1 flex-col min-w-[136px]">
             <h1 className="m-0 bh-text-heading-sm-medium text-[var(--bh-content-default)]">Main</h1>
             <p className="m-0 bh-text-body-sm-regular text-[var(--bh-content-subtle)]">
               Account card · •••• 2502
@@ -103,10 +104,10 @@ export function Screen() {
           </div>
         </TabsRoot>
 
-        <div className="flex flex-col gap-[var(--bh-space-5xl-24)] px-[var(--bh-space-5xl-24)] pb-[var(--bh-space-6xl-32)] pt-[var(--bh-space-5xl-24)]">
+        <div className="flex flex-col gap-[var(--bh-space-5xl-24)] px-[var(--bh-space-5xl-24)] pb-[var(--bh-space-6xl-32)] pt-[var(--bh-space-5xl-24)] @max-[40rem]/block:p-4">
           <div className="flex flex-col gap-[var(--bh-space-xs-4)]">
             <span className="bh-text-body-sm-regular text-[var(--bh-content-subtle)]">Balance</span>
-            <div className="flex items-end justify-between">
+            <div className="flex items-end justify-between flex-wrap gap-2">
               <p className="m-0 bh-text-heading-xl-medium text-[var(--bh-content-default)]">
                 <span className="text-[var(--bh-content-muted)]">€ </span>
                 21,140
@@ -178,7 +179,7 @@ export function Screen() {
                 ))}
               </Select>
             </div>
-            <div className="flex items-center gap-[var(--bh-space-xl-12)]">
+            <div className="flex items-center gap-[var(--bh-space-xl-12)] @max-md/block:flex-col @max-md/block:items-stretch">
               <span className="shrink-0 bh-text-body-xs-regular text-[var(--bh-content-subtle)]">
                 € 1,240.50 spent this month
               </span>
