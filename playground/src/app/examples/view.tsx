@@ -2,13 +2,13 @@ import * as React from "react"
 
 import { useDocumentMode } from "../app-mode"
 import { AppearanceContext, readAppearance } from "../appearance"
-import { getExample, starterIds } from "./catalog"
+import { getExample } from "./catalog"
 import { ExampleCanvas } from "./example-frame"
 import type { ExampleCategoryId } from "./types"
 
 /**
- * #example-view/<category>/<id>: one example alone at its native size, with
- * no docs chrome. Used by "Open full screen" and by visual review captures.
+ * #example-view/<category>/<id>: one example alone at the available width, with
+ * no docs chrome. Used by standalone links and visual review captures.
  * Uses the same committed appearance and language settings as the playground.
  */
 export default function ExampleViewPage({ hash }: { hash: string }) {
@@ -27,21 +27,14 @@ export default function ExampleViewPage({ hash }: { hash: string }) {
     )
   }
 
-  const responsive = starterIds.includes(meta.id)
   return (
     <div
-      className={
-        meta.frame === "desktop"
-          ? (responsive ? "min-h-screen w-full bg-background" : "min-h-screen w-max bg-background")
-          : "flex min-h-screen w-full items-start justify-center bg-[var(--bh-bg-subtle)] p-8"
-      }
+      className={meta.frame === "desktop" ? "min-h-screen bg-background" : "flex min-h-screen items-center justify-center bg-[var(--bh-bg-subtle)]"}
       data-example-view={meta.id}
     >
-      <div className={meta.frame === "mobile" ? "overflow-hidden rounded-[44px] border border-border" : undefined}>
-        <AppearanceContext.Provider value={settings}>
-          <ExampleCanvas key={meta.id} meta={meta} responsive={responsive} />
-        </AppearanceContext.Provider>
-      </div>
+      <AppearanceContext.Provider value={settings}>
+        <ExampleCanvas key={meta.id} meta={meta} size="viewport" />
+      </AppearanceContext.Provider>
     </div>
   )
 }

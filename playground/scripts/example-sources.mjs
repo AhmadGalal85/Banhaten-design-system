@@ -8,12 +8,26 @@ const examples = path.join(playground, "src/app/examples")
 const screenRoot = path.join(examples, "screens")
 const registryFile = path.resolve(playground, "../registry/index.json")
 const helpers = new Map([
+  ["@/lib/brands/account-logos", path.join(playground, "src/lib/brands/account-logos.ts")],
   ["@/lib/portraits", path.join(playground, "src/lib/portraits.ts")],
+  ["../../shared/settings-menu", path.join(examples, "shared/settings-menu.tsx")],
+  ["../../shared/record-table", path.join(examples, "shared/record-table.tsx")],
+  ["../../shared/block", path.join(examples, "shared/block.tsx")],
+  ["./block", path.join(examples, "shared/block.tsx")],
+  ["../../shared/responsive-shell", path.join(examples, "shared/responsive-shell.tsx")],
+  ["./responsive-shell", path.join(examples, "shared/responsive-shell.tsx")],
   ["../../shared/app-shell", path.join(examples, "shared/app-shell.tsx")],
+  ["./app-shell", path.join(examples, "shared/app-shell.tsx")],
+  ["./record-table", path.join(examples, "shared/record-table.tsx")],
+  ["../../shared/clinic-dashboard", path.join(examples, "shared/clinic-dashboard.tsx")],
+  ["../../shared/workspace-sidebar", path.join(examples, "shared/workspace-sidebar.tsx")],
+  ["./workspace-sidebar", path.join(examples, "shared/workspace-sidebar.tsx")],
+  ["../../shared/season-sidebar", path.join(examples, "shared/season-sidebar.tsx")],
+  ["../../shared/quota-sidebar", path.join(examples, "shared/quota-sidebar.tsx")],
   ["../../shared/google-mark", path.join(examples, "shared/google-mark.tsx")],
 ])
 const iconPackage = "@nine-thirty-five/material-symbols-react"
-const mediaRoots = ["src/assets/avatars", "src/assets/images", "src/app/examples/assets"].map(
+const mediaRoots = ["src/assets/avatars", "src/assets/images", "src/app/examples/assets", "src/lib/brands"].map(
   (dir) => path.join(playground, dir) + path.sep
 )
 
@@ -96,7 +110,9 @@ function bundle(file, { components, owners }) {
     }
     function collectAttributes(node) {
       if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
-        const tag = node.tagName.getText(ast)
+        const name = node.tagName.getText(ast)
+        // RecordTable forwards its table props to the registry Table.
+        const tag = name === "RecordTable" ? "Table" : name
         for (const prop of node.attributes.properties) {
           if (!ts.isJsxAttribute(prop)) continue
           attributes.add(prop.name.getText(ast))
@@ -107,7 +123,7 @@ function bundle(file, { components, owners }) {
     }
     collectAttributes(ast)
     const body = code.slice(start).trim()
-      .replace(/new URL\(\s*["']([^"']+\.(?:jpg|png))["'],\s*import\.meta\.url\s*\)\.href/g,
+      .replace(/new URL\(\s*["']([^"']+\.(?:jpg|png|svg))["'],\s*import\.meta\.url\s*\)\.href/g,
         (_, rel) => media(path.resolve(path.dirname(src), rel)))
     if (/import\.meta|src=["']\/|GapMarker|Missing component/.test(body)) {
       throw new Error("Unresolved preview dependency in " + src)
@@ -134,6 +150,9 @@ function bundle(file, { components, owners }) {
     }
   }
   const lines = ['"use client"', ""]
+  const unreleased = [...preview].sort()
+  // Keep the version note in the copied TSX.
+  if (unreleased.length) lines.push(`// Requires a Banhaten build with these unreleased APIs: ${unreleased.join(", ")}.`, "")
   if (/\bReact\./.test(body)) lines.push('import * as React from "react"')
   for (const [specifier, names] of imports) {
     lines.push(`import { ${[...names].join(", ")} } from "${specifier}"`)
@@ -143,7 +162,7 @@ function bundle(file, { components, owners }) {
   if (assets.size) {
     lines.push("function getExampleMedia() {", "  return [")
     for (const src of assets.keys()) {
-      const mime = src.endsWith(".png") ? "image/png" : "image/jpeg"
+      const mime = src.endsWith(".svg") ? "image/svg+xml" : src.endsWith(".png") ? "image/png" : "image/jpeg"
       lines.push(`    "data:${mime};base64,${fs.readFileSync(src, "base64")}",`)
     }
     lines.push("  ]", "}", "")
@@ -152,7 +171,7 @@ function bundle(file, { components, owners }) {
     source: lines.join("\n"),
     components: [...ids].sort(),
     packages: icons && !iconsIncluded ? [iconPackage] : [],
-    unreleased: [...preview].sort(),
+    unreleased,
     assetCount: assets.size,
   }
 }

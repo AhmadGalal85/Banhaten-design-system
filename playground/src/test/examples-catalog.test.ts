@@ -52,12 +52,11 @@ it("pairs each kept original with the variation listed before it", () => {
   }
 })
 
-it("routes every examples link to the one Examples page", () => {
-  expect(getPageFromHash("#examples")).toBe("examples")
-  expect(getPageFromHash("#examples-dashboards")).toBe("examples")
-  expect(getPageFromHash("#examples-mobile")).toBe("examples")
-  expect(getPageFromHash("#examples-dashboards-clinic-dashboard")).toBe("examples")
-  expect(getPageFromHash("#examples-elements-team-goals")).toBe("examples")
-  expect(getPageFromHash("#examples-cards")).toBe("examples")
+it("opens Blocks for new links and existing example bookmarks", () => {
+  for (const prefix of ["#blocks", "#examples"]) {
+    for (const suffix of ["", "-dashboards", "-mobile", "-dashboards-clinic-dashboard", "-elements-team-goals", "-cards"]) {
+      expect(getPageFromHash(prefix + suffix)).toBe("blocks")
+    }
+  }
   expect(getExample("dashboards", "clinic-dashboard")?.figma.node).toBe("7836:46624")
 })

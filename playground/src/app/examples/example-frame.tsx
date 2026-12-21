@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils"
 
 import { AppearanceContext } from "../appearance"
 import { loadExampleScreen, starterIds, type ExampleModule } from "./catalog"
+import { previewSize } from "./categories"
 import type { ExampleMeta } from "./types"
 
 /** Loads a screen module once and suspends until it is ready. */
@@ -22,82 +23,66 @@ function getLazyScreen(meta: ExampleMeta) {
   return Lazy
 }
 
-/**
- * The screen at its native size: a 1440 desktop window, a 402 phone, or a
- * card on a padded canvas. Wrap it in ScaledFrame to fit narrower columns.
- */
-export function ExampleCanvas({ meta, bare = false, responsive = false }: {
+/** The gallery and standalone view reflow at the available width. Cover and
+ * film compositions keep the original artboard dimensions. */
+export function ExampleCanvas({ meta, bare = false, size = "native" }: {
   meta: ExampleMeta
   bare?: boolean
-  responsive?: boolean
+  size?: "native" | "responsive" | "viewport"
 }) {
   const settings = React.useContext(AppearanceContext)
   const language = starterIds.includes(meta.id) ? settings.language : "en"
   const Screen = getLazyScreen(meta)
-  const fallback = (
-    <div
-      aria-hidden="true"
-      className="h-full min-h-64 w-full animate-pulse bg-[var(--bh-bg-subtle)]"
-    />
+  const { width, height } = previewSize(meta)
+  const native = size === "native"
+  const content = (
+    <React.Suspense fallback={
+      <div aria-hidden="true" className="w-full animate-pulse bg-[var(--bh-bg-subtle)]" style={{ minHeight: height }} />
+    }>
+      <Screen language={language} />
+    </React.Suspense>
   )
 
-  // Gallery tiles show a card on their own surface, without the padded canvas.
-  if (meta.frame === "card" && bare) {
-    return (
-      <div className="w-max" data-example-id={meta.id}>
-        <React.Suspense fallback={fallback}>
-          <Screen language={language} />
-        </React.Suspense>
-      </div>
-    )
-  }
-
   if (meta.frame === "card") {
+    const card = (
+      <div data-example-id={meta.id} className="w-full min-w-0" style={native ? { width } : { maxWidth: width }}>
+        {content}
+      </div>
+    )
+    if (bare) return card
     return (
       <div
-        className="flex min-h-[28rem] w-full items-center justify-center bg-[var(--bh-bg-subtle)] p-[var(--bh-space-6xl-32,32px)]"
+        className={cn(
+          "flex min-h-[28rem] w-full items-center justify-center p-[clamp(12px,4%,32px)]",
+          meta.kind === "original" || meta.id === "refund-status" ? "bg-[var(--bh-bg-default)]" : "bg-[var(--bh-bg-subtle)]"
+        )}
         data-example-canvas="card"
-        data-example-id={meta.id}
       >
-        <React.Suspense fallback={fallback}>
-          <Screen language={language} />
-        </React.Suspense>
+        {card}
       </div>
     )
   }
 
-  if (meta.frame === "mobile") {
-    return (
-      <div
-        className="relative flex flex-col overflow-hidden bg-background text-foreground"
-        data-example-canvas="mobile"
-        data-example-id={meta.id}
-        style={{ height: meta.figma.height, width: meta.figma.width }}
-      >
-        <React.Suspense fallback={fallback}>
-          <Screen language={language} />
-        </React.Suspense>
-      </div>
-    )
-  }
+  const phone = meta.frame === "mobile"
+  const dimensions = native
+    ? { width, minHeight: height, height: phone ? height : undefined }
+    : {
+        width: "100%",
+        maxWidth: phone ? width : undefined,
+        minHeight: phone ? height : size === "viewport" ? "100svh" : Math.min(height, 800),
+      }
 
   return (
     <div
-      className="relative flex flex-col bg-background text-foreground"
-      data-example-canvas="desktop"
+      className={cn("relative flex min-w-0 flex-col text-foreground", !phone && "bg-background")}
+      data-example-canvas={meta.frame}
       data-example-id={meta.id}
       lang={language}
-      style={responsive ? { minHeight: "100svh", width: "100%" } : { minHeight: meta.figma.height, width: meta.figma.width }}
+      style={dimensions}
     >
-      <React.Suspense fallback={fallback}>
-        <Screen language={language} />
-      </React.Suspense>
+      {content}
     </div>
   )
-}
-
-export function nativeWidth(meta: ExampleMeta) {
-  return meta.frame === "card" ? 720 : meta.figma.width
 }
 
 /**
@@ -170,7 +155,7 @@ export function WhenVisible({
   minHeight,
 }: {
   children: React.ReactNode
-  minHeight: number
+  minHeight: React.CSSProperties["minHeight"]
 }) {
   const ref = React.useRef<HTMLDivElement>(null)
   const [visible, setVisible] = React.useState(false)

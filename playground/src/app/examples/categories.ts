@@ -114,7 +114,6 @@ export const exampleSeeds: ExampleMeta[] = [
     ["holiday-home", "Holiday home for rent", "7836:57224", 1440, 900, "Details & records"],
   ]),
   ...seeds("settings", "desktop", [
-    ["account-preferences", "Edit account settings", "7836:30812", 1440, 900, "Settings"],
     ["profile-settings", "Profile settings", "7836:30812", 1440, 1085, "Settings"],
     ["notification-settings", "Notification settings", "7836:42795", 1440, 1024, "Settings"],
     ["organization-settings", "Organization settings", "7877:8865", 1440, 1060, "Settings"],
@@ -123,9 +122,8 @@ export const exampleSeeds: ExampleMeta[] = [
     ["credits-settings-empty", "Credits settings · empty", "7882:14410", 1440, 1368, "Settings"],
   ]),
   ...seeds("forms", "desktop", [
-    ["clinic-patient-sign-in", "Clinic patient sign-in", "7819:157877", 1440, 900, "Sign-in & forms"],
+    ["sign-in", "Sign in", "7819:157877", 1440, 900, "Sign-in & forms"],
     ["create-a-project", "Create a project", "7836:32558", 1440, 1024, "Sign-in & forms"],
-    ["create-an-event", "Create an event", "7836:55434", 1449, 1063, "Sign-in & forms"],
     ["clinic-appointment-booking", "Clinic appointment booking", "7940:18216", 1449, 1024, "Sign-in & forms"],
     ["visa-application-submitted", "Visa application submitted", "7836:26414", 1440, 900, "Sign-in & forms"],
     ["add-people-to-a-channel", "Add people to a channel", "7940:18451", 1440, 1024, "Sign-in & forms"],
@@ -139,7 +137,6 @@ export const exampleSeeds: ExampleMeta[] = [
     ["onboarding-cards", "Onboarding cards", "7877:20496", 1440, 1140, "Onboarding"],
   ]),
   ...seeds("ai", "desktop", [
-    ["agent-team-brief", "Agent team brief", "7877:9635", 1440, 1320, "AI & agents"],
     ["agent-run-plan-step", "Agent run · plan step open", "7877:15884", 1440, 900, "AI & agents"],
     ["agent-run-search-step", "Agent run · search step open", "7877:15669", 1440, 900, "AI & agents"],
     ["agent-run-approval", "Agent run · approval needed", "7877:15454", 1440, 900, "AI & agents"],
@@ -153,7 +150,6 @@ export const exampleSeeds: ExampleMeta[] = [
     ["pharmacy-delivery-tracker", "Pharmacy delivery tracker", "7836:57403", 402, 874, "Mobile"],
     ["order-tracking-mobile", "Order tracking", "7836:57408", 402, 874, "Mobile", "original"],
     ["virtual-travel-card", "Virtual travel card", "7836:57595", 402, 874, "Mobile"],
-    ["card-wallet", "Card wallet", "7836:57596", 402, 874, "Mobile", "original"],
     ["daily-water-goal", "Daily water goal sheet", "7819:149134", 402, 874, "Mobile"],
     ["why-rest-matters", "Why rest matters", "7819:149135", 416, 867, "Mobile", "original"],
   ]),
@@ -242,10 +238,4 @@ export function previewSize(meta: ExampleMeta): { width: number; height: number 
     return { height, width }
   }
   return { height: meta.figma.height, width: meta.figma.width }
-}
-
-export const figmaFileKey = "LVAWtr5A5oEcAvsBmk6vdt"
-
-export function figmaUrl(node: string) {
-  return `https://www.figma.com/design/${figmaFileKey}/?node-id=${node.replace(":", "-")}`
 }
