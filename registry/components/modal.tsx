@@ -90,7 +90,7 @@ const modalSurfaceVariants = cva(modalSurfaceBaseClassName, {
 
 const modalContentVariants = cva(
   [
-    "fixed left-1/2 top-1/2 z-[var(--bh-z-overlay)] -translate-x-1/2 -translate-y-1/2",
+    "bh-dialog-motion fixed left-1/2 top-1/2 z-[var(--bh-z-overlay)] -translate-x-1/2 -translate-y-1/2",
     ...modalSurfaceBaseClassName,
   ],
   {
@@ -316,7 +316,7 @@ const ModalOverlay = React.forwardRef<
     <DialogPrimitive.Overlay
       data-slot="modal-overlay"
       ref={ref}
-      className={cn("fixed inset-0 z-[var(--bh-z-overlay)] bg-[var(--bh-bg-backdrop)]", className)}
+      className={cn("bh-backdrop-motion fixed inset-0 z-[var(--bh-z-overlay)] bg-[var(--bh-bg-backdrop)]", className)}
       {...props}
     />
   )

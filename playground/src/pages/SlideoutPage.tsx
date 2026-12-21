@@ -103,6 +103,7 @@ function PanelParts({
 /** Props that keep a docs panel open and still: no focus grab, no dismissal. */
 const pinnedContentProps = {
   "aria-describedby": undefined,
+  style: { animation: "none" },
   onEscapeKeyDown: (event: Event) => event.preventDefault(),
   onInteractOutside: (event: Event) => event.preventDefault(),
   onOpenAutoFocus: (event: Event) => event.preventDefault(),

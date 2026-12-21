@@ -26,17 +26,15 @@ const slideoutContentVariants = cva(
   [
     "fixed z-[var(--bh-z-overlay)] flex flex-col overflow-hidden bh-fill-children bg-[var(--bh-bg-raised)] text-[var(--bh-content-default)]",
     "outline-none",
-    "data-[state=open]:animate-in data-[state=closed]:animate-out",
+    "bh-slideout-motion",
   ],
   {
     variants: {
       side: {
-        bottom:
-          "data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom",
-        end: "data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right rtl:data-[state=open]:slide-in-from-left rtl:data-[state=closed]:slide-out-to-left",
-        start:
-          "data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left rtl:data-[state=open]:slide-in-from-right rtl:data-[state=closed]:slide-out-to-right",
-        top: "data-[state=open]:slide-in-from-top data-[state=closed]:slide-out-to-top",
+        bottom: "bh-slideout-bottom",
+        end: "bh-slideout-end",
+        start: "bh-slideout-start",
+        top: "bh-slideout-top",
       },
       size: {
         sm: "",
@@ -165,7 +163,7 @@ const SlideoutOverlay = React.forwardRef<
       data-slot="slideout-overlay"
       ref={ref}
       className={cn(
-        "fixed inset-0 z-[var(--bh-z-overlay)] bg-[var(--bh-bg-backdrop)]",
+        "bh-backdrop-motion fixed inset-0 z-[var(--bh-z-overlay)] bg-[var(--bh-bg-backdrop)]",
         className
       )}
       {...props}

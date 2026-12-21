@@ -59,7 +59,7 @@ const AlertDialogFooterContext = React.createContext<
 
 const alertDialogContentVariants = cva(
   [
-    "group/alert-dialog @container/alert-dialog fixed left-1/2 top-1/2 z-[var(--bh-z-overlay)] flex max-h-[calc(100vh-(var(--bh-space-8xl-48)*2))] w-[var(--bh-alert-dialog-width)]",
+    "group/alert-dialog @container/alert-dialog bh-dialog-motion fixed left-1/2 top-1/2 z-[var(--bh-z-overlay)] flex max-h-[calc(100vh-(var(--bh-space-8xl-48)*2))] w-[var(--bh-alert-dialog-width)]",
     "max-w-[var(--bh-layout-floating-max)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden bh-fill-children",
     "rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-raised)] text-[var(--bh-content-default)] shadow-[var(--elevation-modal-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-modal-ring)]",
     // The 1px outer ring is an outline (snapped to whole device pixels), not the ring inside --elevation-06.
@@ -164,7 +164,7 @@ const AlertDialogOverlay = React.forwardRef<
       data-slot="alert-dialog-overlay"
       ref={ref}
       className={cn(
-        "fixed inset-0 z-[var(--bh-z-overlay)] bg-[var(--bh-bg-backdrop)]",
+        "bh-backdrop-motion fixed inset-0 z-[var(--bh-z-overlay)] bg-[var(--bh-bg-backdrop)]",
         className
       )}
       {...props}
