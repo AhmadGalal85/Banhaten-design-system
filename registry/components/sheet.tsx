@@ -1,7 +1,7 @@
 "use client"
 
 /**
- * Deprecated: Sheet is now Slideout. Removal is planned for 0.15.0.
+ * Deprecated: Sheet is now Slideout. Kept for compatibility.
  *
  * Every Sheet part forwards to the Slideout part of the same name. The only
  * difference is the size name: Sheet's `default` is Slideout's `md`.

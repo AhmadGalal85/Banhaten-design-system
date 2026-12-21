@@ -137,7 +137,7 @@ This component relies on `@radix-ui/react-tooltip` for its base accessibility be
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.15.0 (2026-12-20)
 
 - **Added:** `TooltipContent` takes an `icon` for the large size: a decorative 16px icon before the title (`--bh-tooltip-icon-size`), on-color in the dark style and subtle in the default style. Pass a status color class on the icon for a warning or a lock.
 

@@ -197,7 +197,7 @@ Open the live component page or run `npx banhaten docs sidebar` to inspect sourc
 
 Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 14; the [changelog](../../../CHANGELOG.md) has the rest.
 
-### Next release
+### 0.15.0 (2026-12-20)
 
 - **Changed:** `SidebarMenuSubButton` shows its guide line by default: a 1px subtle line beside each Level 2 row and a short brand dash beside the active one, the `level2-line` look that used to need `showLine`. Pass `showLine={false}` for the plain Level 2 row. The Figma library's Level 2 Sidebar items use the matching "Level2 - Line" variant.
 

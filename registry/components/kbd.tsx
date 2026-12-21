@@ -20,12 +20,12 @@ const kbdVariants = cva([
   "data-[disabled=true]:bg-[var(--bh-interactive-soft-disabled)] data-[disabled=true]:text-[var(--bh-content-disabled)]",
 ])
 
-/** @deprecated Shortcut now uses the Kbd chip. Use `kbdVariants`; removed in 0.15.0. */
+/** @deprecated Shortcut now uses the Kbd chip. Use `kbdVariants`. Kept for compatibility. */
 const shortcutVariants = kbdVariants
 
 type KbdProps = React.ComponentProps<"kbd"> & {
   disabled?: boolean
-  /** @deprecated Kbd has one size (20px). The prop is ignored and will be removed in 0.15.0. */
+  /** @deprecated Kbd has one size (20px). The prop is ignored. */
   size?: "sm" | "md" | null
 }
 
@@ -153,7 +153,7 @@ type KbdShortcutProps = Omit<React.ComponentProps<"span">, "children"> & {
   disabled?: boolean
   keys: readonly string[]
   platform?: ShortcutPlatform
-  /** @deprecated Kbd has one size (20px). The prop is ignored and will be removed in 0.15.0. */
+  /** @deprecated Kbd has one size (20px). The prop is ignored. */
   size?: KbdProps["size"]
 }
 

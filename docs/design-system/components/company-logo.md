@@ -1,7 +1,7 @@
 # Company Logo
 
 <!-- component-status:start -->
-> **Beta** component, not released yet. See the [release policy](../release-policy.md) for what each lifecycle promises.
+> **Beta** component, available since 0.15.0. See the [release policy](../release-policy.md) for what each lifecycle promises.
 >
 > **Figma:** [library page](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-9550), main components [Company Icon Placeholder](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=172-7535).
 <!-- component-status:end -->
@@ -45,7 +45,9 @@ There is no `logo06`, as in the Figma set.
 
 ## Install
 
-Preview only. Installation will be available after the first npm release.
+```bash
+npx banhaten add company-logo
+```
 
 ## Examples
 
@@ -84,7 +86,7 @@ The logo is `aria-hidden` by default, because the company name sits beside it. W
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.15.0 (2026-12-20)
 
 - **Added:** `CompanyLogo` (beta): ten fictional company marks (`logo01` to `logo11`, no `logo06`) and a neutral building placeholder (`default`) in five sizes from 16 to 40px, for vendors, customers and workspaces in demos and templates. It is decorative unless it gets an `aria-label`. It matches the Company Icon Placeholder component on the Figma Assets page.
 <!-- recent-changes:end -->
@@ -98,7 +100,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | Field | Values |
 | --- | --- |
 | `lifecycle` | `beta` |
-| `since` | `unreleased` |
+| `since` | `0.15.0` |
 | `supportedExports` | `components/company-logo.tsx: CompanyLogo, companyLogoVariants` |
 | `parts` | `CompanyLogo` |
 | `registryDependencies` | None |

@@ -1,4 +1,5 @@
 import * as React from "react"
+import { inertProps } from "@/lib/inert-props"
 import {
   ArrowForward as ArrowForwardIcon,
   Pause as PauseIcon,
@@ -288,7 +289,7 @@ export default function MorphPage() {
               <div aria-hidden="true" className="bh-morph__ghost" data-slot="morph-ghost-shell" ref={shellGhostRef} />
               <div aria-hidden="true" className="bh-morph__ghost" data-slot="morph-ghost-key" ref={keyGhostRef} />
               {leaving !== null ? (
-                <div aria-hidden="true" className="bh-morph__specimen" inert key={`leaving-${family[leaving].id}`} ref={leavingRef} style={specimenStyle(family[leaving].width)}>
+                <div aria-hidden="true" className="bh-morph__specimen" {...inertProps} key={`leaving-${family[leaving].id}`} ref={leavingRef} style={specimenStyle(family[leaving].width)}>
                   {family[leaving].render(values[family[leaving].id], noop)}
                 </div>
               ) : null}
@@ -336,7 +337,7 @@ export default function MorphPage() {
             <div className="bh-morph__rail" ref={railRef}>
               {family.map((item, position) => (
                 <div className="bh-morph__member" data-current={position === index ? "true" : undefined} data-member={item.id} key={item.id}>
-                  <span aria-hidden="true" className="bh-morph__still" data-slot="morph-still" inert style={specimenStyle(item.width)}>
+                  <span aria-hidden="true" className="bh-morph__still" data-slot="morph-still" {...inertProps} style={specimenStyle(item.width)}>
                     {item.render(item.still, noop)}
                   </span>
                   <button aria-pressed={position === index} className="bh-morph__pick" onClick={() => pick(position)} type="button">

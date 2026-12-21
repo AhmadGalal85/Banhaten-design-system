@@ -45,7 +45,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 | `disabled` | Disabled surface and text, and `aria-disabled` |
 | `keys` | `readonly string[]` on Shortcut and KbdShortcut; use `Mod` for Command on Apple platforms and Control elsewhere |
 | `platform` | `auto`, `mac`, `windows`, `linux` |
-| `size` | Deprecated and ignored; Kbd has one size. Removed in 0.15.0 |
+| `size` | Deprecated and ignored; Kbd has one size. Kept for compatibility |
 
 ## Token Contract
 
@@ -97,6 +97,10 @@ Open the live component page or run `npx banhaten docs kbd` to inspect source fi
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
+### 0.15.0 (2026-12-20)
+
+- **Migration:** `Kbd` still accepts its deprecated size option and ignores it. The deprecated shortcut style export is retained. Use `kbdVariants` for new code.
+
 ### 0.14.0 (2026-11-30)
 
 - **Changed:** `Kbd` is rebuilt like shadcn/ui's Kbd. It has one size: a 20px keycap (20px minimum width, 4px side padding, 6px radius) with body-2xs medium text (12/16) in `--bh-content-subtle` on `--bh-interactive-soft-default`. The border and the button highlight are gone. Keys are plain text, modifiers included: ⌘ ⇧ ⌥ ⌃ are font characters again, not icons, in `Kbd`, `KbdShortcut`, `Shortcut`, `CommandInput`, `CommandItem` and `CommandShortcut`, and `Kbd` no longer depends on `@nine-thirty-five/material-symbols-react`. An icon placed inside a Kbd without its own `size-*` class is drawn at 12px, and inside a `Tooltip` a Kbd takes a see-through fill of the tooltip's text color. New `KbdGroup` lays keys out 4px apart and takes any children, so `<KbdGroup><Kbd>Ctrl</Kbd><span>+</span><Kbd>B</Kbd></KbdGroup>` works. `Shortcut` is now a `Kbd` chip (it was a separate 20px chip with a border), and `KbdShortcut` is a row of them. Migration: `size` on `Kbd` and `KbdShortcut` is deprecated and ignored, so a `size="md"` key is now 20px, not 32px; `shortcutVariants` is deprecated, use `kbdVariants`; both are removed in 0.15.0. A bare `<Kbd>⌘</Kbd>` is read out as the symbol, so give a lone modifier an `aria-label`. The Figma Kbd component and the `shortcut` chip match.
@@ -124,6 +128,6 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `props.keys` | `readonly string[]; default null; Used by KbdShortcut and Shortcut. Use Mod for the platform primary modifier; KbdShortcut separates keys while Shortcut combines them.` |
 | `props.platform` | `"auto" \| "mac" \| "windows" \| "linux"; default "auto"; Resolves Mod to Command on Apple platforms and Control elsewhere.` |
 | `props.disabled` | `boolean; default false; Uses disabled surface and content tokens and sets aria-disabled, for shortcuts of unavailable actions.` |
-| `props.size` | `"sm" \| "md"; default null; Deprecated and ignored: Kbd has one size, 20px. Removed in 0.15.0.` |
+| `props.size` | `"sm" \| "md"; default null; Deprecated and ignored: Kbd has one size, 20px. Kept for compatibility.` |
 | `tokens` | `--bh-content-disabled`, `--bh-content-subtle`, `--bh-font-family`, `--bh-interactive-soft-default`, `--bh-interactive-soft-disabled`, `--bh-radius-md-6`, `--bh-space-4xl-20`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-text-body-2xs-medium-font-size`, `--bh-text-body-2xs-medium-font-weight`, `--bh-text-body-2xs-medium-letter-spacing`, `--bh-text-body-2xs-medium-line-height`, `--bh-tooltip-fg` |
 <!-- registry-contract:end -->

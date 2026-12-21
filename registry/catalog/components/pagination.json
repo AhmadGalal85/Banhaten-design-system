@@ -23,19 +23,19 @@
       "type": "number",
       "default": null,
       "description": "Total pages when the number of items is unknown. Sets page controls and the localized page summary.",
-      "since": "unreleased"
+      "since": "0.15.0"
     },
     "pageSize": {
       "type": "number",
       "default": null,
       "description": "Items per page. Use with totalItems to calculate result ranges and page count.",
-      "since": "unreleased"
+      "since": "0.15.0"
     },
     "totalItems": {
       "type": "number",
       "default": null,
       "description": "Total matching items across all pages. With pageSize, takes precedence over pageCount.",
-      "since": "unreleased"
+      "since": "0.15.0"
     }
   },
   "supportedExports": [

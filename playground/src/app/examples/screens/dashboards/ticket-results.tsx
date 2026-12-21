@@ -26,6 +26,9 @@ export function Screen({ language = "en" }: { language?: "en" | "ar" }) {
   const [phase, setPhase] = React.useState<"ready" | "loading" | "error">("ready")
   const [newest, setNewest] = React.useState(true)
   const search = React.useRef<HTMLInputElement>(null)
+  const [focusRetry, setFocusRetry] = React.useState(false)
+  const feedbackId = React.useId()
+
   const labels = { all: ar ? "الكل" : "All", open: ar ? "مفتوحة" : "Open", solved: ar ? "محلولة" : "Solved" }
   const term = query.trim().toLowerCase().replace(/[٠-٩]/g, (n) => String(n.charCodeAt(0) - 1632))
   const rows = tickets.filter((row) =>
@@ -43,6 +46,8 @@ export function Screen({ language = "en" }: { language?: "en" | "ar" }) {
   function reload(fail: boolean) {
     setPhase("loading")
     window.setTimeout(() => {
+      // A focused Retry announces its description. Use an alert only if the user moved elsewhere.
+      setFocusRetry(fail && document.activeElement === document.body)
       setPhase(fail ? "error" : "ready")
       if (!fail) search.current?.focus()
     }, 650)
@@ -61,10 +66,11 @@ export function Screen({ language = "en" }: { language?: "en" | "ar" }) {
           aria-label={ar ? "البحث في التذاكر" : "Search tickets"} placeholder={ar ? "الموضوع أو الرقم" : "Subject or ticket number"}
           onChange={(event) => setQuery(event.target.value)} />
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <SegmentedControl aria-label={ar ? "حالة التذكرة" : "Ticket status"} value={filter}
+          <SegmentedControl tabIndex={-1} aria-label={ar ? "حالة التذكرة" : "Ticket status"} value={filter}
             onValueChange={(value) => { if (typeof value === "string" && value) setFilter(value) }} density="default">
             {Object.entries(labels).map(([key, label]) => (
-              <SegmentedControlItem key={key} value={key}>{label}</SegmentedControlItem>
+              // The 0.15.0 arrow-key handler looks for the underlying toggle group item.
+              <SegmentedControlItem key={key} data-slot="toggle-group-item" value={key}>{label}</SegmentedControlItem>
             ))}
           </SegmentedControl>
           <Button variant="secondary" disabled={phase === "loading"} onClick={reset}>{ar ? "إعادة ضبط" : "Reset"}</Button>
@@ -86,11 +92,11 @@ export function Screen({ language = "en" }: { language?: "en" | "ar" }) {
           <div className="h-32 animate-pulse rounded-xl bg-muted" />
         ) : phase === "error" || !rows.length ? (
           <div className="grid justify-items-center gap-4 rounded-xl border border-border px-4 py-10 text-center">
-            <p role={phase === "error" ? "alert" : "status"}>
+            <p id={feedbackId} role={phase !== "error" ? "status" : focusRetry ? undefined : "alert"}>
               {phase === "error" ? (ar ? "تعذّر تحميل التذاكر." : "Couldn’t load tickets.") : (ar ? "لا توجد تذاكر مطابقة." : "No matching tickets.")}
             </p>
             {phase === "error"
-              ? <Button onClick={() => reload(false)}>{ar ? "إعادة المحاولة" : "Retry"}</Button>
+              ? <Button autoFocus={focusRetry} aria-describedby={feedbackId} onClick={() => reload(false)}>{ar ? "إعادة المحاولة" : "Retry"}</Button>
               : <Button variant="secondary" onClick={reset}>{ar ? "مسح عوامل التصفية" : "Clear filters"}</Button>}
           </div>
         ) : (

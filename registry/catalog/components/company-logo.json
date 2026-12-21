@@ -1,7 +1,7 @@
 {
   "description": "Ten fictional company marks and a neutral building placeholder, for lists of vendors, customers, and workspaces in demos and empty data.",
   "lifecycle": "beta",
-  "since": "unreleased",
+  "since": "0.15.0",
   "figma": {
     "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-9550",
     "components": [

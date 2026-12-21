@@ -1,7 +1,7 @@
 {
   "description": "Card network and wallet marks (Visa, Mastercard, American Express, Apple Pay, PayPal, and a generic card) on a card-shaped tile with a hairline edge.",
   "lifecycle": "beta",
-  "since": "unreleased",
+  "since": "0.15.0",
   "figma": {
     "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-9550",
     "components": [

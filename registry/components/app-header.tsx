@@ -113,7 +113,10 @@ function AppHeaderBrand({
  * section nobody can see. Mark sections `collapse` and add `AppHeaderNavMore`
  * to list them in a menu instead.
  */
-function AppHeaderNav({ className, ref, ...props }: AppHeaderNavProps) {
+const AppHeaderNav = React.forwardRef<
+  HTMLElement,
+  AppHeaderNavProps
+>(function AppHeaderNav({ className, ...props }, ref) {
   const navRef = React.useRef<HTMLElement | null>(null)
 
   React.useEffect(() => {
@@ -145,8 +148,8 @@ function AppHeaderNav({ className, ref, ...props }: AppHeaderNavProps) {
       data-slot="app-header-nav"
       ref={(node) => {
         navRef.current = node
-        if (typeof ref === "function") ref(node)
-        else if (ref) ref.current = node
+        if (typeof ref === "function") return ref(node)
+        if (ref) ref.current = node
       }}
       className={cn(
         // One row tall. The block padding and matching negative margin leave room for focus rings inside the clip.
@@ -157,7 +160,7 @@ function AppHeaderNav({ className, ref, ...props }: AppHeaderNavProps) {
       {...props}
     />
   )
-}
+})
 
 /** One section link. `current` marks where the reader is. */
 const AppHeaderNavItem = React.forwardRef<

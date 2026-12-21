@@ -1,4 +1,5 @@
 import { memo, useLayoutEffect, useRef } from "react"
+import { inertProps } from "@/lib/inert-props"
 import { Mark } from "../../covers/parts"
 import { designs } from "./designs"
 import type { Shot } from "./cut"
@@ -18,7 +19,7 @@ export const Stage = memo(function Stage({ shot, aspect = "landscape" }: { shot:
   }, [stageWidth])
   const Design = designs[shot.id]
   return (
-    <div ref={ref} className="mr-view" aria-hidden="true" inert style={{ aspectRatio: `${stageWidth}/${stageHeight}` }}>
+    <div ref={ref} className="mr-view" aria-hidden="true" {...inertProps} style={{ aspectRatio: `${stageWidth}/${stageHeight}` }}>
       <div className={`mr-stage ${shot.dark ? "dark" : ""}`} data-theme={shot.brand} data-cut={shot.id}
         data-aspect={aspect} style={{ width: stageWidth, height: stageHeight }}>
         <Design label={shot.label} aspect={aspect} />

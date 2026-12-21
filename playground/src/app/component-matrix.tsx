@@ -123,7 +123,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     ant: "No",
     kibo: "No",
     priority: "P0",
-    decision: "Deprecated in 0.14.0 and removed in 0.15.0; major systems leave provider sign-in to Button with the provider's own logo and wording.",
+    decision: "Kept for compatibility. Use Button with the provider's own logo and wording for new sign-in actions.",
   },
   {
     id: "toggle",
@@ -531,7 +531,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     ant: "Styled",
     kibo: "Pattern",
     priority: "P1",
-    decision: "One Slideout since 0.14.0: Sheet behaviour (focus trap, Escape, portal, logical sides) with the Figma look, floating or full; Sheet is a deprecated alias removed in 0.15.0.",
+    decision: "One Slideout since 0.14.0: Sheet behaviour (focus trap, Escape, portal, logical sides) with the Figma look, floating or full; Sheet remains a deprecated alias.",
   },
   {
     id: "dialog-modal",
@@ -1078,7 +1078,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     ant: "Pattern",
     kibo: "Pattern",
     priority: "P2",
-    decision: "Deprecated in 0.14.0 and removed in 0.15.0; a one-item Accordion covers a single show/hide section.",
+    decision: "Kept for compatibility. One Accordion item covers a single disclosure.",
   },
   {
     id: "app-header",

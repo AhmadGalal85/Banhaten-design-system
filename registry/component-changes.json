@@ -3,8 +3,8 @@
   "components": {
     "accordion": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Fixed",
         "text": "`Accordion` `default` and `bordered` variants draw their 1px row dividers again. tailwind-merge read the item's border color class as a border width and dropped the width class, so the dividers were 0px.",
         "details": []
@@ -199,6 +199,13 @@
     ],
     "app-header": [
       {
+        "version": "0.15.0",
+        "date": "2026-12-20",
+        "type": "Fixed",
+        "text": "`AppHeaderNav` forwards object and callback refs to the navigation element on React 18 and 19.",
+        "details": []
+      },
+      {
         "version": "0.14.0",
         "date": "2026-11-30",
         "type": "Added",
@@ -275,8 +282,8 @@
     ],
     "attribute": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Added",
         "text": "**Attribute**: `AttributeItem` and `AttributeLabel` take an `icon`, a 16px icon before the label in `--bh-content-muted` (one step lighter than the label) with 6px before the text. It is decorative (`aria-hidden`). The Figma library's Attributes Item base 1.2 has the matching `Leading icon?` and `Icon` properties.",
         "details": []
@@ -319,8 +326,8 @@
     ],
     "autocomplete": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Fixed",
         "text": "`Autocomplete` matches Arabic names across common vowel marks, tatweel and alef variants. Pass `arabicAutocompleteMessages` for empty results and remove buttons.",
         "details": []
@@ -470,8 +477,8 @@
     ],
     "button": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Changed",
         "text": "**Button** takes the Weaver padding: a leading or trailing icon sits 4px closer to the edge than a label, so a button keeps its shape when the icon is removed. A label sits 10, 12, 14 and 16px from the edge on `sm`, `md`, `default`/`lg` and `xl`/`2xl` (it was 12, 12, 16 and 16), and an icon 6, 8, 10 and 12px (new tokens `--bh-button-{sm,md,lg,xl}-icon-inset`). The icon-to-label gap stays 6px on `sm` and 8px elsewhere. Toolbar buttons follow. Pills keep their round-end offsets, so a `md` pill is still 16 / 16 with text and 8 / 16 with a leading icon. Icon-only sizes and the inline Link Button are unchanged. The Figma Button set matches.",
         "details": []
@@ -638,8 +645,8 @@
     ],
     "chart": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Fixed",
         "text": "`DataChart` and `EChart` honour a height class: `className=\"h-[240px]\"` used to be ignored and every chart rendered 288px tall, because the default height lived in unlayered CSS. The 288px default is now a utility class that a caller's `h-*` replaces.",
         "details": []
@@ -721,6 +728,13 @@
     ],
     "collapsible": [
       {
+        "version": "0.15.0",
+        "date": "2026-12-20",
+        "type": "Migration",
+        "text": "`Collapsible` remains available in 0.15.0. Use one Accordion item for new disclosures.",
+        "details": []
+      },
+      {
         "version": "0.14.0",
         "date": "2026-11-30",
         "type": "Deprecated",
@@ -798,8 +812,8 @@
     ],
     "company-logo": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Added",
         "text": "`CompanyLogo` (beta): ten fictional company marks (`logo01` to `logo11`, no `logo06`) and a neutral building placeholder (`default`) in five sizes from 16 to 40px, for vendors, customers and workspaces in demos and templates. It is decorative unless it gets an `aria-label`. It matches the Company Icon Placeholder component on the Figma Assets page.",
         "details": []
@@ -807,8 +821,8 @@
     ],
     "confetti": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Added",
         "text": "`Confetti` (beta) celebrates a milestone with a single burst. Choose `sm`, `md`, `lg` or `xl`, then adjust the launch point, colors, counts and motion. Increment `burst` to replay or set `progress` to hold a frame. The effect respects reduced motion and mirrors start and end in RTL.",
         "details": []
@@ -843,8 +857,8 @@
     ],
     "date-picker": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Fixed",
         "text": "`DatePicker`, `DateRangePicker`, `Calendar` and `RangeCalendar` accept a `locale` for Gregorian dates. Arabic locales also translate weekday names, navigation, presets, time prompts and accessible date labels.",
         "details": []
@@ -950,8 +964,8 @@
     ],
     "featured-icon": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Added",
         "text": "`FeaturedIcon` (beta): an icon on a tinted tile for cards, steps, notices and empty states, from the Featured Icon component on the Figma Assets page. `variant` is `circle-light` (the default), `square-white`, `solid-circle` or `solid-square`; `color` is `default`, `brand`, `success`, `info`, `warning` or `danger`; `size` is `sm` (32), `lg` (48) or `xl` (60). It is decorative unless it gets an `aria-label`.",
         "details": []
@@ -1105,8 +1119,8 @@
     ],
     "input-otp": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Fixed",
         "text": "`InputOTP` accepts Western, Arabic-Indic and Eastern Arabic-Indic digits, preserves them through submission and checks the slot pattern before completion. Focus advances immediately during fast entry. Pass `arabicInputOTPMessages` for Arabic slot names.",
         "details": []
@@ -1122,6 +1136,13 @@
       }
     ],
     "kbd": [
+      {
+        "version": "0.15.0",
+        "date": "2026-12-20",
+        "type": "Migration",
+        "text": "`Kbd` still accepts its deprecated size option and ignores it. The deprecated shortcut style export is retained. Use `kbdVariants` for new code.",
+        "details": []
+      },
       {
         "version": "0.14.0",
         "date": "2026-11-30",
@@ -1207,8 +1228,8 @@
     ],
     "modal": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Fixed",
         "text": "`Modal` and `ConfirmModal` use clearer Arabic labels for the opt-out checkbox, primary and secondary actions and pending confirmation.",
         "details": []
@@ -1296,8 +1317,8 @@
     "onboarding-step": [],
     "page-header": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Changed",
         "text": "Page Header has no block padding in either size. The default size used to add 20px above and below the header (16px under 640px); now it hugs its content like `size=\"comfortable\"`, and the page layout sets the space around it, about 24px above and 16 to 24px below. The Figma library's Page Header matches.",
         "details": []
@@ -1331,8 +1352,8 @@
     ],
     "pagination": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Fixed",
         "text": "`Pagination` calculates Arabic captions and summaries from the current page, `totalItems` and `pageSize` or a supplied `pageCount`.",
         "details": []
@@ -1368,8 +1389,8 @@
     ],
     "payment-icon": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Added",
         "text": "`PaymentIcon` (beta): Visa, Mastercard, American Express, Apple Pay, PayPal and a generic card on a card-shaped tile, `sm` 34×24, `md` 46×32 or `lg` 58×40. It is a named image by default (\"Visa\"); pass `aria-hidden` when text beside it names the method. It matches the Payment Icon component on the Figma Assets page.",
         "details": []
@@ -1377,29 +1398,29 @@
     ],
     "popover": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Added",
         "text": "**Popover**: `PopoverIcon`, a decorative 20px icon beside the heading (`--bh-popover-icon-size`), and `PopoverHeading`, which wraps the title and description, 2px apart, so they fill the row between the icon and the close button. The Popover page shows `PopoverBody` holding other parts: a checklist, a progress bar with a count and a Cancel link, and a usage estimate with a small bar chart.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Changed",
         "text": "`PopoverDescription`, the Tooltip support text and the small Tooltip label wrap with `text-wrap: pretty`, so a wrapped paragraph never ends on a single word. Browsers without it (Firefox) wrap as before.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Fixed",
         "text": "`Popover` and `HoverCard` arrows join the surface cleanly. The arrow was an SVG triangle with a 10% `--bh-popover-border` stroke on all three sides, so a darker line crossed the joint, its edges were darker than the body's 6% ring, and it cast no shadow. It is now a square turned 45deg on the surface's fill with the surface's ring, cut along the edge: 12px wide and 6px deep (`--bh-popover-arrow-depth` is now half of `--bh-popover-arrow-width`). It carries no drop shadow, because a shadow's offset turns with the square and fell up and sideways, a gray smudge around the tip. The gap from the tip to the trigger stays 8px. The `Tooltip` pointer drops its drop shadow for the same reason and keeps the ring.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Fixed",
         "text": "`PopoverContent` takes a `container`, the element the popover is portalled into (default `document.body`), as Radix's portal does. The Popover docs keep their open examples in their cards this way, so they no longer lag a frame behind their trigger and shake while the page scrolls.",
         "details": []
@@ -1407,8 +1428,8 @@
     ],
     "progress": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Fixed",
         "text": "`Progress` at 0% no longer paints a dot at the start of the track; the fill keeps its round-cap minimum width only above 0.",
         "details": []
@@ -1436,6 +1457,13 @@
       }
     ],
     "progress-slider": [
+      {
+        "version": "0.15.0",
+        "date": "2026-12-20",
+        "type": "Migration",
+        "text": "`ProgressSlider` remains available in 0.15.0. Use `Scrubber` from Slider for new controls.",
+        "details": []
+      },
       {
         "version": "0.14.0",
         "date": "2026-11-30",
@@ -1571,6 +1599,13 @@
     ],
     "sheet": [
       {
+        "version": "0.15.0",
+        "date": "2026-12-20",
+        "type": "Migration",
+        "text": "`Sheet` remains a deprecated alias of Slideout in 0.15.0. Move its parts to the matching Slideout exports.",
+        "details": []
+      },
+      {
         "version": "0.14.0",
         "date": "2026-11-30",
         "type": "Deprecated",
@@ -1596,8 +1631,8 @@
     ],
     "sidebar": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Changed",
         "text": "`SidebarMenuSubButton` shows its guide line by default: a 1px subtle line beside each Level 2 row and a short brand dash beside the active one, the `level2-line` look that used to need `showLine`. Pass `showLine={false}` for the plain Level 2 row. The Figma library's Level 2 Sidebar items use the matching \"Level2 - Line\" variant.",
         "details": []
@@ -1727,8 +1762,8 @@
     ],
     "slider": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Changed",
         "text": "`Scrubber` keeps the label and value readable by splitting the handle into two short marks above and below the text. They rejoin as the handle moves clear.",
         "details": []
@@ -1792,6 +1827,13 @@
     ],
     "social-button": [
       {
+        "version": "0.15.0",
+        "date": "2026-12-20",
+        "type": "Migration",
+        "text": "`SocialButton` remains available in 0.15.0. Use Button with the provider's logo for new sign-in actions.",
+        "details": []
+      },
+      {
         "version": "0.14.0",
         "date": "2026-11-30",
         "type": "Deprecated",
@@ -1808,8 +1850,8 @@
     ],
     "sounds": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Added",
         "text": "`SoundProvider` (beta) adds 21 original Web Audio cues for controls, typing, navigation and notifications. Sound is off by default. Try the controls in Foundation → Sounds, adjust the mix or mute individual cues.",
         "details": []
@@ -1817,8 +1859,8 @@
     ],
     "sparkline": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Added",
         "text": "`Sparkline` (beta): a small trend line for table rows, stat cards and lists, drawn as a smooth curve that never overshoots the data, with a fade underneath (`area`, on by default). `color` is one of the eight chart categorical colors or `neutral`; `width` and `height` default to 96×28. It is decorative unless it gets a `label` or `aria-label`, and it mirrors right to left like the chart time axis.",
         "details": []
@@ -1827,8 +1869,8 @@
     "spinner": [],
     "status-dot": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Added",
         "text": "`StatusDot` (beta): a 6, 8 or 10px status dot centered in a 16, 20 or 24px slot (`size` `sm`, `md`, `lg`) so it lines up with icons, in ten `color`s from the status and accent backgrounds. It is always decorative; the label beside it says the status. It matches the Dot component on the Figma Assets page.",
         "details": []
@@ -1846,15 +1888,15 @@
     "streaming-text": [],
     "table": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Added",
         "text": "`Table` and `DataTable` take `framed` (default `true`). `framed={false}` drops the table's own border and radius so it sits flush inside a Card or panel that already draws the edge, with no nested outline.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Added",
         "text": "`Table` and `DataTable` take `minWidth`, the width in px before the table scrolls sideways (default 960). `minWidth={0}` lets a few columns fit a narrow card or side panel.",
         "details": []
@@ -1921,8 +1963,8 @@
     ],
     "tabs": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Fixed",
         "text": "`TabsTrigger` puts an icon on the label line (20px, 4px from the text, like the Figma Tab Item) instead of stacking it above the text.",
         "details": []
@@ -2025,8 +2067,8 @@
     ],
     "toast": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Fixed",
         "text": "`Toaster` uses `messages={arabicToastMessages}` for the notification region and close button. RTL alone now leaves the close button in English.",
         "details": []
@@ -2096,8 +2138,8 @@
     ],
     "tooltip": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.15.0",
+        "date": "2026-12-20",
         "type": "Added",
         "text": "`TooltipContent` takes an `icon` for the large size: a decorative 16px icon before the title (`--bh-tooltip-icon-size`), on-color in the dark style and subtle in the default style. Pass a status color class on the icon for a warning or a lock.",
         "details": []

@@ -1,5 +1,5 @@
 {
-  "description": "Deprecated: use Slideout instead. Removal is planned for 0.15.0. Every Sheet part forwards to the Slideout part of the same name; size default maps to md.",
+  "description": "Deprecated: use Slideout instead. Every Sheet part forwards to the Slideout part of the same name; size default maps to md.",
   "lifecycle": "deprecated",
   "since": "0.1.3",
   "dependencies": {},
@@ -52,7 +52,7 @@
     "lg"
   ],
   "recommendedFor": [
-    "Existing code only, until it moves to Slideout before 0.15.0"
+    "Maintaining existing projects while migrating to Slideout"
   ],
   "avoidWhen": [
     "Any new edge panel; use Slideout",

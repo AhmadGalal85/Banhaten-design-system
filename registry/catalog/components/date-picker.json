@@ -80,7 +80,7 @@
       "type": "string",
       "default": null,
       "description": "BCP 47 locale for Gregorian dates on Calendar, RangeCalendar, DatePicker and DateRangePicker. Arabic locales also translate the built-in labels and presets. Defaults to English.",
-      "since": "unreleased"
+      "since": "0.15.0"
     },
     "appearance": {
       "type": "\"calendar\" | \"select\" | \"field\"",

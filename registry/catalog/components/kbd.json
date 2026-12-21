@@ -48,7 +48,7 @@
     "size": {
       "type": "\"sm\" | \"md\"",
       "default": null,
-      "description": "Deprecated and ignored: Kbd has one size, 20px. Removed in 0.15.0.",
+      "description": "Deprecated and ignored: Kbd has one size, 20px. Kept for compatibility.",
       "deprecated": true
     }
   },

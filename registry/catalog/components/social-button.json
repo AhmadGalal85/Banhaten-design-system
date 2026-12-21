@@ -1,5 +1,5 @@
 {
-  "description": "Deprecated: use Button with a provider logo instead. Removal is planned for 0.15.0. Social sign-in button with platform styles, solid and outlined variants, icon-only mode, and localized messages.",
+  "description": "Deprecated: use Button with a provider logo instead. Social sign-in button with platform styles, solid and outlined variants, icon-only mode, and localized messages.",
   "lifecycle": "deprecated",
   "since": "0.1.1",
   "dependencies": {
@@ -37,7 +37,7 @@
     "icon"
   ],
   "recommendedFor": [
-    "Existing code only, until it moves to Button with a provider logo before 0.15.0"
+    "Maintaining existing projects while migrating to Button with the provider’s logo"
   ],
   "avoidWhen": [
     "Any new sign-in or account-linking button; use Button with the provider's own logo and wording",

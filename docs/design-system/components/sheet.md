@@ -8,7 +8,7 @@ Sheet was the overlay edge panel. It is now Slideout: every Sheet part forwards 
 
 ## Deprecation
 
-Sheet is deprecated and will be removed in 0.15.0. Sheet and Slideout were two components for one panel, so they are merged under the Figma name. Sheets keep working until then and now look like the Figma Slideout.
+Sheet remains available in 0.15.0 for existing projects. Use Slideout for new code. The planned removal has been deferred.
 
 Rename each part and the import:
 
@@ -45,7 +45,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 ### Use it for
 
-- Existing code only, until it moves to Slideout before 0.15.0
+- Maintaining existing projects while migrating to Slideout
 
 ### Avoid
 
@@ -80,6 +80,10 @@ This installs Slideout too, since Sheet forwards to it.
 ## Recent changes
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### 0.15.0 (2026-12-20)
+
+- **Migration:** `Sheet` remains a deprecated alias of Slideout in 0.15.0. Move its parts to the matching Slideout exports.
 
 ### 0.14.0 (2026-11-30)
 

@@ -29,7 +29,7 @@ export function ProgressSliderPage({
     <ComponentDocPage
       componentId="progress-slider"
       title="Progress Slider"
-      description="Deprecated: use Scrubber from Slider instead. Progress Slider will be removed in 0.15.0."
+      description="Deprecated: use Scrubber from Slider instead. Progress Slider remains available in 0.15.0."
       tokens={tokens}
       base={{
         children: <ProgressSlider aria-label="Progress" defaultValue={48} />,

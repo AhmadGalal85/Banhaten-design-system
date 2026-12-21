@@ -104,7 +104,7 @@ type ProgressSliderProps = Omit<
 
 /**
  * @deprecated Use `Scrubber` from `@/components/ui/slider` instead. ProgressSlider
- * will be removed in 0.15.0.
+ * remains available for compatibility.
  */
 function ProgressSlider({
   ariaValueText,

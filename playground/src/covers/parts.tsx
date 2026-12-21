@@ -1,4 +1,5 @@
 import * as React from "react"
+import { inertProps } from "@/lib/inert-props"
 
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
@@ -113,7 +114,7 @@ export function Canvas({ brand, className, children, direction = "ltr" }: CoverP
     <Scene
       brand={brand}
       direction={direction}
-      inert
+      {...inertProps}
       data-slot="cover"
       className={cn("relative overflow-hidden", className)}
       style={{ width: COVER_WIDTH, height: COVER_HEIGHT }}

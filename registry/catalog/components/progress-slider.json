@@ -1,5 +1,5 @@
 {
-  "description": "Deprecated: use Scrubber from Slider instead. Removal is planned for 0.15.0. Start-anchored slider built on Radix Slider with a filled surface and a grip handle.",
+  "description": "Deprecated: use Scrubber from Slider instead. Start-anchored slider built on Radix Slider with a filled surface and a grip handle.",
   "lifecycle": "deprecated",
   "since": "0.1.1",
   "dependencies": {
@@ -34,7 +34,7 @@
     "disabled"
   ],
   "recommendedFor": [
-    "Existing code only, until it moves to Scrubber before 0.15.0"
+    "Maintaining existing projects while migrating to Scrubber from Slider"
   ],
   "avoidWhen": [
     "Any new adjustable value with a fill; use Scrubber from Slider",

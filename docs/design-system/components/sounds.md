@@ -1,7 +1,7 @@
 # Sounds
 
 <!-- component-status:start -->
-> **Beta** component, not released yet. See the [release policy](../release-policy.md) for what each lifecycle promises.
+> **Beta** component, available since 0.15.0. See the [release policy](../release-policy.md) for what each lifecycle promises.
 <!-- component-status:end -->
 
 `SoundProvider` adds optional sound to Banhaten controls. It renders no markup. Each of the 21 sounds is synthesized from short strikes and resonances in the browser. There are no recordings, audio downloads or extra packages.
@@ -24,7 +24,9 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 ## Install
 
-Preview only. Installation will be available after the first npm release.
+```bash
+npx banhaten add sounds
+```
 
 In this checkout, run `npm run playground:dev` and open [Foundation → Sounds](http://127.0.0.1:5173/#sounds). Play a sample without turning on automatic feedback, or enable **Interface sounds** and try the slider, text field, dropdown and Save button. Choose a sample and open **Tune sound** to change its pitch, duration or texture, or to mute it in components. The code panel reflects your choices.
 
@@ -138,7 +140,7 @@ Keep visible labels, focus feedback, status text and live regions. Offer an acce
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.15.0 (2026-12-20)
 
 - **Added:** `SoundProvider` (beta) adds 21 original Web Audio cues for controls, typing, navigation and notifications. Sound is off by default. Try the controls in Foundation → Sounds, adjust the mix or mute individual cues.
 <!-- recent-changes:end -->
@@ -152,7 +154,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | Field | Values |
 | --- | --- |
 | `lifecycle` | `beta` |
-| `since` | `unreleased` |
+| `since` | `0.15.0` |
 | `supportedExports` | `components/sounds.tsx: SoundProvider, renderSound, useSound` |
 | `parts` | `SoundProvider` |
 | `registryDependencies` | None |

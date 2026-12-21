@@ -773,7 +773,7 @@
       "name": "collapsible",
       "type": "registry:component",
       "title": "Collapsible",
-      "description": "Deprecated: use Accordion with one item instead. Removal is planned for 0.15.0. Collapsible wraps Radix Collapsible for one disclosure section with Banhaten trigger and content styling.",
+      "description": "Deprecated: use Accordion with one item instead. Collapsible wraps Radix Collapsible for one disclosure section with Banhaten trigger and content styling.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base"
@@ -904,7 +904,7 @@
       "name": "social-button",
       "type": "registry:component",
       "title": "Social Button",
-      "description": "Deprecated: use Button with a provider logo instead. Removal is planned for 0.15.0. Social sign-in button with platform styles, solid and outlined variants, icon-only mode, and localized messages.",
+      "description": "Deprecated: use Button with a provider logo instead. Social sign-in button with platform styles, solid and outlined variants, icon-only mode, and localized messages.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base"
@@ -1134,7 +1134,7 @@
       "name": "sheet",
       "type": "registry:component",
       "title": "Sheet",
-      "description": "Deprecated: use Slideout instead. Removal is planned for 0.15.0. Every Sheet part forwards to the Slideout part of the same name; size default maps to md.",
+      "description": "Deprecated: use Slideout instead. Every Sheet part forwards to the Slideout part of the same name; size default maps to md.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base",
@@ -1352,7 +1352,7 @@
       "name": "progress-slider",
       "type": "registry:component",
       "title": "Progress Slider",
-      "description": "Deprecated: use Scrubber from Slider instead. Removal is planned for 0.15.0. Start-anchored slider built on Radix Slider with a filled surface and a grip handle.",
+      "description": "Deprecated: use Scrubber from Slider instead. Start-anchored slider built on Radix Slider with a filled surface and a grip handle.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base"

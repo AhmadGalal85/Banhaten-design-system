@@ -175,7 +175,7 @@ npx banhaten add button
 
 Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 11; the [changelog](../../../CHANGELOG.md) has the rest.
 
-### Next release
+### 0.15.0 (2026-12-20)
 
 - **Changed:** **Button** takes the Weaver padding: a leading or trailing icon sits 4px closer to the edge than a label, so a button keeps its shape when the icon is removed. A label sits 10, 12, 14 and 16px from the edge on `sm`, `md`, `default`/`lg` and `xl`/`2xl` (it was 12, 12, 16 and 16), and an icon 6, 8, 10 and 12px (new tokens `--bh-button-{sm,md,lg,xl}-icon-inset`). The icon-to-label gap stays 6px on `sm` and 8px elsewhere. Toolbar buttons follow. Pills keep their round-end offsets, so a `md` pill is still 16 / 16 with text and 8 / 16 with a leading icon. Icon-only sizes and the inline Link Button are unchanged. The Figma Button set matches.
 

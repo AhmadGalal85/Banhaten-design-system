@@ -40,17 +40,20 @@ Generated from `doDont` in the component's registry contract.
 
 Give the group an accessible name, give every item a stable value, and use `SegmentedControlLabel` only for non-interactive context.
 
+In 0.15.0, add `data-slot="toggle-group-item"` to each item so the underlying Toggle Group can find the options for arrow keys, Home and End. Set `tabIndex={-1}` on the group to avoid an extra stop before the buttons. Space activates the focused option.
+
 ```tsx
 <SegmentedControl
   aria-label="Cards per row"
+  tabIndex={-1}
   density="default"
   defaultValue="4"
 >
   <SegmentedControlLabel>Cards / row</SegmentedControlLabel>
-  <SegmentedControlItem value="3">3</SegmentedControlItem>
-  <SegmentedControlItem value="4">4</SegmentedControlItem>
-  <SegmentedControlItem value="5">5</SegmentedControlItem>
-  <SegmentedControlItem value="6">6</SegmentedControlItem>
+  <SegmentedControlItem data-slot="toggle-group-item" value="3">3</SegmentedControlItem>
+  <SegmentedControlItem data-slot="toggle-group-item" value="4">4</SegmentedControlItem>
+  <SegmentedControlItem data-slot="toggle-group-item" value="5">5</SegmentedControlItem>
+  <SegmentedControlItem data-slot="toggle-group-item" value="6">6</SegmentedControlItem>
 </SegmentedControl>
 ```
 
@@ -78,7 +81,7 @@ Covered source files: `components/segmented-control.tsx` and its `button-group` 
 
 - The group inherits document direction.
 - Content-width items and logical dividers follow inherited direction without alternate markup.
-- Horizontal arrow-key navigation resolves the computed direction through the underlying Toggle Group.
+- With the item attribute shown above, horizontal arrows follow the computed direction of the underlying Toggle Group.
 
 <!-- accessibility-status:start -->
 ## Accessibility status

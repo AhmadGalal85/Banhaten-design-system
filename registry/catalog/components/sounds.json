@@ -1,7 +1,7 @@
 {
   "description": "Optional interaction sounds for controls, editing, navigation and feedback. All 21 cues are synthesized locally with Web Audio.",
   "lifecycle": "beta",
-  "since": "unreleased",
+  "since": "0.15.0",
   "dependencies": {},
   "parts": [
     "SoundProvider"

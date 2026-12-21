@@ -25,7 +25,7 @@ Design-system components use semantic props and tokens. Appearance presets may c
 - [Chat Bubble](./chat-bubble.md): ChatMessage and ChatBubble for support and team chat threads, with received and sent sides, avatar, meta line, and RTL mirroring.
 - [Chart](./chart.md): Recharts wrapper with Banhaten chart tokens, responsive container, tooltip content, and legend content.
 - [Checkbox](./checkbox.md): Radix checkbox primitive plus checkbox-card composition with selected, disabled, hover, and RTL states.
-- [Collapsible](./collapsible.md): deprecated, removal planned for 0.15.0; use a one-item Accordion.
+- [Collapsible](./collapsible.md): deprecated. Use a one-item Accordion.
 - [Command](./command.md): cmdk-backed command menu with search, groups, shortcuts, separators, and empty state.
 - [Company Logo](./company-logo.md): ten fictional company marks and a neutral placeholder for vendors, customers, and workspaces.
 - [Confetti](./confetti.md) celebrates a milestone with a replayable burst of paper and streamers in four intensities.
@@ -55,22 +55,22 @@ Design-system components use semantic props and tokens. Appearance presets may c
 - [Pagination](./pagination.md): numeric, simple, and summary pagination layouts with soft or ghost styling, captions, RTL layout, and explicit localized messages.
 - [Popover](./popover.md): contextual overlay primitive with click, focus, hover, positioning, arrows, close affordance, and RTL-safe composition.
 - [Progress](./progress.md): read-only progress meter with value fill, labels, helper text, indicator, spinner, and RTL support.
-- [Progress Slider](./progress-slider.md): deprecated, removal planned for 0.15.0; use Scrubber from Slider.
+- [Progress Slider](./progress-slider.md): deprecated. Use Scrubber from Slider.
 - [Radio Card](./radio-card.md): rich single-choice option card with Figma content types, active/disabled states, and explicit RTL variants.
 - [Radio Group](./radio-group.md): native-input radio group with labels, descriptions, errors, controlled/uncontrolled values, and RTL-safe field rows.
 - [Select](./select.md): Radix Select-backed field and menu item system with item media, selection styles, validation states, and RTL layout.
 - [Segmented Control](./segmented-control.md): content-width single or multiple selection control with semantic density, an optional label segment, keyboard navigation, and RTL support.
 - [Resizable](./resizable.md): react-resizable-panels-backed split pane primitive with tokenized resize handle.
 - [Rolling Count](./rolling-count.md): tabular figures that roll each changed digit into place like an odometer while assistive technology reads the plain value.
-- [Sheet](./sheet.md): deprecated, removal planned for 0.15.0; use Slideout.
+- [Sheet](./sheet.md): deprecated. Use Slideout.
 - [Shimmer Text](./shimmer-text.md): text with a brightness sweep in reading direction for labels of work in progress.
 - [Sidebar](./sidebar.md): composable app sidebar with collapse state, grouped menu items, logical placement, and sidebar tokens.
 - [Slideout](./slideout.md): overlay side panel from the Figma Slideout, floating or full, with a header action, scrolling body, stacked footer actions, and RTL support.
 - [Scroll Area](./scroll-area.md): Radix ScrollArea wrapper with tokenized viewport, scrollbar, thumb, and corner styling.
 - [Slider](./slider.md): accessible value and range control with single, range, multi-thumb, vertical, ticked, pill, tone, size, disabled, and RTL variants.
-- [Sounds](./sounds.md) adds optional, locally synthesized interaction feedback to Banhaten controls.
 - [Skeleton](./skeleton.md): token-built loading placeholders for text, avatars, actions, forms, cards, lists, tables, shimmer motion, and RTL surfaces.
-- [Social Button](./social-button.md): deprecated, removal planned for 0.15.0; use Button with the provider's logo.
+- [Social Button](./social-button.md): deprecated. Use Button with the provider's logo.
+- [Sounds](./sounds.md) adds 21 optional Web Audio cues. Feedback starts off and users can mute individual sounds.
 - [Sparkline](./sparkline.md): a small trend line with an area fade in a chart series color, for table rows and stat cards.
 - [Spinner](./spinner.md): compact steady and dynamic loading spinners with inherited color and tokenized sizing.
 - [Status Dot](./status-dot.md): a small colored dot in an icon-sized slot, before a label that says the status.

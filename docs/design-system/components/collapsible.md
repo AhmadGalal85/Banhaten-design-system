@@ -8,7 +8,7 @@ Collapsible wraps Radix Collapsible for disclosure sections with Banhaten trigge
 
 ## Deprecation
 
-Collapsible is deprecated and will be removed in 0.15.0. It does the same job as one Accordion item, so the system keeps only Accordion. It still works until then.
+Collapsible remains available in 0.15.0 for existing projects. Use one Accordion item for new code. The planned removal has been deferred.
 
 Move each Collapsible to an Accordion with one item:
 
@@ -37,7 +37,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 ### Use it for
 
-- Existing code only, until it moves to a one-item Accordion before 0.15.0
+- Maintaining existing projects while migrating to one Accordion item
 
 ### Avoid
 
@@ -123,6 +123,10 @@ Open the live component page or run `npx banhaten docs collapsible` to inspect s
 ## Recent changes
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### 0.15.0 (2026-12-20)
+
+- **Migration:** `Collapsible` remains available in 0.15.0. Use one Accordion item for new disclosures.
 
 ### 0.14.0 (2026-11-30)
 

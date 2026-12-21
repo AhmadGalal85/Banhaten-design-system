@@ -719,7 +719,7 @@ export const staticPageDefinitions = [
   },
   {
     aliases: ["collapse", "disclosure"],
-    // Deprecated in 0.14.0 (use a one-item Accordion), removal planned for 0.15.0.
+    // Deprecated in 0.14.0 (use a one-item Accordion). Kept for compatibility.
     group: "Internal",
     href: "#collapsible",
     icon: LayersIcon,
@@ -976,7 +976,7 @@ export const staticPageDefinitions = [
   },
   {
     aliases: ["progressslider"],
-    // Deprecated in 0.14.0 (use Scrubber), removal planned for 0.15.0.
+    // Deprecated in 0.14.0 (use Scrubber). Kept for compatibility.
     group: "Internal",
     href: "#progress-slider",
     icon: TuneIcon,
@@ -1030,7 +1030,7 @@ export const staticPageDefinitions = [
     label: "Rolling Count",
   },
   {
-    // Deprecated in 0.14.0 (now Slideout), removal planned for 0.15.0.
+    // Deprecated in 0.14.0 (now Slideout). Kept for compatibility.
     group: "Internal",
     href: "#sheet",
     icon: LayersIcon,
@@ -1103,7 +1103,7 @@ export const staticPageDefinitions = [
   },
   {
     aliases: ["social", "socialbutton"],
-    // Deprecated in 0.14.0 (use Button with the provider's logo), removal planned for 0.15.0.
+    // Deprecated in 0.14.0 (use Button with the provider's logo). Kept for compatibility.
     group: "Internal",
     href: "#social-button",
     icon: WidgetsIcon,

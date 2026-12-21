@@ -67,7 +67,7 @@ export function SheetPage() {
     <ComponentDocPage
       componentId="sheet"
       title="Sheet"
-      description="Deprecated: Sheet is now Slideout, with the same parts. Sheet will be removed in 0.15.0."
+      description="Deprecated: Sheet is now Slideout, with the same parts. Sheet remains available in 0.15.0."
       base={{
         children: (
           <Sheet>

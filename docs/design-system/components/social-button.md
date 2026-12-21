@@ -8,7 +8,7 @@ Social Button is the sign-in action primitive for supported identity providers. 
 
 ## Deprecation
 
-Social Button is deprecated and will be removed in 0.15.0, along with its `--bh-social-*` and `--elevation-social-button*` tokens. Most design systems leave provider sign-in out, because Google, Apple and the other providers publish their own button rules. It still works until then. The Figma library no longer has a Social button component.
+Social Button remains available in 0.15.0 for existing projects. Use Button with the provider’s logo for new code. The planned removal has been deferred.
 
 Move each Social Button to a `Button` with the provider's own logo and wording:
 
@@ -32,7 +32,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 ### Use it for
 
-- Existing code only, until it moves to Button with a provider logo before 0.15.0
+- Maintaining existing projects while migrating to Button with the provider’s logo
 
 ### Avoid
 
@@ -106,6 +106,10 @@ Open the live component page or run `npx banhaten docs social-button` to inspect
 ## Recent changes
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### 0.15.0 (2026-12-20)
+
+- **Migration:** `SocialButton` remains available in 0.15.0. Use Button with the provider's logo for new sign-in actions.
 
 ### 0.14.0 (2026-11-30)
 

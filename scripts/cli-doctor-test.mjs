@@ -3,6 +3,8 @@ import fs from "node:fs/promises"
 import os from "node:os"
 import path from "node:path"
 
+import { findUnlayeredGlobalRules } from "../src/cli/global-css.js"
+
 import {
   runCliFrom,
   writeMinimalProject,
@@ -13,6 +15,25 @@ const tempRoot = await fs.mkdtemp(
 )
 
 try {
+  const layeredCss = [
+    ":root { --brand: red; }",
+    "/* Banhaten design system tokens: generated */",
+    "body { color: blue; }",
+    "/* End Banhaten design system tokens. */",
+    "@layer base { body { color: black; } }",
+    "@media screen {",
+    "  /* override */ button,",
+    "  a:hover { color: red; }",
+    "}",
+    ":root { --brand: green; }",
+    "  #root { display: flex; }",
+  ].join("\r\n")
+  assert.deepEqual(findUnlayeredGlobalRules(layeredCss), [
+    { line: 1, selector: ":root", kind: "token-override-before-block" },
+    { line: 7, selector: "button, a:hover", kind: "style" },
+    { line: 11, selector: "#root", kind: "style" },
+  ])
+
   await writeMinimalProject(tempRoot)
 
   const beforeInit = JSON.parse(

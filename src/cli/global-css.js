@@ -169,13 +169,17 @@ export function findUnlayeredGlobalRules(content) {
   const rules = []
   // Each frame: is this block a place where unlayered style rules can appear?
   const stack = [true]
-  let prelude = ""
-  let preludeStart = 0
+  // The blanked token block is large. Track the first non-space character
+  // instead of rebuilding and trimming the entire prefix on each character.
+  let preludeStart = -1
+  let preludeLine = 1
+  let line = 1
 
   for (let index = 0; index < source.length; index += 1) {
     const character = source[index]
+    if (character === "\n") line += 1
     if (character === "{") {
-      const header = prelude.trim()
+      const header = preludeStart < 0 ? "" : source.slice(preludeStart, index).trimEnd()
       const unlayeredContext = stack[stack.length - 1]
       if (header.startsWith("@")) {
         stack.push(
@@ -187,7 +191,7 @@ export function findUnlayeredGlobalRules(content) {
           const globalSelectors = selectors.filter((selector) => GLOBAL_SELECTOR.test(selector))
           if (globalSelectors.length) {
             const rule = {
-              line: source.slice(0, preludeStart).split("\n").length,
+              line: preludeLine,
               selector: globalSelectors.join(", "),
               kind: "style",
             }
@@ -205,18 +209,13 @@ export function findUnlayeredGlobalRules(content) {
         // Declarations and nested rules inside a style rule are already reported with it.
         stack.push(false)
       }
-      prelude = ""
-      preludeStart = index + 1
-    } else if (character === "}") {
-      if (stack.length > 1) stack.pop()
-      prelude = ""
-      preludeStart = index + 1
-    } else if (character === ";") {
-      prelude = ""
-      preludeStart = index + 1
-    } else {
-      if (!prelude.trim() && /\S/.test(character)) preludeStart = index
-      prelude += character
+      preludeStart = -1
+    } else if (character === "}" || character === ";") {
+      if (character === "}" && stack.length > 1) stack.pop()
+      preludeStart = -1
+    } else if (preludeStart < 0 && /\S/.test(character)) {
+      preludeStart = index
+      preludeLine = line
     }
   }
 

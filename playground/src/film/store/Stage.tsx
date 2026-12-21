@@ -1,4 +1,5 @@
 import * as React from "react"
+import { inertProps } from "@/lib/inert-props"
 import { DarkMode, LightMode } from "@nine-thirty-five/material-symbols-react/rounded/500"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { StoreDashboard } from "../../app/examples/screens/dashboards/online-store-dashboard"
@@ -65,7 +66,7 @@ export function Stage({ t, ready }: { t: number; ready: boolean }) {
       data-slot="film-stage"
       data-ready={ready ? "" : undefined}
     >
-      <div className="store-lens" style={{ transform: `scale(${fit / density})` }} inert>
+      <div className="store-lens" style={{ transform: `scale(${fit / density})` }} {...inertProps}>
         <div className="store-plane" style={{
           zoom: density,
           transform: `perspective(1900px) scale3d(${zoom}, ${zoom}, ${zoom}) rotateZ(${roll}deg) rotateY(${yaw}deg) rotateX(${pitch}deg) translate(${-x}px, ${-y}px)`,

@@ -1,6 +1,6 @@
 {
   "name": "banhaten",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "Banhaten design system: an Arabic and English-first React design system with shadcn-style component installation.",
   "type": "module",
   "bin": {
@@ -23,7 +23,9 @@
     "registry.json",
     "tokens/banhaten.tokens.json",
     "schema",
-    "docs",
+    "docs/design-system",
+    "docs/design-spacing.md",
+    "docs/archive/2026-08-21-launch-comparison-shadcn.md",
     "banhaten.config.example.json",
     "README.md",
     "CHANGELOG.md",

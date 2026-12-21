@@ -55,8 +55,8 @@ export const sharedConfig = defineConfig({
     }),
   ],
   build: {
-    // Keep font subsets out of the initial CSS so browsers fetch only what they use.
-    assetsInlineLimit: (filePath) => /\.woff2?$/.test(filePath) ? false : undefined,
+    // Load font subsets on demand and share one cacheable logo across guide pages.
+    assetsInlineLimit: (filePath) => /(?:\.woff2?|Banhaten logo\.png)$/.test(filePath) ? false : undefined,
     chunkSizeWarningLimit: 550,
     manifest: true,
     rollupOptions: {

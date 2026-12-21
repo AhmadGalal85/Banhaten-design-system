@@ -1,4 +1,5 @@
 import * as React from "react"
+import { inertProps } from "@/lib/inert-props"
 import { flushSync } from "react-dom"
 import {
   ArrowForward as ArrowForwardIcon,
@@ -128,7 +129,7 @@ export default function FilmPage() {
           >
             <div
               className="absolute start-0 top-0 origin-top-left"
-              inert
+              {...inertProps}
               style={{ height: FILM_CANVAS.height, transform: `scale(${scale})`, width: FILM_CANVAS.width }}
             >
               {ready ? <React.Fragment key={scene.id}>{scene.render(p)}</React.Fragment> : null}

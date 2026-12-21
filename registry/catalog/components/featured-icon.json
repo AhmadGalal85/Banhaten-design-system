@@ -1,7 +1,7 @@
 {
   "description": "An icon on a tinted circle or square tile that marks the subject of a card, step, notice, or empty state, in six colors and three sizes.",
   "lifecycle": "beta",
-  "since": "unreleased",
+  "since": "0.15.0",
   "figma": {
     "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-9550",
     "components": [
