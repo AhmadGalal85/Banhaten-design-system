@@ -11,7 +11,7 @@
     },
     "--bh-duration-accordion": {
       "type": "duration",
-      "value": "180ms"
+      "value": "200ms"
     },
     "--bh-duration-default": {
       "type": "duration",

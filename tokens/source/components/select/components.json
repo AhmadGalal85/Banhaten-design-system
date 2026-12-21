@@ -134,11 +134,23 @@
     },
     "--bh-select-payment-mark-offset": {
       "type": "dimension",
-      "value": "7px"
+      "value": "4px"
+    },
+    "--bh-select-payment-mark-orange": {
+      "type": "string",
+      "value": "#FF5E00"
+    },
+    "--bh-select-payment-mark-red": {
+      "type": "string",
+      "value": "#ED0006"
     },
     "--bh-select-payment-mark-size": {
       "type": "dimension",
-      "value": "9px"
+      "value": "11px"
+    },
+    "--bh-select-payment-mark-yellow": {
+      "type": "string",
+      "value": "#F9A000"
     },
     "--bh-select-payment-radius": {
       "type": "alias",
