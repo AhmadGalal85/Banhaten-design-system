@@ -157,7 +157,7 @@ const MenuSurface = React.forwardRef<HTMLDivElement, MenuSurfaceProps>(function 
       role={role}
       className={cn(
         menuVariants({ width }),
-        "max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto",
+        "bh-popup-motion max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto",
         className
       )}
       {...props}
@@ -767,9 +767,9 @@ function MenuItemSwitch({
       data-disabled={disabled ? "true" : "false"}
       data-slot="menu-item-switch"
       className={cn(
-        "flex h-[var(--bh-menu-switch-height)] w-[var(--bh-menu-switch-width)] shrink-0 items-center rounded-[var(--bh-radius-full)] p-[var(--bh-menu-switch-padding)] group-data-[disabled=true]/menu-item:bg-[var(--bh-interactive-switch-disabled)]",
+        "group/menu-switch flex transition-colors h-[var(--bh-menu-switch-height)] w-[var(--bh-menu-switch-width)] shrink-0 items-center rounded-[var(--bh-radius-full)] p-[var(--bh-menu-switch-padding)] group-data-[disabled=true]/menu-item:bg-[var(--bh-interactive-switch-disabled)]",
         active
-          ? "justify-end bg-[var(--bh-interactive-switch-active)]"
+          ? "bg-[var(--bh-interactive-switch-active)]"
           : "bg-[var(--bh-interactive-switch-default)]",
         disabled && "bg-[var(--bh-interactive-switch-disabled)]",
         className
@@ -779,7 +779,7 @@ function MenuItemSwitch({
       <span
         aria-hidden="true"
         data-slot="menu-item-switch-handle"
-        className="size-[var(--bh-menu-switch-handle-size)] rounded-[var(--bh-radius-full)] bg-[var(--bh-interactive-switch-handle)] group-data-[disabled=true]/menu-item:bg-[var(--bh-interactive-switch-handle-disabled)]"
+        className="size-[var(--bh-menu-switch-handle-size)] transition-transform group-data-[active=true]/menu-switch:translate-x-[calc(var(--bh-menu-switch-width)-var(--bh-menu-switch-height))] rtl:group-data-[active=true]/menu-switch:-translate-x-[calc(var(--bh-menu-switch-width)-var(--bh-menu-switch-height))] rounded-[var(--bh-radius-full)] bg-[var(--bh-interactive-switch-handle)] group-data-[disabled=true]/menu-item:bg-[var(--bh-interactive-switch-handle-disabled)]"
       />
     </span>
   )
@@ -872,7 +872,7 @@ function MenuProgress({
       >
         <span
           data-slot="menu-progress-fill"
-          className="block h-full rounded-[var(--bh-radius-full)] bg-[var(--bh-interactive-indicator-default)]"
+          className="block h-full rounded-[var(--bh-radius-full)] bg-[var(--bh-interactive-indicator-default)] transition-[inline-size]"
           style={{ inlineSize: `${clampedValue}%` }}
         />
       </div>

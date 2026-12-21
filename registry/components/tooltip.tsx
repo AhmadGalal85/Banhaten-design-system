@@ -29,7 +29,7 @@ const TOOLTIP_COLLISION_PADDING_PX = 8
 
 const tooltipContentVariants = cva(
   [
-    "z-[var(--bh-z-overlay)] overflow-visible bg-[var(--bh-tooltip-bg)] text-[var(--bh-tooltip-fg)] shadow-[var(--bh-tooltip-elevation-shadow)] bh-shadow-behind [--bh-shadow-behind:var(--bh-tooltip-elevation-shadow)] bh-surface-ring [--bh-surface-ring:var(--bh-tooltip-ring)]",
+    "bh-popup-motion z-[var(--bh-z-overlay)] overflow-visible bg-[var(--bh-tooltip-bg)] text-[var(--bh-tooltip-fg)] shadow-[var(--bh-tooltip-elevation-shadow)] bh-shadow-behind [--bh-shadow-behind:var(--bh-tooltip-elevation-shadow)] bh-surface-ring [--bh-surface-ring:var(--bh-tooltip-ring)]",
     // The body ring is an outline (snapped to whole device pixels) on the ::before layer that bh-shadow-behind adds in
     // the popper; the pointer (z raised) paints over it where they meet. The pointer draws the ring only, no drop shadow.
     "font-[var(--bh-font-family)] tracking-[var(--bh-text-base-letter-spacing)]",

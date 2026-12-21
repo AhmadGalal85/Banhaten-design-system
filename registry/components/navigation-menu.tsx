@@ -293,7 +293,14 @@ const NavigationMenuViewport = React.forwardRef<
   NavigationMenuViewportProps
 >(function NavigationMenuViewport({ className, ...props }, ref) {
   const menu = React.useContext(NavigationMenuRootContext)
-  const placement = useViewportPlacement(menu?.rootRef, Boolean(menu?.open))
+  // Keep the portal positioned until Radix unmounts the exiting viewport.
+  const [mounted, setMounted] = React.useState(false)
+  const viewportRef = React.useCallback((node: HTMLDivElement | null) => {
+    setMounted(Boolean(node))
+    setRef(ref, node as React.ElementRef<typeof NavigationMenuPrimitive.Viewport>)
+  }, [ref])
+  const present = Boolean(menu?.open || mounted)
+  const placement = useViewportPlacement(menu?.rootRef, present)
   const [portalNode, setPortalNode] = React.useState<HTMLElement | null>(null)
 
   React.useEffect(() => {
@@ -314,7 +321,7 @@ const NavigationMenuViewport = React.forwardRef<
     )
   }
 
-  if (!menu.open) return null
+  if (!present) return null
 
   return createPortal(
     <div
@@ -331,15 +338,16 @@ const NavigationMenuViewport = React.forwardRef<
     >
       <NavigationMenuPrimitive.Viewport
         data-slot="navigation-menu-viewport"
-        ref={ref}
-        className={cn(viewportClassName, className)}
+        ref={viewportRef}
+        className={cn(viewportClassName, "bh-popup-motion", className)}
         {...props}
       />
       {/* The shadow sits on its own layer above the clipped viewport, so the
           viewport's overflow clip neither cuts it nor softens the text. */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[var(--bh-space-xs-4)] bottom-0 rounded-[var(--bh-menu-radius)] shadow-[var(--elevation-menu-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-menu-ring)]"
+        data-state={menu.open ? "open" : "closed"}
+        className="bh-popup-motion pointer-events-none absolute inset-x-0 top-[var(--bh-space-xs-4)] bottom-0 rounded-[var(--bh-menu-radius)] shadow-[var(--elevation-menu-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-menu-ring)]"
       />
     </div>,
     portalNode
