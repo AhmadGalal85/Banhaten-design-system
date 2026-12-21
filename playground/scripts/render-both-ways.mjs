@@ -1,4 +1,4 @@
-// Start with npm --prefix playground run dev -- --port 5188 and generate audio with banhaten-score.py.
+// Start with npm run showcase:dev and generate audio with banhaten-score.py.
 // From the repo root: node playground/scripts/render-both-ways.mjs [stills 4 16 26 | encode]
 // Set BANHATEN_URL to use a different dev server. Frames stay in ignored output/ for re-encoding.
 import { chromium } from "playwright"
@@ -8,9 +8,9 @@ import { fileURLToPath } from "node:url"
 import path from "node:path"
 
 const project = fileURLToPath(new URL("../", import.meta.url))
-const stage = new URL("/scripts/both-ways.html", process.env.BANHATEN_URL ?? "http://127.0.0.1:5188")
+const stage = new URL("/scripts/both-ways.html", process.env.BANHATEN_URL ?? "http://127.0.0.1:5174")
 const folder = path.resolve(project, "../output/banhaten")
-const target = path.resolve(project, "public/showcase/both-ways")
+const target = path.resolve(project, "showcase/public/showcase/both-ways")
 const [mode, ...args] = process.argv.slice(2)
 const fps = 30
 const count = 60 * fps

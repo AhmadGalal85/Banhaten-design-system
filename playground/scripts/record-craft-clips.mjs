@@ -20,7 +20,7 @@ const { chromium } = require("playwright")
 const outDir = `${playground}/output/craft-clips`
 const framesRoot = `${outDir}/.frames`
 const profileDir = `${playground}/output/craft-automation-profile`
-const url = process.env.CRAFT_URL ?? "http://127.0.0.1:5177/#craft"
+const url = process.env.CRAFT_URL ?? "http://127.0.0.1:5174/#craft"
 const only = process.argv.slice(2)
 
 // Chromium keeps only the last --disable-features, so Playwright's own list is

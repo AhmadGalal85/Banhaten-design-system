@@ -2,7 +2,7 @@
 // Live audit of the playground: opens every page, clicks every tab (Preview /
 // Code, LTR / RTL, and any tabs inside a demo), and checks what is rendered.
 //
-//   node scripts/ds-usage-audit-runtime.mjs [--base http://127.0.0.1:5174]
+//   node scripts/ds-usage-audit-runtime.mjs [--base http://127.0.0.1:5173]
 //        [--pages a,b,c] [--out output/ds-audit] [--workers 4]
 //
 // For each visible element it records:
@@ -25,7 +25,7 @@ import { chromium } from "playwright"
 
 const playgroundRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const repoRoot = path.resolve(playgroundRoot, "..")
-const base = argValue("--base") ?? "http://127.0.0.1:5174"
+const base = argValue("--base") ?? "http://127.0.0.1:5173"
 const outDir = path.resolve(playgroundRoot, argValue("--out") ?? "output/ds-audit")
 const workers = Number(argValue("--workers") ?? 4)
 const onlyPages = argValue("--pages")?.split(",")

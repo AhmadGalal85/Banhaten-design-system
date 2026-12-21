@@ -6,7 +6,7 @@
 //   node playground/scripts/capture-showcase-thumbnails.mjs film craft  only these
 //   SHOWCASE_URL=http://127.0.0.1:5176 node ...                          another server
 //
-// Files land in playground/public/showcase as 960 × 600 JPEGs.
+// Files land in playground/showcase/public/showcase as 960 × 600 JPEGs.
 import fs from "node:fs"
 import { createRequire } from "node:module"
 import path from "node:path"
@@ -18,12 +18,12 @@ const { chromium } = require("playwright")
 
 const only = process.argv.slice(2)
 const base = (process.env.SHOWCASE_URL ?? "http://127.0.0.1:5174").replace(/\/$/, "")
-const outDir = `${playground}/public/showcase`
+const outDir = `${playground}/showcase/public/showcase`
 const profileDir = `${playground}/output/showcase-automation-profile`
 const viewport = { width: 1440, height: 900 }
 const thumbnail = { width: 960, height: 600 }
 // Pages that open on a heading: scroll this far (CSS px) first, so the frame shows the work.
-const scrollBy = { "chart-blocks": 380, covers: 230, craft: 560, demos: 300, reveal: 500 }
+const scrollBy = { covers: 230, craft: 560, reveal: 500 }
 // Films that need longer than the default to draw something worth showing (ms).
 const waitMs = { reveal: 7000 }
 
@@ -84,23 +84,7 @@ for (const item of items.filter((entry) => !only.length || only.includes(entry.i
   // Let intros and lazy screens play in before the frame is taken.
   await page.waitForTimeout(Number(process.env.SHOWCASE_WAIT ?? waitMs[item.id] ?? 3500))
   const file = `${outDir}/${item.id}.jpg`
-  const main = page.locator("main#main-content")
-  if (await main.count()) {
-    // Docs pages: the content column only, without the sidebar and top bar.
-    const box = await main.boundingBox()
-    const header = await page.locator("header").first().boundingBox()
-    const top = Math.max(box.y, header ? header.y + header.height : 0)
-    const ratio = thumbnail.height / thumbnail.width
-    const height = Math.min(box.width * ratio, viewport.height - top)
-    await page.screenshot({
-      path: file,
-      type: "jpeg",
-      quality: 82,
-      clip: { x: box.x, y: top, width: height / ratio, height },
-    })
-  } else {
-    await page.screenshot({ path: file, type: "jpeg", quality: 82 })
-  }
+  await page.screenshot({ path: file, type: "jpeg", quality: 82 })
   console.log(file)
 }
 

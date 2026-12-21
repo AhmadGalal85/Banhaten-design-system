@@ -22,7 +22,7 @@ const [subject = "modal", mode, ...rest] = process.argv.slice(2)
 const outDir = `${playground}/output/dimensional`
 const framesDir = `${outDir}/.frames-${subject}`
 const profileDir = `${playground}/output/craft-automation-profile`
-const url = `${process.env.DD_URL ?? "http://127.0.0.1:5178"}/#dimensional-drawing/film/${subject}`
+const url = `${process.env.DD_URL ?? "http://127.0.0.1:5174"}/#dimensional-drawing/film/${subject}`
 const stage = "[data-slot='dd-film-stage']"
 const fps = 60
 const workers = 3

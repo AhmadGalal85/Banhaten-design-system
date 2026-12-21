@@ -116,7 +116,7 @@ async function shoot(url) {
 async function render() {
   if (process.env.BANHATEN_URL) return shoot(process.env.BANHATEN_URL)
   const server = await createServer({
-    root: project, configFile: path.join(project, "vite.config.ts"),
+    root: path.join(project, "showcase"),
     server: { host: "127.0.0.1", port: 0, open: false, hmr: false },
   })
   try {

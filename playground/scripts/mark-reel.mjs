@@ -115,7 +115,7 @@ async function download(req, res) {
 }
 
 const server = await createServer({
-  root,
+  root: path.join(root, "showcase"),
   server: { host: "127.0.0.1", port: renderOnly ? 5198 : 5197, strictPort: !renderOnly },
   plugins: renderOnly ? [] : [{
     name: "mark-export",

@@ -21,7 +21,7 @@ const ids = ["product", "hero", "perspective", "cascade", "agents", "phones", "w
 const only = process.argv.slice(2)
 const brand = process.env.COVER_BRAND ?? "blue"
 const scale = Number(process.env.COVER_SCALE ?? 1)
-const base = (process.env.COVER_URL ?? "http://127.0.0.1:5178").replace(/\/$/, "")
+const base = (process.env.COVER_URL ?? "http://127.0.0.1:5174").replace(/\/$/, "")
 const outDir = `${playground}/output/covers`
 const profileDir = `${playground}/output/covers-automation-profile`
 

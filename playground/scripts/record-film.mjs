@@ -21,7 +21,7 @@ const playground = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".
 const require = createRequire(`${playground}/package.json`)
 const { chromium } = require("playwright")
 
-const url = process.env.FILM_URL ?? "http://127.0.0.1:5177/#film"
+const url = process.env.FILM_URL ?? "http://127.0.0.1:5174/#film"
 const store = url.endsWith("#store-film")
 const stageHeight = store ? 960 : 720
 const outDir = `${playground}/output/${store ? "store-film" : "film"}`

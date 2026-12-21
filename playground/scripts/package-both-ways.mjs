@@ -39,7 +39,7 @@ const result = await build({
 const files = (Array.isArray(result) ? result[0] : result).output
 const script = files.find(file => file.type === "chunk" && file.isEntry).code
 const styles = files.find(file => file.fileName.endsWith(".css")).source
-const encode = extension => readFileSync(path.join(root, "public/showcase/both-ways." + extension), "base64")
+const encode = extension => readFileSync(path.join(root, "showcase/public/showcase/both-ways." + extension), "base64")
 const html = `<!doctype html>
 <html lang="en" data-theme="blue" data-radius="default">
 <meta charset="utf-8">
@@ -54,6 +54,6 @@ const html = `<!doctype html>
 mkdirSync(destination, { recursive: true })
 const file = path.join(destination, "Banhaten.html")
 writeFileSync(file, html)
-copyFileSync(path.join(root, "public/showcase/both-ways.mp4"), path.join(destination, "Banhaten.mp4"))
+copyFileSync(path.join(root, "showcase/public/showcase/both-ways.mp4"), path.join(destination, "Banhaten.mp4"))
 copyFileSync(path.join(root, "src/film/both-ways/Presenter.md"), path.join(destination, "Presenter.md"))
 console.log(file)
