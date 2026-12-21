@@ -465,8 +465,11 @@
   --bh-select-menu-radius: var(--bh-radius-xl-10);
   --bh-select-menu-width: var(--bh-select-width);
   --bh-select-payment-height: var(--bh-space-4xl-20);
-  --bh-select-payment-mark-offset: 7px;
-  --bh-select-payment-mark-size: 9px;
+  --bh-select-payment-mark-offset: 4px;
+  --bh-select-payment-mark-orange: #FF5E00;
+  --bh-select-payment-mark-red: #ED0006;
+  --bh-select-payment-mark-size: 11px;
+  --bh-select-payment-mark-yellow: #F9A000;
   --bh-select-payment-radius: var(--bh-radius-sm-4);
   --bh-select-payment-width: 28.333px;
   --bh-select-status-dot-size: var(--bh-space-md-8);
@@ -1069,7 +1072,7 @@
   --bh-date-trigger-icon-size: var(--bh-icon-size-default);
   --bh-date-trigger-icon-slot-size: var(--bh-icon-slot-size-default);
   --bh-date-trigger-width: var(--bh-width-3xs-256);
-  --bh-duration-accordion: 180ms;
+  --bh-duration-accordion: 200ms;
   --bh-duration-default: 200ms;
   --bh-duration-fast: 160ms;
   --bh-duration-moderate: 280ms;
@@ -1328,8 +1331,8 @@
   --bh-radio-card-company-mark-color: #7F57F1;
   --bh-radio-card-payment-height: var(--bh-space-6xl-32);
   --bh-radio-card-payment-logo-color: #172B85;
-  --bh-radio-card-payment-logo-height: 11px;
-  --bh-radio-card-payment-logo-width: 33px;
+  --bh-radio-card-payment-logo-height: var(--bh-icon-size-default);
+  --bh-radio-card-payment-logo-width: var(--bh-icon-size-default);
   --bh-radio-card-payment-width: 46px;
   --bh-radio-card-width: var(--bh-width-xs-320);
   --bh-radio-group-message-max-width: 42rem;
@@ -3014,6 +3017,97 @@
 @custom-variant rtl (&:where([dir="rtl"], [dir="rtl"] *));
 @custom-variant ltr (&:where([dir="ltr"], [dir="ltr"] *));
 
+/* Radix keeps a closing surface mounted until its exit animation ends.
+ * Leave no transform on the resting surface so text stays sharp. */
+@keyframes bh-surface-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--bh-enter-x, 0), var(--bh-enter-y, 0)) scale(0.96);
+  }
+}
+
+@keyframes bh-surface-out {
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes bh-backdrop-in {
+  from { opacity: 0; }
+}
+
+@keyframes bh-backdrop-out {
+  to { opacity: 0; }
+}
+
+@keyframes bh-slideout-in {
+  from { translate: var(--bh-slideout-offset); }
+}
+
+@keyframes bh-slideout-out {
+  to { translate: var(--bh-slideout-offset); }
+}
+
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .bh-popup-motion {
+      transform-origin: var(--radix-popper-transform-origin, center top);
+      --bh-enter-x: 0;
+      --bh-enter-y: 0;
+    }
+
+    .bh-popup-motion[data-side="bottom"] { --bh-enter-y: calc(-1 * var(--bh-space-xs-4)); }
+    .bh-popup-motion[data-side="top"] { --bh-enter-y: var(--bh-space-xs-4); }
+    .bh-popup-motion[data-side="right"] { --bh-enter-x: calc(-1 * var(--bh-space-xs-4)); }
+    .bh-popup-motion[data-side="left"] { --bh-enter-x: var(--bh-space-xs-4); }
+
+    .bh-popup-motion:is([data-state="open"], [data-state="delayed-open"], [data-state="instant-open"]) {
+      animation: bh-surface-in var(--bh-duration-fast) var(--bh-easing-out);
+    }
+
+    .bh-dialog-motion[data-state="open"] {
+      animation: bh-surface-in var(--bh-duration-default) var(--bh-easing-out);
+    }
+
+    :is(.bh-popup-motion, .bh-dialog-motion)[data-state="closed"] {
+      animation: bh-surface-out var(--bh-duration-fast) var(--bh-easing-standard);
+    }
+
+    .bh-backdrop-motion[data-state="open"] {
+      animation: bh-backdrop-in var(--bh-duration-default) var(--bh-easing-out);
+    }
+
+    .bh-backdrop-motion[data-state="closed"] {
+      animation: bh-backdrop-out var(--bh-duration-fast) var(--bh-easing-standard);
+    }
+
+    /* Include the floating panel's gutter when moving it off screen. */
+    .bh-slideout-motion {
+      --bh-slideout-travel: calc(100% + var(--bh-space-md-8));
+    }
+
+    .bh-slideout-end:dir(ltr), .bh-slideout-start:dir(rtl) {
+      --bh-slideout-offset: var(--bh-slideout-travel) 0;
+    }
+
+    .bh-slideout-start:dir(ltr), .bh-slideout-end:dir(rtl) {
+      --bh-slideout-offset: calc(-1 * var(--bh-slideout-travel)) 0;
+    }
+
+    .bh-slideout-top { --bh-slideout-offset: 0 calc(-1 * var(--bh-slideout-travel)); }
+    .bh-slideout-bottom { --bh-slideout-offset: 0 var(--bh-slideout-travel); }
+
+    .bh-slideout-motion[data-state="open"] {
+      animation: bh-slideout-in var(--bh-duration-moderate) var(--bh-easing-emphasized);
+    }
+
+    .bh-slideout-motion[data-state="closed"] {
+      animation: bh-slideout-out var(--bh-duration-default) var(--bh-easing-standard);
+    }
+  }
+}
+
 @keyframes accordion-down {
   from {
     height: 0;
@@ -3037,6 +3131,7 @@
 @keyframes collapsible-down {
   from {
     height: 0;
+    padding-bottom: 0;
     opacity: var(--bh-opacity-0);
   }
 
@@ -3054,6 +3149,7 @@
 
   to {
     height: 0;
+    padding-bottom: 0;
     opacity: var(--bh-opacity-0);
   }
 }
