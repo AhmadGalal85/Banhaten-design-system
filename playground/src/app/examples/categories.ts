@@ -118,11 +118,11 @@ export const exampleSeeds: ExampleMeta[] = [
     ["notification-settings", "Notification settings", "7836:42795", 1440, 1024, "Settings"],
     ["organization-settings", "Organization settings", "7877:8865", 1440, 1060, "Settings"],
     ["plan-and-payment", "Plan and payment", "7819:153696", 1440, 1024, "Settings"],
-    ["credits-settings", "Credits settings", "7877:23438", 1440, 1700, "Settings"],
     ["credits-settings-empty", "Credits settings · empty", "7882:14410", 1440, 1368, "Settings"],
+    ["credits-settings", "Credits settings", "7877:23438", 1440, 1700, "Settings"],
   ]),
   ...seeds("forms", "desktop", [
-    ["sign-in", "Sign in", "7819:157877", 1440, 900, "Sign-in & forms"],
+    ["sign-up", "Sign up", "7819:157877", 1440, 900, "Sign-in & forms"],
     ["create-a-project", "Create a project", "7836:32558", 1440, 1024, "Sign-in & forms"],
     ["clinic-appointment-booking", "Clinic appointment booking", "7940:18216", 1449, 1024, "Sign-in & forms"],
     ["visa-application-submitted", "Visa application submitted", "7836:26414", 1440, 900, "Sign-in & forms"],
@@ -195,7 +195,7 @@ export const exampleSeeds: ExampleMeta[] = [
 /** Rendered size of each card (width, height in px), so the gallery can lay
  * tiles out before the cards load. Refresh when a card's size changes. */
 const cardSizes: Record<string, [number, number]> = {
-  "upcoming-call-card": [320, 387],
+  "upcoming-call-card": [320, 392],
   "concert-ticket-card": [448, 588],
   "shipment-summary": [450, 416],
   "course-enrollment": [448, 542],

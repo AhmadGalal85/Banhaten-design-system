@@ -1,28 +1,27 @@
 import * as React from "react"
 import { Chat as ChatIcon, Lock as LockIcon, Mobile as MobileIcon } from "@nine-thirty-five/material-symbols-react/sharp/500"
 
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { CheckboxField } from "@/components/ui/checkbox"
 import { ContentDivider } from "@/components/ui/divider"
 import { Input } from "@/components/ui/input"
 
 import { blockClass } from "../../shared/block"
+import { GoogleMark } from "../../shared/google-mark"
 
 export const meta = {
-  summary: "A patient portal with password, one-time code and Google sign-in options.",
-  components: ["Badge", "Input", "Checkbox", "Button", "Content divider"],
+  summary: "Create an account with a phone number and password or continue with Google.",
+  components: ["Input", "Checkbox", "Button", "Content divider"],
 }
 
 const photo = new URL("../../../../assets/images/nature-15.jpg", import.meta.url).href
-const googleLine = new URL("../../assets/google-line.svg", import.meta.url).href
 
 type FormMode = "sign-in" | "sign-up" | "sms"
 
 // This local demo never sends or stores credentials. Replace the demo check with your own sign-in flow.
 export function Screen({ language = "en" }: { language?: "en" | "ar" }) {
   const ar = language === "ar"
-  const [mode, setMode] = React.useState<FormMode>("sign-in")
+  const [mode, setMode] = React.useState<FormMode>("sign-up")
   const signingUp = mode === "sign-up"
   const sms = mode === "sms"
   const [remember, setRemember] = React.useState<boolean | "indeterminate">(true)
@@ -52,7 +51,7 @@ export function Screen({ language = "en" }: { language?: "en" | "ar" }) {
     action: signInLabel,
     pending: ar ? "جارٍ تسجيل الدخول…" : "Signing in…",
     success: ar ? "تم تسجيل الدخول التجريبي" : "Demo sign-in complete",
-    prompt: ar ? "مريض جديد؟" : "New patient?",
+    prompt: ar ? "ليس لديك حساب؟" : "Don’t have an account?",
     link: ar ? "إنشاء حساب" : "Create an account",
   }
 
@@ -93,18 +92,15 @@ export function Screen({ language = "en" }: { language?: "en" | "ar" }) {
       <main className="flex min-w-0 flex-1 flex-col items-center justify-center px-[var(--bh-space-3xl-16)] py-8">
         <div className="grid w-full max-w-[var(--bh-width-sm-384)] gap-[var(--bh-space-5xl-24)]">
           <header className="flex flex-col items-center gap-[var(--bh-space-md-8)] text-center">
-            <Badge badgeStyle="light" color="green" size="sm">{ar ? "بوابة المرضى" : "Patient portal"}</Badge>
             {phase === "success" ? (
               <h1 className="bh-text-heading-xl-bold" tabIndex={-1} ref={successRef}>{copy.success}</h1>
             ) : (
               <h1 className="bh-text-heading-xl-bold">{copy.title}</h1>
             )}
             <p className="bh-text-body-sm-regular text-[var(--bh-content-subtle)]">
-              {phase === "success" || signingUp || (phone && !sms)
-                ? (ar ? "استخدم بيانات تجريبية فقط." : "Use sample details for this demo.")
-                : sms
-                  ? (ar ? "استخدم ١٢٣٤٥٦ للتجربة. لن تُرسل رسالة." : "Use 123456 for this demo. No SMS is sent.")
-                  : (ar ? "سجّل الدخول للاطّلاع على زياراتك ونتائجك." : "Sign in to see your visits and results.")}
+              {sms && phase !== "success"
+                ? (ar ? "استخدم ١٢٣٤٥٦ للتجربة. لن تُرسل رسالة." : "Use 123456 for this demo. No SMS is sent.")
+                : (ar ? "استخدم بيانات تجريبية فقط." : "Use sample details for this demo.")}
             </p>
           </header>
           {phase === "success" ? (
@@ -112,7 +108,7 @@ export function Screen({ language = "en" }: { language?: "en" | "ar" }) {
           ) : (
             <>
               <form noValidate aria-label={copy.action} aria-busy={pending}
-                className="grid min-w-0 gap-[var(--bh-space-3xl-16)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] px-4 pt-4 pb-[var(--bh-space-xl-12)] @lg/block:px-6 @lg/block:pt-6"
+                className="grid min-w-0 gap-[var(--bh-space-3xl-16)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] p-[var(--bh-space-3xl-16)] @lg/block:p-[var(--bh-space-5xl-24)]"
                 onSubmit={(event) => { event.preventDefault(); void submitDemo() }}>
                 <Input ref={phoneRef} size="md" type="tel" autoComplete="off" required
                   className="w-full" controlClassName="[direction:ltr]" label={ar ? "رقم الهاتف" : "Phone number"}
@@ -138,13 +134,13 @@ export function Screen({ language = "en" }: { language?: "en" | "ar" }) {
                     </Button>
                   </div>
                 )}
-                <Button className="w-full" size="lg" type="submit" disabled={pending}>
-                  {pending ? copy.pending : copy.action}
-                </Button>
-                <ContentDivider>{ar ? "أو" : "or"}</ContentDivider>
                 <div className="grid min-w-0 gap-[var(--bh-space-md-8)]">
+                  <Button className="w-full" size="lg" type="submit" disabled={pending}>
+                    {pending ? copy.pending : copy.action}
+                  </Button>
+                  <ContentDivider>{ar ? "أو" : "or"}</ContentDivider>
                   <Button className="w-full" size="lg" type="button" variant="secondary" disabled={pending} onClick={() => void submitDemo(true)}>
-                    <img alt="" className="shrink-0 dark:invert" src={googleLine} />
+                    <GoogleMark alt="" className="size-[var(--bh-button-icon-size)]" />
                     {ar ? "المتابعة باستخدام Google" : "Continue with Google"}
                   </Button>
                   {!signingUp && (

@@ -16,7 +16,7 @@ import { Screen as Tracker } from "../../app/examples/screens/mobile/pharmacy-de
 import { Screen as Plans } from "../../app/examples/screens/mobile/gym-membership-picker"
 import { Screen as WaterGoal } from "../../app/examples/screens/mobile/daily-water-goal"
 import { Screen as Settings } from "../../app/examples/screens/settings/notification-settings"
-import { Screen as SignIn } from "../../app/examples/screens/forms/sign-in"
+import { Screen as SignUp } from "../../app/examples/screens/forms/sign-up"
 import { Screen as Audit } from "../../app/examples/screens/dashboards/settings-audit-log"
 import { Arabic, blue, Center, enter, ink, Layer, move, out, Pair, paper, Rosette, sides } from "./motion"
 
@@ -126,7 +126,7 @@ export function Themes({ t }: { t: number }) {
 }
 
 const phones = [Plans, Wallet, Tracker, WaterGoal]
-const desktops = [SignIn, Store, Copilot, Audit, Orders, Settings]
+const desktops = [SignUp, Store, Copilot, Audit, Orders, Settings]
 
 const Desktop = React.memo(function Desktop({ index }: { index: number }) {
   const Screen = desktops[index]

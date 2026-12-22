@@ -10,7 +10,7 @@ export type ExampleModule = {
 }
 
 const screenModules = import.meta.glob<ExampleModule>("./screens/*/*.tsx")
-export const starterIds = ["sign-in", "ticket-results"]
+export const starterIds = ["sign-up", "ticket-results"]
 
 export type ExampleSource = {
   source: string
@@ -58,8 +58,8 @@ export function getExamples(category: ExampleCategoryId) {
 }
 
 export function getExample(category: ExampleCategoryId, id: string) {
-  // Keep existing links to the sign-in starter working in both preview and full screen.
-  const screenId = id === "clinic-patient-sign-in" ? "sign-in" : id
+  // Keep both former starter links working in the gallery and standalone view.
+  const screenId = id === "clinic-patient-sign-in" || id === "sign-in" ? "sign-up" : id
   return examples.find((example) => example.category === category && example.id === screenId)
 }
 

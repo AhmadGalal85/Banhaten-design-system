@@ -2,12 +2,12 @@ import * as React from "react"
 
 import { useDocumentMode } from "../app-mode"
 import { AppearanceContext, readAppearance } from "../appearance"
-import { getExample } from "./catalog"
+import { getExample, starterIds } from "./catalog"
 import { ExampleCanvas } from "./example-frame"
 import type { ExampleCategoryId } from "./types"
 
 const arabicTitles: Record<string, string> = {
-  "clinic-patient-sign-in": "تسجيل الدخول إلى العيادة",
+  "sign-up": "إنشاء حساب",
   "ticket-results": "تذاكر الدعم",
   "account-preferences": "إعدادات الحساب",
 }
