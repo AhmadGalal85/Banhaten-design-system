@@ -104,6 +104,10 @@ Open the live component page or run `npx banhaten docs accordion` to inspect sou
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
+### 0.15.1 (2026-12-22)
+
+- **Fixed:** Accordion badges stay beside the chevron when the title wraps.
+
 ### 0.15.0 (2026-12-20)
 
 - **Fixed:** `Accordion` `default` and `bordered` variants draw their 1px row dividers again. tailwind-merge read the item's border color class as a border width and dropped the width class, so the dividers were 0px.

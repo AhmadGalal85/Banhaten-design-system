@@ -4,6 +4,13 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ## Unreleased
 
+## 0.15.1 - 2026-12-22
+
+### Fixed
+
+- Accordion badges stay beside the chevron when the title wraps.
+- Tabs badges align with the label text and keep consistent spacing in both writing directions.
+
 ## 0.15.0 - 2026-12-20
 
 ### Added

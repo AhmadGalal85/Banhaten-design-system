@@ -3,6 +3,13 @@
   "components": {
     "accordion": [
       {
+        "version": "0.15.1",
+        "date": "2026-12-22",
+        "type": "Fixed",
+        "text": "Accordion badges stay beside the chevron when the title wraps.",
+        "details": []
+      },
+      {
         "version": "0.15.0",
         "date": "2026-12-20",
         "type": "Fixed",
@@ -1962,6 +1969,13 @@
       }
     ],
     "tabs": [
+      {
+        "version": "0.15.1",
+        "date": "2026-12-22",
+        "type": "Fixed",
+        "text": "Tabs badges align with the label text and keep consistent spacing in both writing directions.",
+        "details": []
+      },
       {
         "version": "0.15.0",
         "date": "2026-12-20",
