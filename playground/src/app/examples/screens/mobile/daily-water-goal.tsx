@@ -29,7 +29,7 @@ export const meta = {
 const tips = [
   { title: "Keep a bottle nearby", description: "People drink more when water is in sight", icon: <WaterDropIcon /> },
   { title: "Pair it with meals", description: "One glass before breakfast, lunch and dinner", icon: <RestaurantIcon /> },
-  { title: "Set gentle reminders", description: "Every two hours between 9 AM and 9 PM", icon: <AlarmIcon /> },
+  { title: "Set gentle reminders", description: "Every two hours between 9\u00a0AM and 9\u00a0PM", icon: <AlarmIcon /> },
 ]
 
 const goal = 8
@@ -67,13 +67,13 @@ export function Screen() {
           <Progress aria-label="Glasses today" labelPosition="none" max={goal} size="lg" value={glasses} />
         </div>
 
-        <ItemGroup className="w-full" dividers={false} size="sm">
+        <ItemGroup className="w-full" dividers={false} size="md">
           {tips.map((tip) => (
-            <Item role="listitem" key={tip.title} size="sm">
+            <Item role="listitem" key={tip.title}>
               <ItemMedia variant="tile">{tip.icon}</ItemMedia>
               <ItemContent>
                 <ItemTitle>{tip.title}</ItemTitle>
-                <ItemDescription>{tip.description}</ItemDescription>
+                <ItemDescription className="text-balance">{tip.description}</ItemDescription>
               </ItemContent>
             </Item>
           ))}
