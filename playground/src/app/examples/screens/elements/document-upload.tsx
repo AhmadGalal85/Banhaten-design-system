@@ -16,7 +16,9 @@ export function Screen() {
   return (
     <section
       aria-label="Upload documents"
-      className={`${blockClass} flex w-full max-w-[420px] flex-col gap-[var(--bh-space-4xl-20)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[clamp(16px,5%,24px)] shadow-[var(--elevation-02)]`}
+      className={`${blockClass} flex w-full max-w-[420px] flex-col gap-[var(--bh-space-4xl-20)] rounded-[var(--bh-radius-3xl-16)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] p-[clamp(16px,6%,24px)] shadow-[var(--elevation-02)]
+        [--bh-file-upload-content-max-width:100%] [&>.ds-file-upload]:gap-[var(--bh-space-4xl-20)]! [&>.ds-file-upload>ul]:gap-[var(--bh-space-md-8)]!
+        [&_.ds-file-upload-row_strong]:whitespace-normal! [&_.ds-file-upload-row_strong]:[overflow-wrap:anywhere]`}
     >
       <header className="flex flex-col gap-[var(--bh-space-xxs-2)]">
         <h2 className="m-0 bh-text-heading-sm-semibold text-[var(--bh-content-default)]">Upload documents</h2>
