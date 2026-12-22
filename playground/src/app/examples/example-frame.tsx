@@ -53,7 +53,8 @@ export function ExampleCanvas({ meta, bare = false, size = "native" }: {
     return (
       <div
         className={cn(
-          "flex min-h-[28rem] w-full items-center justify-center p-[clamp(12px,4%,32px)]",
+          "flex w-full items-center justify-center p-[clamp(12px,4%,32px)]",
+          size === "responsive" ? "min-h-[var(--block-height)]" : "min-h-[28rem]",
           meta.kind === "original" || meta.id === "refund-status" ? "bg-[var(--bh-bg-default)]" : "bg-[var(--bh-bg-subtle)]"
         )}
         data-example-canvas="card"
@@ -69,7 +70,7 @@ export function ExampleCanvas({ meta, bare = false, size = "native" }: {
     : {
         width: "100%",
         maxWidth: phone ? width : undefined,
-        minHeight: phone ? height : size === "viewport" ? "100svh" : Math.min(height, 800),
+        minHeight: phone ? height : size === "viewport" ? "100svh" : "var(--block-height)",
       }
 
   return (

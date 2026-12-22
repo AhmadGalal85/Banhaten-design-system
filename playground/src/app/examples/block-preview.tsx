@@ -13,7 +13,6 @@ import { cn } from "@/lib/utils"
 
 import { CodeBlock } from "../../pages/shared/docs"
 import { loadExampleSource, type ExampleSource } from "./catalog"
-import { previewSize } from "./categories"
 import { ExampleCanvas, WhenVisible } from "./example-frame"
 import type { ExampleMeta } from "./types"
 
@@ -39,6 +38,11 @@ export function BlockPreview({ meta, defaultDevice }: BlockPreviewProps) {
   const [source, setSource] = React.useState<ExampleSource | "loading" | "error">()
   const [manualCopy, setManualCopy] = React.useState(false)
   const container = React.useRef<HTMLElement>(null)
+  const viewport = React.useRef<HTMLDivElement>(null)
+
+  React.useLayoutEffect(() => {
+    viewport.current?.scrollTo({ top: 0, left: 0, behavior: "instant" })
+  }, [device])
 
   // Source files include images. Load once, when Code is first selected.
   function fetchSource() {
@@ -46,8 +50,7 @@ export function BlockPreview({ meta, defaultDevice }: BlockPreviewProps) {
     loadExampleSource(meta).then(setSource, () => setSource("error"))
   }
 
-  // A sticky toolbar can be used halfway down a tall screen. Keep the new
-  // layout in sight even when it is much shorter than the previous one.
+  // Keep the controls visible when switching between the preview and code.
   function revealStart() {
     const node = container.current
     if (node && node.getBoundingClientRect().top < 104) {
@@ -55,7 +58,6 @@ export function BlockPreview({ meta, defaultDevice }: BlockPreviewProps) {
     }
   }
 
-  const height = previewSize(meta).height
   return (
     <section
       aria-label={meta.title}
@@ -139,18 +141,24 @@ export function BlockPreview({ meta, defaultDevice }: BlockPreviewProps) {
           )}
         </div>
       )}
+      {/* Reserve the same viewport before and after lazy loading. Leave room
+          for the page header, category tabs and preview toolbar. */}
       <div
+        ref={viewport}
         hidden={mode === "code"}
-        className={cn("isolate overflow-x-auto rounded-b-xl bg-[var(--bh-bg-subtle)]", phoneOnly && "py-4 sm:py-8")}
+        className="isolate h-[var(--block-height)] overflow-auto rounded-b-xl bg-[var(--bh-bg-subtle)] [--block-height:max(20rem,calc(100svh-11rem))]"
         data-block-device={device}
       >
         <div
-          className={cn("mx-auto w-full", !phoneOnly && device !== "web" && "bg-background ring-1 ring-border")}
-          style={device === "mobile" ? { maxWidth: phoneOnly ? meta.figma.width : 402 }
+          className={cn(
+            "mx-auto min-h-full w-full",
+            phoneOnly ? "grid items-center py-4 sm:py-8" : device !== "web" && "bg-background ring-1 ring-border"
+          )}
+          style={device === "mobile" ? { maxWidth: 402 }
             : device === "tablet" ? { width: choice ? 768 : "100%" }
-            : { minWidth: webMinWidth }}
+            : { minWidth: choice ? webMinWidth : undefined }}
         >
-          <WhenVisible minHeight={height}>
+          <WhenVisible minHeight={phoneOnly ? meta.figma.height : "var(--block-height)"}>
             <ExampleCanvas meta={meta} size="responsive" />
           </WhenVisible>
         </div>
