@@ -178,11 +178,21 @@
   word-break: break-word;
 }
 
-/* Icons sit on the label line (Figma Tab Item: 20px icon, 4px from the text) instead of stacking above it. */
-.ds-tabs__label:has(> svg) {
+/* Keep icons and badges centered on the same line as the tab text. */
+.ds-tabs__label:has(> svg),
+.ds-tabs__label:has(> [data-slot="badge"]) {
   display: inline-flex;
   align-items: center;
   gap: var(--tabs-space-xs);
+}
+
+/* The text's 2px end padding belongs before the badge, alongside the 4px gap. */
+.ds-tabs__label:has(> [data-slot="badge"]) {
+  padding-inline-end: 0;
+}
+
+.ds-tabs__label > [data-slot="badge"] {
+  margin-inline-start: var(--tabs-label-padding-x);
 }
 
 .ds-tabs__label > svg {
