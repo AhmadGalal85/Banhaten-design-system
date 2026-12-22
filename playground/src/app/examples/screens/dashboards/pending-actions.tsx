@@ -164,7 +164,7 @@ export function Screen() {
   )
 
   return (
-    <div className={`${blockClass} flex flex-1 flex-col overflow-hidden rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-subtle)]`}>
+    <div className={`${blockClass} flex flex-1 flex-col overflow-hidden bg-[var(--bh-bg-subtle)]`}>
       <header className="flex items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] px-[var(--bh-space-3xl-16)] pt-[var(--bh-space-md-8)] flex-wrap @max-5xl/block:[&>div]:max-w-full">
         <div className="flex flex-1 items-center gap-[var(--bh-space-md-8)] pb-[var(--bh-space-md-8)] min-w-[160px]">
           <CompanyLogo logo="logo03" size="lg" />

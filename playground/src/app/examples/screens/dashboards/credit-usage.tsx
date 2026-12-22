@@ -100,7 +100,7 @@ export function Screen() {
   )
 
   return (
-    <div className={`${blockClass} flex flex-1 flex-col items-center overflow-hidden rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-subtle)] py-[var(--bh-space-8xl-48)]`}>
+    <div className={`${blockClass} flex flex-1 flex-col items-center overflow-hidden bg-[var(--bh-bg-subtle)] py-[var(--bh-space-8xl-48)]`}>
       <div className="flex w-[920px] flex-col gap-[var(--bh-space-6xl-32)] max-w-full @max-5xl/block:px-4">
         <div className="flex items-start flex-wrap gap-3">
           <div className="flex flex-1 flex-col gap-[var(--bh-space-xs-4)] min-w-[200px]">

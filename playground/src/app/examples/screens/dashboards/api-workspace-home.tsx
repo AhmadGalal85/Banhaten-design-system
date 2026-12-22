@@ -61,7 +61,7 @@ const weekStats = ["API requests", "Recent errors"]
 
 export function Screen() {
   return (
-    <div className={`${blockClass} flex flex-1 flex-col overflow-hidden rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)]`}>
+    <div className={`${blockClass} flex flex-1 flex-col overflow-hidden bg-[var(--bh-bg-default)]`}>
       <header className="flex items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-5xl-24)] py-[var(--bh-space-xl-12)] flex-wrap @max-md/block:gap-1 @max-md/block:px-3">
         <Button size="sm" variant="ghost">
           <CloudIcon aria-hidden="true" />

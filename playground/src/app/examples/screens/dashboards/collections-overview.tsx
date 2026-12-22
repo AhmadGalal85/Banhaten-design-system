@@ -105,7 +105,7 @@ export function Screen() {
   const [showTip, setShowTip] = React.useState(true)
 
   return (
-    <ResponsiveShell sidebar={<SeasonSidebar active="Overview" />} className="overflow-hidden rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-subtle)]">
+    <ResponsiveShell sidebar={<SeasonSidebar active="Overview" />} className="overflow-hidden bg-[var(--bh-bg-subtle)]">
       <SidebarInset className="flex min-w-0 flex-1 flex-col bg-[var(--bh-bg-subtle)] py-[var(--bh-space-md-8)] pe-[var(--bh-space-md-8)]">
         <div className="flex flex-1 flex-col overflow-hidden rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)]">
           <div className="flex items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-md-8)] flex-wrap">

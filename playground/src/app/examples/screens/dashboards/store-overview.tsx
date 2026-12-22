@@ -202,7 +202,7 @@ export function Screen() {
   const [tool, setTool] = React.useState("search")
 
   return (
-    <ResponsiveShell sidebar={<StoreSidebar />} className="overflow-hidden rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-subtle)]">
+    <ResponsiveShell sidebar={<StoreSidebar />} className="overflow-hidden bg-[var(--bh-bg-subtle)]">
       <SidebarInset className="flex min-w-0 flex-1 flex-col bg-[var(--bh-bg-subtle)] py-[var(--bh-space-md-8)] pe-[var(--bh-space-md-8)] @max-[640px]/block:ps-2">
         <main className="flex flex-1 flex-col gap-[var(--bh-space-5xl-24)] rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] px-[var(--bh-space-6xl-32)] py-[var(--bh-space-5xl-24)] min-w-0 @max-6xl/block:px-5 @max-[640px]/block:p-3">
           <div className="flex items-center gap-[var(--bh-space-xl-12)] flex-wrap @max-md/block:gap-1">

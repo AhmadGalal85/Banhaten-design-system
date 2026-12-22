@@ -187,7 +187,6 @@ const scheduled: Event[] = [
     detail: "in 2d 22h · Pause checks · API, Website",
     duration: "1h",
     person: "Seif Mahmoud",
-    actions: ["Edit"],
   },
   {
     date: "Fri 20",
@@ -195,7 +194,6 @@ const scheduled: Event[] = [
     title: "Database failover drill",
     detail: "21:06 – 22:36 · in 5d 6h",
     duration: "1h 30m",
-    actions: ["Edit"],
   },
 ]
 
@@ -253,7 +251,7 @@ function EventList({ events, footer }: { events: Event[]; footer?: React.ReactNo
       {events.map((event) => (
         <li
           key={`${event.date}-${event.title}`}
-          className={`flex items-center gap-[var(--bh-space-xl-12)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-md-8)] ${event.actions ? "min-h-[49px]" : "min-h-[45px]"} flex-wrap @max-[640px]/block:gap-2`}
+          className={`flex flex-wrap items-center gap-[var(--bh-space-xl-12)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-md-8)] ${event.actions ? "min-h-[49px]" : "min-h-[45px]"} @max-[640px]/block:gap-y-2`}
         >
           <span className="w-[56px] shrink-0 bh-text-body-2xs-regular text-[var(--bh-content-subtle)]">{event.date}</span>
           <span className="flex w-[120px] shrink-0 items-center @max-md/block:w-auto">
@@ -301,7 +299,7 @@ function SectionHeading({ title, count, note }: { title: string; count: number; 
 
 export function Screen() {
   return (
-    <ResponsiveShell sidebar={<StatusSidebar />} className="overflow-hidden rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-subtle)]">
+    <ResponsiveShell sidebar={<StatusSidebar />} className="overflow-hidden bg-[var(--bh-bg-subtle)]">
       <SidebarInset className="flex min-w-0 flex-1 flex-col bg-[var(--bh-bg-subtle)] py-[var(--bh-space-md-8)] pe-[var(--bh-space-md-8)]">
         <div className="flex flex-1 flex-col overflow-hidden rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)]">
           <div className="flex items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-xl-12)] flex-wrap">

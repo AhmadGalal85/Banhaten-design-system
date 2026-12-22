@@ -173,7 +173,7 @@ export function StoreDashboard({
   const [menuOpen, setMenuOpen] = React.useState(false)
   const [sectionName, setSectionName] = React.useState(sections[0])
   return (
-    <div className={`${blockClass} flex flex-1 flex-col overflow-hidden rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)]`}>
+    <div className={`${blockClass} flex flex-1 flex-col overflow-hidden bg-[var(--bh-bg-default)]`}>
       <AppHeader>
         <AppHeaderStart className="min-w-0">
           <AppHeaderMenuButton aria-label="Store navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} />

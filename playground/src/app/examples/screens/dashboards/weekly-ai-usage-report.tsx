@@ -71,7 +71,7 @@ export function Screen() {
   const [assigned, setAssigned] = React.useState<string[]>([])
 
   return (
-    <div className={`${blockClass} flex flex-1 flex-col items-center overflow-hidden rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-subtle)] pt-[var(--bh-space-8xl-48)]`}>
+    <div className={`${blockClass} flex flex-1 flex-col items-center overflow-hidden bg-[var(--bh-bg-subtle)] pt-[var(--bh-space-8xl-48)]`}>
       <div className="flex w-[880px] flex-1 flex-col rounded-t-[var(--bh-radius-3xl-16)] border border-b-0 border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] max-w-full">
         <div className="flex items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-4xl-20)] py-[var(--bh-space-xl-12)] flex-wrap">
           <DescriptionIcon aria-hidden="true" className="size-[18px] text-[var(--bh-content-subtle)]" />
