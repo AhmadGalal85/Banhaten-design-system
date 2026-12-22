@@ -50,9 +50,9 @@ export function Screen() {
             <CheckboxCard
               key={topic.id}
               checked={picked.includes(topic.id)}
-              className="w-full"
+              className="min-h-[106px] w-full rounded-[var(--bh-radius-xl-10)] px-[var(--bh-space-4xl-20)] shadow-none [&_[data-slot=checkbox-card-indicator]]:hidden"
               label={
-                <span className="flex flex-col items-start gap-[var(--bh-space-5xl-24)] [&_svg]:size-[18px] [&_svg]:text-[var(--bh-content-default)]">
+                <span className="flex flex-col items-start gap-[var(--bh-space-5xl-24)] bh-text-body-md-medium [&_svg]:size-[var(--bh-space-4xl-20)] [&_svg]:text-[var(--bh-content-default)]">
                   {topic.icon}
                   {topic.label}
                 </span>

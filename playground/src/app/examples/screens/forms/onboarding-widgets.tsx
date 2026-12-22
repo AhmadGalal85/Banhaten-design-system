@@ -231,17 +231,23 @@ export function Screen() {
 
       <div className="flex w-[352px] flex-col gap-[var(--bh-space-3xl-16)] max-w-full">
         <section aria-labelledby="source-title" className={cardClass}>
-          <div className="flex flex-col items-center gap-[var(--bh-space-xl-12)] p-[var(--bh-space-4xl-20)]">
+          <div className="flex flex-col items-center gap-[var(--bh-space-xl-12)] px-[var(--bh-space-lg-10)] py-[var(--bh-space-4xl-20)]">
             <p className="m-0 bh-text-body-sm-regular text-[var(--bh-content-subtle)]" id="source-title">
               Where did you hear about us?
             </p>
-            <div className="flex flex-col items-center gap-[var(--bh-space-md-8)]">
+            <div className="flex max-w-full flex-col items-center gap-[var(--bh-space-md-8)]">
               {[sources.slice(0, 2), sources.slice(2)].map((row) => (
                 <div key={row[0]} className="flex flex-wrap justify-center items-center gap-[var(--bh-space-md-8)]">
                   {row.map((source) => {
                     const active = picked.includes(source)
                     return (
-                      <Tag key={source} asChild size="md" state={active ? "active" : "default"}>
+                      <Tag
+                        key={source}
+                        asChild
+                        size="md"
+                        state={active ? "active" : "default"}
+                        className="px-[calc(var(--bh-space-xl-12)-var(--bh-border-width-default))]"
+                      >
                         <button
                           aria-pressed={active}
                           onClick={() =>

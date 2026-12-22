@@ -29,7 +29,6 @@ const suggested = [
   { name: "Malek Adel", role: "Frontend engineer" },
   { name: "Laila Mansour", role: "People & HR lead" },
   { name: "Zeina Farouk", role: "Marketing lead" },
-  { name: "Seif Mahmoud", role: "Backend engineer" },
 ]
 
 const added = [
@@ -87,18 +86,18 @@ export function Screen() {
           <div className="flex flex-col gap-[var(--bh-space-6xl-32)]">
             <div className="flex flex-col gap-[var(--bh-space-3xl-16)]">
               <h2 className="m-0 bh-text-body-sm-regular text-[var(--bh-content-subtle)]">People you work with</h2>
-              <div className="flex gap-[var(--bh-space-md-8)] snap-x overflow-x-auto pb-2">
+              <div className="grid grid-cols-3 gap-[var(--bh-space-md-8)] @max-lg/block:grid-cols-1">
                 {suggested.map((person) => (
                   <div
                     key={person.name}
-                    className="flex w-[160px] shrink-0 flex-col items-center gap-[var(--bh-space-lg-10)] rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] p-[var(--bh-space-4xl-20)] text-center snap-start @max-sm/block:w-36"
+                    className="flex min-w-0 flex-col items-center gap-[var(--bh-space-lg-10)] rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] px-3 py-5 text-center @max-lg/block:flex-row @max-lg/block:py-3 @max-lg/block:text-start"
                   >
                     <PersonAvatar name={person.name} />
                     <div className="flex w-full min-w-0 flex-col">
-                      <p className="m-0 truncate bh-text-body-md-medium text-[var(--bh-content-default)]">
+                      <p className="m-0 bh-text-body-md-medium text-[var(--bh-content-default)]">
                         {person.name}
                       </p>
-                      <p className="m-0 truncate bh-text-body-sm-regular text-[var(--bh-content-subtle)]">
+                      <p className="m-0 bh-text-body-sm-regular text-[var(--bh-content-subtle)]">
                         {person.role}
                       </p>
                     </div>

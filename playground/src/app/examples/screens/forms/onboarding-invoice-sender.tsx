@@ -45,7 +45,7 @@ export function Screen() {
 
   return (
     <div className={`${blockClass} relative flex min-h-full flex-1 bg-[var(--bh-bg-default)] p-[clamp(12px,4%,64px)]`}>
-      <div className="flex flex-1 items-center overflow-hidden rounded-[var(--bh-radius-5xl-24)] bg-[var(--bh-bg-subtle)] min-w-0 @max-6xl/block:flex-col">
+      <div className="flex flex-1 items-center overflow-hidden rounded-[var(--bh-radius-5xl-24)] bg-[var(--bh-bg-subtle)] min-w-0 @max-5xl/block:flex-col">
         <main className="flex min-w-0 flex-1 p-8 @max-[40rem]/block:p-4 items-center justify-center self-stretch">
           <form className="flex w-[448px] flex-col gap-[var(--bh-space-5xl-24)] max-w-full" onSubmit={(event) => event.preventDefault()}>
             <div className="flex flex-col gap-[var(--bh-space-xs-4)]">

@@ -64,6 +64,7 @@ export function Screen() {
                 {group.tasks.map((task) => (
                   <AccordionItem key={task.id} value={task.id}>
                     <AccordionTrigger
+                      className="items-center [&_[data-slot=accordion-chevron]]:mt-0"
                       icon={
                         task.done ? (
                           <CheckCircleFilledIcon className="text-[var(--bh-content-success-default)]" />
@@ -73,7 +74,7 @@ export function Screen() {
                       }
                       badge={
                         task.done ? (
-                          <Badge badgeStyle="light" color="green" size="default">
+                          <Badge badgeStyle="light" color="green" size="lg">
                             Done
                           </Badge>
                         ) : undefined
