@@ -8,7 +8,7 @@ export const meta = {
 
 export function Screen() {
   return (
-    <div className="flex min-h-[988px] flex-1 flex-col overflow-hidden rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)]">
+    <div className="flex min-h-[988px] flex-1 flex-col overflow-hidden">
       <ClinicDashboard />
     </div>
   )

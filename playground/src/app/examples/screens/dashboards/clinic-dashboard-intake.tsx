@@ -44,6 +44,11 @@ export const meta = {
 
 const answerTypes = ["Short text", "Long text", "Date", "Number", "Yes or no"]
 
+// Aim for 24px between visible edges. The row gap is 8px, the checkbox
+// is inset 2px on each side, and the trash glyph is inset about 10px.
+const requiredColumn =
+  "flex shrink-0 items-center justify-center @min-lg/block:ms-[var(--bh-space-2xl-14)] @min-lg/block:me-[var(--bh-space-xs-4)] @min-lg/block:w-[var(--bh-checkbox-root-size)]"
+
 type Question = { id: string; label: string; type: string; required: boolean }
 
 const initialQuestions: Question[] = [
@@ -126,8 +131,8 @@ function IntakeForm({ form, change }: {
           <div className="flex items-center gap-[var(--bh-space-md-8)] bh-text-body-xs-semibold text-[var(--bh-content-subtle)] @max-lg/block:hidden">
             <span className="min-w-0 flex-1">Question</span>
             <span className="w-[140px]">Answer type</span>
-            <span className="w-[72px] text-center">Required</span>
-            <span aria-hidden="true" className="w-[32px]" />
+            <span className={requiredColumn}>Required</span>
+            <span aria-hidden="true" className="w-[var(--bh-button-sm-height)]" />
           </div>
           {questions.map((question) => (
             <div key={question.id} className="flex items-center gap-[var(--bh-space-md-8)] @max-lg/block:flex-wrap">
@@ -154,7 +159,7 @@ function IntakeForm({ form, change }: {
                   <SelectMenuItem key={type} label={type} selected={type === question.type} value={type} />
                 ))}
               </Select>
-              <div className="flex w-[72px] shrink-0 items-center justify-center @max-lg/block:w-auto @max-lg/block:gap-1">
+              <div className={`${requiredColumn} @max-lg/block:gap-1`}>
                 <Checkbox
                   aria-label={`${question.label} is required`}
                   checked={question.required}
@@ -245,8 +250,8 @@ export function Screen() {
   const [host, setHost] = React.useState<HTMLDivElement | null>(null)
 
   return (
-    <div ref={setHost} className={`${blockClass} relative flex min-h-[1056px] flex-1 flex-col overflow-hidden rounded-[var(--bh-radius-4xl-20)] bg-[var(--bh-bg-default)] [contain:layout]`}>
-      <div inert className="flex h-[988px] flex-col overflow-hidden rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)]">
+    <div ref={setHost} className={`${blockClass} relative flex min-h-[1056px] flex-1 flex-col overflow-hidden bg-[var(--bh-bg-default)] [contain:layout]`}>
+      <div inert className="flex h-[988px] flex-col overflow-hidden">
         <ClinicDashboard compactMetrics />
       </div>
       <div aria-hidden="true" className="absolute inset-0 bg-[var(--bh-bg-backdrop)]" />

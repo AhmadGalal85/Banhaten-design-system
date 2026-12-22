@@ -177,12 +177,12 @@ export function ClinicDashboard({ compactMetrics = false }: { compactMetrics?: b
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className={`${cardClass} flex flex-col gap-[var(--bh-space-md-8)] p-[var(--bh-space-3xl-16)] @max-lg/block:p-3 @max-lg/block:justify-between`}
+              className={`${cardClass} flex flex-col gap-[var(--bh-space-md-8)] p-[var(--bh-space-3xl-16)] @max-lg/block:justify-between @max-lg/block:p-3 @max-md/block:px-[var(--bh-space-lg-10)]`}
             >
               <p className="m-0 bh-text-body-sm-medium text-[var(--bh-content-subtle)]">{stat.label}</p>
               <div className="flex flex-col gap-[var(--bh-space-xs-4)]">
                 <p className={`m-0 ${metricStyle} text-[var(--bh-content-default)] @max-lg/block:text-[20px]! @max-lg/block:leading-7!`}>{stat.value}</p>
-                <div className="flex items-center gap-[var(--bh-space-sm-6)] flex-wrap @max-md/block:gap-1">
+                <div className="flex flex-wrap items-center gap-[var(--bh-space-sm-6)]">
                   <Badge
                     badgeStyle="light"
                     color={stat.up ? "green" : "danger"}
