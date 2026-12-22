@@ -38,7 +38,7 @@ function Tags({ items }: { items: string[] }) {
   return (
     <span className="flex items-center gap-[var(--bh-space-xl-12)] flex-wrap">
       {items.map((item) => (
-        <Tag key={item} size="xs">
+        <Tag key={item} size="xs" className="px-[calc(var(--bh-space-md-8)-var(--bh-border-width-default))]">
           {item}
         </Tag>
       ))}
@@ -150,7 +150,7 @@ export function Screen() {
               2mo ago
             </AttributeItem>
             <AttributeItem className="@max-lg/block:col-span-full" icon={<TagIcon />} label="ID">
-              <Badge badgeStyle="light" color="neutral" size="lg" type="trailing-icon">
+              <Badge badgeStyle="light" color="neutral" size="lg" type="trailing-icon" className="h-[var(--bh-space-5xl-24)]">
                 con_ij4wyajc4wl9…
                 <ContentCopyIcon aria-label="Copy ID" data-icon="inline-end" />
               </Badge>

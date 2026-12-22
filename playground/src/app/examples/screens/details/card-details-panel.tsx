@@ -33,6 +33,8 @@ export const meta = {
 
 const holders = ["Ahmed Galal", "Menna Hassan", "Malek Adel", "Laila Mansour"]
 const periods = ["per week", "per month", "per year"]
+const cardGroupClass =
+  "flex flex-col overflow-hidden rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] shadow-[var(--elevation-01)]"
 
 const switches = [
   { id: "online", label: "Online payments", description: "Pay at web shops and apps", on: true },
@@ -126,7 +128,7 @@ export function Screen() {
             </div>
           </div>
 
-          <div className="flex flex-col overflow-hidden rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] shadow-[var(--elevation-01)]">
+          <div className={cardGroupClass}>
             <CardCell
               action={
                 <Button inline size="sm" variant="link">
@@ -155,8 +157,8 @@ export function Screen() {
 
           <div className="flex flex-col gap-[var(--bh-space-md-8)]">
             <span className="bh-text-body-sm-medium text-[var(--bh-content-default)]">Spending limit</span>
-            <div className="flex items-center gap-[var(--bh-space-md-8)]">
-              <div className="min-w-0 flex-1">
+            <div className="flex items-start gap-[var(--bh-space-md-8)]">
+              <div className="@container/amount flex min-w-0 flex-1 flex-col gap-[var(--bh-space-md-8)]">
                 <Input
                   aria-label="Spending limit"
                   className="w-full"
@@ -164,10 +166,18 @@ export function Screen() {
                   size="md"
                   value={limit}
                 />
+                <div className="flex items-center gap-[var(--bh-space-xl-12)] @max-[280px]/amount:flex-col @max-[280px]/amount:items-stretch @max-[280px]/amount:gap-2">
+                  <span className="shrink-0 bh-text-body-xs-regular text-[var(--bh-content-subtle)]">
+                    € 1,240.50 spent this month
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <Progress aria-label="Spent this month" labelPosition="none" size="lg" value={40} />
+                  </div>
+                </div>
               </div>
               <Select
                 aria-label="Limit period"
-                className="w-[132px]"
+                className="w-[132px] shrink-0"
                 hasLabel={false}
                 onValueChange={setPeriod}
                 selectValue={period}
@@ -179,22 +189,15 @@ export function Screen() {
                 ))}
               </Select>
             </div>
-            <div className="flex items-center gap-[var(--bh-space-xl-12)] @max-md/block:flex-col @max-md/block:items-stretch">
-              <span className="shrink-0 bh-text-body-xs-regular text-[var(--bh-content-subtle)]">
-                € 1,240.50 spent this month
-              </span>
-              <div className="min-w-0 flex-1">
-                <Progress aria-label="Spent this month" labelPosition="none" size="lg" value={40} />
-              </div>
-            </div>
           </div>
 
-          <div className="flex flex-col">
+          <div
+            role="group"
+            aria-label="Card controls"
+            className={`${cardGroupClass} divide-y divide-[var(--bh-border-subtle)]`}
+          >
             {switches.map((item) => (
-              <div
-                key={item.id}
-                className="flex flex-col border-b border-[var(--bh-border-subtle)] py-[var(--bh-space-3xl-16)]"
-              >
+              <div key={item.id} className="flex flex-col p-[var(--bh-space-3xl-16)]">
                 <ToggleField
                   className="w-full"
                   controlPosition="end"
