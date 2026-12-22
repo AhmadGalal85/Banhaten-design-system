@@ -76,7 +76,7 @@ function AccordionItem({
 type AccordionTriggerProps = React.ComponentProps<typeof AccordionPrimitive.Trigger> & {
   /** Leading glyph before the title (Figma Icon), sized like the chevron. */
   icon?: React.ReactNode
-  /** Badge or count shown right after the title (Figma Badge). */
+  /** Badge or count between the flexible title and the chevron. */
   badge?: React.ReactNode
 }
 
@@ -117,17 +117,13 @@ function AccordionTrigger({
           </span>
         ) : null}
         <span dir="auto" className="min-w-0 flex-1 text-start">
-          {badge != null ? (
-            <span className="flex flex-wrap items-center gap-[var(--bh-space-sm-6)]">
-              <span className="min-w-0">{children}</span>
-              <span data-slot="accordion-badge" className="inline-flex shrink-0">
-                {badge}
-              </span>
-            </span>
-          ) : (
-            children
-          )}
+          {children}
         </span>
+        {badge != null && (
+          <span data-slot="accordion-badge" className="inline-flex shrink-0 self-center">
+            {badge}
+          </span>
+        )}
         <KeyboardArrowDownIcon
           aria-hidden="true"
           data-slot="accordion-chevron"
