@@ -73,16 +73,18 @@ function useDefaultDevice(ref: React.RefObject<HTMLDivElement | null>) {
 }
 
 /** "All" deals the categories out in turn, so every screenful mixes
- * dashboards, phones, cards and the rest instead of one kind at a time. */
+ * dashboards, phones, cards and the rest instead of one kind at a time.
+ * Feature the pharmacy tracker here and keep the older sheet under Mobile. */
 const mixedExamples: ExampleMeta[] = (() => {
   const queues = exampleCategories.map((category) =>
-    examples.filter((item) => item.category === category.id)
+    examples.filter((item) => item.category === category.id && item.id !== "order-tracking-mobile")
   )
   const mixed: ExampleMeta[] = []
   while (queues.some((queue) => queue.length)) {
     for (const queue of queues) {
-      const next = queue.shift()
-      if (next) mixed.push(next)
+      // Show the empty and filled states together before switching categories.
+      const paired = queue[0]?.id === "credits-settings-empty" && queue[1]?.id === "credits-settings"
+      mixed.push(...queue.splice(0, paired ? 2 : 1))
     }
   }
   return mixed
