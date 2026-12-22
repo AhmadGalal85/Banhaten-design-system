@@ -210,6 +210,18 @@ function RuleValue({ children }: { children: React.ReactNode }) {
   )
 }
 
+function CreditRule({ title, description, children }: { title: string; description: string; children: React.ReactNode }) {
+  return (
+    <div className={`${rowClass} @max-2xl/block:grid @max-2xl/block:grid-cols-[1fr_auto]`}>
+      <RowText title={title} description={description} />
+      <div className="col-span-full row-start-2 flex flex-wrap items-center gap-x-[var(--bh-space-xl-12)] gap-y-[var(--bh-space-md-8)]">
+        {children}
+      </div>
+      <CloseButton label={`Remove ${title.toLowerCase()}`} size="xs" />
+    </div>
+  )
+}
+
 export function Screen() {
   const spec = React.useMemo(
     () => ({
@@ -268,28 +280,28 @@ export function Screen() {
 
           <Section title="Rules">
             <div className={panelClass}>
-              <div className={rowClass}>
-                <RowText description="Charged to Mastercard •• 6492" title="Auto-recharge" />
+              <CreditRule description="Charged to Mastercard •• 6492" title="Auto-recharge">
                 <Muted>When balance falls below</Muted>
                 <RuleValue>$1,000</RuleValue>
-                <Muted>add</Muted>
-                <RuleValue>$500</RuleValue>
-                <CloseButton label="Remove auto-recharge" size="xs" />
-              </div>
-              <div className={rowClass}>
-                <RowText description="Will block all requests." title="Monthly org budget" />
+                <span className="flex items-center gap-[var(--bh-space-xl-12)]">
+                  <Muted>add</Muted>
+                  <RuleValue>$500</RuleValue>
+                </span>
+              </CreditRule>
+              <CreditRule description="Will block all requests." title="Monthly org budget">
                 <Muted>Allow org spend to reach</Muted>
-                <RuleValue>$10,000</RuleValue>
-                <Muted>every month</Muted>
-                <CloseButton label="Remove monthly org budget" size="xs" />
-              </div>
-              <div className={rowClass}>
-                <RowText description="The org limit still applies." title="Monthly user budget" />
+                <span className="flex items-center gap-[var(--bh-space-xl-12)]">
+                  <RuleValue>$10,000</RuleValue>
+                  <Muted>every month</Muted>
+                </span>
+              </CreditRule>
+              <CreditRule description="The org limit still applies." title="Monthly user budget">
                 <Muted>Allow each user to spend</Muted>
-                <RuleValue>$2,000</RuleValue>
-                <Muted>every month</Muted>
-                <CloseButton label="Remove monthly user budget" size="xs" />
-              </div>
+                <span className="flex items-center gap-[var(--bh-space-xl-12)]">
+                  <RuleValue>$2,000</RuleValue>
+                  <Muted>every month</Muted>
+                </span>
+              </CreditRule>
             </div>
           </Section>
 

@@ -104,7 +104,7 @@ export function Screen() {
           <Divider className="w-full" decorative />
           <ChannelRow
             badge={
-              <Badge badgeStyle="solid" color="sky" size="sm">
+              <Badge badgeStyle="solid" className="text-[var(--bh-content-on-color)]" color="sky" size="sm">
                 Pro
               </Badge>
             }
