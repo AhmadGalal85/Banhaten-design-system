@@ -116,7 +116,7 @@ const activity = [
 ]
 
 const icon16 = "size-[var(--bh-space-3xl-16)] shrink-0"
-const panel = "flex flex-col gap-[var(--bh-space-md-8)] rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-subtle)] p-[var(--bh-space-xl-12)]"
+const panelClass = "flex flex-col gap-[var(--bh-space-md-8)] rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-grouped)] p-[var(--bh-space-xl-12)]"
 
 function TaskRow({ label, logo, state }: { label: string; logo: LogoName; state: TaskState }) {
   const Icon = state === "done" ? CheckCircleIcon : state === "now" ? RadioButtonCheckedIcon : CircleIcon
@@ -305,7 +305,7 @@ export function Screen() {
             </span>
           </div>
 
-          <section aria-label="Deal plan" className={panel}>
+          <section aria-label="Deal plan" className={panelClass}>
             <div className="flex items-center gap-[var(--bh-space-md-8)]">
               <ChecklistIcon aria-hidden="true" className={`${icon16} text-[var(--bh-content-subtle)]`} />
               <h3 className="m-0 bh-text-body-xs-medium text-[var(--bh-content-default)]">Deal plan</h3>
@@ -338,7 +338,7 @@ export function Screen() {
             </ul>
           </section>
 
-          <section aria-label="People" className={panel}>
+          <section aria-label="People" className={panelClass}>
             {people.map((person) => (
               <div key={person.name} className="flex items-center gap-[var(--bh-space-md-8)]">
                 <Avatar size="xs">
@@ -351,7 +351,7 @@ export function Screen() {
             ))}
           </section>
 
-          <section aria-label="Activity" className={panel}>
+          <section aria-label="Activity" className={panelClass}>
             <div className="flex items-center gap-[var(--bh-space-md-8)]">
               <VitalSignsIcon aria-hidden="true" className={`${icon16} text-[var(--bh-content-subtle)]`} />
               <h3 className="m-0 bh-text-body-xs-medium text-[var(--bh-content-default)]">Activity</h3>

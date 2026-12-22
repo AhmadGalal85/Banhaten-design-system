@@ -137,7 +137,12 @@ function ApprovalDetail() {
       <p className="m-0 bh-text-body-sm-regular text-[var(--bh-content-default)]">
         The brief is ready. The agent wants to post it to #product-launch and notify 2 owners.
       </p>
-      <Tag className="h-auto max-w-full py-1 [&_[data-slot=tag-label]]:whitespace-normal" size="md">Q3 Competitive Brief · Atlas · 4 competitors · 1 pricing table</Tag>
+      <Tag
+        className="h-auto max-w-full py-[calc(var(--bh-space-xs-4)-var(--bh-border-width-default))] [&_[data-slot=tag-label]]:whitespace-normal"
+        size="md"
+      >
+        Q3 Competitive Brief · Atlas · 4 competitors · 1 pricing table
+      </Tag>
       <div className="flex items-center gap-[var(--bh-space-md-8)] flex-wrap">
         <Button size="sm" variant="secondary">
           Adjust first

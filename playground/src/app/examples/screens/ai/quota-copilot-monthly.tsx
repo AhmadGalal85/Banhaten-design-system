@@ -124,7 +124,7 @@ export function Screen() {
   const [prompt, setPrompt] = React.useState("")
 
   return (
-    <ResponsiveShell sidebar={<QuotaSidebar />} className="min-h-[780px] overflow-hidden rounded-[var(--bh-radius-4xl-20)] border border-[var(--bh-border-default)] bg-[var(--bh-bg-subtle)]">
+    <ResponsiveShell sidebar={<QuotaSidebar />} className="min-h-[780px] overflow-hidden bg-[var(--bh-bg-subtle)]">
       <SidebarInset className="flex min-w-0 flex-1 bg-[var(--bh-bg-subtle)] @max-6xl/block:flex-col">
         <TabsRoot value={panel} onValueChange={setPanel} className="bg-[var(--bh-bg-default)] px-4 @min-6xl/block:hidden">
           <TabsList aria-label="Copilot panels">
