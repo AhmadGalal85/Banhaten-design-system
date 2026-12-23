@@ -1,0 +1,83 @@
+[data-art-paused="true"] .bh-file-motion *,
+[data-art-paused="true"] .bh-diagram-motion *,
+[data-art-paused="true"] .bh-state-motion g {
+  animation-play-state: paused;
+}
+
+.file-example {
+  position: relative;
+  display: grid;
+  align-items: center;
+  border: 1px solid var(--bh-border-subtle);
+  border-radius: var(--bh-radius-2xl-12);
+  min-width: 0;
+}
+
+.file-example-drop {
+  border-color: transparent;
+}
+
+.file-tools {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+  display: flex;
+  color: var(--bh-content-subtle);
+}
+
+.file-example .ds-empty-state,
+.file-example .ds-file-upload__dropzone {
+  min-height: 312px;
+  padding: 30px 16px;
+  align-content: center;
+  gap: 18px;
+}
+
+.file-example .ds-file-upload {
+  max-width: none;
+}
+
+.file-example .ds-file-upload__dropzone {
+  border-width: 1px;
+  border-color: var(--bh-border-strong);
+}
+
+.file-example .ds-empty-state__illustration,
+.file-example .ds-file-upload__illustration {
+  width: 192px;
+  height: 128px;
+}
+
+.file-example .ds-file-upload__button {
+  width: auto;
+}
+
+.file-example .ds-file-upload__copy {
+  gap: 4px;
+}
+
+.file-example .ds-empty-state__content {
+  gap: 14px;
+}
+
+.file-example .ds-empty-state__description {
+  overflow-wrap: anywhere;
+}
+
+article > svg[data-diagram] {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.art-detail .ds-empty-state__content {
+  width: 100%;
+  gap: 20px;
+}
+
+.art-detail .ds-empty-state__illustration {
+  width: min(100%, 256px);
+  height: auto;
+  aspect-ratio: 1;
+}

@@ -1,0 +1,53 @@
+@media (prefers-reduced-motion: no-preference) {
+  .bh-diagram-motion .diagram-scan { animation: diagram-scan 6s ease-in-out infinite; }
+  .bh-diagram-motion .diagram-cursor { animation: diagram-cursor 6s ease-in-out infinite; }
+  .bh-diagram-motion .diagram-ping {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: diagram-ping 3s ease-out infinite;
+  }
+  .bh-diagram-motion .diagram-beat { animation: diagram-beat 3s ease-in-out infinite; }
+  .bh-diagram-motion .diagram-bar { animation: diagram-bar 3s ease-in-out infinite; }
+  .bh-diagram-motion .diagram-travel { animation: diagram-travel 6s ease-in-out infinite; }
+  .bh-diagram-motion .diagram-wave { animation: diagram-wave 6s ease-in-out infinite; }
+  .bh-diagram-motion .diagram-orbit {
+    /* Travel one eighth of the sixth ellipse without stretching the marker. */
+    offset-path: path("M0 0 A151 68 0 0 1 -44.23 48.08");
+    animation: diagram-orbit 6s ease-in-out infinite;
+  }
+  .bh-diagram-motion .diagram-sort { animation: diagram-sort 6s ease-in-out infinite; }
+  .bh-diagram-motion .diagram-lens { animation: diagram-lens 6s ease-in-out infinite; }
+  .bh-diagram-motion .diagram-route { animation: diagram-route 6s linear infinite; }
+  .bh-diagram-motion .diagram-level { animation: diagram-beat 6s ease-in-out infinite; }
+}
+
+@keyframes diagram-scan {
+  0%, 100% { transform: translateY(-43px); }
+  50% { transform: translateY(69px); }
+}
+@keyframes diagram-cursor {
+  0%, 80%, 100% { transform: translateX(0); opacity: 1; }
+  10%, 90% { opacity: 0; }
+  11% { transform: translateX(-299px); opacity: 0; }
+  25% { opacity: 1; }
+}
+@keyframes diagram-ping {
+  from { transform: scale(.6); opacity: 1; }
+  to { transform: scale(3); opacity: 0; }
+}
+@keyframes diagram-beat { 50% { opacity: .32; } }
+@keyframes diagram-bar { 50% { transform: scaleY(.79); } }
+@keyframes diagram-travel {
+  0%, 8% { transform: translateX(-297px); opacity: 0; }
+  15%, 78% { opacity: 1; }
+  88%, 100% { transform: translateX(0); opacity: 0; }
+}
+@keyframes diagram-wave { 50% { transform: scaleY(.67); } }
+@keyframes diagram-orbit { 50% { offset-distance: 100%; } }
+@keyframes diagram-sort {
+  0%, 100% { transform: translateX(-135px); opacity: 0; }
+  25%, 65% { opacity: .68; }
+  50% { transform: translateX(145px); opacity: .35; }
+}
+@keyframes diagram-lens { 50% { transform: scaleX(.83); } }
+@keyframes diagram-route { to { stroke-dashoffset: -448; } }

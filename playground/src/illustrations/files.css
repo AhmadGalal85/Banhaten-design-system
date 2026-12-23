@@ -1,0 +1,38 @@
+@media (prefers-reduced-motion: no-preference) {
+  .bh-file-motion .file-sheet { animation: bh-file-sheet 5s ease-in-out infinite; }
+  .bh-file-motion .file-arrow { animation: bh-file-lift 3s ease-in-out infinite; }
+  .bh-file-motion .file-stream { animation: bh-file-stream 3s ease-in-out infinite; }
+  .bh-file-motion .file-tear { animation: bh-file-split 4s ease-in-out infinite; }
+  .bh-file-motion .file-glass { animation: bh-file-search 6s ease-in-out infinite; }
+  .bh-file-motion .file-plug { animation: bh-file-unplug 4s ease-in-out infinite; }
+  .bh-file-motion .file-rays {
+    transform-origin: 120px 80px;
+    animation: bh-file-rays 1.2s ease-out;
+  }
+}
+
+@keyframes bh-file-sheet {
+  50% { transform: translateY(-6px); opacity: .58; }
+}
+@keyframes bh-file-lift {
+  50% { transform: translateY(-8px); }
+}
+@keyframes bh-file-stream {
+  from { transform: translateY(12px); opacity: 0; }
+  40%, 60% { opacity: 1; }
+  to { transform: translateY(-20px); opacity: 0; }
+}
+@keyframes bh-file-split {
+  50% { transform: translate(3px, -4px); }
+}
+@keyframes bh-file-search {
+  25% { transform: translate(-4px, 2px); }
+  75% { transform: translate(5px, -4px); }
+}
+@keyframes bh-file-unplug {
+  50% { transform: translateX(-6px); }
+}
+@keyframes bh-file-rays {
+  from { transform: scale(.93); opacity: .5; }
+  45% { transform: scale(1.09); }
+}
