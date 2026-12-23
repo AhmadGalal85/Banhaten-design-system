@@ -1,8 +1,9 @@
-import { fireEvent, render, screen } from "@testing-library/react"
-import { expect, it } from "vitest"
+import { act, fireEvent, render, screen, within } from "@testing-library/react"
+import { expect, it, vi } from "vitest"
 
 import { family } from "../morph/family"
 import MorphPage from "../morph/MorphPage"
+import ShapeShift from "../morph/ShapeShift"
 import {
   backgroundTokens,
   drawnRadius,
@@ -15,6 +16,27 @@ import {
   specLine,
   type Part,
 } from "../morph/morph"
+
+it("stops playback on direct input and keeps edits when switching shapes", () => {
+  vi.useFakeTimers()
+  const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {})
+  try {
+    render(<ShapeShift />)
+    const dock = within(screen.getByRole("group", { name: "Choose a shape" }))
+    fireEvent.click(screen.getByRole("checkbox"))
+    expect(screen.getByRole("button", { name: "Play" })).toBeInTheDocument()
+    fireEvent.click(dock.getByRole("button", { name: "Scrubber" }))
+    fireEvent.change(screen.getByRole("slider"), { target: { value: "73" } })
+    fireEvent.click(dock.getByRole("button", { name: "Checkbox" }))
+    expect(screen.getByRole("checkbox")).toBeChecked()
+    fireEvent.click(dock.getByRole("button", { name: "Scrubber" }))
+    act(() => { vi.advanceTimersByTime(3000) })
+    expect(screen.getByRole("slider")).toHaveValue("73")
+  } finally {
+    scroll.mockRestore()
+    vi.useRealTimers()
+  }
+})
 
 const part = (box: Partial<Part>): Part => ({
   background: "rgb(0, 0, 0)",

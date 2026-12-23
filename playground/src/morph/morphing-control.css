@@ -1,0 +1,237 @@
+/* Every length, including the hit targets, scales from the same 36px drawing. */
+.morph-control {
+  --u: calc(var(--morph-height, 36px) / 36);
+  --accent: var(--morph-accent, var(--bh-bg-accent-green-default));
+  --track: color-mix(in srgb, var(--bh-content-default) 12%, var(--bh-bg-default));
+  --surface: var(--morph-surface, var(--bh-bg-raised));
+  --ink: var(--bh-content-default);
+  --muted: color-mix(in srgb, var(--ink) 64%, var(--track));
+  --on: var(--bh-base-white);
+  --move: 460ms cubic-bezier(.22, 1.07, .32, 1);
+  --lift: 0 calc(.7 * var(--u)) calc(1.8 * var(--u)) #0002, inset 0 0 0 .5px #00000009;
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  user-select: none;
+  width: calc(var(--width) * var(--u));
+  height: calc(36 * var(--u));
+  font-size: calc(18 * var(--u));
+  line-height: 1;
+  font-weight: 500;
+  color: var(--ink);
+  transition: width var(--move), height var(--move), font-size var(--move);
+}
+
+.morph-control button, .morph-control input {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.morph-control button:focus-visible,
+.morph-control:has(input:focus-visible) .mc-plate {
+  outline: 2px solid var(--bh-border-focus);
+  outline-offset: 3px;
+}
+
+.mc-plate, .mc-thumb, .mc-minus, .mc-fill, .morph-control .mc-chip {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  height: 100%;
+  border-radius: calc(var(--radius) * var(--u));
+  transition: width var(--move), height var(--move), inset-inline-start var(--move),
+    border-radius var(--move), background-color 250ms, opacity 180ms, box-shadow 200ms;
+}
+
+.mc-plate {
+  width: calc(var(--plate) * var(--u));
+  background-color: var(--track);
+  pointer-events: none;
+}
+
+.morph-control[data-selected] .mc-plate { background-color: var(--accent); }
+
+.mc-thumb, .mc-minus {
+  top: 50%;
+  transform: translateY(-50%);
+  inset-inline-start: calc(var(--x) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  border-radius: calc((var(--radius) - 3) * var(--u));
+  background-color: var(--surface);
+  box-shadow: var(--lift);
+}
+
+.mc-minus {
+  inset-inline-start: calc(4 * var(--u));
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+[data-shape="stepper"] > .mc-plate .mc-minus {
+  width: calc(28 * var(--u));
+  height: calc(28 * var(--u));
+  opacity: 1;
+}
+
+.mc-fill {
+  overflow: hidden;
+  opacity: 0;
+  width: calc(var(--fill) * var(--u));
+  background-color: var(--accent);
+}
+.morph-control:is([data-shape="slider"], [data-shape="scrubber"]) .mc-fill { opacity: 1; }
+
+[data-shape="scrubber"] > .mc-plate .mc-thumb {
+  background-color: var(--on);
+  box-shadow: none;
+}
+
+.morph-control[data-dragging] :is(.mc-fill, .mc-thumb) { transition: none; }
+
+.mc-mark {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: calc(18 * var(--u));
+  width: calc(21 * var(--u));
+  color: var(--on);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.35);
+  transition: opacity 125ms, transform 270ms cubic-bezier(.2, 1.4, .4, 1), inset-inline-start var(--move), width var(--move);
+}
+
+.mc-mark:dir(rtl) { translate: 100% 0; }
+.mc-check { width: 100%; display: block; }
+.morph-control:is([data-shape="switch"], [data-shape="checkbox"])[data-selected] .mc-mark {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.mc-ticks, .mc-ends {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  padding-inline: calc(14 * var(--u));
+  opacity: 0;
+  transition: opacity 130ms, transform var(--move), width var(--move), padding var(--move);
+}
+
+.mc-ticks i {
+  width: calc(2 * var(--u));
+  height: calc(7 * var(--u));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted) 50%, transparent);
+  transition: background-color 150ms;
+}
+
+.mc-ticks i[data-passed] { background: #ffffffa8; }
+.mc-ends { color: var(--muted); padding-inline: calc(9 * var(--u)); }
+.mc-fill .mc-ends { width: calc(288 * var(--u)); color: var(--on); }
+
+[data-shape="slider"] > .mc-plate .mc-ends {
+  transform: translateY(-108%);
+  padding-inline: calc(3 * var(--u));
+}
+
+[data-shape="slider"] > .mc-plate > :is(.mc-ends, .mc-ticks),
+[data-shape="scrubber"] > .mc-plate .mc-ends { opacity: 1; transition-delay: 80ms, 0ms, 0ms, 0ms; }
+[data-shape="scrubber"] > .mc-plate .mc-fill .mc-ends { transition-delay: 0ms; }
+
+.mc-hit, .mc-row {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--radius) * var(--u));
+}
+
+.morph-control input.mc-hit {
+  appearance: none;
+  cursor: ew-resize;
+  opacity: 0;
+  touch-action: pan-y;
+  --grip: calc(30 * var(--u));
+}
+
+.morph-control[data-shape="scrubber"] input.mc-hit { --grip: 2px; }
+.mc-hit::-webkit-slider-thumb { appearance: none; width: var(--grip); height: calc(36 * var(--u)); }
+.mc-hit::-moz-range-thumb { width: var(--grip); height: calc(36 * var(--u)); }
+
+.mc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  animation: mc-detail 200ms 95ms both;
+}
+
+.mc-row button {
+  height: 100%;
+  border-radius: inherit;
+  transition: color 150ms, transform 160ms;
+}
+
+.mc-stepper button { width: calc(36 * var(--u)); font-size: 1.3em; font-weight: 600; }
+.mc-stepper button:disabled { opacity: .35; }
+.mc-stepper output {
+  color: var(--ink);
+  font-size: 1.12em;
+  font-variant-numeric: tabular-nums;
+  animation: mc-detail 175ms both;
+}
+
+.mc-segments { padding-inline: calc(4 * var(--u)); }
+.mc-segments button { flex: 1; font-size: .94em; letter-spacing: -.035em; }
+.mc-row button:is(:hover, [aria-pressed="true"]) { color: var(--ink); }
+.mc-row button:active { transform: scale(.9); }
+
+.morph-control .mc-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inset-inline-start: 0;
+  width: calc(var(--plate) * var(--u));
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  color: var(--muted);
+}
+
+.morph-control[data-shape="chips"] .mc-chip {
+  inset-inline-start: calc(var(--start) * var(--u));
+  width: calc(var(--chip) * var(--u));
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.morph-control .mc-chip + .mc-chip { background-color: var(--track); }
+.morph-control .mc-chip[aria-pressed="true"] { color: var(--on); }
+.morph-control .mc-chip + .mc-chip[aria-pressed="true"] { background-color: var(--accent); }
+.mc-chip span, .mc-chip .mc-check {
+  opacity: 0;
+  transition: opacity 65ms, width var(--move), margin-inline-end var(--move);
+}
+.mc-chip:enabled :is(span, .mc-check) { opacity: 1; transition: opacity 150ms 125ms, width var(--move), margin-inline-end var(--move); }
+.mc-chip .mc-check { width: 0; }
+.mc-chip[aria-pressed="true"] .mc-check { width: calc(17 * var(--u)); margin-inline-end: calc(3 * var(--u)); }
+.morph-control .mc-chip span { letter-spacing: -.03em; }
+.mc-chip:active span { transform: scale(.96); }
+
+@keyframes mc-detail {
+  from { opacity: 0; transform: translateY(.12em) scale(.95); filter: blur(.06em); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .morph-control, .morph-control * { transition: none !important; animation: none !important; }
+}

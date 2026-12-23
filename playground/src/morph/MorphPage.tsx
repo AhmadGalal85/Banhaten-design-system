@@ -238,10 +238,11 @@ export default function MorphPage() {
           <AppHeaderStart className="min-w-0">
             <a href="#welcome" className="flex items-center gap-[var(--bh-space-md-8)] rounded-[var(--bh-radius-lg-8)] text-[var(--bh-content-default)] focus-visible:shadow-[var(--elevation-component-focus-ring)] focus-visible:outline-none">
               <img src={logo} alt="" width={28} height={28} className="size-[28px] rounded-[var(--bh-radius-md-6)]" />
-              <span className="bh-text-body-md-semibold">Banhaten</span>
+              <span className="bh-text-body-md-semibold max-sm:sr-only">Banhaten</span>
             </a>
           </AppHeaderStart>
           <AppHeaderEnd className="ms-auto">
+            <Button asChild size="sm" variant="ghost"><a href="#morph">Shape shift</a></Button>
             <Button asChild size="sm">
               <a href="#showcase">Showcase<ArrowForwardIcon aria-hidden="true" data-icon="inline-end" data-rtl-flip="true" /></a>
             </Button>
