@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="blue" data-radius="default">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>Banhaten Pulse</title>
+    <style>
+      html, body, #root { height: 100%; overflow: hidden; }
+      /* The recorder seeks the cut list, including the spinner, frame by frame. */
+      #root * { animation-play-state: paused !important; }
+      #root main:not([data-shot="switch"]) * { transition: none !important; }
+    </style>
+  </head>
+  <body>
+    <div id="root" inert></div>
+    <script type="module">import "@/film/pulse/stage.tsx"</script>
+  </body>
+</html>
