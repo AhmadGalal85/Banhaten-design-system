@@ -1,0 +1,7 @@
+#root { position: relative; font-family: Inter, "Noto Sans Arabic", sans-serif; }
+#root *, #root *::before, #root *::after { transition: none !important; animation: none !important; }
+.orbit-mark svg rect { fill: transparent; }
+.orbit-mark svg g { fill: currentColor; }
+/* Let Stage measure the full viewport. Only the background moves behind the logo. */
+.orbit-cuts .mr-backdrop { transform: scale(var(--photo-scale)); }
+.orbit-cuts [data-locked-mark] svg { transform: scale(calc(192 / 168)); }
