@@ -79,6 +79,8 @@ for (const item of items.filter((entry) => !only.length || only.includes(entry.i
   await page.goto("about:blank")
   await page.goto(`${base}/${item.href}`)
   await settle()
+  // Keep a shared film poster intact instead of capturing the player around it.
+  if (await page.locator(`video[poster$="/showcase/${item.id}.jpg"]`).count()) continue
   // Scroll first: some films only start once they are in view.
   if (scrollBy[item.id]) await page.evaluate((y) => window.scrollTo(0, y), scrollBy[item.id])
   // Let intros and lazy screens play in before the frame is taken.
