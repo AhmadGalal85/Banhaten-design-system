@@ -23,16 +23,20 @@ const round = (value: number) => Math.round(value * 10) / 10
 const close = (a: number, b: number) => Math.abs(a - b) < 0.6
 
 /**
- * Every padding and every declared flex or grid gap under `root`, as rectangles
- * relative to it. Gaps are only drawn where the rendered distance equals the
+ * Padding and flex or grid gaps relative to `root`. Pass layout owners to
+ * measure just those groups, leaving their nested groups out of the overlay.
+ * Gaps are only drawn where the rendered distance equals the
  * declared gap, so space made by `justify-between` or a stretching child is not
  * counted as a gap.
  */
-export function measureSpacing(root: HTMLElement): XrayMark[] {
+export function measureSpacing(
+  root: HTMLElement,
+  elements: Iterable<HTMLElement> = root.querySelectorAll<HTMLElement>("*"),
+): XrayMark[] {
   const origin = root.getBoundingClientRect()
   const marks: XrayMark[] = []
 
-  for (const element of root.querySelectorAll<HTMLElement>("*")) {
+  for (const element of elements) {
     if (!(element instanceof HTMLElement) || element.closest("[data-xray-ignore]")) continue
     const rect = element.getBoundingClientRect()
     if (rect.width < 2 || rect.height < 2) continue
