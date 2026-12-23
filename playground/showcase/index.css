@@ -1,3 +1,4 @@
 @import "../src/index.css";
 @source "./*.tsx";
+@source "../../registry/examples/**/*.tsx";
 @source "../src/{cole,covers,craft,dimensional,film,landing,morph,one-more-test,reveal,wall,wireframe}/**/*.{ts,tsx}";
