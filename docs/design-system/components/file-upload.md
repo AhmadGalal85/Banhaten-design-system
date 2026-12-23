@@ -81,6 +81,7 @@ type FileUploadProps = {
   prompt?: string;
   browseLabel?: string;
   helperText?: string;
+  illustration?: ReactNode;
   disabled?: boolean;
   accept?: string;
   multiple?: boolean;
@@ -94,6 +95,22 @@ type FileUploadProps = {
 ```
 
 `files` controls whether the queued file list renders. Do not expose a separate `hasFilesQueued` prop in production code; the rendered state should follow from the file array.
+
+### Custom illustration
+
+Pass decorative artwork through `illustration` to replace the cloud icon. Keep the instruction in the drop zone title so it stays accessible. The artwork scales to fit the drop zone.
+
+```tsx
+<FileUpload
+  variant="button"
+  title="Drop a file here"
+  browseLabel="Choose a file"
+  helperText="PDF or PNG"
+  accept=".pdf,.png"
+  illustration={<img src="/illustrations/upload.svg" alt="" />}
+  onDrop={handleFiles}
+/>
+```
 
 ### Attached files
 

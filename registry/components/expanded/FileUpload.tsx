@@ -47,6 +47,8 @@ export type FileUploadProps = {
   dropzoneState?: FileUploadDropzoneState;
   files?: FileUploadFile[];
   helperText?: string;
+  /** Decorative artwork in place of the default cloud icon. */
+  illustration?: ReactNode;
   moreLabel?: string;
   multiple?: boolean;
   onBrowse?: () => void;
@@ -72,6 +74,7 @@ export function FileUpload({
   dropzoneState = "default",
   files = [],
   helperText,
+  illustration,
   moreLabel = "More file actions",
   multiple = false,
   onBrowse,
@@ -152,8 +155,8 @@ export function FileUpload({
           ref={inputRef}
           type="file"
         />
-        <span className="ds-file-upload__icon" aria-hidden="true">
-          <CloudUploadIcon aria-hidden="true" focusable="false" />
+        <span className={illustration == null ? "ds-file-upload__icon" : "ds-file-upload__illustration"} aria-hidden="true">
+          {illustration ?? <CloudUploadIcon aria-hidden="true" focusable="false" />}
         </span>
 
         {variant === "button" ? (

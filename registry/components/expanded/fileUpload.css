@@ -74,6 +74,18 @@
   display: none;
 }
 
+.ds-file-upload__illustration {
+  display: grid;
+  width: min(100%, var(--bh-space-13xl-160));
+  pointer-events: none;
+}
+
+.ds-file-upload__illustration > :is(img, svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .ds-file-upload__icon {
   width: var(--bh-space-8xl-48);
   height: var(--bh-space-8xl-48);
