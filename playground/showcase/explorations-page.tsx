@@ -32,6 +32,96 @@ export const explorationSections: ExplorationSection[] = [
       "Full-screen experiments in presenting Banhaten with live components and tokens. Each opens on its own page; use Back to return here.",
     items: [
       {
+        date: "23 Dec 2026",
+        href: "#inspect-spacing",
+        status: awaitingVerdict,
+        title: "Spacing studio",
+        summary: "Switch between a search bar, a wireframe and a full gallery. Pick a group to measure its padding and change the gaps between its children.",
+      },
+      {
+        date: "23 Dec 2026",
+        href: "#pulse",
+        status: awaitingVerdict,
+        title: "Banhaten Pulse",
+        summary: "Watch English and Arabic type give way to buttons, a calendar and a guest list for design night in Banha. Each cut follows the music.",
+      },
+      {
+        date: "23 Dec 2026",
+        href: "#morph",
+        status: awaitingVerdict,
+        title: "Shape shift",
+        summary: "One control moves through eight shapes. Pick any two to try the transition, or turn on guides to see how the parts fit.",
+      },
+      {
+        date: "23 Dec 2026",
+        href: "#illustrations/files",
+        status: awaitingVerdict,
+        title: "File states",
+        summary: "Try six illustrated states for files, from an empty folder through upload, recovery and completion.",
+      },
+      {
+        date: "23 Dec 2026",
+        href: "#style-board",
+        status: awaitingVerdict,
+        title: "Style board",
+        summary:
+          "Tune the brand color, neutrals, fonts, corners, spacing and shadows, and watch the tokens, components, patterns and 18 cards follow.",
+      },
+      {
+        date: "23 Dec 2026",
+        href: "#focus",
+        status: awaitingVerdict,
+        title: "In focus",
+        summary: "Scroll to bring studio controls, components and charts into focus, or jump to an example by name.",
+      },
+      {
+        date: "23 Dec 2026",
+        href: "#illustrations/diagrams",
+        status: awaitingVerdict,
+        summary: "Compare twelve animated diagrams in monochrome and green, from file scans to sorting and sync.",
+        title: "Line diagrams",
+      },
+      {
+        date: "23 Dec 2026",
+        href: "#illustrations",
+        status: awaitingVerdict,
+        summary:
+          "See how eightfold patterns in fine green lines work for an empty folder, a loading error and a file upload. Compare sizes or save an SVG.",
+        title: "State illustrations",
+      },
+      {
+        date: "23 Dec 2026",
+        href: "#popovers",
+        status: awaitingVerdict,
+        summary:
+          "Compare two silent loops built around one Popover. A clock expands into a calendar and a recipient list. A storage meter bends into a dial and then a history chart.",
+        title: "Popover in motion",
+      },
+      {
+        date: "23 Dec 2026",
+        href: "#signal",
+        status: awaitingVerdict,
+        summary:
+          "The mark stays in place as a street sign, a woven patch and a dashboard flash past. Listen for the cuts slowing down with the percussion in this 20-second film.",
+        title: "Banhaten Signal",
+      },
+      {
+        date: "23 Dec 2026",
+        href: "#orbit",
+        status: awaitingVerdict,
+        summary:
+          "Follow the logo through English and Arabic controls, an orbit of icons and a Nile sunset that shrinks into a phone screen. The Confetti component fires on the final beat.",
+        title: "Banhaten Orbit",
+      },
+      {
+        date: "20 Dec 2026",
+        href: "#mark-reel",
+        status: awaitingVerdict,
+        summary:
+          "Watch how the logo fits into avatars, tabs and an Arabic button as the seven-second reel cuts between 22 designs.",
+        title: "Banhaten Mark",
+      },
+      {
         date: "20 Dec 2026",
         href: "#store-film",
         status: awaitingVerdict,
@@ -89,11 +179,11 @@ export const explorationSections: ExplorationSection[] = [
       },
       {
         date: "7 Dec 2026",
-        href: "#morph",
+        href: "#morph/library",
         status: awaitingVerdict,
         summary:
           "Eight controls shown as one thing changing shape: checkbox, toggle, stepper, segmented control, three sliders and a radio morph into each other, with an X-ray of sizes and tokens read from the live parts.",
-        title: "Shape shift",
+        title: "Shape shift · Library",
       },
       {
         date: "7 Dec 2026",

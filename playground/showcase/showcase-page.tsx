@@ -56,6 +56,43 @@ export const showcaseSections: ShowcaseSection[] = [
     intro: "Films and live walls that show the components playing themselves. Each opens full screen; use Back to return.",
     items: [
       fullScreenItem(
+        "#pulse",
+        "Banhaten Pulse",
+        "Watch a design night in Banha come together in 29 seconds, from English and Arabic type to invitations and guest replies."
+      ),
+      fullScreenItem(
+        "#morph",
+        "Shape shift",
+        "Watch one control take eight shapes. Try the switch, drag the slider or pick a shape to change course."
+      ),
+      fullScreenItem(
+        "#dinner-club", "Dinner club", "Change the guest list, adjust the tip and watch the bill settle one payment at a time."),
+      fullScreenItem(
+        "#focus",
+        "In focus",
+        "Watch skeletons turn into working components and charts as you scroll. Search for an example or play the whole sequence."
+      ),
+      fullScreenItem(
+        "#popovers",
+        "Popover in motion",
+        "Two 20-second loops. Watch a clock open into a scheduler, then switch to Storage to see a meter unfold into a chart."
+      ),
+      fullScreenItem(
+        "#signal",
+        "Banhaten Signal",
+        "A street sign becomes a keycap, then a button. The logo holds still through 20 seconds of quick cuts set to percussion."
+      ),
+      fullScreenItem(
+        "#orbit",
+        "Banhaten Orbit",
+        "Icons and faces circle the logo before it becomes the sun over the Nile. A 30-second film with an original score and a confetti finale."
+      ),
+      fullScreenItem(
+        "#mark-reel",
+        "Banhaten Mark",
+        "The Banhaten logo stays centered as 22 designs cycle around it in seven seconds."
+      ),
+      fullScreenItem(
         "#store-film",
         "Store in motion",
         "A 20-second tour of the Online store dashboard. The camera moves in on weekly orders as the view switches from light to dark."
@@ -81,11 +118,6 @@ export const showcaseSections: ShowcaseSection[] = [
         "Wireframe reveal",
         "An assistant panel drawn as a glowing wireframe with measurements, then turned into the real components."
       ),
-      fullScreenItem(
-        "#morph",
-        "Shape shift",
-        "Eight controls morphing into each other, with an X-ray of sizes and tokens read from the live parts."
-      ),
     ],
   },
   {
@@ -93,6 +125,16 @@ export const showcaseSections: ShowcaseSection[] = [
     title: "How it is built",
     intro: "The details behind the parts: spacing, elevation, sizes, brands, direction and tokens, measured from the live components.",
     items: [
+      fullScreenItem(
+        "#inspect-spacing",
+        "Spacing studio",
+        "Isolate a search bar or try it in a gallery. Select a group to see its padding and adjust the gaps between its children."
+      ),
+      fullScreenItem(
+        "#style-board",
+        "Style board",
+        "See every color, type style, component and 18 small cards on one page. Change the look from the side panel and copy the theme."
+      ),
       fullScreenItem(
         "#craft",
         "Craft",
@@ -138,6 +180,27 @@ const arabicCopy: Record<string, [title: string, description: string]> = {
     "المكوّنات أثناء الحركة",
     "شاهد كيف تتفاعل المكوّنات في عروض تملأ الشاشة. استخدم زر الرجوع للعودة إلى المعرض.",
   ],
+  pulse: [
+    "نبض بنهاتن",
+    "شاهد كيف نستعدّ لليلة التصميم في بنها خلال ٢٩ ثانية، من الخطوط العربية والإنجليزية إلى الدعوات وردود الضيوف.",
+  ],
+  "dinner-club": ["نادي العشاء", "عدّل قائمة الضيوف والإكرامية وتابع سداد الفاتورة."],
+  popovers: [
+    "النافذة المنبثقة أثناء الحركة",
+    "عرضان مدة كل منهما ٢٠ ثانية. شاهد الساعة تتحوّل إلى نافذة لجدولة الرسائل، ثم اختر التخزين لترى المؤشر يتحوّل إلى رسم بياني.",
+  ],
+  signal: [
+    "إشارة بنهاتن",
+    "من لافتة في الشارع إلى مفتاح في لوحة المفاتيح ثم زر في الواجهة. يظل الشعار ثابتًا وتتبدّل المشاهد على إيقاع الطبول خلال ٢٠ ثانية.",
+  ],
+  orbit: [
+    "مدار بنهاتن",
+    "تدور الأيقونات والوجوه حول الشعار ثم يتحوّل إلى شمس فوق النيل. فيلم مدته ٣٠ ثانية بموسيقى أصلية وختام يحتفي بالشعار بقصاصات ملوّنة.",
+  ],
+  "mark-reel": [
+    "شعار بنهاتن",
+    "يبقى شعار بنهاتن ثابتًا في المنتصف بينما يتعاقب حوله ٢٢ تصميمًا في سبع ثوانٍ.",
+  ],
   "store-film": [
     "المتجر أثناء الحركة",
     "جولة مدتها ٢٠ ثانية في لوحة تحكّم المتجر الإلكتروني. تقترب الكاميرا من طلبات الأسبوع مع انتقال الواجهة من الوضع الفاتح إلى الداكن.",
@@ -153,10 +216,18 @@ const arabicCopy: Record<string, [title: string, description: string]> = {
     "تتشكّل لوحة من البطاقات، ثم تنفصل أجزاء إحداها لتُعاد صياغتها في خمس بطاقات مختلفة.",
   ],
   wireframe: ["رسم الواجهة", "يظهر هيكل لوحة المساعد بخطوط مضيئة توضّح أبعادها، ثم تحلّ المكوّنات محلّ الخطوط."],
-  morph: ["تحوّل الأشكال", "ثمانية عناصر تحكّم يتحوّل كلّ منها إلى الآخر، مع عرض أبعادها وقيم التصميم التي تحدّدها."],
+  morph: ["تحوّل الأشكال", "شاهد عنصر تحكّم واحدًا يتّخذ ثمانية أشكال. جرّب المفتاح أو اسحب المؤشر أو اختر الشكل التالي."],
   "showcase-craft": [
     "كيف بُني النظام",
     "استكشف المسافات والظلال والأحجام والألوان واتجاه القراءة، بقياسات مأخوذة من المكوّنات نفسها.",
+  ],
+  "inspect-spacing": [
+    "استوديو المسافات",
+    "جرّب شريط البحث بمفرده أو داخل معرض الصور. اختر مجموعة لتفحّص الحشو الداخلي وضبط المسافات بين عناصرها.",
+  ],
+  "style-board": [
+    "لوحة الأنماط",
+    "كل الألوان والخطوط والمكوّنات و١٨ بطاقة صغيرة في صفحة واحدة. غيّر المظهر من اللوحة الجانبية ثم انسخ السمة.",
   ],
   craft: [
     "دقّة التفاصيل",
