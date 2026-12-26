@@ -24,6 +24,7 @@ export const fullScreenPages: Record<string, ComponentType<{ hash: string }>> = 
   "#popovers": ({ hash }) => <ReelPage name={hash === "#popovers/storage" ? "popover-storage" : "popovers"} />,
   "#signal": () => <ReelPage name="signal" />,
   "#orbit": () => <ReelPage name="orbit" />,
+  "#anatomy": () => <ReelPage name="anatomy" />,
   "#mark-reel": () => <ReelPage name="mark-reel" />,
   "#store-film": lazy(() => import("@/film/store/StoreFilmPage")),
   "#film": lazy(() => import("@/film/FilmPage")),

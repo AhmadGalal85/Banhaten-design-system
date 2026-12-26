@@ -1,0 +1,14 @@
+html, body { margin: 0; overflow: hidden; background: #04070c; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: var(--bh-font-family); }
+#root *, #root *::before, #root *::after { animation: none !important; transition: none !important; }
+#sheet { position: absolute; left: 0; top: 0; width: 320px; transform-origin: 0 0; }
+.anatomy-paper { position: absolute; background: radial-gradient(circle at 50% 50%, #080d15, #04070c 70%); }
+.anatomy-card { position: absolute; left: 0; top: 0; width: 320px; }
+/* The example puts a toolbar above the card. The film is about the card alone. */
+.anatomy-card > div > div:first-child { display: none; }
+.anatomy-lit { position: absolute; background: #eceff4; }
+.anatomy-ink { position: absolute; left: 0; top: 0; overflow: visible; }
+.anatomy-scan {
+  position: absolute; width: 1px; margin-left: -.5px; background: white;
+  box-shadow: 0 0 3px #9dbbff, 0 0 14px #5b8bff, 0 0 40px #3b70ff;
+}

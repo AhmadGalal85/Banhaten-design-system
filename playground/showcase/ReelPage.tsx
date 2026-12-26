@@ -26,6 +26,14 @@ const films = {
     label: "The Banhaten logo stays centered through 22 designs. Music only.",
     labelAr: "شعار بنهاتن ثابت في وسط ٢٢ تصميمًا. موسيقى فقط.",
   },
+  anatomy: {
+    title: "Anatomy of a card",
+    titleAr: "تشريح بطاقة",
+    label:
+      "The Upcoming call card is rebuilt from its first corner. Guides measure each radius, padding, gap and size as the parts appear. Music and sound effects.",
+    labelAr:
+      "يُعاد بناء بطاقة المكالمة القادمة بدءًا من زاويتها الأولى، وتقيس الخطوط كل زاوية وحشو ومسافة وحجم مع ظهور الأجزاء. موسيقى ومؤثرات صوتية.",
+  },
   orbit: {
     title: "Banhaten Orbit",
     titleAr: "مدار بنهاتن",
@@ -99,7 +107,7 @@ export default function ReelPage({ name }: { name: keyof typeof films }) {
       </header>
       <video
         key={name}
-        loop={study}
+        loop={study || name === "anatomy"}
         muted={study}
         autoPlay={study && !window.matchMedia("(prefers-reduced-motion: reduce)").matches}
         style={study ? { background: name === "popovers" ? "#080a0a" : "#f2f3f6" } : undefined}
