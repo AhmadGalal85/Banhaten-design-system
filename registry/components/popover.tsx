@@ -8,6 +8,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { useInteractionSound } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 import { useResolvedDirection, type Direction } from "@/hooks/use-direction"
+import { getWindowScrollProps, useWindowPortal } from "@/hooks/use-window-portal"
 
 type PopoverSide = "top" | "right" | "bottom" | "left"
 type PopoverAlign = "start" | "center" | "end"
@@ -23,7 +24,7 @@ const popoverOffsetPixels: Record<PopoverOffset, number> = {
 
 const popoverContentVariants = cva(
   [
-    "z-[var(--bh-z-popover)] grid max-w-[var(--bh-popover-max-width)] gap-[var(--bh-popover-content-gap)]",
+    "z-[var(--bh-z-overlay)] grid max-w-[var(--bh-popover-max-width)] gap-[var(--bh-popover-content-gap)]",
     "rounded-[var(--bh-popover-radius)] bg-[var(--bh-popover-bg)] p-[var(--bh-popover-padding)]",
     "text-start text-[var(--bh-content-default)] shadow-[var(--elevation-popover-shadow)] bh-shadow-behind [--bh-shadow-behind:var(--elevation-popover-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-popover-ring)]",
     "font-[var(--bh-font-family)] tracking-[var(--bh-text-base-letter-spacing)]",
@@ -240,9 +241,13 @@ const PopoverContent = React.forwardRef<
   ref
 ) {
   const context = React.useContext(PopoverOpenContext)
+  const windowPortal = useWindowPortal()
 
   return (
-    <PopoverPrimitive.Portal container={container} forceMount={forceMount ? true : undefined}>
+    <PopoverPrimitive.Portal
+      container={container ?? windowPortal?.container}
+      forceMount={forceMount ? true : undefined}
+    >
       <PopoverPrimitive.Content
         align={align}
         avoidCollisions={avoidCollisions}
@@ -256,6 +261,7 @@ const PopoverContent = React.forwardRef<
         sideOffset={popoverOffsetPixels[offset ?? "default"]}
         className={cn(popoverContentVariants({ offset, size }), className)}
         {...props}
+        {...getWindowScrollProps<HTMLDivElement>(windowPortal !== null, props)}
       >
         {showArrow ? (
           <PopoverPrimitive.Arrow asChild>

@@ -18,6 +18,7 @@ import { Popover, PopoverAnchor, PopoverContent } from "./popover"
 import { useInteractionSound } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 import { useListboxNavigation } from "@/hooks/use-listbox-navigation"
+import { useWindowPortal } from "@/hooks/use-window-portal"
 
 type AutocompleteSelectionMode = "single" | "multiple"
 type AutocompleteValue = string | string[] | undefined
@@ -156,6 +157,7 @@ const Autocomplete = React.forwardRef<HTMLDivElement, AutocompleteProps>(
     const resolvedInputId = inputId || generatedInputId
     const listboxId = `${resolvedInputId}-${generatedListboxId}-listbox`
     const rootRef = React.useRef<HTMLDivElement | null>(null)
+    const inWindow = useWindowPortal() !== null
     const isMultiple = selectionMode === "multiple"
     const isValueControlled = value !== undefined
     const isInputControlled = inputValue !== undefined
@@ -477,6 +479,8 @@ const Autocomplete = React.forwardRef<HTMLDivElement, AutocompleteProps>(
               id={listboxId}
               className={cn(
                 "max-h-[var(--bh-autocomplete-menu-max-height,var(--bh-space-18xl-320))] overflow-y-auto",
+                inWindow &&
+                  "max-h-[min(var(--bh-autocomplete-menu-max-height,var(--bh-space-18xl-320)),var(--radix-popper-available-height))]",
                 menuClassName
               )}
             >

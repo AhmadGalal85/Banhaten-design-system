@@ -8,6 +8,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { useOpenSound, useSoundChange } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 import { useResolvedDirection } from "@/hooks/use-direction"
+import { useWindowPortal, WindowPortalProvider } from "@/hooks/use-window-portal"
 
 type MenuWidth = "menu" | "default" | "multiline" | "action" | "auto"
 type MenuItemKind = "default" | "multiline" | "action" | "progress" | "button"
@@ -177,7 +178,8 @@ const MenuContent = React.forwardRef<HTMLDivElement, MenuContentProps>(function 
   role = "menu",
   ...props
 }, ref) {
-  return (
+  const windowPortal = useWindowPortal()
+  const content = (
     <DropdownMenuPrimitive.Content
       asChild
       collisionPadding={collisionPadding}
@@ -185,7 +187,7 @@ const MenuContent = React.forwardRef<HTMLDivElement, MenuContentProps>(function 
     >
       <MenuSurface
         asChild={asChild}
-        className={className}
+        className={cn("z-[var(--bh-z-overlay)]", className)}
         ref={ref}
         role={role}
         width={width}
@@ -193,6 +195,13 @@ const MenuContent = React.forwardRef<HTMLDivElement, MenuContentProps>(function 
         {children}
       </MenuSurface>
     </DropdownMenuPrimitive.Content>
+  )
+
+  if (!windowPortal) return content
+  return (
+    <DropdownMenuPrimitive.Portal container={windowPortal.container} forceMount={props.forceMount}>
+      {content}
+    </DropdownMenuPrimitive.Portal>
   )
 })
 
@@ -215,7 +224,7 @@ const MenuSubContent = React.forwardRef<HTMLDivElement, MenuSubContentProps>(fun
     >
       <MenuSurface
         asChild={asChild}
-        className={className}
+        className={cn("z-[var(--bh-z-overlay)]", className)}
         ref={ref}
         role={role}
         width={width}
@@ -254,7 +263,14 @@ function MenuPreview({
   )
 }
 
-const MenuPortal = DropdownMenuPrimitive.Portal
+/** Portals to `container`, or document.body. Inside a window it takes over from the window's own portal. */
+function MenuPortal(props: React.ComponentProps<typeof DropdownMenuPrimitive.Portal>) {
+  return (
+    <WindowPortalProvider enabled={false}>
+      <DropdownMenuPrimitive.Portal {...props} />
+    </WindowPortalProvider>
+  )
+}
 
 function getMenuItemTextValue(children: React.ReactNode) {
   if (typeof children === "string" || typeof children === "number") {

@@ -7,6 +7,7 @@ import { CloseIcon } from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { useOpenSound } from "@/hooks/use-interaction-sound"
+import { WindowPortalProvider } from "@/hooks/use-window-portal"
 import { cn } from "@/lib/utils"
 
 type SlideoutSide = "start" | "end" | "top" | "bottom"
@@ -206,7 +207,9 @@ const SlideoutContent = React.forwardRef<
         className={cn(slideoutContentVariants({ side, size, variant, className }))}
         {...props}
       >
-        <SlideoutContext.Provider value={context}>{children}</SlideoutContext.Provider>
+        <SlideoutContext.Provider value={context}>
+          <WindowPortalProvider container={container}>{children}</WindowPortalProvider>
+        </SlideoutContext.Provider>
       </DialogPrimitive.Content>
     </SlideoutPortal>
   )

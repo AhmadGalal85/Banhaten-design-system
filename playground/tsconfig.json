@@ -17,8 +17,6 @@
     "jsx": "react-jsx",
     "baseUrl": ".",
     "paths": {
-      "@nine-thirty-five/material-symbols-react": ["./node_modules/@nine-thirty-five/material-symbols-react/dist/index"],
-      "@nine-thirty-five/material-symbols-react/*": ["./node_modules/@nine-thirty-five/material-symbols-react/dist/*/index"],
       "react": ["./node_modules/@types/react"],
       "react/jsx-runtime": ["./node_modules/@types/react/jsx-runtime"],
       "@radix-ui/react-accordion": ["./node_modules/@radix-ui/react-accordion/dist/index.d.mts"],
@@ -54,6 +52,7 @@
       "@/hooks/use-controllable-state": ["../registry/hooks/use-controllable-state"],
       "@/hooks/use-interaction-sound": ["../registry/hooks/use-interaction-sound"],
       "@/hooks/use-reduced-motion": ["../registry/hooks/use-reduced-motion"],
+      "@/hooks/use-window-portal": ["../registry/hooks/use-window-portal"],
       "@/hooks/use-listbox-navigation": ["../registry/hooks/use-listbox-navigation"],
       "@/*": ["./src/*"]
     }

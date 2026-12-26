@@ -6,6 +6,7 @@ import * as SelectPrimitive from "@radix-ui/react-select"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { useInteractionSound, useOpenSound } from "@/hooks/use-interaction-sound"
+import { getWindowScrollProps, useWindowPortal } from "@/hooks/use-window-portal"
 import { cn } from "@/lib/utils"
 import { Tag } from "./tag"
 import {
@@ -392,6 +393,16 @@ const SelectSingleField = React.forwardRef<HTMLDivElement, SelectProps>(function
       ? getAccessibleText(selectedLabel)
       : undefined)
   const handleOpen = useOpenSound(onOpenChange)
+  const windowPortal = useWindowPortal()
+  const menu = (
+    <RadixSelectMenuContent
+      // Beside a window the page can't scroll to the rest of a long list, so the list scrolls itself.
+      className={windowPortal ? "max-h-[var(--radix-popper-available-height)]" : undefined}
+      forceMount={open === true || undefined}
+    >
+      {children}
+    </RadixSelectMenuContent>
+  )
 
   return (
     <SelectPrimitive.Root
@@ -457,11 +468,11 @@ const SelectSingleField = React.forwardRef<HTMLDivElement, SelectProps>(function
             />
           </SelectPrimitive.Trigger>
 
-          {shouldRenderMenu ? (
-            <RadixSelectMenuContent forceMount={open === true || undefined}>
-              {children}
-            </RadixSelectMenuContent>
-          ) : null}
+          {shouldRenderMenu
+            ? windowPortal
+              ? <SelectPrimitive.Portal container={windowPortal.container}>{menu}</SelectPrimitive.Portal>
+              : menu
+            : null}
         </div>
 
         {shouldRenderHelperText ? (
@@ -654,6 +665,54 @@ const SelectMultipleField = React.forwardRef<HTMLDivElement, SelectProps>(functi
     triggerRef.current?.focus()
   }
 
+  const windowPortal = useWindowPortal()
+  const menu = (
+    <PopoverPrimitive.Content
+      asChild
+      align="start"
+      collisionPadding={SELECT_MENU_COLLISION_PADDING_PX}
+      side="bottom"
+      sideOffset={SELECT_MENU_SIDE_OFFSET_PX}
+      // Escape and Tab move focus back to the trigger themselves; an
+      // outside click leaves focus where the user put it.
+      onCloseAutoFocus={(event) => event.preventDefault()}
+      onEscapeKeyDown={() => triggerRef.current?.focus()}
+      onInteractOutside={(event) => {
+        // The trigger toggles the menu itself and hosts the tag remove buttons.
+        if (
+          event.target instanceof Node &&
+          triggerRef.current?.contains(event.target)
+        ) {
+          event.preventDefault()
+        }
+      }}
+      onOpenAutoFocus={(event) => {
+        event.preventDefault()
+        focusInitialOption()
+      }}
+    >
+      <SelectMenu
+        aria-labelledby={triggerLabelledBy}
+        aria-label={triggerLabelledBy ? undefined : triggerAccessibleLabel}
+        aria-multiselectable="true"
+        dir={dir === "auto" ? undefined : dir}
+        id={listboxId}
+        ref={menuRef}
+        role="listbox"
+        className={cn(
+          "z-[var(--bh-z-overlay)] max-h-[var(--bh-select-menu-max-height)] overflow-y-auto",
+          windowPortal && "max-h-[min(var(--bh-select-menu-max-height),var(--radix-popper-available-height))]"
+        )}
+        onKeyDown={handleMenuKeyDown}
+        {...getWindowScrollProps<HTMLDivElement>(windowPortal !== null)}
+      >
+        <SelectMultipleContext.Provider value={multipleContext}>
+          {children}
+        </SelectMultipleContext.Provider>
+      </SelectMenu>
+    </PopoverPrimitive.Content>
+  )
+
   return (
     <PopoverPrimitive.Root modal={false} open={isOpen} onOpenChange={setOpenState}>
       <SelectRoot
@@ -722,48 +781,11 @@ const SelectMultipleField = React.forwardRef<HTMLDivElement, SelectProps>(functi
             />
           </PopoverPrimitive.Anchor>
 
-          {React.Children.count(children) > 0 ? (
-            <PopoverPrimitive.Content
-              asChild
-              align="start"
-              collisionPadding={SELECT_MENU_COLLISION_PADDING_PX}
-              side="bottom"
-              sideOffset={SELECT_MENU_SIDE_OFFSET_PX}
-              // Escape and Tab move focus back to the trigger themselves; an
-              // outside click leaves focus where the user put it.
-              onCloseAutoFocus={(event) => event.preventDefault()}
-              onEscapeKeyDown={() => triggerRef.current?.focus()}
-              onInteractOutside={(event) => {
-                // The trigger toggles the menu itself and hosts the tag remove buttons.
-                if (
-                  event.target instanceof Node &&
-                  triggerRef.current?.contains(event.target)
-                ) {
-                  event.preventDefault()
-                }
-              }}
-              onOpenAutoFocus={(event) => {
-                event.preventDefault()
-                focusInitialOption()
-              }}
-            >
-              <SelectMenu
-                aria-labelledby={triggerLabelledBy}
-                aria-label={triggerLabelledBy ? undefined : triggerAccessibleLabel}
-                aria-multiselectable="true"
-                dir={dir === "auto" ? undefined : dir}
-                id={listboxId}
-                ref={menuRef}
-                role="listbox"
-                className="z-[var(--bh-z-popover)] max-h-[var(--bh-select-menu-max-height)] overflow-y-auto"
-                onKeyDown={handleMenuKeyDown}
-              >
-                <SelectMultipleContext.Provider value={multipleContext}>
-                  {children}
-                </SelectMultipleContext.Provider>
-              </SelectMenu>
-            </PopoverPrimitive.Content>
-          ) : null}
+          {React.Children.count(children) > 0
+            ? windowPortal
+              ? <PopoverPrimitive.Portal container={windowPortal.container}>{menu}</PopoverPrimitive.Portal>
+              : menu
+            : null}
         </div>
 
         {shouldRenderHelperText ? (
@@ -1087,7 +1109,7 @@ function RadixSelectMenuContent({
           // In the popper wrapper's flow (not absolute), so the wrapper takes the
           // menu's size: Radix can flip it, and bh-shadow-behind can draw the
           // shadow on the wrapper's box.
-          "z-[var(--bh-z-popover)] shadow-[var(--elevation-select-menu-shadow)] bh-shadow-behind [--bh-shadow-behind:var(--elevation-select-menu-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-select-menu-ring)]",
+          "z-[var(--bh-z-overlay)] shadow-[var(--elevation-select-menu-shadow)] bh-shadow-behind [--bh-shadow-behind:var(--elevation-select-menu-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-select-menu-ring)]",
           className
         )}
       >

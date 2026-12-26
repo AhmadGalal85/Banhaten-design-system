@@ -27,6 +27,7 @@ import { Button, type ButtonProps } from "@/components/ui/button"
 import { Checkbox, type CheckboxProps } from "@/components/ui/checkbox"
 import { Spinner } from "@/components/ui/spinner"
 import { useOpenSound } from "@/hooks/use-interaction-sound"
+import { WindowPortalProvider } from "@/hooks/use-window-portal"
 import { cn } from "@/lib/utils"
 import { useResolvedDirection } from "@/hooks/use-direction"
 
@@ -356,7 +357,7 @@ const ModalContent = React.forwardRef<
         className={cn(modalContentVariants({ size, className }))}
         {...props}
       >
-        {children}
+        <WindowPortalProvider>{children}</WindowPortalProvider>
       </DialogPrimitive.Content>
     </ModalPortal>
   )

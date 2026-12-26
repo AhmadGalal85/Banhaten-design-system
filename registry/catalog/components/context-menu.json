@@ -102,7 +102,7 @@
     "--bh-text-body-xs-medium-font-weight",
     "--bh-text-body-xs-medium-letter-spacing",
     "--bh-text-body-xs-medium-line-height",
-    "--bh-z-popover",
+    "--bh-z-overlay",
     "--elevation-menu-ring",
     "--elevation-menu-shadow"
   ]

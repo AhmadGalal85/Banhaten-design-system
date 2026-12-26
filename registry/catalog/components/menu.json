@@ -320,6 +320,7 @@
     "--bh-text-body-xs-regular-font-weight",
     "--bh-text-body-xs-regular-letter-spacing",
     "--bh-text-body-xs-regular-line-height",
+    "--bh-z-overlay",
     "--elevation-menu-ring",
     "--elevation-menu-shadow"
   ]

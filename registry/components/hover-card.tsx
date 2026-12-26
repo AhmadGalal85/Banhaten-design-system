@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
 // max width, arrow and elevation, so the two floating cards match.
 const hoverCardContentVariants = cva(
   [
-    "bh-popup-motion z-[var(--bh-z-popover)] grid max-w-[var(--bh-popover-max-width)] gap-[var(--bh-space-xl-12)]",
+    "bh-popup-motion z-[var(--bh-z-overlay)] grid max-w-[var(--bh-popover-max-width)] gap-[var(--bh-space-xl-12)]",
     "rounded-[var(--bh-popover-radius)] bg-[var(--bh-popover-bg)] p-[var(--bh-popover-padding)]",
     "text-start text-[var(--bh-content-default)] shadow-[var(--elevation-popover-shadow)] bh-shadow-behind [--bh-shadow-behind:var(--elevation-popover-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-popover-ring)]",
     "font-[var(--bh-font-family)] tracking-[var(--bh-text-base-letter-spacing)]",

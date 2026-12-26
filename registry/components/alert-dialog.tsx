@@ -7,6 +7,7 @@ import { WarningIcon } from "@/components/ui/icons"
 
 import { Button, type ButtonProps } from "@/components/ui/button"
 import { useOpenSound } from "@/hooks/use-interaction-sound"
+import { WindowPortalProvider } from "@/hooks/use-window-portal"
 import { cn } from "@/lib/utils"
 
 type AlertDialogIntent = "default" | "warning" | "danger"
@@ -194,7 +195,7 @@ const AlertDialogContent = React.forwardRef<
         {...props}
       >
         <AlertDialogIntentContext.Provider value={intent}>
-          {children}
+          <WindowPortalProvider>{children}</WindowPortalProvider>
         </AlertDialogIntentContext.Provider>
       </AlertDialogPrimitive.Content>
     </AlertDialogPortal>

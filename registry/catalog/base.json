@@ -40,6 +40,10 @@
       "target": "{{hooks}}/use-reduced-motion.ts"
     },
     {
+      "source": "hooks/use-window-portal.ts",
+      "target": "{{hooks}}/use-window-portal.ts"
+    },
+    {
       "source": "guidance/USAGE.md",
       "target": ".banhaten/USAGE.md"
     }

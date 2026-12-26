@@ -151,6 +151,10 @@ export const sharedConfig = defineConfig({
         replacement: path.resolve(registryRoot, "hooks/use-reduced-motion.ts"),
       },
       {
+        find: /^@\/hooks\/use-window-portal$/,
+        replacement: path.resolve(registryRoot, "hooks/use-window-portal.ts"),
+      },
+      {
         find: /^@\/hooks\/use-listbox-navigation$/,
         replacement: path.resolve(registryRoot, "hooks/use-listbox-navigation.ts"),
       },

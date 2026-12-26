@@ -474,7 +474,7 @@
     "--bh-text-body-xs-regular-font-weight",
     "--bh-text-body-xs-regular-letter-spacing",
     "--bh-text-body-xs-regular-line-height",
-    "--bh-z-popover",
+    "--bh-z-overlay",
     "--elevation-component-danger-focus-ring",
     "--elevation-component-default",
     "--elevation-component-focus-ring",
