@@ -38,6 +38,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - **Popover**, **Date Picker**, **Autocomplete**, **Hover Card**, **Context Menu** and **Menubar** no longer open behind a Modal, Alert Dialog or Slideout. To get these fixes, update the window components and the components you use inside them together.
 - **Toast**: the closing motion plays to the end. The toast used to be removed halfway through.
 - Hover styles no longer stick after a tap on touch screens.
+- **Menu**, **Context Menu** and **Menubar** dividers have 6px above and below instead of 2px, so a highlighted row keeps the same space on every side.
 
 ### Removed
 

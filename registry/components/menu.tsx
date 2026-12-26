@@ -1061,7 +1061,7 @@ function MenuSeparator({
       data-slot="menu-separator"
       role={role}
       className={cn(
-        "flex h-[var(--bh-menu-item-divider-height)] w-full items-center py-[var(--bh-menu-divider-padding-y)]",
+        "flex min-h-[var(--bh-menu-item-divider-height)] w-full items-center py-[var(--bh-menu-divider-padding-y)]",
         className
       )}
       {...props}

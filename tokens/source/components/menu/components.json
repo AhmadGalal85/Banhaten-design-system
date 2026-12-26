@@ -31,7 +31,7 @@
     },
     "--bh-menu-divider-padding-y": {
       "type": "alias",
-      "value": "var(--bh-space-xxs-2)"
+      "value": "var(--bh-space-sm-6)"
     },
     "--bh-menu-gap": {
       "type": "alias",
