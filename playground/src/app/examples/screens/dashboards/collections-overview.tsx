@@ -1,19 +1,19 @@
 import * as React from "react"
 import {
-  AlternateEmail as AlternateEmailIcon,
-  CalendarToday as CalendarTodayIcon,
-  Description as DescriptionIcon,
-  Folder as FolderIcon,
-  History as HistoryIcon,
-  HourglassEmpty as HourglassEmptyIcon,
-  Info as InfoIcon,
-  Language as LanguageIcon,
-  LightMode as LightModeIcon,
-  Mail as MailIcon,
-  ReceiptLong as ReceiptLongIcon,
-  Schedule as ScheduleIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
-import { Warning as WarningFilledIcon } from "@nine-thirty-five/material-symbols-react/sharp/500/filled"
+  AlternateEmailIcon,
+  CalendarTodayIcon,
+  DescriptionIcon,
+  FolderIcon,
+  HistoryIcon,
+  HourglassEmptyIcon,
+  InfoIcon,
+  LanguageIcon,
+  LightModeIcon,
+  MailIcon,
+  ReceiptLongIcon,
+  ScheduleIcon,
+  WarningFilledIcon,
+} from "@/components/ui/icons"
 
 import { AgentInput, type AgentInputModel, type AgentInputSkill } from "@/components/ui/agent-input"
 import { Button, CloseButton } from "@/components/ui/button"

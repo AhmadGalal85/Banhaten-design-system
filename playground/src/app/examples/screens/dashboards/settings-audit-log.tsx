@@ -1,12 +1,12 @@
 import * as React from "react"
 import {
-  CalendarToday as CalendarTodayIcon,
-  ChevronRight as ChevronRightIcon,
-  Download as DownloadIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  Search as SearchIcon,
-  Sync as SyncIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  CalendarTodayIcon,
+  ChevronRightIcon,
+  DownloadIcon,
+  KeyboardArrowDownIcon,
+  SearchIcon,
+  SyncIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"

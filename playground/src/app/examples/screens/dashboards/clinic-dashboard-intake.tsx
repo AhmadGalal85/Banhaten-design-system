@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Add as AddIcon, Delete as DeleteIcon } from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { AddIcon, DeleteIcon } from "@/components/ui/icons"
 
 import { Alert } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"

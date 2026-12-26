@@ -1,28 +1,28 @@
 import * as React from "react"
 import {
-  Cancel as CancelIcon,
-  CheckCircle as CheckCircleIcon,
-  Checklist as ChecklistIcon,
-  Database as DatabaseIcon,
-  DockToRight as DockToRightIcon,
-  Forum as ForumIcon,
-  GridView as GridViewIcon,
-  Inbox as InboxIcon,
-  InventoryTwo as InventoryIcon,
-  Language as LanguageIcon,
-  List as ListIcon,
-  Logout as LogoutIcon,
-  Notifications as NotificationsIcon,
-  Pending as PendingIcon,
-  ProgressActivity as ProgressIcon,
-  Repeat as RepeatIcon,
-  Search as SearchIcon,
-  Settings as SettingsIcon,
-  TrendingDown as TrendingDownIcon,
-  TrendingUp as TrendingUpIcon,
-  UnfoldMore as UnfoldMoreIcon,
-  WebTraffic as WebTrafficIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  CancelIcon,
+  CheckCircleIcon,
+  ChecklistIcon,
+  DatabaseIcon,
+  DockToRightIcon,
+  ForumIcon,
+  GridViewIcon,
+  InboxIcon,
+  Inventory2Icon,
+  LanguageIcon,
+  ListIcon,
+  LogoutIcon,
+  NotificationsIcon,
+  PendingIcon,
+  ProgressActivityIcon,
+  RepeatIcon,
+  SearchIcon,
+  SettingsIcon,
+  TrendingDownIcon,
+  TrendingUpIcon,
+  UnfoldMoreIcon,
+  WebTrafficIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -59,7 +59,7 @@ export const meta = {
 const nav = [
   { label: "Domains", icon: <LanguageIcon />, badge: "860" },
   { label: "Inventory", icon: <DatabaseIcon />, badge: "105" },
-  { label: "Subscriptions", icon: <InventoryIcon /> },
+  { label: "Subscriptions", icon: <Inventory2Icon /> },
   { label: "Pending action", icon: <ChecklistIcon />, badge: "14", active: true },
 ]
 
@@ -82,7 +82,7 @@ const statusBadge: Record<Status, { color: "neutral" | "green" | "amber" | "dang
   Completed: { color: "green", icon: <CheckCircleIcon aria-hidden="true" /> },
   Failed: { color: "danger", icon: <CancelIcon aria-hidden="true" /> },
   "Needs approval": { color: "neutral", icon: <PendingIcon aria-hidden="true" /> },
-  Processing: { color: "amber", icon: <ProgressIcon aria-hidden="true" /> },
+  Processing: { color: "amber", icon: <ProgressActivityIcon aria-hidden="true" /> },
 }
 
 const orderId = "31819a82-2f49-4d77-b2f1-38f63348363c"

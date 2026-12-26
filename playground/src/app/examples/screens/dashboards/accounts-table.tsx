@@ -1,20 +1,20 @@
 import * as React from "react"
 import {
-  Add as AddIcon,
-  BarChart as BarChartIcon,
-  Bolt as BoltIcon,
-  Chat as ChatIcon,
-  Description as DescriptionIcon,
-  GridView as GridViewIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  MenuBook as MenuBookIcon,
-  MoreHoriz as MoreHorizIcon,
-  StickyNoteTwo as StickyNoteIcon,
-  Table as TableIcon,
-  TrendingUp as TrendingUpIcon,
-  ViewKanban as ViewKanbanIcon,
-  Widgets as WidgetsIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  AddIcon,
+  BarChartIcon,
+  BoltIcon,
+  ChatIcon,
+  DescriptionIcon,
+  GridViewIcon,
+  KeyboardArrowDownIcon,
+  MenuBookIcon,
+  MoreHorizIcon,
+  StickyNote2Icon,
+  TableIcon,
+  TrendingUpIcon,
+  ViewKanbanIcon,
+  WidgetsIcon,
+} from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -164,7 +164,7 @@ function FieldnoteSidebar() {
             {[
               { icon: <ChatIcon />, label: "Copilot" },
               { icon: <TableIcon />, label: "Tables" },
-              { icon: <StickyNoteIcon />, label: "Notes" },
+              { icon: <StickyNote2Icon />, label: "Notes" },
               { icon: <BarChartIcon />, label: "Insights" },
               { icon: <MenuBookIcon />, label: "Playbooks" },
               { icon: <WidgetsIcon />, label: "Apps" },

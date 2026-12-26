@@ -1,13 +1,13 @@
 import * as React from "react"
 import {
-  ArrowForward as ArrowForwardIcon,
-  CalendarToday as CalendarTodayIcon,
-  Description as DescriptionIcon,
-  Fingerprint as FingerprintIcon,
-  Folder as FolderIcon,
-  History as HistoryIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
-import { Warning as WarningFilledIcon } from "@nine-thirty-five/material-symbols-react/sharp/500/filled"
+  ArrowForwardIcon,
+  CalendarTodayIcon,
+  DescriptionIcon,
+  FingerprintIcon,
+  FolderIcon,
+  HistoryIcon,
+  WarningFilledIcon,
+} from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

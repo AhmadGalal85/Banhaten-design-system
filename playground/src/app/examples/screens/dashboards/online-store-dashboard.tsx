@@ -1,16 +1,16 @@
 import * as React from "react"
 import {
-  ArrowForward as ArrowForwardIcon,
-  ArrowOutward as ArrowOutwardIcon,
-  BarChart as BarChartIcon,
-  CalendarMonth as CalendarMonthIcon,
-  Help as HelpIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  Notifications as NotificationsIcon,
-  OpenInNew as OpenInNewIcon,
-  ShowChart as ShowChartIcon,
-  SouthEast as SouthEastIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  ArrowForwardIcon,
+  ArrowOutwardIcon,
+  BarChartIcon,
+  CalendarMonthIcon,
+  HelpIcon,
+  KeyboardArrowDownIcon,
+  NotificationsIcon,
+  OpenInNewIcon,
+  ShowChartIcon,
+  SouthEastIcon,
+} from "@/components/ui/icons"
 
 import {
   AppHeader,

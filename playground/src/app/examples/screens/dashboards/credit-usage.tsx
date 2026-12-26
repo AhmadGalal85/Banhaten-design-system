@@ -1,9 +1,9 @@
 import * as React from "react"
 import {
-  Description as DescriptionIcon,
-  FilterAlt as FilterAltIcon,
-  Search as SearchIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  DescriptionIcon,
+  FilterAltIcon,
+  SearchIcon,
+} from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

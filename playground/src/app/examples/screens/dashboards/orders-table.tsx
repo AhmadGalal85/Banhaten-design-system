@@ -1,26 +1,26 @@
 import * as React from "react"
 import {
-  Add as AddIcon,
-  ArrowBack as ArrowBackIcon,
-  ArrowForward as ArrowForwardIcon,
-  BarChart as BarChartIcon,
-  Campaign as CampaignIcon,
-  DockToRight as DockToRightIcon,
-  Draft as DraftIcon,
-  FilterList as FilterListIcon,
-  Group as GroupIcon,
-  Home as HomeIcon,
-  InventoryTwo as InventoryIcon,
-  MoreHoriz as MoreHorizIcon,
-  Payments as PaymentsIcon,
-  Receipt as ReceiptIcon,
-  ReceiptLong as ReceiptLongIcon,
-  Repeat as RepeatIcon,
-  Search as SearchIcon,
-  ShoppingBag as ShoppingBagIcon,
-  Storefront as StorefrontIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
-import { Sell as SellFilledIcon } from "@nine-thirty-five/material-symbols-react/sharp/500/filled"
+  AddIcon,
+  ArrowBackIcon,
+  ArrowForwardIcon,
+  BarChartIcon,
+  CampaignIcon,
+  DockToRightIcon,
+  DraftIcon,
+  FilterListIcon,
+  GroupIcon,
+  HomeIcon,
+  Inventory2Icon,
+  MoreHorizIcon,
+  PaymentsIcon,
+  ReceiptIcon,
+  ReceiptLongIcon,
+  RepeatIcon,
+  SearchIcon,
+  SellFilledIcon,
+  ShoppingBagIcon,
+  StorefrontIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
@@ -122,7 +122,7 @@ const cardClass =
 function StoreSidebar() {
   const items: { label: string; icon: React.ReactNode; level2?: boolean; active?: boolean }[] = [
     { label: "Dashboard", icon: <HomeIcon /> },
-    { label: "Orders", icon: <InventoryIcon /> },
+    { label: "Orders", icon: <Inventory2Icon /> },
     { label: "All orders", icon: <ReceiptLongIcon />, level2: true, active: true },
     { label: "Draft orders", icon: <DraftIcon />, level2: true },
     { label: "Returns & exchanges", icon: <RepeatIcon />, level2: true },

@@ -1,21 +1,21 @@
 import * as React from "react"
 import {
-  Build as BuildIcon,
-  DockToRight as DockToRightIcon,
-  GridView as GridViewIcon,
-  InsertChart as InsertChartIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  LocationOn as LocationOnIcon,
-  MoreHoriz as MoreHorizIcon,
-  Notifications as NotificationsIcon,
-  Search as SearchIcon,
-  SmartToy as SmartToyIcon,
-  StarsTwo as StarsIcon,
-  Verified as VerifiedIcon,
-  VitalSigns as VitalSignsIcon,
-  Warning as WarningIcon,
-  WebAsset as WebAssetIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  BrowserIcon,
+  BuildIcon,
+  DockToRightIcon,
+  GridViewIcon,
+  InsertChartIcon,
+  KeyboardArrowDownIcon,
+  LocationOnIcon,
+  MoreHorizIcon,
+  NotificationsIcon,
+  SearchIcon,
+  SmartToyIcon,
+  Stars2Icon,
+  VerifiedIcon,
+  VitalSignsIcon,
+  WarningIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -78,7 +78,7 @@ const navGroups: { label?: string; items: NavItem[] }[] = [
     label: "Communicate",
     items: [
       { label: "Incidents", icon: <WarningIcon />, support: "New" },
-      { label: "Status pages", icon: <WebAssetIcon />, dot: "warning" },
+      { label: "Status pages", icon: <BrowserIcon />, dot: "warning" },
     ],
   },
   {
@@ -91,7 +91,7 @@ const navGroups: { label?: string; items: NavItem[] }[] = [
   {
     label: "AI",
     items: [
-      { label: "Assistant", icon: <StarsIcon /> },
+      { label: "Assistant", icon: <Stars2Icon /> },
       { label: "Agents", icon: <SmartToyIcon /> },
     ],
   },

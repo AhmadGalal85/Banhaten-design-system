@@ -1,20 +1,20 @@
 import * as React from "react"
 import {
-  AccountBalanceWallet as WalletIcon,
-  ArrowOutward as ArrowOutwardIcon,
-  AttachMoney as AttachMoneyIcon,
-  BarChart as BarChartIcon,
-  CheckCircle as CheckCircleIcon,
-  ChevronRight as ChevronRightIcon,
-  Dashboard as DashboardIcon,
-  Group as GroupIcon,
-  Help as HelpIcon,
-  InventoryTwo as InventoryIcon,
-  Search as SearchIcon,
-  ShoppingBag as ShoppingBagIcon,
-  ShowChart as ShowChartIcon,
-  Tune as TuneIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  AccountBalanceWalletIcon,
+  ArrowOutwardIcon,
+  AttachMoneyIcon,
+  BarChartIcon,
+  CheckCircleIcon,
+  ChevronRightIcon,
+  DashboardIcon,
+  GroupIcon,
+  HelpIcon,
+  Inventory2Icon,
+  SearchIcon,
+  ShoppingBagIcon,
+  ShowChartIcon,
+  TuneIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -43,7 +43,7 @@ export const meta = {
 
 const nav = [
   { label: "Overview", icon: <DashboardIcon />, active: true },
-  { label: "Products", icon: <InventoryIcon /> },
+  { label: "Products", icon: <Inventory2Icon /> },
   { label: "Customers", icon: <GroupIcon /> },
   { label: "Analytics", icon: <ShowChartIcon /> },
   { label: "Sales", icon: <ShoppingBagIcon /> },
@@ -211,7 +211,7 @@ export function Screen() {
             </Avatar>
             <span className="flex-1 bh-text-body-sm-medium text-[var(--bh-content-default)]">Banha Themes</span>
             {[
-              { id: "wallet", label: "Balance", icon: <WalletIcon aria-hidden="true" /> },
+              { id: "wallet", label: "Balance", icon: <AccountBalanceWalletIcon aria-hidden="true" /> },
               { id: "stats", label: "Reports", icon: <BarChartIcon aria-hidden="true" /> },
               { id: "search", label: "Search", icon: <SearchIcon aria-hidden="true" /> },
             ].map((button) => (

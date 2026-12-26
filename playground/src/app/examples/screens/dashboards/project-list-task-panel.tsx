@@ -1,18 +1,18 @@
 import * as React from "react"
 import {
-  Add as AddIcon,
-  BarChart as BarChartIcon,
-  CalendarMonth as CalendarMonthIcon,
-  Circle as CircleIcon,
-  Contrast as ContrastIcon,
-  FolderData as FolderDataIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  List as ListIcon,
-  Pending as PendingIcon,
-  Sort as SortIcon,
-  ViewKanban as ViewKanbanIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
-import { Error as ErrorFilledIcon } from "@nine-thirty-five/material-symbols-react/sharp/500/filled"
+  AddIcon,
+  BarChartIcon,
+  CalendarMonthIcon,
+  CircleIcon,
+  ContrastIcon,
+  ErrorFilledIcon,
+  FolderDataIcon,
+  KeyboardArrowDownIcon,
+  ListIcon,
+  PendingIcon,
+  SortIcon,
+  ViewKanbanIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

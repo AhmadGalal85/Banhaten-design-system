@@ -1,25 +1,25 @@
 import * as React from "react"
 import {
-  Add as AddIcon,
-  Cancel as CancelIcon,
-  Check as CheckIcon,
-  CheckCircle as CheckCircleIcon,
-  Bolt as BoltIcon,
-  ConfirmationNumber as TicketIcon,
-  Forum as ForumIcon,
-  Group as GroupIcon,
-  Help as HelpIcon,
-  Quickreply as MacroIcon,
-  Inbox as InboxIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  MoreHoriz as MoreHorizIcon,
-  Person as PersonIcon,
-  RadioButtonUnchecked as RadioButtonUncheckedIcon,
-  Schedule as ScheduleIcon,
-  Search as SearchIcon,
-  Settings as SettingsIcon,
-  Table as TableIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  AddIcon,
+  BoltIcon,
+  CancelIcon,
+  CheckCircleIcon,
+  CheckIcon,
+  ConfirmationNumberIcon,
+  ForumIcon,
+  GroupIcon,
+  HelpIcon,
+  InboxIcon,
+  KeyboardArrowDownIcon,
+  MoreHorizIcon,
+  PersonIcon,
+  RadioButtonUncheckedIcon,
+  ReplyIcon,
+  ScheduleIcon,
+  SearchIcon,
+  SettingsIcon,
+  TableIcon,
+} from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -157,14 +157,14 @@ export function Screen() {
               label: "Support",
               items: [
                 { label: "Inbox", icon: <InboxIcon /> },
-                { label: "Tickets", icon: <TicketIcon />, active: true, badge: "New 2" },
+                { label: "Tickets", icon: <ConfirmationNumberIcon />, active: true, badge: "New 2" },
                 { label: "Customers", icon: <GroupIcon /> },
               ],
             },
             {
               label: "Settings",
               items: [
-                { label: "Macros", icon: <MacroIcon /> },
+                { label: "Macros", icon: <ReplyIcon /> },
                 { label: "Help center", icon: <HelpIcon /> },
                 { label: "Automations", icon: <BoltIcon /> },
               ],

@@ -1,12 +1,12 @@
 import * as React from "react"
 import {
-  ArrowOutward as ArrowOutwardIcon,
-  Check as CheckIcon,
-  Cloud as CloudIcon,
-  Help as HelpIcon,
-  Terminal as TerminalIcon,
-  UnfoldMore as UnfoldMoreIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  ArrowOutwardIcon,
+  CheckIcon,
+  CloudIcon,
+  HelpIcon,
+  TerminalIcon,
+  UnfoldMoreIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

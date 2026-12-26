@@ -1,11 +1,11 @@
 import * as React from "react"
 import {
-  AccountTree as AccountTreeIcon,
-  Add as AddIcon,
-  ArrowForward as ArrowForwardIcon,
-  FilterList as FilterListIcon,
-  Search as SearchIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  AccountTreeIcon,
+  AddIcon,
+  ArrowForwardIcon,
+  FilterListIcon,
+  SearchIcon,
+} from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

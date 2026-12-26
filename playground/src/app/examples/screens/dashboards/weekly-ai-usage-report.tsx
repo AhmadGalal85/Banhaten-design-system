@@ -1,9 +1,9 @@
 import * as React from "react"
 import {
-  ArrowUpward as ArrowUpwardIcon,
-  Description as DescriptionIcon,
-  MoreHoriz as MoreHorizIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  ArrowUpwardIcon,
+  DescriptionIcon,
+  MoreHorizIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
