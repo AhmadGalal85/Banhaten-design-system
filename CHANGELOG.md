@@ -27,6 +27,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - **Navigation Menu**: moving between menus slides the panel content toward the menu you moved to.
 - **Menu**: rows highlight without a fade, so nothing trails behind the pointer.
 - **Select**: options highlight without a fade.
+- **Tooltip**: opens in 150ms and closes in 80ms. Moving along a row of triggers shows the next one at once.
 
 ### Fixed
 
