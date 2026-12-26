@@ -1,11 +1,11 @@
 import * as React from "react"
 import {
-  Add as AddIcon,
-  Alarm as AlarmIcon,
-  Restaurant as RestaurantIcon,
-  WaterDrop as WaterDropIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
-import { WaterDrop as WaterDropFilledIcon } from "@nine-thirty-five/material-symbols-react/sharp/500/filled"
+  AddIcon,
+  AlarmIcon,
+  RestaurantIcon,
+  WaterDropFilledIcon,
+  WaterDropIcon,
+} from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { FeaturedIcon } from "@/components/ui/featured-icon"

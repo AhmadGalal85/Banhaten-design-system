@@ -1,9 +1,9 @@
 import {
-  CheckCircle as CheckCircleFilledIcon,
-  LocalShipping as LocalShippingFilledIcon,
-  PackageTwo as PackageFilledIcon,
-  Timer as TimerFilledIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500/filled"
+  CheckCircleFilledIcon,
+  LocalShippingFilledIcon,
+  Package2FilledIcon,
+  TimerFilledIcon,
+} from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button, CloseButton } from "@/components/ui/button"
@@ -72,7 +72,7 @@ export function Screen() {
           <div className="flex w-full max-w-[311px] flex-col items-center gap-[var(--bh-space-5xl-24)]">
             <div aria-label="Packaged, on the way, delivered" className="flex w-full items-center gap-[var(--bh-space-xxs-2)]" role="img">
               <FeaturedIcon color="brand" size="xl" variant="solid-circle">
-                <PackageFilledIcon aria-hidden="true" />
+                <Package2FilledIcon aria-hidden="true" />
               </FeaturedIcon>
               <StepLine />
               <FeaturedIcon color="default" size="xl" variant="circle-light">

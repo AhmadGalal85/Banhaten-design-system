@@ -1,10 +1,10 @@
 import * as React from "react"
 import {
-  Bolt as BoltIcon,
-  Group as GroupIcon,
-  Star as StarIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
-import { CheckCircle as CheckCircleFilledIcon } from "@nine-thirty-five/material-symbols-react/sharp/500/filled"
+  BoltIcon,
+  CheckCircleFilledIcon,
+  GroupIcon,
+  StarIcon,
+} from "@/components/ui/icons"
 
 import { Button, CloseButton } from "@/components/ui/button"
 import { RadioCard } from "@/components/ui/radio-card"

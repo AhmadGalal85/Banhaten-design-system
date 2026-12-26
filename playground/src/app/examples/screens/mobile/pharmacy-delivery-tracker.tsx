@@ -1,8 +1,9 @@
-import { CheckCircle as CheckCircleIcon, Timer as TimerIcon } from "@nine-thirty-five/material-symbols-react/sharp/500"
 import {
-  LocalShipping as LocalShippingFilledIcon,
-  PackageTwo as PackageFilledIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500/filled"
+  CheckCircleIcon,
+  LocalShippingFilledIcon,
+  Package2FilledIcon,
+  TimerIcon,
+} from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button, CloseButton } from "@/components/ui/button"
@@ -74,7 +75,7 @@ export function Screen() {
           <div className="flex w-full max-w-[320px] flex-col items-center gap-[var(--bh-space-5xl-24)]">
             <div aria-label="Picked up, on the way, delivered" className="flex w-full items-center justify-center gap-[var(--bh-space-xxs-2)]" role="img">
               <FeaturedIcon color="brand" size="xl" variant="solid-circle">
-                <PackageFilledIcon aria-hidden="true" />
+                <Package2FilledIcon aria-hidden="true" />
               </FeaturedIcon>
               <StepLine />
               <FeaturedIcon color="brand" size="xl" variant="solid-circle">

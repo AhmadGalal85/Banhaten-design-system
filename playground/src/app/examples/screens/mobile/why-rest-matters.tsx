@@ -1,7 +1,4 @@
-import {
-  Favorite as FavoriteFilledIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500/filled"
-import { Snooze as SnoozeIcon } from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { FavoriteFilledIcon, SnoozeIcon } from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { FeaturedIcon } from "@/components/ui/featured-icon"

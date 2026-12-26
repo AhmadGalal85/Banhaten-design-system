@@ -1,9 +1,9 @@
 import {
-  Add as AddIcon,
-  Lock as LockIcon,
-  MoreHoriz as MoreHorizIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
-import { Verified as VerifiedFilledIcon } from "@nine-thirty-five/material-symbols-react/sharp/500/filled"
+  AddIcon,
+  LockIcon,
+  MoreHorizIcon,
+  VerifiedFilledIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
