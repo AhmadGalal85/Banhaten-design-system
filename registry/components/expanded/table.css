@@ -541,6 +541,7 @@
   background: var(--bh-bg-neutral-soft);
   padding: var(--bh-space-xxs-2);
   cursor: pointer;
+  transition: background-color var(--bh-duration-state, var(--bh-duration-default)) var(--bh-easing-standard);
 }
 
 .ds-table-toggle span {
@@ -550,7 +551,7 @@
   border-radius: var(--bh-radius-full);
   background: var(--bh-bg-raised);
   transform: translateX(0);
-  transition: transform var(--bh-duration-fast) var(--bh-easing-standard);
+  transition: transform var(--bh-duration-moderate) var(--bh-easing-emphasized);
 }
 
 .ds-table-toggle[aria-pressed="true"] {
@@ -559,6 +560,7 @@
 
 .ds-table-toggle[aria-pressed="true"] span {
   transform: translateX(var(--bh-space-2xl-14));
+  transition-timing-function: var(--bh-easing-pop);
 }
 
 .ds-table-toggle:disabled {

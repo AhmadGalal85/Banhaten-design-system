@@ -63,7 +63,7 @@
   color: var(--bh-content-muted);
   flex: none;
   inline-size: var(--bh-space-xl-12);
-  transition: color var(--bh-duration-fast) var(--bh-easing-standard),
+  transition: color var(--bh-duration-state, var(--bh-duration-default)) var(--bh-easing-standard),
     transform var(--bh-duration-moderate) var(--bh-easing-emphasized);
 }
 
@@ -81,7 +81,7 @@
 
 /* The body is a Collapsible panel; this tunes its fold motion. */
 [data-slot="thinking-reasoning-collapsible"] {
-  --collapsible-panel-duration: var(--bh-duration-slow);
+  --collapsible-panel-duration: var(--bh-duration-moderate);
   --collapsible-panel-easing: var(--bh-easing-emphasized);
 
   inline-size: 100%;

@@ -222,6 +222,7 @@
     "--bh-radius-3xl-16",
     "--bh-radius-full",
     "--bh-radius-xs-2",
+    "--bh-scale-popup",
     "--bh-space-2xl-14",
     "--bh-space-4xl-20",
     "--bh-space-6xl-32",

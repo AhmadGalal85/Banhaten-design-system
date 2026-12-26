@@ -142,6 +142,9 @@
   border-radius: var(--steps-radius-full);
   color: var(--steps-content-inverse);
   background: var(--steps-bg-inverse);
+  transition:
+    background-color var(--bh-duration-default) var(--bh-easing-standard),
+    color var(--bh-duration-default) var(--bh-easing-standard);
 }
 
 .ds-step-marker--number span {
@@ -364,6 +367,9 @@
   border-radius: var(--bh-radius-full);
   background: var(--bh-interactive-secondary-default);
   color: var(--bh-content-default);
+  transition:
+    background-color var(--bh-duration-default) var(--bh-easing-standard),
+    color var(--bh-duration-default) var(--bh-easing-standard);
 }
 
 .ds-progress-steps__item.is-complete .ds-progress-steps__marker,
@@ -378,6 +384,7 @@
   height: var(--bh-space-xxxs-1);
   flex: 0 0 auto;
   background: var(--bh-border-default);
+  transition: background-color var(--bh-duration-default) var(--bh-easing-standard);
 }
 
 .ds-progress-steps__connector.is-complete {
@@ -401,6 +408,7 @@
   flex: 1 1 0;
   border-radius: var(--bh-radius-full);
   background: var(--bh-interactive-secondary-default);
+  transition: background-color var(--bh-duration-default) var(--bh-easing-standard);
 }
 
 .ds-progress-steps__segment[data-active="true"] {

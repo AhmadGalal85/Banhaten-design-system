@@ -138,6 +138,8 @@
     "--bh-content-on-light",
     "--bh-content-subtle",
     "--bh-control-default",
+    "--bh-duration-default",
+    "--bh-easing-standard",
     "--bh-font-family",
     "--bh-font-weight-medium",
     "--bh-font-weight-regular",

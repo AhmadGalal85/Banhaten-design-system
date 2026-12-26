@@ -117,6 +117,8 @@
     "--bh-content-muted",
     "--bh-content-subtle",
     "--bh-content-success-default",
+    "--bh-duration-slow",
+    "--bh-easing-emphasized",
     "--bh-interactive-indicator-default",
     "--bh-progress-gap",
     "--bh-progress-indicator-size",

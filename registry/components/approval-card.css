@@ -149,9 +149,7 @@
   /* Anchors the visually hidden radio inside its own row. */
   position: relative;
   text-align: start;
-  transition: background-color var(--bh-duration-fast) var(--bh-easing-standard),
-    border-color var(--bh-duration-fast) var(--bh-easing-standard),
-    box-shadow var(--bh-duration-fast) var(--bh-easing-standard);
+  transition: background-color var(--bh-duration-state, var(--bh-duration-default)) var(--bh-easing-standard);
 }
 
 @media (hover: hover) {
@@ -187,9 +185,8 @@
 
 /* The key cap fills with the inverse surface once its option is selected. */
 [data-slot="approval-card-option"] [data-slot="shortcut"] {
-  transition: background-color var(--bh-duration-default) var(--bh-easing-standard),
-    border-color var(--bh-duration-default) var(--bh-easing-standard),
-    color var(--bh-duration-default) var(--bh-easing-standard);
+  transition: background-color var(--bh-duration-fast) var(--bh-easing-standard),
+    color var(--bh-duration-fast) var(--bh-easing-standard);
 }
 
 [data-slot="approval-card-option"][data-selected="true"] [data-slot="shortcut"] {

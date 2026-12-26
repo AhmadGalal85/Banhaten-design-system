@@ -241,6 +241,8 @@
     "--bh-content-on-brand",
     "--bh-content-subtle",
     "--bh-control-sm",
+    "--bh-duration-fast",
+    "--bh-duration-press",
     "--bh-interactive-ghost-active",
     "--bh-interactive-ghost-default",
     "--bh-interactive-ghost-hover",

@@ -159,6 +159,7 @@
   padding: 0;
   font: inherit;
   cursor: pointer;
+  transition: color var(--bh-duration-state, var(--bh-duration-default)) var(--bh-easing-standard);
 }
 
 @media (hover: hover) {

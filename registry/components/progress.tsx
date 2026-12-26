@@ -69,7 +69,7 @@ const progressTrackVariants = cva(
 
 // Library _Progress line Color variants.
 const progressFillVariants = cva(
-  "absolute inset-y-0 start-0 block transition-[inline-size,min-width] rounded-[var(--bh-radius-full)]",
+  "absolute inset-y-0 start-0 block transition-[inline-size,min-width] duration-[var(--bh-duration-slow)] ease-[var(--bh-easing-emphasized)] rounded-[var(--bh-radius-full)]",
   {
     variants: {
       tone: {

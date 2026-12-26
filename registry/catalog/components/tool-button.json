@@ -97,8 +97,6 @@
     "--bh-content-default",
     "--bh-content-disabled",
     "--bh-content-subtle",
-    "--bh-duration-fast",
-    "--bh-easing-standard",
     "--bh-font-family",
     "--bh-interactive-ghost-default",
     "--bh-interactive-ghost-disabled",

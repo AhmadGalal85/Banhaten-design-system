@@ -19,7 +19,7 @@
 [data-slot="rolling-digit-track"] {
   display: flex;
   flex-direction: column;
-  transition: transform var(--bh-duration-slow) var(--bh-easing-standard);
+  transition: transform var(--bh-duration-slow) var(--bh-easing-emphasized);
 }
 
 [data-slot="rolling-digit-track"] > span {

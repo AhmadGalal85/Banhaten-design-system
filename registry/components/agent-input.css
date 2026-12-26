@@ -180,7 +180,7 @@
 
 [data-slot="agent-input-chip"][data-exit="true"],
 [data-slot="agent-input-enhance"][data-exit="true"] {
-  animation: bh-agent-input-out var(--bh-duration-default)
+  animation: bh-agent-input-out var(--bh-duration-fast)
     var(--bh-easing-emphasized) both;
   pointer-events: none;
 }
@@ -242,8 +242,10 @@
 
 /* Slash palette: pinned above the field, aligned to the logical start. */
 [data-slot="agent-input-palette"] {
-  animation: bh-agent-input-palette-in var(--bh-duration-default)
-    var(--bh-easing-emphasized) both;
+  /* backwards, not both: a held end filter and transform would keep the palette on its own layer, which softens
+     its text. */
+  animation: bh-agent-input-palette-in var(--bh-duration-moderate)
+    var(--bh-easing-emphasized) backwards;
   background-color: var(--bh-menu-bg);
   border-radius: var(--bh-menu-radius);
   /* Ring as an outline (snapped to whole device pixels), not the shadow ring. */
@@ -534,7 +536,7 @@
   from {
     filter: blur(var(--bh-space-xxs-2));
     opacity: var(--bh-opacity-0);
-    transform: translateY(var(--bh-space-sm-6)) scale(0.98);
+    transform: translateY(var(--bh-space-xs-4)) scale(var(--bh-scale-popup));
   }
 
   to {

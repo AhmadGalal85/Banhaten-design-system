@@ -23,7 +23,7 @@
   min-inline-size: var(--bh-button-sm-height);
   outline: none;
   padding: 0;
-  transition: background-color var(--bh-duration-fast) var(--bh-easing-standard);
+  transition: background-color var(--bh-duration-state, var(--bh-duration-default)) var(--bh-easing-standard);
 }
 
 [data-slot="context-meter"]:has(> [data-slot="context-meter-label"]) {
@@ -98,5 +98,5 @@ button[data-slot="context-meter"]:disabled {
 [data-slot="context-meter-value"] {
   stroke: var(--context-meter-color);
   transition: stroke var(--bh-duration-default) var(--bh-easing-standard),
-    stroke-dasharray var(--bh-duration-slow) var(--bh-easing-standard);
+    stroke-dasharray var(--bh-duration-slow) var(--bh-easing-emphasized);
 }

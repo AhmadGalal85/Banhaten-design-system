@@ -28,8 +28,8 @@
   min-inline-size: var(--bh-citation-mark-size);
   outline: none;
   padding-inline: var(--bh-space-xxs-2);
-  transition: background-color var(--bh-duration-fast) var(--bh-easing-standard),
-    color var(--bh-duration-fast) var(--bh-easing-standard);
+  transition: background-color var(--bh-duration-state, var(--bh-duration-default)) var(--bh-easing-standard),
+    color var(--bh-duration-state, var(--bh-duration-default)) var(--bh-easing-standard);
   vertical-align: text-top;
 }
 
@@ -97,7 +97,7 @@ a[data-slot="citation-mark"]:focus-visible {
 }
 
 [data-slot="citation-item-host"] {
-  transition: color var(--bh-duration-fast) var(--bh-easing-standard);
+  transition: color var(--bh-duration-state, var(--bh-duration-default)) var(--bh-easing-standard);
 }
 
 /* Only rows that link react to hover; a source without a web address is text. */
@@ -121,7 +121,7 @@ a[data-slot="citation-mark"]:focus-visible {
   transform: translateY(var(--bh-space-xxs-2))
     scaleX(var(--citation-item-arrow-scale));
   transition: opacity var(--bh-duration-fast) var(--bh-easing-standard),
-    transform var(--bh-duration-default) var(--bh-easing-standard);
+    transform var(--bh-duration-moderate) var(--bh-easing-emphasized);
 }
 
 [dir="rtl"] [data-slot="citation-item-arrow"] {

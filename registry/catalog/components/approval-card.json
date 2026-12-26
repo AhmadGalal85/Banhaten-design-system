@@ -155,6 +155,7 @@
     "--bh-duration-fast",
     "--bh-duration-moderate",
     "--bh-duration-slow",
+    "--bh-duration-state",
     "--bh-easing-emphasized",
     "--bh-easing-standard",
     "--bh-font-family",

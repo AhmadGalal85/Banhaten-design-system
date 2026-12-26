@@ -18,7 +18,7 @@ type CollapsiblePanelProps = CollapsibleContentProps
 const Collapsible = CollapsiblePrimitive.Root
 
 const collapsibleMotion =
-  "overflow-hidden data-[state=closed]:animate-[collapsible-up_var(--collapsible-panel-duration,var(--bh-duration-default))_var(--collapsible-panel-easing,var(--bh-easing-out))] data-[state=open]:animate-[collapsible-down_var(--collapsible-panel-duration,var(--bh-duration-default))_var(--collapsible-panel-easing,var(--bh-easing-out))]"
+  "overflow-hidden data-[state=closed]:animate-[collapsible-up_var(--collapsible-panel-duration,var(--bh-duration-accordion))_var(--collapsible-panel-easing,var(--bh-easing-emphasized))] data-[state=open]:animate-[collapsible-down_var(--collapsible-panel-duration,var(--bh-duration-accordion))_var(--collapsible-panel-easing,var(--bh-easing-emphasized))]"
 
 const CollapsibleTrigger = React.forwardRef<
   React.ElementRef<typeof CollapsiblePrimitive.Trigger>,
@@ -56,7 +56,7 @@ const CollapsibleTrigger = React.forwardRef<
       </span>
       <KeyboardArrowDownIcon
         aria-hidden="true"
-        className="size-[var(--bh-space-3xl-16)] shrink-0 text-[var(--bh-content-subtle)] transition-transform duration-[var(--collapsible-panel-duration,var(--bh-duration-default))] ease-[var(--collapsible-panel-easing,var(--bh-easing-out))] group-data-[state=open]/collapsible-trigger:rotate-180"
+        className="size-[var(--bh-space-3xl-16)] shrink-0 text-[var(--bh-content-subtle)] transition-transform duration-[var(--collapsible-panel-duration,var(--bh-duration-accordion))] ease-[var(--collapsible-panel-easing,var(--bh-easing-emphasized))] group-data-[state=open]/collapsible-trigger:rotate-180"
       />
     </CollapsiblePrimitive.Trigger>
   )

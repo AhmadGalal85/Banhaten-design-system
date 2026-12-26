@@ -17,7 +17,7 @@ const inputGroupVariants = cva(
     // A border, not an inset box-shadow: browsers snap borders to whole device pixels, so the line is one
     // even pixel all round at 125–175% screen scaling. Soft sets --bh-input-group-line (transparent unless Error).
     "after:pointer-events-none after:absolute after:inset-0 after:z-[var(--bh-z-raised)] after:rounded-[inherit] after:content-['']",
-    "after:border-[length:var(--bh-border-width-default)] after:border-solid after:border-[color:var(--bh-input-group-line,var(--bh-input-border))] after:transition-[border-color]",
+    "after:border-[length:var(--bh-border-width-default)] after:border-solid after:border-[color:var(--bh-input-group-line,var(--bh-input-border))]",
     "[--bh-input-focus-line:var(--bh-border-focus)] focus-within:after:border-[color:var(--bh-input-focus-line)]",
   ],
   {

@@ -21,8 +21,6 @@
   outline: none;
   padding-block: 0;
   padding-inline: var(--bh-space-md-8);
-  transition: background-color var(--bh-duration-fast) var(--bh-easing-standard),
-    color var(--bh-duration-fast) var(--bh-easing-standard);
   white-space: nowrap;
 }
 

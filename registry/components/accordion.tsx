@@ -125,7 +125,7 @@ function AccordionTrigger({
         <KeyboardArrowDownIcon
           aria-hidden="true"
           data-slot="accordion-chevron"
-          className="pointer-events-none mt-[var(--bh-space-xxs-2)] shrink-0 text-[var(--bh-content-muted)] transition-transform duration-[var(--bh-duration-default)] ease-[var(--bh-easing-out)]"
+          className="pointer-events-none mt-[var(--bh-space-xxs-2)] shrink-0 text-[var(--bh-content-muted)] transition-transform duration-[var(--bh-duration-accordion)] ease-[var(--bh-easing-emphasized)]"
         />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
@@ -140,7 +140,7 @@ function AccordionContent({
   return (
     <AccordionPrimitive.Content
       data-slot="accordion-content"
-      className="overflow-hidden text-[length:var(--bh-text-body-md-regular-font-size)] font-[var(--bh-text-body-md-regular-font-weight)] leading-[var(--bh-text-body-md-regular-line-height)] tracking-[var(--bh-text-body-md-regular-letter-spacing)] text-[var(--bh-content-subtle)] data-[state=closed]:animate-[accordion-up_var(--bh-duration-accordion)_var(--bh-easing-out)] data-[state=open]:animate-[accordion-down_var(--bh-duration-accordion)_var(--bh-easing-out)]"
+      className="overflow-hidden text-[length:var(--bh-text-body-md-regular-font-size)] font-[var(--bh-text-body-md-regular-font-weight)] leading-[var(--bh-text-body-md-regular-line-height)] tracking-[var(--bh-text-body-md-regular-letter-spacing)] text-[var(--bh-content-subtle)] data-[state=closed]:animate-[accordion-up_var(--bh-duration-accordion)_var(--bh-easing-emphasized)] data-[state=open]:animate-[accordion-down_var(--bh-duration-accordion)_var(--bh-easing-emphasized)]"
       {...props}
     >
       <div dir="auto" className={cn("px-[var(--accordion-padding-x,var(--bh-space-4xl-20))] pt-0 pb-[var(--accordion-title-gap,var(--bh-space-sm-6))]", className)}>

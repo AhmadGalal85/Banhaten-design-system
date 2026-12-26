@@ -784,7 +784,7 @@ function MenuItemSwitch({
       data-disabled={disabled ? "true" : "false"}
       data-slot="menu-item-switch"
       className={cn(
-        "group/menu-switch flex transition-colors h-[var(--bh-menu-switch-height)] w-[var(--bh-menu-switch-width)] shrink-0 items-center rounded-[var(--bh-radius-full)] p-[var(--bh-menu-switch-padding)] group-data-[disabled=true]/menu-item:bg-[var(--bh-interactive-switch-disabled)]",
+        "group/menu-switch flex transition-[background-color] h-[var(--bh-menu-switch-height)] w-[var(--bh-menu-switch-width)] shrink-0 items-center rounded-[var(--bh-radius-full)] p-[var(--bh-menu-switch-padding)] group-data-[disabled=true]/menu-item:bg-[var(--bh-interactive-switch-disabled)]",
         active
           ? "bg-[var(--bh-interactive-switch-active)]"
           : "bg-[var(--bh-interactive-switch-default)]",
@@ -796,7 +796,7 @@ function MenuItemSwitch({
       <span
         aria-hidden="true"
         data-slot="menu-item-switch-handle"
-        className="size-[var(--bh-menu-switch-handle-size)] transition-transform group-data-[active=true]/menu-switch:translate-x-[calc(var(--bh-menu-switch-width)-var(--bh-menu-switch-height))] rtl:group-data-[active=true]/menu-switch:-translate-x-[calc(var(--bh-menu-switch-width)-var(--bh-menu-switch-height))] rounded-[var(--bh-radius-full)] bg-[var(--bh-interactive-switch-handle)] group-data-[disabled=true]/menu-item:bg-[var(--bh-interactive-switch-handle-disabled)]"
+        className="size-[var(--bh-menu-switch-handle-size)] transition-transform duration-[var(--bh-duration-moderate)] ease-[var(--bh-easing-emphasized)] group-data-[active=true]/menu-switch:ease-[var(--bh-easing-pop)] group-data-[active=true]/menu-switch:translate-x-[calc(var(--bh-menu-switch-width)-var(--bh-menu-switch-height))] rtl:group-data-[active=true]/menu-switch:-translate-x-[calc(var(--bh-menu-switch-width)-var(--bh-menu-switch-height))] rounded-[var(--bh-radius-full)] bg-[var(--bh-interactive-switch-handle)] group-data-[disabled=true]/menu-item:bg-[var(--bh-interactive-switch-handle-disabled)]"
       />
     </span>
   )
@@ -889,7 +889,7 @@ function MenuProgress({
       >
         <span
           data-slot="menu-progress-fill"
-          className="block h-full rounded-[var(--bh-radius-full)] bg-[var(--bh-interactive-indicator-default)] transition-[inline-size]"
+          className="block h-full rounded-[var(--bh-radius-full)] bg-[var(--bh-interactive-indicator-default)] transition-[inline-size] duration-[var(--bh-duration-slow)] ease-[var(--bh-easing-emphasized)]"
           style={{ inlineSize: `${clampedValue}%` }}
         />
       </div>

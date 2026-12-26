@@ -256,7 +256,7 @@
    border color, so it reads clearly over the divider and stays apart from the brand active line. Selected and disabled tabs keep their own look. */
 .ds-tabs__tab {
   transition-property: color, background-color, border-color, box-shadow;
-  transition-duration: var(--bh-duration-fast);
+  transition-duration: var(--bh-duration-state, var(--bh-duration-default));
   transition-timing-function: var(--bh-easing-standard);
 }
 
