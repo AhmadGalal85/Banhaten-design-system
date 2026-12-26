@@ -344,7 +344,7 @@ const dateListItem = cva(
   [
     "flex h-[var(--bh-date-list-item-height)] w-full items-center rounded-[var(--bh-radius-lg-8)] px-[var(--bh-space-md-8)] py-[var(--bh-space-sm-6)] text-start outline-none",
     "text-[length:var(--bh-text-body-sm-medium-font-size)] font-[var(--bh-text-body-sm-medium-font-weight)] leading-[var(--bh-text-body-sm-medium-line-height)] tracking-[var(--bh-text-body-sm-medium-letter-spacing)]",
-    "text-[var(--bh-content-default)] transition-colors hover:bg-[var(--bh-interactive-ghost-hover)] focus-visible:bg-[var(--bh-interactive-ghost-hover)] disabled:pointer-events-none disabled:text-[var(--bh-content-disabled)]",
+    "text-[var(--bh-content-default)] hover:bg-[var(--bh-interactive-ghost-hover)] focus-visible:bg-[var(--bh-interactive-ghost-hover)] disabled:pointer-events-none disabled:text-[var(--bh-content-disabled)]",
   ]
 )
 
@@ -387,6 +387,7 @@ function Calendar({
   const activeDisplayMonth = startOfMonth(displayMonth ?? internalDisplayMonth)
   const activeView = view ?? internalView
   const eventDates = events ?? []
+  const surfaceRef = useMonthMotion(activeDisplayMonth)
 
   function updateDisplayMonth(nextMonth: Date) {
     const normalized = startOfMonth(nextMonth)
@@ -416,6 +417,7 @@ function Calendar({
     <div
       data-slot="calendar"
       data-view={activeView}
+      ref={surfaceRef}
       dir={dir}
       lang={locale}
       className={cn(calendarSurface({ layout: "single", surfaceSize }), className)}
@@ -499,6 +501,7 @@ function RangeCalendar({
   const monthNodes = Array.from({ length: monthsToRender }, (_, index) =>
     addMonths(activeDisplayMonth, index)
   )
+  const surfaceRef = useMonthMotion(activeDisplayMonth)
 
   function updateDisplayMonth(nextMonth: Date) {
     const normalized = startOfMonth(nextMonth)
@@ -535,6 +538,7 @@ function RangeCalendar({
     <div
       data-slot="range-calendar"
       data-type={type}
+      ref={surfaceRef}
       dir={dir}
       lang={locale}
       // bh-fill-children: the range calendar scrolls sideways when it is narrow,
@@ -919,6 +923,32 @@ function DatePickerTrigger({
   )
 }
 
+/**
+ * Slides the days in from the side the person is going to. The motion restarts on the elements that are there, not on
+ * new ones, so a focused day keeps its focus.
+ */
+function useMonthMotion(displayMonth: Date) {
+  const surfaceRef = React.useRef<HTMLDivElement>(null)
+  const shownMonthRef = React.useRef(displayMonth.getTime())
+  const month = displayMonth.getTime()
+
+  React.useLayoutEffect(() => {
+    const shownMonth = shownMonthRef.current
+    shownMonthRef.current = month
+    if (month === shownMonth) return
+
+    surfaceRef.current
+      ?.querySelectorAll<HTMLElement>('[data-slot="calendar-days"]')
+      .forEach((days) => {
+        days.removeAttribute("data-motion")
+        void days.offsetWidth
+        days.setAttribute("data-motion", month > shownMonth ? "from-end" : "from-start")
+      })
+  }, [month])
+
+  return surfaceRef
+}
+
 function CalendarMonth({
   className,
   displayMonth,
@@ -1039,11 +1069,13 @@ function CalendarMonth({
             onClick={onToggleView}
           >
             <span className="min-w-0 truncate">{monthTitle}</span>
-            {view === "month-year" ? (
-              <KeyboardArrowUpIcon aria-hidden="true" className="size-[var(--bh-date-title-chevron-size)]" />
-            ) : (
-              <KeyboardArrowDownIcon aria-hidden="true" className="size-[var(--bh-date-title-chevron-size)]" />
-            )}
+            <KeyboardArrowDownIcon
+              aria-hidden="true"
+              className={cn(
+                "size-[var(--bh-date-title-chevron-size)] transition-transform duration-[var(--bh-duration-moderate)] ease-[var(--bh-easing-emphasized)]",
+                view === "month-year" && "rotate-180"
+              )}
+            />
           </button>
         ) : (
           <div
@@ -1100,7 +1132,7 @@ function CalendarMonth({
               ))}
             </div>
 
-            <div role="rowgroup" className="grid w-full">
+            <div data-slot="calendar-days" role="rowgroup" className="bh-page-motion grid w-full">
               {chunkCalendarRows(cells).map((row, rowIndex) => (
                 <div
                   className="grid w-full grid-cols-7"
@@ -1319,7 +1351,7 @@ function MonthYearList({
       {items.map((item, index) => (
         <button
           className={cn(
-            "grid h-[var(--bh-date-month-year-item-height)] grid-cols-2 items-center rounded-[var(--bh-radius-md-6)] px-[var(--bh-space-md-8)] py-[var(--bh-space-xs-4)] text-center outline-none transition-colors",
+            "grid h-[var(--bh-date-month-year-item-height)] grid-cols-2 items-center rounded-[var(--bh-radius-md-6)] px-[var(--bh-space-md-8)] py-[var(--bh-space-xs-4)] text-center outline-none",
             "text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-default)]",
             "hover:bg-[var(--bh-interactive-ghost-hover)] focus-visible:bg-[var(--bh-interactive-ghost-hover)] disabled:text-[var(--bh-content-disabled)]",
             item.selected && "bg-[var(--bh-interactive-ghost-hover)]"
