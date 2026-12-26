@@ -12,6 +12,10 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 - **Icons**: every component now draws Banhaten icons instead of Google Material Symbols, and no component needs `@nine-thirty-five/material-symbols-react` any more. If your own code does not import that package, you can remove it.
 
+### Fixed
+
+- Pressing Escape on an open Select or Menu inside a Modal, Alert Dialog or Slideout closes only the list. It used to close the window too and could leave the page unable to take clicks. The overlay components asked for Radix packages whose releases did not match, so they could not see each other. They now ask for matching releases; if your app has older ones, update all of its `@radix-ui` overlay packages together.
+
 ### Removed
 
 - The icon pack explorer on the playground's Icons page, which compared outside icon packs. The page now shows only Banhaten icons.

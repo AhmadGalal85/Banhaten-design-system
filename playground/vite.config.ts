@@ -115,20 +115,6 @@ export const sharedConfig = defineConfig({
         replacement: path.resolve(root, "node_modules/react/jsx-runtime.js"),
       },
       {
-        find: /^@nine-thirty-five\/material-symbols-react\/(.+)$/,
-        replacement: `${path.resolve(
-          root,
-          "node_modules/@nine-thirty-five/material-symbols-react/dist"
-        )}/$1/index.js`,
-      },
-      {
-        find: /^@nine-thirty-five\/material-symbols-react$/,
-        replacement: path.resolve(
-          root,
-          "node_modules/@nine-thirty-five/material-symbols-react/dist/index.js"
-        ),
-      },
-      {
         find: /^@\/components\/ui\/expanded\/(.+)$/,
         replacement: `${path.resolve(registryRuntimeUiRoot, "expanded")}/$1`,
       },
