@@ -1,0 +1,166 @@
+/* Breakpoint ruler. --edge is where the example ends on screen, --w is its width in its own pixels. */
+
+.bp {
+  --bp-switch: var(--bh-content-accent-purple-default);
+  --bp-wrap: var(--bh-content-accent-blue-default);
+  --bp-clip: var(--bh-content-warning-default);
+  --bp-spill: var(--bh-content-danger-default);
+  --bp-ruler: 118px;
+  --bp-base: 54px;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  height: 100dvh;
+  background: var(--bh-bg-default);
+  color: var(--bh-content-default);
+}
+.bp p, .bp h1 { margin: 0; }
+.bp [data-kind=switch] { --mark: var(--bp-switch); }
+.bp [data-kind=wrap] { --mark: var(--bp-wrap); }
+.bp [data-kind=clip] { --mark: var(--bp-clip); }
+.bp [data-kind=spill] { --mark: var(--bp-spill); }
+
+/* Header */
+.bp-header { display: flex; align-items: center; justify-content: space-between; gap: 8px 32px; min-height: 56px; padding: 0 24px; border-bottom: 1px solid var(--bh-border-subtle); }
+.bp-header > div { display: flex; flex: none; align-items: center; gap: 12px; }
+.bp-header h1 { font-size: 15px; font-weight: 600; line-height: 24px; }
+.bp-header a { border-radius: 8px; outline: none; }
+.bp-header a:focus-visible, .bp-compare:focus-visible, .bp-marks button:focus-visible { outline: 1px solid var(--bh-border-focus); box-shadow: var(--elevation-component-focus-outline-halo); }
+.bp-header img { display: block; }
+.bp-header nav { display: flex; gap: 2px; min-width: 0; padding: 4px; overflow-x: auto; scrollbar-width: none; }
+.bp-header nav a { flex: none; padding: 6px 10px; color: var(--bh-content-subtle); font-size: 14px; font-weight: 500; line-height: 20px; text-decoration: none; }
+.bp-header nav a[aria-current] { background: var(--bh-bg-muted); color: var(--bh-content-default); }
+@media (hover: hover) { .bp-header nav a:hover { color: var(--bh-content-default); } }
+
+/* Room for the ruler and the example */
+.bp-bench { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); min-height: 0; }
+.bp-scroll { min-width: 0; min-height: 0; overflow: hidden; }
+.bp-bench[data-kind=card] .bp-scroll { overflow-y: auto; }
+.bp-room { height: 100%; margin-inline: 40px; }
+.bp-bench[data-kind=card] .bp-room { height: auto; }
+.bp-column { display: flex; flex-direction: column; height: 100%; padding-block: 24px; }
+.bp-options { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; min-width: min(100%, 440px); margin-bottom: 20px; }
+.bp-tally { display: flex; flex: 1; flex-wrap: wrap; gap: 4px 16px; min-width: 0; margin: 0; padding: 0; color: var(--bh-content-subtle); font-size: 13px; font-variant-numeric: tabular-nums; line-height: 20px; list-style: none; }
+.bp-tally li { display: flex; align-items: center; gap: 6px; animation: bp-in 200ms var(--bh-easing-out); }
+.bp-sheet { position: relative; display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.bp-bench[data-kind=card] .bp-sheet { flex: none; }
+.bp-bench[data-kind=card] .bp-column { padding-top: clamp(24px, 6vh, 64px); }
+
+/* Ruler */
+.bp-ruler { position: relative; z-index: 3; flex: none; height: var(--bp-ruler); user-select: none; }
+.bp-bench[data-kind=card] .bp-ruler { position: sticky; top: 12px; background: var(--bh-bg-default); box-shadow: 0 -12px 0 var(--bh-bg-default); clip-path: inset(-12px -100vw 0); }
+.bp-ticks { position: absolute; top: var(--bp-base); left: 0; overflow: visible; fill: none; shape-rendering: crispEdges; stroke: var(--bh-content-subtle); }
+.bp-ticks [data-past] { opacity: 0.3; }
+.bp-ticks [data-tick=fine] { stroke: var(--bh-border-strong); }
+.bp-ruler::before { content: ""; position: absolute; top: var(--bp-base); left: 0; width: 100%; height: 1px; background: linear-gradient(90deg, var(--bh-content-subtle) var(--edge), var(--bh-border-subtle) 0); }
+/* Every fourth pixel, only around the handle. */
+.bp-fine { position: absolute; top: var(--bp-base); left: 0; width: 100%; height: 5px; background: repeating-linear-gradient(90deg, var(--bh-content-subtle) 0 1px, transparent 1px 4px); mask-image: linear-gradient(90deg, transparent calc(var(--edge) - 40px), #000 calc(var(--edge) - 8px), #000 calc(var(--edge) + 8px), transparent calc(var(--edge) + 40px)); }
+.bp-labels span { position: absolute; z-index: 1; padding-inline: 2px; background: var(--bh-bg-default); top: calc(var(--bp-base) + 40px); translate: -50% 0; color: var(--bh-content-subtle); font-size: 12px; font-variant-numeric: tabular-nums; line-height: 16px; transition: opacity 150ms var(--bh-easing-out); }
+.bp-labels span[data-past] { opacity: 0.5; }
+.bp-labels span[data-near] { opacity: 0; }
+
+.bp-marks { position: absolute; top: calc(var(--bp-base) + 13px); left: 0; }
+.bp-marks button { position: absolute; display: grid; place-items: center; width: 12px; height: 14px; margin-left: -5.5px; padding: 0; border: 0; border-radius: 3px; background: none; color: var(--mark); outline: none; cursor: pointer; }
+.bp-marks button::after { content: ""; position: absolute; inset: -3px 0; }
+.bp-marker { flex: none; color: var(--mark); }
+.bp-marks .bp-marker { opacity: 0.55; transition: opacity 150ms var(--bh-easing-out), scale 250ms var(--bh-easing-emphasized); }
+.bp-marks [data-active] .bp-marker { opacity: 1; scale: 1.25; }
+@media (hover: hover) { .bp-marks button:hover .bp-marker { opacity: 1; } }
+
+/* The two ends of the example */
+.bp-line { position: absolute; top: var(--bp-ruler); bottom: -12px; left: 0; width: 1px; background: var(--bh-border-strong); pointer-events: none; }
+.bp-ruler > .bp-line { top: calc(var(--bp-base) - 4px); bottom: 0; }
+.bp-sheet > .bp-line::after { content: ""; position: absolute; bottom: 0; left: -3px; width: 7px; height: 1px; background: inherit; }
+.bp-line[data-side=edge] { left: var(--edge); z-index: 2; background: var(--bp-wrap); }
+.bp-knob, .bp-grip { position: absolute; left: var(--edge); z-index: 5; border-radius: 5px; background: linear-gradient(var(--bh-bg-raised), var(--bh-bg-muted)); box-shadow: var(--elevation-02); cursor: ew-resize; outline: 1px solid var(--bh-border-default); touch-action: none; }
+.bp-knob { top: calc(var(--bp-base) - 18px); width: 22px; height: 18px; margin-left: -10.5px; }
+.bp-grip { top: calc(var(--bp-ruler) + min(50% - var(--bp-ruler) / 2, 190px)); width: 11px; height: 32px; margin-left: -5px; translate: 0 -50%; }
+.bp-knob::after, .bp-grip::after { content: ""; position: absolute; inset: -12px; }
+.bp-knob::before, .bp-grip::before { content: ""; position: absolute; inset: 0; margin: auto; background: repeating-linear-gradient(var(--grip, 90deg), var(--bh-content-muted) 0 1px, transparent 1px 3px); }
+.bp-knob::before { width: 7px; height: 7px; }
+.bp-grip::before { --grip: 0deg; width: 5px; height: 7px; }
+.bp-knob:focus-visible { outline-color: var(--bh-border-focus); box-shadow: var(--elevation-component-focus-outline-halo); }
+.bp-readout { position: absolute; bottom: calc(100% + 8px); left: 50%; translate: -50% 0; padding: 4px 10px; border-radius: 8px; background: var(--bh-bg-inverse); color: var(--bh-content-inverse); font-size: 13px; font-variant-numeric: tabular-nums; font-weight: 600; line-height: 20px; white-space: nowrap; pointer-events: none; }
+.bp-readout::after { content: ""; position: absolute; bottom: -3px; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 0 0 2px; background: inherit; rotate: 45deg; }
+.bp-readout small { font-size: inherit; font-weight: 400; opacity: 0.7; }
+[data-dragging] .bp-knob, .bp-grip[data-dragging] { background: linear-gradient(var(--bh-bg-muted), var(--bh-bg-raised)); }
+
+/* The example */
+.bp-stage { position: relative; min-height: 0; }
+.bp-bench[data-kind=screen] .bp-stage { flex: 1; }
+.bp-bench[data-kind=screen] .bp-view { height: 100%; overflow: hidden auto; border-radius: 12px; outline: 1px solid var(--bh-border-default); background: var(--bh-bg-default); scrollbar-width: none; }
+/* The room the example gave up. */
+.bp-stage::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--range); background: radial-gradient(circle, var(--bh-border-default) 0.75px, transparent 1px) 4px 4px / 16px 16px; clip-path: inset(0 0 0 calc(var(--edge) + 12px)); opacity: 0.7; }
+.bp-box { position: relative; width: var(--w); transform-origin: 0 0; }
+.bp-specimen { display: flex; flex-direction: column; min-width: 0; }
+.bp-bench[data-kind=card] .bp-specimen > * { max-width: none; }
+/* Breakpoints off: every query inside looks up and finds a container that never shrinks. */
+[data-frozen] > .bp-freeze { container: block records app-header alert-dialog / inline-size; width: var(--full); }
+[data-frozen] .bp-specimen { width: var(--w); }
+[data-frozen] .bp-specimen * { container-type: normal !important; container-name: none !important; }
+
+.bp-highlights { position: absolute; inset: 0; pointer-events: none; }
+.bp-highlights > * { position: absolute; border-radius: 4px; animation: bp-in 200ms var(--bh-easing-out); }
+.bp-highlights > i { outline: 1px solid color-mix(in srgb, var(--mark) 55%, transparent); outline-offset: 2px; }
+.bp-highlights > b { background: color-mix(in srgb, var(--mark) 16%, transparent); }
+.bp-highlights:not([data-kind=wrap]) > i { background: color-mix(in srgb, var(--mark) 6%, transparent); outline-color: var(--mark); }
+@keyframes bp-in { from { opacity: 0; } }
+
+.bp-callout { position: absolute; left: var(--from); z-index: 2; width: calc(var(--edge) - var(--from) + 1px); height: 1px; background: color-mix(in srgb, var(--mark) 60%, transparent); pointer-events: none; }
+.bp-callout[data-label] { width: calc(var(--edge) - var(--from) + 20px); }
+.bp-callout::before { content: ""; position: absolute; top: -2px; left: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--mark); }
+.bp-callout p { position: absolute; top: -10px; left: calc(100% + 8px); width: max-content; max-width: 160px; padding-inline-end: 6px; background: var(--bh-bg-default); font-size: 13px; line-height: 20px; animation: bp-in 200ms var(--bh-easing-out); }
+.bp-callout b { display: block; font-weight: 600; text-wrap: balance; }
+.bp-callout span { color: var(--bh-content-subtle); font-variant-numeric: tabular-nums; }
+
+/* What happened */
+.bp-dock { min-height: 72px; padding: 12px 40px; border-top: 1px solid var(--bh-border-subtle); background: var(--bh-bg-default); }
+.bp-dock > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 48px; }
+.bp-note { position: relative; flex: 1 1 240px; min-width: 0; color: var(--bh-content-subtle); font-size: 13px; line-height: 20px; }
+.bp-note:has(.bp-marker) { padding-left: 22px; }
+.bp-note .bp-marker { position: absolute; top: 5px; left: 0; }
+.bp-note b { color: var(--bh-content-default); font-size: 14px; font-weight: 600; }
+.bp-note p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bp-note p > span { margin-left: 8px; }
+.bp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.bp-pager { display: flex; align-items: center; gap: 2px; color: var(--bh-content-subtle); font-size: 13px; font-variant-numeric: tabular-nums; line-height: 20px; }
+.bp-pager span { min-width: 40px; text-align: center; }
+.bp-compare { display: flex; align-items: center; gap: 2px; height: 32px; padding: 0 4px 0 12px; border: 0; border-radius: 10px; background: var(--bh-bg-muted); color: var(--bh-content-default); font-size: 13px; font-weight: 500; line-height: 20px; outline: none; cursor: pointer; touch-action: none; user-select: none; }
+.bp-compare i { font-style: normal; }
+.bp-compare [data-short] { display: none; }
+.bp-compare span { padding: 2px 6px; border-radius: 6px; color: var(--bh-content-subtle); font-variant-numeric: tabular-nums; }
+.bp-compare span:first-of-type { margin-left: 8px; }
+.bp-compare span[data-on] { background: var(--bh-bg-raised); box-shadow: var(--elevation-01); color: var(--bh-content-default); }
+
+/* The measuring copy sits out of sight and never animates. */
+.bp-probe { position: fixed; top: 0; left: 0; z-index: -1; width: 1px; height: 1px; overflow: hidden; contain: strict; visibility: hidden; }
+.bp-probe *, .bp-probe *::before, .bp-probe *::after { animation: none !important; transition: none !important; }
+
+@media (max-width: 1100px) {
+  .bp-header { flex-wrap: wrap; padding-block: 8px; }
+}
+@media (max-width: 900px) {
+  .bp-note { flex-basis: 320px; }
+}
+@media (max-width: 700px) {
+  .bp-room { margin-inline: 16px; }
+  .bp-header { padding-inline: 16px; }
+  .bp-dock { padding-inline: 16px; }
+  .bp-callout { opacity: 0.6; }
+  .bp-compare i { display: none; }
+  .bp-compare [data-short] { display: inline; }
+  .bp-actions { flex-wrap: nowrap; gap: 8px; }
+  .bp-compare span:first-of-type { margin-left: 2px; }
+  /* Near the right end the readout leans back in, and its arrow stays on the handle. */
+  .bp-readout { --lean: max(0px, var(--edge) - var(--range) + 24px); translate: calc(-50% - var(--lean)) 0; }
+  .bp-readout::after { translate: var(--lean) 0; }
+}
+@media (max-width: 380px) {
+  .bp-compare [data-short] { display: none; }
+  .bp-compare { padding-left: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bp-highlights > *, .bp-callout p, .bp-tally li { animation: none; }
+  .bp-labels span, .bp-marks .bp-marker { transition: none; }
+  /* The page gives every property a very short transition here; the example has to be at its new width at once. */
+  .bp-view, .bp-view * { transition: none !important; }
+}
