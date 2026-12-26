@@ -8,6 +8,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 - **Icons**: Banhaten has its own icons, 432 of them, each as an outline and a filled icon. They live in `icons.tsx`, which installs with the first component you add: `import { SearchIcon } from "@/components/ui/icons"`. Filled names end in `FilledIcon`.
 - **Input**: `kind="quantity-compact"` is a small quantity stepper for cart lines, table rows and settings rows. It hugs its content, has no dividers, and the number grows with its digits. It comes in the same three sizes as the other kinds.
+- **Tooltip**: `trackCursor` on `Tooltip` keeps the tooltip beside the cursor on wide targets: `both`, sideways only (`x`) or up and down only (`y`). The default, `none`, keeps it at the trigger. Opened with the keyboard, it always appears at the trigger.
 - `useSlidingIndicator` slides the selected background between items. It installs with the components that use it.
 - Motion tokens: `--bh-duration-press`, `--bh-duration-hover`, `--bh-easing-pop` and the `--bh-scale-*` set. Shared classes: `bh-press`, `bh-tooltip-motion`, `bh-page-motion` and `bh-check-motion`.
 

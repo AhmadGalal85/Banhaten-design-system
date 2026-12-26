@@ -17,6 +17,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 - Naming icon-only buttons and showing their keyboard shortcut
 - A short hint about a truncated label or an unfamiliar control
+- Reading values along a wide target, such as a timeline bar or a progress bar, with trackCursor
 
 ### Avoid
 
@@ -75,11 +76,32 @@ export function Example() {
 | `size` | `sm`, `lg` |
 | `pointerPosition` | `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center`, `bottom-right`, `center-left`, `center-right`, `none` |
 | `showPointer` | `boolean` |
+| `trackCursor` | `none` (default), `both`, `x`, `y`, set on `Tooltip` |
 | `icon` | `ReactNode`, large size only: a decorative 16px icon before the title |
 
 The small size wraps after 240px (`--bh-tooltip-sm-max-width`), so a sentence breaks over lines instead of running out as one long line. Short labels still hug their text. Wrapped labels and support text use `text-wrap: pretty`, so the last line never holds a single word.
 
 The large size takes an `icon` beside the title, on `content/on-color` (dark) or `content/subtle` (default). Give the icon a status color class for a warning or a lock. Keep buttons and links out of tooltips; use a Popover for message + actions, checklists, progress or usage.
+
+## Follow the cursor
+
+On a wide target, a fixed tooltip can open far from the cursor. Set `trackCursor` on `Tooltip` to keep it close:
+
+```tsx
+<Tooltip trackCursor="x">
+  <TooltipTrigger asChild>{bar}</TooltipTrigger>
+  <TooltipContent showShortcut={false}>Parcel out for delivery</TooltipContent>
+</Tooltip>
+```
+
+- `x` slides along the target and stays above it. Use it for timeline bars, progress bars and table rows.
+- `y` moves up and down beside or over the target. Use it for tall targets.
+- `both` stays next to the cursor. Use it for large areas such as a map or an image.
+- Leave it off for buttons and icons, where the fixed tooltip is already close.
+
+A tooltip that follows the cursor sits above it without a pointer. Pass `pointerPosition` to add one; its tip lines up with the cursor. Near the edge of the screen the tooltip flips to the other side or stops at the edge. Opened with the keyboard, it appears at the trigger as usual.
+
+With `both` and `y` the tooltip closes as soon as the cursor leaves the trigger, because the cursor cannot reach it. Keep anything people may want to select or read slowly in a fixed tooltip.
 
 ## RTL
 

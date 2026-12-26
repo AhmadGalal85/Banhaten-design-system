@@ -45,6 +45,11 @@
     }
   ],
   "props": {
+    "trackCursor": {
+      "type": "\"none\" | \"both\" | \"x\" | \"y\"",
+      "default": "none",
+      "description": "Tooltip only: keeps the tooltip beside the cursor while it moves over the trigger, in both directions, sideways only (x) or up and down only (y). It then sits above the cursor without a pointer unless pointerPosition is set. Keyboard focus still places it at the trigger."
+    },
     "dir": {
       "type": "\"ltr\" | \"rtl\" | \"auto\"",
       "default": "ltr",
@@ -72,7 +77,8 @@
   ],
   "recommendedFor": [
     "Naming icon-only buttons and showing their keyboard shortcut",
-    "A short hint about a truncated label or an unfamiliar control"
+    "A short hint about a truncated label or an unfamiliar control",
+    "Reading values along a wide target, such as a timeline bar or a progress bar, with trackCursor"
   ],
   "avoidWhen": [
     "Content with links, buttons, or more than a sentence; use Popover or Hover Card",
@@ -115,6 +121,7 @@
     "--bh-shadow-behind",
     "--bh-space-md-8",
     "--bh-space-none",
+    "--bh-space-xl-12",
     "--bh-space-xs-4",
     "--bh-surface-ring",
     "--bh-text-base-letter-spacing",

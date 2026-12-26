@@ -42,6 +42,13 @@ const rtlLinkLabel = "نسخ رابط التتبّع"
 const rtlSupportText =
   "يمكن لأي شخص لديه الرابط تتبّع هذه الشحنة."
 
+const trackCursorOptions = [
+  { value: "none", label: "None", hint: "Stays at the button" },
+  { value: "both", label: "Both", hint: "Follows the cursor" },
+  { value: "x", label: "X", hint: "Follows it sideways" },
+  { value: "y", label: "Y", hint: "Follows it up and down" },
+] as const
+
 const pointerPositionsArrayCode = `const pointerPositions = [
   "top-left",
   "top-center",
@@ -240,6 +247,32 @@ const hoverCode = `<TooltipProvider delayDuration={300}>
     </Tooltip>
   </div>
 </TooltipProvider>`
+
+const trackCursorCode = `const options = [
+  { value: "none", label: "None", hint: "Stays at the button" },
+  { value: "both", label: "Both", hint: "Follows the cursor" },
+  { value: "x", label: "X", hint: "Follows it sideways" },
+  { value: "y", label: "Y", hint: "Follows it up and down" },
+] as const
+
+return (
+  <TooltipProvider>
+    <div className="grid w-full max-w-md grid-cols-2 gap-4">
+      {options.map(({ value, label, hint }) => (
+        <Tooltip key={value} trackCursor={value}>
+          <TooltipTrigger asChild>
+            <Button className="h-20" variant="secondary">
+              {label}
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent pointerPosition="none" showShortcut={false}>
+            {hint}
+          </TooltipContent>
+        </Tooltip>
+      ))}
+    </div>
+  </TooltipProvider>
+)`
 
 const rtlCode = `${pointerPositionsArrayCode}
 
@@ -648,6 +681,29 @@ const tooltipAlternatives: DocAlternative[] = [
               Copy tracking link
             </TooltipContent>
           </Tooltip>
+        </div>
+      </TooltipProvider>
+    ),
+  },
+  {
+    id: "track-cursor",
+    title: "Follow the cursor",
+    code: trackCursorCode,
+    children: (
+      <TooltipProvider>
+        <div className="grid w-full max-w-md grid-cols-2 gap-4">
+          {trackCursorOptions.map(({ value, label, hint }) => (
+            <Tooltip key={value} trackCursor={value}>
+              <TooltipTrigger asChild>
+                <Button className="h-20" variant="secondary">
+                  {label}
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent pointerPosition="none" showShortcut={false}>
+                {hint}
+              </TooltipContent>
+            </Tooltip>
+          ))}
         </div>
       </TooltipProvider>
     ),

@@ -18,6 +18,7 @@ type TooltipPointerPosition =
   | "center-right"
   | "center-left"
   | "none"
+type TooltipTrackCursor = "none" | "both" | "x" | "y"
 
 const defaultTooltipLabel = "More information"
 const defaultTooltipSupportText =
@@ -27,6 +28,8 @@ const TOOLTIP_POINTER_SIDE_OFFSET_PX = 7
 const TOOLTIP_POINTERLESS_SIDE_OFFSET_PX = 6
 // Radix collisionPadding requires a number; this mirrors --bh-space-md-8.
 const TOOLTIP_COLLISION_PADDING_PX = 8
+// Extra distance below or to the right of a followed cursor, where its arrow is drawn; mirrors --bh-space-xl-12.
+const TOOLTIP_CURSOR_CLEARANCE_PX = 12
 
 const tooltipContentVariants = cva(
   [
@@ -78,16 +81,96 @@ type TooltipContentProps = Omit<
     supportText?: React.ReactNode
   }
 
+type TooltipProps = React.ComponentPropsWithoutRef<
+  typeof TooltipPrimitive.Root
+> & {
+  /**
+   * Keeps the tooltip beside the cursor while it moves over the trigger: in both directions, sideways only (`x`) or
+   * up and down only (`y`). Keyboard focus still places it at the trigger.
+   */
+  trackCursor?: TooltipTrackCursor
+}
+
 type TooltipShortcutProps = React.ComponentProps<"span">
 type TooltipCloseButtonProps = React.ComponentProps<"button"> & {
   label?: string
 }
 
 const TooltipProvider = TooltipPrimitive.Provider
-const Tooltip = TooltipPrimitive.Root
-const TooltipRoot = TooltipPrimitive.Root
-const TooltipTrigger = TooltipPrimitive.Trigger
 const TooltipPortal = TooltipPrimitive.Portal
+
+type TooltipCursorPoint = { trigger: HTMLElement; x: number; y: number }
+type TooltipCursor = {
+  listeners: Set<() => void>
+  /** Where the cursor is over the trigger, or null when it is not over it. */
+  point: TooltipCursorPoint | null
+}
+
+const TooltipCursorContext = React.createContext<{
+  cursor: TooltipCursor
+  trackCursor: TooltipTrackCursor
+} | null>(null)
+
+function Tooltip({
+  disableHoverableContent,
+  trackCursor = "none",
+  ...props
+}: TooltipProps) {
+  const [cursor] = React.useState<TooltipCursor>(() => ({
+    listeners: new Set(),
+    point: null,
+  }))
+  const context = React.useMemo(
+    () => ({ cursor, trackCursor }),
+    [cursor, trackCursor]
+  )
+  // The cursor can never reach a tooltip that moves away from it, so leaving the trigger closes it at once.
+  const followsUpAndDown = trackCursor === "both" || trackCursor === "y"
+
+  return (
+    <TooltipCursorContext.Provider value={context}>
+      <TooltipPrimitive.Root
+        disableHoverableContent={
+          disableHoverableContent ?? (followsUpAndDown || undefined)
+        }
+        {...props}
+      />
+    </TooltipCursorContext.Provider>
+  )
+}
+
+const TooltipRoot = Tooltip
+
+const TooltipTrigger = React.forwardRef<
+  React.ElementRef<typeof TooltipPrimitive.Trigger>,
+  React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Trigger>
+>(function TooltipTrigger({ onPointerLeave, onPointerMove, ...props }, ref) {
+  const cursor = React.useContext(TooltipCursorContext)?.cursor
+
+  return (
+    <TooltipPrimitive.Trigger
+      // The tooltip is placed against the trigger, so a button used here keeps its size while it is pressed.
+      data-press="still"
+      ref={ref}
+      onPointerLeave={(event) => {
+        onPointerLeave?.(event)
+        // Listeners are not told, so the tooltip closes where it is.
+        if (cursor) cursor.point = null
+      }}
+      onPointerMove={(event) => {
+        onPointerMove?.(event)
+        if (!cursor || event.pointerType === "touch") return
+        cursor.point = {
+          trigger: event.currentTarget,
+          x: event.clientX,
+          y: event.clientY,
+        }
+        cursor.listeners.forEach((listener) => listener())
+      }}
+      {...props}
+    />
+  )
+})
 
 const TooltipContent = React.forwardRef<
   React.ElementRef<typeof TooltipPrimitive.Content>,
@@ -102,7 +185,7 @@ const TooltipContent = React.forwardRef<
     collisionPadding = TOOLTIP_COLLISION_PADDING_PX,
     icon,
     onCloseClick,
-    pointerPosition = "top-left",
+    pointerPosition,
     shortcut,
     showCloseButton,
     showPointer = true,
@@ -116,7 +199,11 @@ const TooltipContent = React.forwardRef<
   },
   ref
 ) {
-  const resolvedPointerPosition = pointerPosition ?? "top-left"
+  const trackCursor =
+    React.useContext(TooltipCursorContext)?.trackCursor ?? "none"
+  // Above the cursor and without a pointer is the clearest place for a tooltip that follows it.
+  const resolvedPointerPosition =
+    pointerPosition ?? (trackCursor === "none" ? "top-left" : "none")
   const resolvedSize = (size ?? "sm") as TooltipSize
   const resolvedVariant = (variant ?? "dark") as TooltipVariant
   const placement = getTooltipPlacement(resolvedPointerPosition)
@@ -133,8 +220,7 @@ const TooltipContent = React.forwardRef<
 
   return (
     <TooltipPrimitive.Portal container={container}>
-      <TooltipPrimitive.Content
-        data-pointer-position={resolvedPointerPosition}
+      <TooltipPositioner
         data-size={resolvedSize}
         data-slot="tooltip-content"
         data-variant={resolvedVariant}
@@ -142,6 +228,8 @@ const TooltipContent = React.forwardRef<
         side={side ?? placement.side}
         align={align ?? placement.align}
         collisionPadding={collisionPadding}
+        pointerPosition={resolvedPointerPosition}
+        showPointer={shouldShowPointer}
         sideOffset={
           sideOffset ??
           (shouldShowPointer
@@ -175,14 +263,278 @@ const TooltipContent = React.forwardRef<
             {label}
           </TooltipSmallContent>
         )}
-
-        {shouldShowPointer ? (
-          <TooltipPointer pointerPosition={resolvedPointerPosition} />
-        ) : null}
-      </TooltipPrimitive.Content>
+      </TooltipPositioner>
     </TooltipPrimitive.Portal>
   )
 })
+
+type TooltipSide = NonNullable<TooltipContentProps["side"]>
+type TooltipPositionerProps = React.ComponentPropsWithoutRef<
+  typeof TooltipPrimitive.Content
+> & {
+  align: NonNullable<TooltipContentProps["align"]>
+  collisionPadding: NonNullable<TooltipContentProps["collisionPadding"]>
+  pointerPosition: TooltipPointerPosition
+  showPointer: boolean
+  side: TooltipSide
+  sideOffset: number
+}
+
+// Radix places the tooltip against the trigger. While it follows the cursor, this works out where the tooltip would go
+// if the trigger were the cursor, and hands Radix the matching offsets from the trigger.
+const TooltipPositioner = React.forwardRef<
+  HTMLDivElement,
+  TooltipPositionerProps
+>(function TooltipPositioner(
+  {
+    align,
+    alignOffset = 0,
+    avoidCollisions = true,
+    children,
+    collisionPadding,
+    pointerPosition,
+    showPointer,
+    side,
+    sideOffset,
+    style,
+    ...props
+  },
+  forwardedRef
+) {
+  const context = React.useContext(TooltipCursorContext)
+  const cursor = context?.cursor
+  const trackCursor = context?.trackCursor ?? "none"
+  const contentRef = React.useRef<HTMLDivElement | null>(null)
+  const ref = React.useCallback(
+    (node: HTMLDivElement | null) => {
+      contentRef.current = node
+      if (typeof forwardedRef === "function") forwardedRef(node)
+      else if (forwardedRef) forwardedRef.current = node
+    },
+    [forwardedRef]
+  )
+  const [placement, setPlacement] =
+    React.useState<TrackedTooltipPlacement | null>(null)
+
+  // Runs after every render too, so a label that changes size while it follows the cursor stays in place.
+  React.useLayoutEffect(() => {
+    if (!cursor || trackCursor === "none") return
+
+    const follow = () => {
+      if (!contentRef.current || !cursor.point) return
+      const next = getTrackedTooltipPlacement({
+        align,
+        alignOffset,
+        avoidCollisions,
+        collisionPadding,
+        content: contentRef.current,
+        point: cursor.point,
+        side,
+        sideOffset,
+        trackCursor,
+      })
+      setPlacement((current) =>
+        current && isSamePlacement(current, next) ? current : next
+      )
+    }
+
+    follow()
+    cursor.listeners.add(follow)
+    return () => {
+      cursor.listeners.delete(follow)
+    }
+  })
+
+  const tracked = trackCursor === "none" ? null : placement
+  const placedPointerPosition =
+    tracked && tracked.side !== side
+      ? flipPointerPosition(pointerPosition)
+      : pointerPosition
+
+  return (
+    <TooltipPrimitive.Content
+      data-pointer-position={placedPointerPosition}
+      data-track-cursor={trackCursor === "none" ? undefined : trackCursor}
+      ref={ref}
+      align={tracked ? "start" : align}
+      alignOffset={tracked ? tracked.alignOffset : alignOffset}
+      avoidCollisions={tracked ? false : avoidCollisions}
+      collisionPadding={collisionPadding}
+      side={tracked ? tracked.side : side}
+      sideOffset={tracked ? tracked.sideOffset : sideOffset}
+      style={
+        tracked
+          ? {
+              // Never sits between a fast cursor and the trigger it is following.
+              pointerEvents: tracked.blocksCursor ? "none" : undefined,
+              transformOrigin: tracked.transformOrigin,
+              ...style,
+            }
+          : style
+      }
+      {...props}
+    >
+      {children}
+      {showPointer ? (
+        <TooltipPointer pointerPosition={placedPointerPosition} />
+      ) : null}
+    </TooltipPrimitive.Content>
+  )
+})
+
+type TrackedTooltipPlacement = {
+  alignOffset: number
+  /** The tooltip moves along the axis that separates it from the cursor. */
+  blocksCursor: boolean
+  side: TooltipSide
+  sideOffset: number
+  transformOrigin: string
+}
+
+const oppositeSide = {
+  bottom: "top",
+  left: "right",
+  right: "left",
+  top: "bottom",
+} as const satisfies Record<TooltipSide, TooltipSide>
+
+function getTrackedTooltipPlacement({
+  align,
+  alignOffset,
+  avoidCollisions,
+  collisionPadding,
+  content,
+  point,
+  side: preferredSide,
+  sideOffset,
+  trackCursor,
+}: Pick<
+  TooltipPositionerProps,
+  "align" | "collisionPadding" | "side" | "sideOffset"
+> & {
+  alignOffset: number
+  avoidCollisions: boolean
+  content: HTMLElement
+  point: TooltipCursorPoint
+  trackCursor: TooltipTrackCursor
+}): TrackedTooltipPlacement {
+  const followsX = trackCursor === "both" || trackCursor === "x"
+  const followsY = trackCursor === "both" || trackCursor === "y"
+  const trigger = point.trigger.getBoundingClientRect()
+  // The trigger's box, shrunk to the cursor on each axis the tooltip follows.
+  const anchor = {
+    bottom: followsY ? point.y : trigger.bottom,
+    left: followsX ? point.x : trigger.left,
+    right: followsX ? point.x : trigger.right,
+    top: followsY ? point.y : trigger.top,
+  }
+  const width = content.offsetWidth
+  const height = content.offsetHeight
+  const { clientHeight, clientWidth } = content.ownerDocument.documentElement
+  const padding =
+    typeof collisionPadding === "number"
+      ? {
+          bottom: collisionPadding,
+          left: collisionPadding,
+          right: collisionPadding,
+          top: collisionPadding,
+        }
+      : { bottom: 0, left: 0, right: 0, top: 0, ...collisionPadding }
+  const gap = {
+    bottom: sideOffset + (followsY ? TOOLTIP_CURSOR_CLEARANCE_PX : 0),
+    left: sideOffset,
+    right: sideOffset + (followsX ? TOOLTIP_CURSOR_CLEARANCE_PX : 0),
+    top: sideOffset,
+  }
+
+  // Flip when the preferred side has no room and the other side has more.
+  const room = {
+    bottom: clientHeight - padding.bottom - anchor.bottom - gap.bottom - height,
+    left: anchor.left - gap.left - width - padding.left,
+    right: clientWidth - padding.right - anchor.right - gap.right - width,
+    top: anchor.top - gap.top - height - padding.top,
+  }
+  const flips =
+    avoidCollisions &&
+    room[preferredSide] < 0 &&
+    room[oppositeSide[preferredSide]] > room[preferredSide]
+  const side = flips ? oppositeSide[preferredSide] : preferredSide
+
+  // Line the tooltip up along its side, then keep it inside the viewport.
+  const stacked = side === "top" || side === "bottom"
+  const mirrored = stacked && getComputedStyle(content).direction === "rtl"
+  const size = stacked ? width : height
+  const [start, end] = stacked
+    ? [anchor.left, anchor.right]
+    : [anchor.top, anchor.bottom]
+  const pointerRatio =
+    (stacked ? followsX : followsY) && getPointerRatio(content, stacked)
+  let position = (start + end - size) / 2
+  if (typeof pointerRatio === "number") {
+    position = start - size * pointerRatio
+  } else if (align !== "center") {
+    const atStart = (align === "start") !== mirrored
+    position = atStart ? start + alignOffset : end - size - alignOffset
+  }
+  if (avoidCollisions) {
+    const min = stacked ? padding.left : padding.top
+    const max = stacked
+      ? clientWidth - padding.right - size
+      : clientHeight - padding.bottom - size
+    position = Math.max(min, Math.min(position, max))
+  }
+
+  const origin = `${(start + end) / 2 - position}px`
+  return {
+    alignOffset: !stacked
+      ? position - trigger.top
+      : mirrored
+        ? trigger.right - size - position
+        : position - trigger.left,
+    blocksCursor: stacked ? followsY : followsX,
+    side,
+    sideOffset:
+      gap[side] +
+      {
+        bottom: anchor.bottom - trigger.bottom,
+        left: trigger.left - anchor.left,
+        right: anchor.right - trigger.right,
+        top: trigger.top - anchor.top,
+      }[side],
+    transformOrigin: {
+      bottom: `${origin} 0`,
+      left: `100% ${origin}`,
+      right: `0 ${origin}`,
+      top: `${origin} 100%`,
+    }[side],
+  }
+}
+
+/** How far along the tooltip its pointer sits, from 0 to 1. Null without a pointer. */
+function getPointerRatio(content: HTMLElement, stacked: boolean) {
+  const pointer = content.querySelector('[data-slot="tooltip-pointer"]')
+  if (!pointer) return null
+
+  const box = content.getBoundingClientRect()
+  const tip = pointer.getBoundingClientRect()
+  const ratio = stacked
+    ? (tip.left + tip.width / 2 - box.left) / box.width
+    : (tip.top + tip.height / 2 - box.top) / box.height
+  return Number.isFinite(ratio) ? ratio : null
+}
+
+function isSamePlacement(
+  a: TrackedTooltipPlacement,
+  b: TrackedTooltipPlacement
+) {
+  return (
+    a.alignOffset === b.alignOffset &&
+    a.blocksCursor === b.blocksCursor &&
+    a.side === b.side &&
+    a.sideOffset === b.sideOffset &&
+    a.transformOrigin === b.transformOrigin
+  )
+}
 
 function TooltipSmallContent({
   children,
@@ -342,8 +694,8 @@ function TooltipPointer({
 }
 
 function getTooltipPlacement(pointerPosition: TooltipPointerPosition): {
-  align: React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content>["align"]
-  side: React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content>["side"]
+  align: NonNullable<TooltipContentProps["align"]>
+  side: TooltipSide
 } {
   if (pointerPosition.startsWith("bottom")) {
     return {
@@ -385,6 +737,21 @@ function getPointerSide(pointerPosition: TooltipPointerPosition) {
   if (pointerPosition === "center-right") return "right"
 
   return null
+}
+
+/** The same place on the opposite edge, for a tooltip that flipped sides. */
+function flipPointerPosition(
+  pointerPosition: TooltipPointerPosition
+): TooltipPointerPosition {
+  if (pointerPosition === "none") return "none"
+  if (pointerPosition === "center-left") return "center-right"
+  if (pointerPosition === "center-right") return "center-left"
+
+  return (
+    pointerPosition.startsWith("top")
+      ? pointerPosition.replace("top", "bottom")
+      : pointerPosition.replace("bottom", "top")
+  ) as TooltipPointerPosition
 }
 
 function hasRenderableContent(content: React.ReactNode) {
@@ -441,7 +808,9 @@ export type {
   TooltipCloseButtonProps,
   TooltipContentProps,
   TooltipPointerPosition,
+  TooltipProps,
   TooltipShortcutProps,
   TooltipSize,
+  TooltipTrackCursor,
   TooltipVariant,
 }
