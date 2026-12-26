@@ -1,5 +1,13 @@
-import { ArrowBack, ArrowForward, Check, Close, ConfirmationNumber, LocationOn, Schedule } from "@nine-thirty-five/material-symbols-react/rounded/500"
-import { Notifications } from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
+import {
+  ArrowBackIcon,
+  ArrowForwardIcon,
+  CheckIcon,
+  CloseIcon,
+  ConfirmationNumberIcon,
+  LocationOnIcon,
+  NotificationsFilledIcon,
+  ScheduleIcon,
+} from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { ToggleField } from "@/components/ui/toggle"
@@ -49,7 +57,7 @@ function Locale({ t }: { t: number }) {
         <div style={{ ...row, gap: 26, color: lime }}>
           {ar ? "إلى اليسار" : "right"}
           <div style={{ transform: `translateX(${(ar ? -1 : 1) * (title - 1) * 125}px)` }}>
-            {ar ? <ArrowBack style={{ width: 106, height: 106 }} /> : <ArrowForward style={{ width: 132, height: 132 }}/>}
+            {ar ? <ArrowBackIcon style={{ width: 106, height: 106 }} /> : <ArrowForwardIcon style={{ width: 132, height: 132 }}/>}
           </div>
         </div>
       </div>
@@ -95,11 +103,11 @@ function Shell({ t }: { t: number }) {
     }}>
       {dialog > 0 && <div style={{ ...pos(0, 0, w, dialog * 128), borderRadius: "16px 16px 0 0", overflow: "hidden" }}>
         <img src={cover} alt="" style={{ width: w, height: 128, objectFit: "cover", objectPosition: "50% 54%", transform: `scale(${1.2 - .2 * dialog + .014 * (t - 4)})` }} />
-        <div style={{ ...pos(340 - 328 * flip, 12), opacity: reveal }}><Button size="icon-sm" shape="pill" variant="white" aria-label="Close"><Close /></Button></div>
+        <div style={{ ...pos(340 - 328 * flip, 12), opacity: reveal }}><Button size="icon-sm" shape="pill" variant="white" aria-label="Close"><CloseIcon /></Button></div>
       </div>}
       {calendar < 1 && <Placed x={iconX} y={iconY} z={1 - calendar}>
         <div style={{ ...center, width: 56, height: 56, background: `rgba(50,118,255,${toast * .1})`, borderRadius: 16 }}>
-          <Notifications style={{ width: 46 - 16 * toast, height: 46 - 16 * toast, color: brand, transformOrigin: "50% 25%", transform: `rotate(${spin}deg)` }} />
+          <NotificationsFilledIcon style={{ width: 46 - 16 * toast, height: 46 - 16 * toast, color: brand, transformOrigin: "50% 25%", transform: `rotate(${spin}deg)` }} />
           <Placed x={49} y={8} z={flag}>
             <div style={{ ...center, width: 24, height: 24, border: "2px solid white", background: "#f12c42", color: "white", fontSize: 12, fontWeight: 600, borderRadius: 20 }}>1</div>
           </Placed>
@@ -128,7 +136,7 @@ function Shell({ t }: { t: number }) {
         <Placed x={cta} y={mix(48, 270, dialog)} z={1 - .08 * (press(t, 3.94) + press(t, 8.5))} style={{ opacity: out(t, 2.17, .24) }}>
           <Button size="lg" style={{ width: mix(92, 236, dialog) }}>
             <span style={{ opacity: swapText }}>{dialog < .5 ? "View" : ar ? "احجز مقعدك" : "Reserve seats"}</span>
-            <ArrowForward data-icon="inline-end" data-rtl-flip="true" />
+            <ArrowForwardIcon data-icon="inline-end" data-rtl-flip="true" />
           </Button>
         </Placed>
       </>}
@@ -157,7 +165,7 @@ function Drawer({ t }: { t: number }) {
         <div style={{ ...fill, opacity: 1 - ease(t, 11.55, .27) }}>
           <div style={{ ...pos(24, 24, 336), ...row, justifyContent: "space-between", ...item(0) }}>
             <h1 className="bh-text-heading-sm-semibold">تفاصيل الحجز</h1>
-            <Button variant="ghost" size="icon-md" aria-label="إغلاق"><Close /></Button>
+            <Button variant="ghost" size="icon-md" aria-label="إغلاق"><CloseIcon /></Button>
           </div>
           <div style={{ ...pos(24, 88, 336, 70), ...row, gap: 16, ...item(1) }}>
             <DateTile ar />
@@ -167,8 +175,8 @@ function Drawer({ t }: { t: number }) {
             </div>
           </div>
           <div className="bh-text-body-sm-medium" style={{ ...pos(24, 183, 336), ...row, gap: 18, ...item(2) }}>
-            <span style={{ ...row, gap: 6 }}><LocationOn className="size-5" />قاعة الكورنيش</span>
-            <span style={{ ...row, gap: 6 }}><Schedule className="size-5"/>٧:٣٠ مساءً</span>
+            <span style={{ ...row, gap: 6 }}><LocationOnIcon className="size-5" />قاعة الكورنيش</span>
+            <span style={{ ...row, gap: 6 }}><ScheduleIcon className="size-5"/>٧:٣٠ مساءً</span>
           </div>
           <div style={{ ...pos(24, 232, 336, 85), borderBlock: "1px solid var(--bh-border-subtle)", ...row, justifyContent: "space-between", ...item(3) }}>
             <span className="bh-text-body-md-medium">عدد المقاعد</span>
@@ -182,7 +190,7 @@ function Drawer({ t }: { t: number }) {
         </div>
         <Placed x={192 - 146 * fold} y={mix(436, 240, ease(t, 11.52, .59)) - 194 * fold} z={1 - .084 * press(t, 11.5) + .45 * fold}>
           <Button size="lg" style={{ width: mix(336, 40, exit), borderRadius: 8 + exit * 14, padding: 0, overflow: "hidden" }}>
-            {t < 11.67 ? <><ConfirmationNumber data-icon="inline-start" />{n === 1 ? "حجز مقعد" : "تأكيد حجز مقعدين"}</> : <Check />}
+            {t < 11.67 ? <><ConfirmationNumberIcon data-icon="inline-start" />{n === 1 ? "حجز مقعد" : "تأكيد حجز مقعدين"}</> : <CheckIcon />}
           </Button>
         </Placed>
       </Scene>

@@ -2,11 +2,11 @@ import * as React from "react"
 import { inertProps } from "@/lib/inert-props"
 import { flushSync } from "react-dom"
 import {
-  ArrowForward as ArrowForwardIcon,
-  Pause as PauseIcon,
-  PlayArrow as PlayArrowIcon,
-  Replay as ReplayIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  ArrowForwardIcon,
+  PauseIcon,
+  PlayArrowIcon,
+  ReplayIcon,
+} from "@/components/ui/icons"
 
 import { AppHeader, AppHeaderEnd, AppHeaderStart } from "@/components/ui/app-header"
 import { Button } from "@/components/ui/button"

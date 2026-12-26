@@ -1,21 +1,21 @@
 import {
-  Add,
-  ArrowForward,
-  Chat,
-  Check,
-  Cloud,
-  Code,
-  Favorite,
-  Folder,
-  GridView,
-  Image,
-  Mail,
-  Notifications,
-  Palette,
-  Search,
-  Settings,
-  Star,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  ArrowForwardIcon,
+  ChatIcon,
+  CheckIcon,
+  CloudIcon,
+  CodeIcon,
+  FavoriteIcon,
+  FolderIcon,
+  GridViewIcon,
+  ImageIcon,
+  MailIcon,
+  NotificationsIcon,
+  PaletteIcon,
+  SearchIcon,
+  SettingsIcon,
+  StarIcon,
+} from "@/components/ui/icons"
 import { Kbd } from "@/components/ui/kbd"
 import { Button } from "@/components/ui/button"
 import { Mark } from "../../covers/parts"
@@ -82,10 +82,10 @@ function Toolbar({ id, p, reprise }: Moment) {
   const reply = id === "reply",
     dark = id === "nav"
   const icons = reply
-    ? [Chat, Favorite, null, Notifications, Add]
+    ? [ChatIcon, FavoriteIcon, null, NotificationsIcon, AddIcon]
     : dark
-      ? [GridView, Search, null, Folder, Settings]
-      : [Mail, Cloud, Image, null, Palette, Code, Star]
+      ? [GridViewIcon, SearchIcon, null, FolderIcon, SettingsIcon]
+      : [MailIcon, CloudIcon, ImageIcon, null, PaletteIcon, CodeIcon, StarIcon]
   const spacing = reply ? 254 : 222
   return (
     <Placed
@@ -199,7 +199,7 @@ function Phone({ p, reprise }: Moment) {
         <Placed x={382.5} y={612} style={{ ...type, fontSize: 63, fontWeight: 600, ...row, gap: 16 }}>
           Banhaten
           <span style={{ ...center, color: milk, background: blue, borderRadius: "50%", width: 38, height: 38 }}>
-            <Check style={{ width: 30, height: 30 }} />
+            <CheckIcon style={{ width: 30, height: 30 }} />
           </span>
         </Placed>
         <Placed x={382.5} y={683} style={{ ...type, fontSize: 34, opacity: 0.6 }}>
@@ -207,7 +207,7 @@ function Phone({ p, reprise }: Moment) {
         </Placed>
         <Placed x={382.5} y={815} z={2.5} style={{ ...row, gap: 10 }}>
           <Button style={{ width: 136, background: blue, color: "white" }}>
-            <Add data-icon="inline-start" />
+            <AddIcon data-icon="inline-start" />
             Follow
           </Button>
           <Button variant="secondary">Message</Button>
@@ -255,7 +255,7 @@ function Cards({ p, reprise }: Moment) {
                 }}
               >
                 {names[n]}
-                <ArrowForward style={{ width: 36, height: 36 }} />
+                <ArrowForwardIcon style={{ width: 36, height: 36 }} />
               </div>
             </div>
           </Placed>

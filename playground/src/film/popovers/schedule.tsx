@@ -1,10 +1,10 @@
 import {
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  Close,
-  ProgressActivity,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  CheckIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  CloseIcon,
+  ProgressActivityIcon,
+} from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Kbd } from "@/components/ui/kbd"
@@ -170,8 +170,8 @@ function Calendar() {
         <PopoverTitle>April 2027</PopoverTitle>
       </Layer>
       <Layer boxes={{ week: [221, 13], month: [221, 13] }} style={{ ...center, gap: 12, color: subtle }}>
-        <ChevronLeft width={20} height={20} />
-        <ChevronRight width={20} height={20} />
+        <ChevronLeftIcon width={20} height={20} />
+        <ChevronRightIcon width={20} height={20} />
       </Layer>
       {["S", "M", "T", "W", "T", "F", "S"].map((name, i) => (
         <Layer
@@ -244,7 +244,7 @@ function Options() {
         Mon,
       </Layer>
       <Layer boxes={{ picks: [224, 14], group: [235, 14], people: [255, 14] }}>
-        <Close width={17} height={17} style={{ color: subtle }} />
+        <CloseIcon width={17} height={17} style={{ color: subtle }} />
       </Layer>
       <Layer boxes={{ picks: [12, 45, 233, 1] }} style={divider}>
         {null}
@@ -372,11 +372,11 @@ function Result() {
   return (
     <>
       <Layer boxes={{ working: [15, 15, 20, 20], sent: [14, 19, 22, 22] }} style={center}>
-        <ProgressActivity width={19} height={19} style={{ opacity: 1 - done, rotate: `${t * 375}deg`, color: mint }} />
+        <ProgressActivityIcon width={19} height={19} style={{ opacity: 1 - done, rotate: `${t * 375}deg`, color: mint }} />
         <div
           style={{ ...pos(0, 0, 22, 22), ...center, background: mint, color: "#052b1a", borderRadius: 15, scale: done }}
         >
-          <Check width={16} height={16} />
+          <CheckIcon width={16} height={16} />
         </div>
       </Layer>
       <Layer boxes={{ working: [43, 15], sent: [45, 20] }} style={line(13)}>

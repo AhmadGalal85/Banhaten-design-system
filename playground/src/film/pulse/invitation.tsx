@@ -1,5 +1,13 @@
 import type { ReactNode } from "react"
-import { Add, CalendarToday, Check, ContentCopy, Edit, Send, Share } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import {
+  AddIcon,
+  CalendarTodayIcon,
+  CheckIcon,
+  ContentCopyIcon,
+  EditIcon,
+  SendIcon,
+  ShareIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarGroup, AvatarGroupCount, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -111,7 +119,7 @@ function Compose({ p }: { p: number }) {
               <ModalActions>
                 <ModalActionButton variant="outline">Cancel</ModalActionButton>
                 <ModalActionButton>
-                  {p < 0.91 ? <Send data-icon="inline-start" /> : <Check data-icon="inline-start" />}
+                  {p < 0.91 ? <SendIcon data-icon="inline-start" /> : <CheckIcon data-icon="inline-start" />}
                   {p < 0.91 ? "Send invitation" : "Sent"}
                 </ModalActionButton>
               </ModalActions>
@@ -138,7 +146,7 @@ function Ticket({ p }: { p: number }) {
             <div className="bh-text-body-sm-regular text-[var(--bh-content-subtle)]">{arabic ? "الجمعة ١٨ ديسمبر، ٦ مساءً" : "Friday, 18 December · 6 pm"}</div>
           </div>
           <Divider decorative type="dotted" className="w-full" />
-          <Button><CalendarToday data-icon="inline-start" />{arabic ? "أضف إلى التقويم" : "Add to calendar"}</Button>
+          <Button><CalendarTodayIcon data-icon="inline-start" />{arabic ? "أضف إلى التقويم" : "Add to calendar"}</Button>
         </CardSurface>
       </CloseUp>
     </div>
@@ -201,9 +209,9 @@ export function Invitation({ id, p }: { id: string; p: number }) {
       return (
         <CloseUp zoom={5}>
           <ButtonGroup aria-label="Invitation">
-            <ButtonGroupItem><Edit data-icon="inline-start" />Edit</ButtonGroupItem>
-            <ButtonGroupItem><ContentCopy data-icon="inline-start" />Copy</ButtonGroupItem>
-            <ButtonGroupItem><Share data-icon="inline-start" />Share</ButtonGroupItem>
+            <ButtonGroupItem><EditIcon data-icon="inline-start" />Edit</ButtonGroupItem>
+            <ButtonGroupItem><ContentCopyIcon data-icon="inline-start" />Copy</ButtonGroupItem>
+            <ButtonGroupItem><ShareIcon data-icon="inline-start" />Share</ButtonGroupItem>
           </ButtonGroup>
         </CloseUp>
       )
@@ -215,7 +223,7 @@ export function Invitation({ id, p }: { id: string; p: number }) {
       return <CloseUp zoom={6}><ToggleField checked label="Remind me" description="One hour before the event" /></CloseUp>
     case "add":
     case "arabic":
-      return <CloseUp zoom={7}><Button dir={id === "add" ? "ltr" : "rtl"}><Add data-icon="inline-start" />{id === "add" ? "Add guest" : "إضافة ضيف"}</Button></CloseUp>
+      return <CloseUp zoom={7}><Button dir={id === "add" ? "ltr" : "rtl"}><AddIcon data-icon="inline-start" />{id === "add" ? "Add guest" : "إضافة ضيف"}</Button></CloseUp>
     case "date":
     case "calendar":
       return (
@@ -224,7 +232,7 @@ export function Invitation({ id, p }: { id: string; p: number }) {
         </CloseUp>
       )
     case "send":
-      return <CloseUp zoom={7 * press}><Button><Send data-icon="inline-start" />Send invite</Button></CloseUp>
+      return <CloseUp zoom={7 * press}><Button><SendIcon data-icon="inline-start" />Send invite</Button></CloseUp>
     case "progress": {
       const value = Math.round(100 * [0, 1, 2, 3].reduce((v, i) => v + 0.25 * ease(p, i * 0.25, 0.18), 0))
       return <CloseUp zoom={4.7}><Progress className="w-[var(--bh-width-xs-320)]" aria-label="Sending" labelPosition="inline" value={value} indicator={value + "%"} /></CloseUp>

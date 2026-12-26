@@ -1,4 +1,4 @@
-import { ArrowForward } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { ArrowForwardIcon } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Scene } from "../../craft/kit"
 import { Arabic, blue, Center, enter, Grid, ink, Layer, mono, move, out, Pair, paper, Rosette, sides } from "./motion"
@@ -6,7 +6,7 @@ import { Arabic, blue, Center, enter, Grid, ink, Layer, mono, move, out, Pair, p
 export function Next({ ar, size = "md", white = false }: { ar: boolean; size?: "sm" | "md" | "lg"; white?: boolean }) {
   return <Button size={size} variant={white ? "white" : "default"}>
     <span>{ar ? "التالي" : "Next"}</span>
-    <ArrowForward aria-hidden data-rtl-flip="true" data-icon="inline-end" />
+    <ArrowForwardIcon aria-hidden data-rtl-flip="true" data-icon="inline-end" />
   </Button>
 }
 

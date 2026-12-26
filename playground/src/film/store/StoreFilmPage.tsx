@@ -1,6 +1,12 @@
 import * as React from "react"
 import { flushSync } from "react-dom"
-import { ArrowBack, OpenInNew, Pause, PlayArrow, Replay } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import {
+  ArrowBackIcon,
+  OpenInNewIcon,
+  PauseIcon,
+  PlayArrowIcon,
+  ReplayIcon,
+} from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Slider } from "@/components/ui/slider"
 import { useReducedMotion } from "@/hooks/use-reduced-motion"
@@ -100,12 +106,12 @@ export default function StoreFilmPage() {
         data-theme="gray"
       >
         <Button asChild size="icon-sm" variant="ghost">
-          <a aria-label="Back to Showcase" title="Back to Showcase" href="#showcase-motion"><ArrowBack /></a>
+          <a aria-label="Back to Showcase" title="Back to Showcase" href="#showcase-all"><ArrowBackIcon /></a>
         </Button>
         <Button aria-label={label} title={label} size="icon-sm" variant="ghost" onClick={toggle}>
-          {playing ? <Pause /> : <PlayArrow />}
+          {playing ? <PauseIcon /> : <PlayArrowIcon />}
         </Button>
-        <Button aria-label="Replay" title="Replay" size="icon-sm" variant="ghost" onClick={replay}><Replay /></Button>
+        <Button aria-label="Replay" title="Replay" size="icon-sm" variant="ghost" onClick={replay}><ReplayIcon /></Button>
         <Slider
           ariaLabels={["Film position"]}
           ariaValueText={`${stamp(time)} of ${stamp(end)}`}
@@ -117,7 +123,7 @@ export default function StoreFilmPage() {
         />
         <span className="mx-2 whitespace-nowrap bh-text-body-xs-regular tabular-nums">{stamp(time)} / {stamp(end)}</span>
         <Button asChild size="icon-sm" variant="ghost">
-          <a aria-label="Open interactive dashboard" title="Open interactive dashboard" href="#store-film/dashboard"><OpenInNew /></a>
+          <a aria-label="Open interactive dashboard" title="Open interactive dashboard" href="#store-film/dashboard"><OpenInNewIcon /></a>
         </Button>
       </div>
     </div>

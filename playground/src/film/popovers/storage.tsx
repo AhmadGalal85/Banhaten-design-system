@@ -1,12 +1,12 @@
 import {
-  Cloud,
-  Description,
-  Image,
-  KeyboardArrowDown,
-  Notifications,
-  Star,
-  Videocam,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  CloudIcon,
+  DescriptionIcon,
+  ImageIcon,
+  KeyboardArrowDownIcon,
+  NotificationsIcon,
+  StarIcon,
+  VideocamIcon,
+} from "@/components/ui/icons"
 import { PopoverTitle } from "@/components/ui/popover"
 import { Meter, palette, Scrub } from "./meter"
 import { photos } from "./photos"
@@ -47,7 +47,7 @@ function Header() {
         }}
         style={center}
       >
-        <Cloud width={20} height={20} style={{ color: cobalt }} />
+        <CloudIcon width={20} height={20} style={{ color: cobalt }} />
       </Layer>
       <Layer
         boxes={{
@@ -67,13 +67,13 @@ function Header() {
         </div>
       </Layer>
       <Layer boxes={{ dial: [244, 12, 27, 22], alert: [244, 12, 27, 22] }} style={{ ...center, color: subtle }}>
-        <Notifications width={18} height={18} />
+        <NotificationsIcon width={18} height={18} />
       </Layer>
       <Layer
         boxes={{ bars: [215, 12, 86, 25], trend: [215, 12, 86, 25] }}
         style={{ ...center, ...line(12), background: soft, borderRadius: 7, gap: 3 }}
       >
-        100 days <KeyboardArrowDown width={16} height={16} />
+        100 days <KeyboardArrowDownIcon width={16} height={16} />
       </Layer>
       <Layer boxes={{ dial: [0, 196, 288, 1], alert: [0, 196, 288, 1] }} style={divider}>
         {null}
@@ -98,7 +98,7 @@ function Categories() {
   return (
     <>
       {["Photos", "Video", "Documents"].map((name, i) => {
-        const Icon = [Image, Videocam, Description][i]
+        const Icon = [ImageIcon, VideocamIcon, DescriptionIcon][i]
         const y = 100 + i * 37
         return (
           <div key={name}>
@@ -161,7 +161,7 @@ function Gallery() {
         boxes={{ preview: [247, 209, 32, 32] }}
         style={{ ...center, borderRadius: 10, background: soft, color: subtle }}
       >
-        <Star width={18} height={18} style={{ scale: 1 + 0.17 * Math.sin(ease(t, 17.05, 0.49) * Math.PI) }} />
+        <StarIcon width={18} height={18} style={{ scale: 1 + 0.17 * Math.sin(ease(t, 17.05, 0.49) * Math.PI) }} />
       </Layer>
     </>
   )

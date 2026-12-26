@@ -1,4 +1,4 @@
-import { Check, QrCodeTwo, Wallet } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { CheckIcon, QrCodeIcon, WalletIcon } from "@/components/ui/icons"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Scene } from "../../craft/kit"
@@ -44,11 +44,11 @@ export function PassFace({ showCover = true }: { showCover?: boolean }) {
       <span>Gate B · Row 4 · 2 seats</span>
     </div>
     <div style={{ ...pos(20, 228, 372), ...row, gap: 8 }}>
-      <Button size="lg" variant="secondary" style={{ flex: 1 }}><Wallet data-icon="inline-start"/>Add to wallet</Button>
-      <Button size="lg" style={{ flex: 1 }}><QrCodeTwo data-icon="inline-start" />Show QR code</Button>
+      <Button size="lg" variant="secondary" style={{ flex: 1 }}><WalletIcon data-icon="inline-start"/>Add to wallet</Button>
+      <Button size="lg" style={{ flex: 1 }}><QrCodeIcon data-icon="inline-start" />Show QR code</Button>
     </div>
     <div style={{ ...pos(16, 15) }}>
-      <Badge color="green" badgeStyle="solid" type="leading-icon" size="lg"><Check />Confirmed</Badge>
+      <Badge color="green" badgeStyle="solid" type="leading-icon" size="lg"><CheckIcon />Confirmed</Badge>
     </div>
   </>
 }
@@ -78,7 +78,7 @@ export function Pass({ t }: { t: number }) {
         {show > 0 && <div style={{ ...fill, opacity: show, transform: `translateY(${18 * (1 - show)}px)` }}><PassFace /></div>}
         {open < 1 && <Placed x={mix(width / 2, 30, open)} y={mix(height / 2, 27, open)} z={1.45 - open} style={{ opacity: 1 - ease(t, 12.86, .3) }}>
           <div style={{ ...center, width: 40, height: 40, borderRadius: 40, background: open < .13 ? brand : "#098444", color: "white" }}>
-            <Check className="size-6" style={{ transform: `scale(${1 + .21 * pop(t, 12.39, .37)})` }} />
+            <CheckIcon className="size-6" style={{ transform: `scale(${1 + .21 * pop(t, 12.39, .37)})` }} />
           </div>
         </Placed>}
       </Scene>

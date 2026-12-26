@@ -1,13 +1,13 @@
 import {
-  ArrowSelectorTool,
-  BackHand,
-  Chat,
-  Draw,
-  Image,
-  Square,
-  StickyNoteTwo,
-  TextFields,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  ArrowSelectorToolIcon,
+  BackHandIcon,
+  ChatIcon,
+  CheckBoxOutlineBlankIcon,
+  DrawIcon,
+  ImageIcon,
+  StickyNote2Icon,
+  TextFieldsIcon,
+} from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"
 import { center, ease, fill, mono, out, Placed, Pointer, pop, pos, press, row } from "../ping/motion"
@@ -97,7 +97,7 @@ function Action({ t }: { t: number }) {
   )
 }
 
-const tools = [ArrowSelectorTool, Square, Draw, TextFields, null, Image, StickyNoteTwo, BackHand, Chat]
+const tools = [ArrowSelectorToolIcon, CheckBoxOutlineBlankIcon, DrawIcon, TextFieldsIcon, null, ImageIcon, StickyNote2Icon, BackHandIcon, ChatIcon]
 function Shelf({ t }: { t: number }) {
   const k = pop(t, 1.75, 0.42)
   const dark = t >= 2.125

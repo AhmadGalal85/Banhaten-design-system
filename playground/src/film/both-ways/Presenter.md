@@ -46,4 +46,4 @@ Open **Banhaten.html** in a desktop browser. Everything you need for the film an
 
 The full playground's **Showcase** directory stays available beneath the film. Open **Craft** for the spacing overlay and seven elevation levels, **Dimensional drawing** for the token measurements, **Reveal** for the blueprint animation, or **Examples** to pick a screen by product category.
 
-The film counts 59 components from the Components section and 95 catalog examples, including cards, widgets and mobile screens. The bilingual scenes show selected flows. The catalog includes English-only examples.
+The film counts 60 components from the Components section and 93 catalog examples, including cards, widgets and mobile screens. The bilingual scenes show selected flows. The catalog includes English-only examples.

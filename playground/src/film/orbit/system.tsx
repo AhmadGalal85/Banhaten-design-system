@@ -1,42 +1,42 @@
 import {
-  Add,
-  ArrowForward,
-  CalendarMonth,
-  Chat,
-  Check,
-  Cloud,
-  Code,
-  Favorite,
-  Folder,
-  GridView,
-  Image,
-  Mail,
-  MusicNote,
-  Notifications,
-  Palette,
-  Search,
-  Settings,
-  ShoppingBag,
-  Star,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  ArrowForwardIcon,
+  CalendarMonthIcon,
+  ChatIcon,
+  CheckIcon,
+  CloudIcon,
+  CodeIcon,
+  FavoriteIcon,
+  FolderIcon,
+  GridViewIcon,
+  ImageIcon,
+  MailIcon,
+  MusicNoteIcon,
+  NotificationsIcon,
+  PaletteIcon,
+  SearchIcon,
+  SettingsIcon,
+  ShoppingBagIcon,
+  StarIcon,
+} from "@/components/ui/icons"
 import { Kbd } from "@/components/ui/kbd"
 import { portraits } from "../../lib/portraits"
 import { center, ease, fill, mix, mono, out, Placed, pop, pos, row, unit } from "../ping/motion"
 import { blue, count, Emblem, Field, ice, ink, milk, rad, type } from "./art"
 
 const icons = [
-  Mail,
-  MusicNote,
-  CalendarMonth,
-  Favorite,
-  Cloud,
-  Code,
-  Chat,
-  Image,
-  ShoppingBag,
-  Star,
-  Settings,
-  Notifications,
+  MailIcon,
+  MusicNoteIcon,
+  CalendarMonthIcon,
+  FavoriteIcon,
+  CloudIcon,
+  CodeIcon,
+  ChatIcon,
+  ImageIcon,
+  ShoppingBagIcon,
+  StarIcon,
+  SettingsIcon,
+  NotificationsIcon,
 ]
 const tints = [
   "#228bff",
@@ -211,14 +211,14 @@ function Find({ t }: { t: number }) {
           }}
         >
           <div style={{ ...row, height: 170, paddingInline: 44, gap: 36, borderBottom: "2px solid #80829544" }}>
-            <Search style={{ width: 74, height: 74, opacity: 0.64 }} />
+            <SearchIcon style={{ width: 74, height: 74, opacity: 0.64 }} />
             <span style={{ borderInlineEnd: "5px solid #4887ff", paddingInlineEnd: 6 }}>{query}</span>
             <span style={{ marginInlineStart: "auto", marginInlineEnd: 40, scale: 3 }}>
               <Kbd>esc</Kbd>
             </span>
           </div>
           {list.map((word, i) => {
-            const Icon = [Folder, Check, GridView, Palette][i]
+            const Icon = [FolderIcon, CheckIcon, GridViewIcon, PaletteIcon][i]
             return (
               <div
                 key={i}
@@ -236,7 +236,7 @@ function Find({ t }: { t: number }) {
                 {i === 1 ? <span style={{ width: 210 }} /> : i !== 0 && <Icon style={{ width: 70, height: 70 }} />}
                 {word}
                 {i === 1 && (
-                  <ArrowForward
+                  <ArrowForwardIcon
                     style={{
                       width: 68,
                       height: 68,
@@ -246,7 +246,7 @@ function Find({ t }: { t: number }) {
                     }}
                   />
                 )}
-                {i === 3 && <Add style={{ width: 56, height: 56, marginInlineStart: "auto" }} />}
+                {i === 3 && <AddIcon style={{ width: 56, height: 56, marginInlineStart: "auto" }} />}
               </div>
             )
           })}

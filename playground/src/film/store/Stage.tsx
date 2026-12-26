@@ -1,6 +1,6 @@
 import * as React from "react"
 import { inertProps } from "@/lib/inert-props"
-import { DarkMode, LightMode } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { DarkModeIcon, LightModeIcon } from "@/components/ui/icons"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { StoreDashboard } from "../../app/examples/screens/dashboards/online-store-dashboard"
 import { FilmTime, OrderCount, OrdersChart } from "./Orders"
@@ -20,8 +20,8 @@ function Appearance({ t, amount }: { t: number; amount: number }) {
     }}>
       <div className="mb-3 bh-text-body-sm-semibold">Appearance</div>
       <SegmentedControl aria-label="Appearance" size="lg" value={dark ? "dark" : "light"}>
-        <SegmentedControlItem value="light" className="w-28"><LightMode />Light</SegmentedControlItem>
-        <SegmentedControlItem value="dark" className="w-28"><DarkMode />Dark</SegmentedControlItem>
+        <SegmentedControlItem value="light" className="w-28"><LightModeIcon />Light</SegmentedControlItem>
+        <SegmentedControlItem value="dark" className="w-28"><DarkModeIcon />Dark</SegmentedControlItem>
       </SegmentedControl>
     </div>
   )

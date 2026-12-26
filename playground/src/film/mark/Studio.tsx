@@ -1,9 +1,25 @@
 import { useEffect, useState, type CSSProperties } from "react"
 import {
-  ArrowBack, ArrowForward, Check, ChevronLeft, ChevronRight, DarkMode, Download,
-  Fullscreen, LightMode, Pause, PlayArrow, Repeat, Replay, RestartAlt, SkipPrevious,
-  Visibility, VisibilityOff, VolumeOff, VolumeUp,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  ArrowBackIcon,
+  ArrowForwardIcon,
+  CheckIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  DarkModeIcon,
+  DownloadIcon,
+  FullscreenIcon,
+  LightModeIcon,
+  PauseIcon,
+  PlayArrowIcon,
+  RepeatIcon,
+  ReplayIcon,
+  RestartAltIcon,
+  SkipPreviousIcon,
+  VisibilityIcon,
+  VisibilityOffIcon,
+  VolumeOffIcon,
+  VolumeUpIcon,
+} from "@/components/ui/icons"
 import { Mark } from "../../covers/parts"
 import { lookBrands } from "../../landing/home-look"
 import { defaultShots, fps, nameOf } from "./cut"
@@ -133,9 +149,9 @@ export function Studio() {
     <header>
       <Mark size={28} /><strong>Banhaten</strong><span className="studio-slash">/</span>Mark studio
       <div className="studio-spacer" />
-      <button onClick={reset} className="studio-reset"><RestartAlt /> Reset</button>
+      <button onClick={reset} className="studio-reset"><RestartAltIcon /> Reset</button>
       <button className="studio-primary" disabled={!!busy} onClick={() => download("mp4")}>
-        <Download />{busy === "mp4" ? "Exporting…" : "Export MP4"}
+        <DownloadIcon />{busy === "mp4" ? "Exporting…" : "Export MP4"}
       </button>
     </header>
 
@@ -146,23 +162,23 @@ export function Studio() {
           <div className="studio-picture" onClick={() => play()}><Stage shot={current} aspect={aspect} /></div>
           <div className="studio-progress"><div ref={progress} style={playing ? undefined : { transform: `scaleX(${position / total})` }} /></div>
           <div className="studio-player">
-            <button title="Return to start" aria-label="Return to start" onClick={() => go(0)}><SkipPrevious /></button>
-            <button title="Previous design" aria-label="Previous design" onClick={() => step(-1)}><ChevronLeft /></button>
-            <button className="studio-play" aria-label={playing ? "Pause" : "Play"} onClick={() => play()}>{playing ? <Pause /> : <PlayArrow />}</button>
-            <button title="Next design" aria-label="Next design" onClick={() => step(1)}><ChevronRight /></button>
+            <button title="Return to start" aria-label="Return to start" onClick={() => go(0)}><SkipPreviousIcon /></button>
+            <button title="Previous design" aria-label="Previous design" onClick={() => step(-1)}><ChevronLeftIcon /></button>
+            <button className="studio-play" aria-label={playing ? "Pause" : "Play"} onClick={() => play()}>{playing ? <PauseIcon /> : <PlayArrowIcon />}</button>
+            <button title="Next design" aria-label="Next design" onClick={() => step(1)}><ChevronRightIcon /></button>
             <span className="studio-time">{(position / fps).toFixed(2)} <span>/ {(total / fps).toFixed(2)} s</span></span>
             <div className="studio-spacer" />
-            <button title="Loop" aria-label="Loop" aria-pressed={loop} onClick={() => setLoop(!loop)}><Repeat /></button>
+            <button title="Loop" aria-label="Loop" aria-pressed={loop} onClick={() => setLoop(!loop)}><RepeatIcon /></button>
             <button title={sound ? "Mute preview and export" : "Enable sound"} aria-label="Sound" aria-pressed={sound}
-              onClick={() => { go(selected); setSound(!sound) }}>{sound ? <VolumeUp /> : <VolumeOff />}</button>
-            <button title="Full screen" aria-label="Full screen" onClick={() => document.querySelector(".studio-picture")?.requestFullscreen()}><Fullscreen /></button>
+              onClick={() => { go(selected); setSound(!sound) }}>{sound ? <VolumeUpIcon /> : <VolumeOffIcon />}</button>
+            <button title="Full screen" aria-label="Full screen" onClick={() => document.querySelector(".studio-picture")?.requestFullscreen()}><FullscreenIcon /></button>
           </div>
         </section>
         <aside className="studio-panel" aria-label="Selected design">
           <div className="studio-row">
             <span className="studio-index">{two(selected + 1)}</span><h2>{nameOf(current)}</h2>
             <div className="studio-spacer" />
-            <button title="Reset this design" aria-label="Reset this design" onClick={() => patch({ ...defaultShots.find(s => s.id === current.id)!, hidden: false })}><Replay /></button>
+            <button title="Reset this design" aria-label="Reset this design" onClick={() => patch({ ...defaultShots.find(s => s.id === current.id)!, hidden: false })}><ReplayIcon /></button>
           </div>
 
           <label className="studio-field">Text
@@ -174,12 +190,12 @@ export function Studio() {
             <div className="studio-swatches">{brandOptions.map(brand =>
               <button key={brand.id} aria-label={brand.label} title={brand.label} aria-pressed={current.brand === brand.id}
                 style={{ background: brand.id === "blue" ? "#2563eb" : brand.swatch }} onClick={() => patch({ brand: brand.id })}>
-                {current.brand === brand.id && <Check />}
+                {current.brand === brand.id && <CheckIcon />}
               </button>)}</div>
           </div>
           <div className="studio-mode">
-            <button aria-pressed={!current.dark} onClick={() => patch({ dark: false })}><LightMode /> Light</button>
-            <button aria-pressed={current.dark} onClick={() => patch({ dark: true })}><DarkMode /> Dark</button>
+            <button aria-pressed={!current.dark} onClick={() => patch({ dark: false })}><LightModeIcon /> Light</button>
+            <button aria-pressed={current.dark} onClick={() => patch({ dark: true })}><DarkModeIcon /> Dark</button>
           </div>
           <label className="studio-field">
             <div className="studio-row">Hold <span className="studio-spacer" /><output>{current.frames} fr · {(current.frames / fps).toFixed(2)} s</output></div>
@@ -187,14 +203,14 @@ export function Studio() {
               onChange={e => patch({ frames: Number(e.target.value) })} />
           </label>
           <div className="studio-row studio-edit">
-            <button title="Move earlier" aria-label="Move earlier" disabled={selected === 0} onClick={() => move(-1)}><ArrowBack /></button>
-            <button title="Move later" aria-label="Move later" disabled={selected === shots.length - 1} onClick={() => move(1)}><ArrowForward /></button>
+            <button title="Move earlier" aria-label="Move earlier" disabled={selected === 0} onClick={() => move(-1)}><ArrowBackIcon /></button>
+            <button title="Move later" aria-label="Move later" disabled={selected === shots.length - 1} onClick={() => move(1)}><ArrowForwardIcon /></button>
             <div className="studio-spacer" />
             <button disabled={!current.hidden && active.length === 1} onClick={() => patch({ hidden: !current.hidden })}>
-              {current.hidden ? <><VisibilityOff /> Skipped</> : <><Visibility /> Included</>}
+              {current.hidden ? <><VisibilityOffIcon /> Skipped</> : <><VisibilityIcon /> Included</>}
             </button>
           </div>
-          <button className="studio-png" disabled={!!busy} onClick={() => download("png")}><Download /> {busy === "png" ? "Exporting…" : "Save still as PNG"}</button>
+          <button className="studio-png" disabled={!!busy} onClick={() => download("png")}><DownloadIcon /> {busy === "png" ? "Exporting…" : "Save still as PNG"}</button>
         </aside>
       </div>
 
@@ -220,7 +236,7 @@ export function Studio() {
             <Stage shot={shot} aspect={aspect} />
             <button type="button" aria-pressed={index === selected}
               title={nameOf(shot)} aria-label={`${index + 1}. ${nameOf(shot)}`} onClick={() => go(index)}>
-              <span>{shot.hidden ? <VisibilityOff /> : two(index + 1)}</span>
+              <span>{shot.hidden ? <VisibilityOffIcon /> : two(index + 1)}</span>
             </button>
           </div>)}
       </div>

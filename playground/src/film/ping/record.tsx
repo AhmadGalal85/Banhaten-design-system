@@ -1,7 +1,13 @@
 import { useId } from "react"
-import { Notifications } from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
-import { Pause, Repeat, Shuffle, SkipNext, SkipPrevious } from "@nine-thirty-five/material-symbols-react/rounded/500"
-import { Favorite } from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
+import {
+  FavoriteFilledIcon,
+  NotificationsFilledIcon,
+  PauseIcon,
+  RepeatIcon,
+  ShuffleIcon,
+  SkipNextIcon,
+  SkipPreviousIcon,
+} from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Scene } from "../../craft/kit"
 import { lookBrands } from "../../landing/home-look"
@@ -75,20 +81,20 @@ export function MusicPlayer({ t, transform = 1 }: { t: number; transform?: numbe
         <div className="bh-text-body-sm-regular" style={{ color: muted }}>Atrib Band · Live in Banha</div>
       </div>
       <div style={{ ...pos(316, 42) }}>
-        <Button size="icon-md" variant="ghost" aria-label="Saved" style={{ color: brand }}><Favorite /></Button>
+        <Button size="icon-md" variant="ghost" aria-label="Saved" style={{ color: brand }}><FavoriteFilledIcon /></Button>
       </div>
       <Waveform t={t}/>
       <div style={{ ...pos(24, 180, 328), ...row, fontSize: 11, fontWeight: 500, fontFamily: mono, justifyContent: "space-between", color: muted }}>
         <span>0:{String(seconds).padStart(2, "0")}</span><span>0:14</span>
       </div>
       <div style={{ ...pos(22, 196, 332), ...row, justifyContent: "space-between" }}>
-        <Button variant="ghost" size="icon-md" aria-label="Shuffle" style={{ color: muted }}><Shuffle /></Button>
+        <Button variant="ghost" size="icon-md" aria-label="Shuffle" style={{ color: muted }}><ShuffleIcon /></Button>
         <div style={{ ...row, gap: 14 }}>
-          <Button variant="ghost" size="icon-lg" aria-label="Previous"><SkipPrevious /></Button>
-          <Button size="icon-xl" shape="pill" aria-label="Pause" style={{ transform: `scale(${beat})` }}><Pause /></Button>
-          <Button variant="ghost" size="icon-lg" aria-label="Next"><SkipNext /></Button>
+          <Button variant="ghost" size="icon-lg" aria-label="Previous"><SkipPreviousIcon /></Button>
+          <Button size="icon-xl" shape="pill" aria-label="Pause" style={{ transform: `scale(${beat})` }}><PauseIcon /></Button>
+          <Button variant="ghost" size="icon-lg" aria-label="Next"><SkipNextIcon /></Button>
         </div>
-        <Button variant="ghost" size="icon-md" aria-label="Repeat" style={{ color: brand }}><Repeat /></Button>
+        <Button variant="ghost" size="icon-md" aria-label="Repeat" style={{ color: brand }}><RepeatIcon /></Button>
       </div>
     </div>
   </div>
@@ -158,7 +164,7 @@ export function Poster() {
       <Placed x={1347} y={668} z={2.26} angle={5}><MusicPlayer t={23.82}/></Placed>
       <Placed x={1030} y={321} z={2.42} angle={-13}>
         <div style={{ ...center, width: 92, height: 92, background: "white", borderRadius: 26, ...raised(6) }}>
-          <Notifications style={{ width: 52, height: 52, color: brand }}/>
+          <NotificationsFilledIcon style={{ width: 52, height: 52, color: brand }}/>
           <div style={{ ...pos(59, 1, 32, 32), ...center, background: "#ee263d", color: "white", border: "3px solid white", fontWeight: 600, borderRadius: 24 }}>1</div>
         </div>
       </Placed>

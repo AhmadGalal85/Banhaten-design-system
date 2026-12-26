@@ -1,4 +1,4 @@
-import { Search } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { SearchIcon } from "@/components/ui/icons"
 
 import { Alert } from "@/components/ui/alert"
 import { Divider } from "@/components/ui/divider"
@@ -140,7 +140,7 @@ export function IconScale({ p }: { p: number }) {
           const selected = i === Math.min(5, Math.floor(p * 7))
           return (
             <div key={name} className="grid gap-[var(--bh-space-md-8)]" style={{ opacity: out(p + 0.08, i * 0.09, 0.26) }}>
-              <Search
+              <SearchIcon
                 className="outline-dashed outline-[length:var(--bh-border-width-default)] outline-[color:var(--bh-border-default)]"
                 style={{ width: size, height: size, color: selected ? "var(--bh-content-brand-default)" : undefined }}
               />

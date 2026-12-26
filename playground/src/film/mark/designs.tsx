@@ -1,13 +1,65 @@
 import {
-  Add, Architecture, BatteryFullAlt, ArrowSelectorTool, ArrowUpward, BackHand, BlurOn,
-  Bolt, Bookmark, Category, Chat, Check, CheckCircle, Cloud, Code,
-  Contrast, CropFree, Dashboard, Description, DesignServices, Diamond, Download,
-  Draw, Favorite, Folder, GraphicEq, GridView, Group, History, Hub,
-  Image, Interests, InventoryTwo, Keyboard, Landscape, Language, Layers, LibraryBooks,
-  Mail, Mic, Monitor, MusicNote, Notifications, Palette,
-  SignalCellularAlt, Wifi, Search, Send, Settings, Share, Shield, ShoppingBag, Square,
-  StickyNoteTwo, TextFields, Verified, ViewInAr, Waves, Widgets, Workspaces,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  ArrowSelectorToolIcon,
+  ArrowUpwardIcon,
+  BackHandIcon,
+  BatteryFullAltIcon,
+  BoltIcon,
+  BookmarkIcon,
+  BrushIcon,
+  CategoryIcon,
+  ChatIcon,
+  CheckBoxOutlineBlankIcon,
+  CheckCircleIcon,
+  CheckIcon,
+  CloudIcon,
+  CodeIcon,
+  ContrastIcon,
+  DashboardIcon,
+  DescriptionIcon,
+  DesktopWindowsIcon,
+  DiamondIcon,
+  DownloadIcon,
+  DrawIcon,
+  FavoriteIcon,
+  FolderIcon,
+  FullscreenIcon,
+  GraphicEqIcon,
+  GridDotsIcon,
+  GridViewIcon,
+  GroupIcon,
+  GroupsIcon,
+  HistoryIcon,
+  HubIcon,
+  ImageIcon,
+  Inventory2Icon,
+  KeyboardIcon,
+  LandscapeIcon,
+  LanguageIcon,
+  LayersIcon,
+  MailIcon,
+  MenuBookIcon,
+  MicIcon,
+  MusicNoteIcon,
+  NotificationsIcon,
+  PaletteIcon,
+  PluginIcon,
+  SearchIcon,
+  SendIcon,
+  SettingsIcon,
+  ShareIcon,
+  ShieldIcon,
+  ShoppingBagIcon,
+  SignalCellularAltIcon,
+  StickyNote2Icon,
+  StraightenIcon,
+  TextFieldsIcon,
+  VerifiedIcon,
+  ViewInArIcon,
+  WaterDropIcon,
+  WidgetsIcon,
+  WifiIcon,
+} from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { ChatBubble, ChatMessage, ChatReactions } from "@/components/ui/chat-bubble"
@@ -43,7 +95,7 @@ function Drawing({ label }: Caption) {
   return <>
     <div className="mr-grid" />
     <div className="mr-bounds">
-      <span><Diamond size={7} /> Mark</span>
+      <span><DiamondIcon size={7} /> Mark</span>
       {range(4).map(i => <i key={i} />)}
       <b>24 × 24</b>
     </div>
@@ -88,10 +140,10 @@ function Dock({ label }: Caption) {
   return <>
     <img className="mr-backdrop" src={sky} alt="" />
     <div className="mr-dock">
-      <div><Mail size={32} /><b>3</b></div>
+      <div><MailIcon size={32} /><b>3</b></div>
       <div><small>MON</small>14</div>
       <div><Slot size={50} /><span>{label}</span></div>
-      <div><MusicNote size={34} /></div>
+      <div><MusicNoteIcon size={34} /></div>
       <div><img alt="" src={hills} /></div>
     </div>
   </>
@@ -101,9 +153,9 @@ function Tools({ label }: Caption) {
   return <>
     <div className="mr-grid" />
     <div className="mr-tools">
-      <ArrowSelectorTool /><Square /><Draw /><TextFields />
+      <ArrowSelectorToolIcon /><CheckBoxOutlineBlankIcon /><DrawIcon /><TextFieldsIcon />
       <div><Slot size={46} /><span>{label} <Kbd>C</Kbd></span></div>
-      <Image /><StickyNoteTwo /><BackHand /><Chat />
+      <ImageIcon /><StickyNote2Icon /><BackHandIcon /><ChatIcon />
     </div>
     <Cursor x={15} y={16} />
   </>
@@ -133,11 +185,11 @@ function Command({ label, aspect }: Caption) {
     <img className="mr-backdrop" src={flowers} alt="" />
     <Align zoom={aspect === "vertical" ? 1.08 : 1.18}>
       <div className="mr-command">
-        <div><Search size={18} /> Find a command… <Kbd>esc</Kbd></div>
-        <div><History /> Recent files</div>
+        <div><SearchIcon size={18} /> Find a command… <Kbd>esc</Kbd></div>
+        <div><HistoryIcon /> Recent files</div>
         <div><Slot size={36} />{label}<Kbd>⌘ K</Kbd></div>
-        <div><Layers /> Browse components</div>
-        <div><Code /> Copy as code</div>
+        <div><LayersIcon /> Browse components</div>
+        <div><CodeIcon /> Copy as code</div>
       </div>
     </Align>
   </>
@@ -169,9 +221,9 @@ function Toast({ label }: Caption) {
 function Libraries({ label, aspect }: Caption) {
   const wide = aspect === "landscape"
   const rows = [
-    { id: "1", name: "Website", library: "Studio", icon: Landscape },
+    { id: "1", name: "Website", library: "Studio", icon: LandscapeIcon },
     { id: "2", name: "Mobile app", library: label, icon: null },
-    { id: "3", name: "Dashboard", library: "Charts", icon: GraphicEq },
+    { id: "3", name: "Dashboard", library: "Charts", icon: GraphicEqIcon },
   ]
   const columns: TableColumn<typeof rows[number]>[] = [
     { id: "project", header: "Project", width: aspect === "vertical" ? 100 : 126, item: row => ({ type: "text", value: row.name, weight: "medium" }) },
@@ -239,12 +291,12 @@ function Phone({ label, aspect }: Caption) {
   return <Align zoom={aspect === "square" ? .92 : .82}>
     <div className="mr-phone">
       <img src={hills} alt="" />
-      <div className="mr-status"><b>9:41</b><span /><i><SignalCellularAlt /><Wifi /><BatteryFullAlt /></i></div>
+      <div className="mr-status"><b>9:41</b><span /><i><SignalCellularAltIcon /><WifiIcon /><BatteryFullAltIcon /></i></div>
       <div className="mr-profile">
         <div><Slot size={62} tile="square" /><Button size="sm" shape="pill">Follow</Button></div>
-        <strong>{label} <Verified /></strong>
+        <strong>{label} <VerifiedIcon /></strong>
         <p>Design system <span>·</span> نظام تصميم</p>
-        <div className="mr-followers"><Group /> 2,048 followers</div>
+        <div className="mr-followers"><GroupIcon /> 2,048 followers</div>
       </div>
     </div>
   </Align>
@@ -268,11 +320,11 @@ function Workspace({ label, aspect }: Caption) {
     <MenuPreview className="w-[204px]" dir="rtl" aria-label="مساحات العمل">
       <MenuLabel>مساحات العمل</MenuLabel>
       <MenuItem><img src={portraits[0]} alt="" width={34} className="rounded-full" />حسابي الشخصي</MenuItem>
-      {compact ? <MenuItem className="mr-selected"><div className="mr-selection"><Slot size={44} tile="square" />{label}<Check size={16} /></div></MenuItem>
-        : <MenuItem className="mr-selected"><Slot size={34} tile="square" />{label}<Check size={18} /></MenuItem>}
-      <MenuItem><span className="mr-team"><Group /></span>فريق التصميم</MenuItem>
+      {compact ? <MenuItem className="mr-selected"><div className="mr-selection"><Slot size={44} tile="square" />{label}<CheckIcon size={16} /></div></MenuItem>
+        : <MenuItem className="mr-selected"><Slot size={34} tile="square" />{label}<CheckIcon size={18} /></MenuItem>}
+      <MenuItem><span className="mr-team"><GroupIcon /></span>فريق التصميم</MenuItem>
       <MenuSeparator />
-      <MenuItem><Add size={18} />مساحة عمل جديدة</MenuItem>
+      <MenuItem><AddIcon size={18} />مساحة عمل جديدة</MenuItem>
     </MenuPreview>
   </Align>
 }
@@ -282,8 +334,8 @@ function Composer({ label, aspect }: Caption) {
   return <Align zoom={compact ? 1 : 1.5}>
     {compact && <Slot />}
     <div className="mr-message">
-      <span><Add /></span>{!compact && <Slot size={28} />}
-      <b>{label}</b><Mic /><Button size="icon-sm" shape="pill"><ArrowUpward /></Button>
+      <span><AddIcon /></span>{!compact && <Slot size={28} />}
+      <b>{label}</b><MicIcon /><Button size="icon-sm" shape="pill"><ArrowUpwardIcon /></Button>
     </div>
   </Align>
 }
@@ -293,15 +345,15 @@ function Type({ label }: Caption) {
 }
 
 const glyphs = [
-  Cloud, CropFree, Landscape, Palette, Layers, Waves, ShoppingBag, Contrast, Interests,
-  Hub, Widgets, Favorite, InventoryTwo, ViewInAr, Notifications, Code, Architecture, BlurOn,
-  Mail, Category, TextFields, Language, null, GridView, Draw, Chat, Dashboard,
-  Settings, History, Share, Keyboard, LibraryBooks, Shield, Description, Folder, CheckCircle,
-  Search, Workspaces, Send, Bolt, Monitor, Diamond, DesignServices, Add, Download,
+  CloudIcon, FullscreenIcon, LandscapeIcon, PaletteIcon, LayersIcon, WaterDropIcon, ShoppingBagIcon, ContrastIcon, PluginIcon,
+  HubIcon, WidgetsIcon, FavoriteIcon, Inventory2Icon, ViewInArIcon, NotificationsIcon, CodeIcon, StraightenIcon, GridDotsIcon,
+  MailIcon, CategoryIcon, TextFieldsIcon, LanguageIcon, null, GridViewIcon, DrawIcon, ChatIcon, DashboardIcon,
+  SettingsIcon, HistoryIcon, ShareIcon, KeyboardIcon, MenuBookIcon, ShieldIcon, DescriptionIcon, FolderIcon, CheckCircleIcon,
+  SearchIcon, GroupsIcon, SendIcon, BoltIcon, DesktopWindowsIcon, DiamondIcon, BrushIcon, AddIcon, DownloadIcon,
 ]
 
 function Icons({ aspect }: Caption) {
-  const icons = aspect === "square" ? [MusicNote, BackHand, ...glyphs, SignalCellularAlt, Wifi] : glyphs
+  const icons = aspect === "square" ? [MusicNoteIcon, BackHandIcon, ...glyphs, SignalCellularAltIcon, WifiIcon] : glyphs
   return <div className="mr-icons">{icons.map((Icon, i) => Icon
     ? <Icon key={i} /> : <div key={i} />)}</div>
 }

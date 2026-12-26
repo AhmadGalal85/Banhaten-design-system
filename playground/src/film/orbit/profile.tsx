@@ -1,12 +1,12 @@
 import {
-  BatteryFullAlt,
-  Check,
-  GridView,
-  Image,
-  SignalCellularAlt,
-  Verified,
-  Wifi,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  BatteryFullAltIcon,
+  CheckIcon,
+  GridViewIcon,
+  ImageIcon,
+  SignalCellularAltIcon,
+  VerifiedIcon,
+  WifiIcon,
+} from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { portraits } from "../../lib/portraits"
 import { center, ease, fill, mix, out, Placed, Pointer, pos, press, row } from "../ping/motion"
@@ -75,9 +75,9 @@ function Phone({ t }: { t: number }) {
           9:41
           <span style={{ ...pos(316, 28, 234, 64), borderRadius: 50, background: "#050509" }} />
           <span style={{ ...row, gap: 7 }}>
-            <SignalCellularAlt />
-            <Wifi />
-            <BatteryFullAlt style={{ rotate: "90deg" }} />
+            <SignalCellularAltIcon />
+            <WifiIcon />
+            <BatteryFullAltIcon style={{ rotate: "90deg" }} />
           </span>
         </div>
         <div dir={ar ? "rtl" : "ltr"} lang={ar ? "ar" : "en"} style={{ ...pos(0, 0, 866, 1350), paddingInline: 60 }}>
@@ -99,13 +99,13 @@ function Phone({ t }: { t: number }) {
             }}
           >
             <Button shape="pill" variant={follow ? "secondary" : "default"} size="sm" dir={ar ? "rtl" : "ltr"}>
-              {follow && <Check data-icon="inline-start" />}
+              {follow && <CheckIcon data-icon="inline-start" />}
               {follow ? (ar ? "متابَع" : "Following") : "Follow"}
             </Button>
           </div>
           <div style={{ ...row, ...type, gap: 16, fontSize: 76, marginTop: 600, letterSpacing: ar ? 0 : "-.06em" }}>
             {ar ? "بنهاتن" : "Banhaten"}
-            <Verified style={{ color: "#3583ff", width: 58, height: 58 }} />
+            <VerifiedIcon style={{ color: "#3583ff", width: 58, height: 58 }} />
           </div>
           <div style={{ fontSize: 44, marginTop: 17, letterSpacing: ar ? 0 : "-.035em" }}>
             {ar ? "نظام تصميم بالعربية والإنجليزية" : "Design system for Arabic & English"}
@@ -131,8 +131,8 @@ function Phone({ t }: { t: number }) {
               fontSize: 55,
             }}
           >
-            <GridView />
-            <Image />
+            <GridViewIcon />
+            <ImageIcon />
           </div>
         </div>
       </div>

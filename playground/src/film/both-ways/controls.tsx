@@ -1,5 +1,12 @@
 import * as React from "react"
-import { ArrowBack, ArrowForward, PlayArrow, Favorite, Person, VolumeUp } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import {
+  ArrowBackIcon,
+  ArrowForwardIcon,
+  FavoriteIcon,
+  PersonIcon,
+  PlayArrowIcon,
+  VolumeUpIcon,
+} from "@/components/ui/icons"
 import { ApprovalCommand } from "@/components/ui/approval-card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -94,7 +101,7 @@ function Aligned({ t }: { t: number }) {
               <Center style={{ left: 260, height: 0 }}>
                 <Scene direction="rtl" brand="blue" className="flex items-center gap-4" data-measure style={{ transform: "scale(3)" }}>
                   <div style={enter(t, i * .25 + .08, -13)} className="flex">
-                    <Input size={size} aria-label="الاسم" className="w-[191px]" leadingIcon={<Person />} value="ليلى منصور" readOnly />
+                    <Input size={size} aria-label="الاسم" className="w-[191px]" leadingIcon={<PersonIcon />} value="ليلى منصور" readOnly />
                   </div>
                   <div style={enter(t, i * .25 + .17, -13)} className="flex">
                     <Select dir="rtl" size={size} className="w-[136px]" aria-label="المدينة" selectValue="dubai" value="دبي">
@@ -131,11 +138,11 @@ function Volume({ t }: { t: number }) {
       <Pair en="Opposite keys. Same result." ar="اتجاهان مختلفان، والنتيجة واحدة" style={{ ...enter(t, .02) }} />
       <div style={{ position: "absolute", top: 265, bottom: 123, left: 960, width: 1, background: "#ffffff45" }} />
       {sides.map((ar) => {
-        const Arrow = ar ? ArrowBack : ArrowForward
+        const Arrow = ar ? ArrowBackIcon : ArrowForwardIcon
         return (
           <Scene key={String(ar)} brand="blue" mode="dark" direction={ar ? "rtl" : "ltr"} style={{ position: "absolute", left: ar ? 960 : 0, width: 960, top: 0, bottom: 0, ...enter(t, .08) }}>
             <div style={{ position: "absolute", display: "flex", insetInlineStart: 114, insetInlineEnd: 114, top: 354, alignItems: "center", gap: 22, fontSize: 48, fontWeight: 500 }}>
-              <VolumeUp style={{ width: 63, height: 63 }} />
+              <VolumeUpIcon style={{ width: 63, height: 63 }} />
               <span>{ar ? "مستوى الصوت" : "Volume"}</span>
               <bdi dir={ar ? "rtl" : "ltr"} style={{ marginInlineStart: "auto", fontSize: 88, letterSpacing: "-.04em", fontVariantNumeric: "tabular-nums" }}>
                 {ar ? percent.format(amount / 100) : Math.round(amount) + "%"}
@@ -176,9 +183,9 @@ function Music({ t }: { t: number }) {
                 <Badge badgeStyle="light" color="blue">{ar ? "موسيقى" : "Music"}</Badge>
               </div>
               <div className="flex items-center gap-4">
-                <Button aria-label={ar ? "تشغيل" : "Play"} size="icon-xl" shape="pill"><PlayArrow /></Button>
+                <Button aria-label={ar ? "تشغيل" : "Play"} size="icon-xl" shape="pill"><PlayArrowIcon /></Button>
                 <div className="flex-1"><Slider aria-label={ar ? "مستوى الصوت" : "Volume"} className="[--bh-slider-width:100%]" value={[95 - 36 * move(t, 1.45, 1.25)]} /></div>
-                <Button variant="ghost" size="icon-md" aria-label={ar ? "المفضلة" : "Favourite"}><Favorite /></Button>
+                <Button variant="ghost" size="icon-md" aria-label={ar ? "المفضلة" : "Favourite"}><FavoriteIcon /></Button>
               </div>
             </CardSurface>
           </Scene>
