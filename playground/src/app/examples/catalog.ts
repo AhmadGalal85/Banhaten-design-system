@@ -15,7 +15,6 @@ export const starterIds = ["sign-up", "ticket-results"]
 export type ExampleSource = {
   source: string
   components: string[]
-  packages: string[]
   unreleased: string[]
   assetCount: number
 }

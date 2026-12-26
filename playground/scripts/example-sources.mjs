@@ -26,7 +26,8 @@ const helpers = new Map([
   ["../../shared/quota-sidebar", path.join(examples, "shared/quota-sidebar.tsx")],
   ["../../shared/google-mark", path.join(examples, "shared/google-mark.tsx")],
 ])
-const iconPackage = "@nine-thirty-five/material-symbols-react"
+// Installed with every component, so it has no owner and needs no package.
+const iconModule = "@/components/ui/icons"
 const mediaRoots = ["src/assets/avatars", "src/assets/images", "src/app/examples/assets", "src/lib/brands"].map(
   (dir) => path.join(playground, dir) + path.sep
 )
@@ -66,7 +67,6 @@ function bundle(file, { components, owners }) {
   const ids = new Set()
   const preview = new Set()
   const attributes = new Set()
-  let icons = false
 
   function media(src) {
     if (!mediaRoots.some((root) => src.startsWith(root)) && src !== path.resolve(playground, "../Logo/Banhaten logo.png")) {
@@ -96,8 +96,7 @@ function bundle(file, { components, owners }) {
       }
       const owner = owners.get(specifier)
       if (owner) ids.add(owner)
-      else if (specifier.startsWith(iconPackage + "/")) icons = true
-      else throw new Error("Unsupported example import " + specifier + " in " + src)
+      else if (specifier !== iconModule) throw new Error("Unsupported example import " + specifier + " in " + src)
       const clause = statement.importClause
       if (!clause?.namedBindings || !ts.isNamedImports(clause.namedBindings) || clause.name) {
         throw new Error("Expected named imports for " + specifier)
@@ -134,13 +133,11 @@ function bundle(file, { components, owners }) {
   visit(file)
   const body = modules.join("\n\n")
   const seen = new Set()
-  let iconsIncluded = false
   function include(id) {
     if (seen.has(id)) return
     seen.add(id)
     const entry = components[id]
     if (entry.since === "unreleased") preview.add(id)
-    if (entry.dependencies?.[iconPackage]) iconsIncluded = true
     for (const child of entry.registryDependencies ?? []) include(child)
   }
   for (const id of ids) {
@@ -170,7 +167,6 @@ function bundle(file, { components, owners }) {
   return {
     source: lines.join("\n"),
     components: [...ids].sort(),
-    packages: icons && !iconsIncluded ? [iconPackage] : [],
     unreleased,
     assetCount: assets.size,
   }
