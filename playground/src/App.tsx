@@ -452,8 +452,8 @@ function DisplaySettingsMenu({
           aria-hidden="true"
           className={
             open
-              ? "size-4 rotate-180 transition-transform"
-              : "size-4 transition-transform"
+              ? "rotate-180 size-4 transition-transform duration-[var(--bh-duration-accordion)] ease-[var(--bh-easing-emphasized)]"
+              : "size-4 transition-transform duration-[var(--bh-duration-accordion)] ease-[var(--bh-easing-emphasized)]"
           }
         />
       </Button>

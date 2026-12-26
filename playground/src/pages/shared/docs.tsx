@@ -231,7 +231,7 @@ export function DocsDisclosure({
         {summary}
         <KeyboardArrowDownIcon
           aria-hidden="true"
-          className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+          className="size-4 shrink-0 text-muted-foreground transition-transform duration-[var(--bh-duration-accordion)] ease-[var(--bh-easing-emphasized)] group-open:rotate-180"
         />
       </summary>
       <div
@@ -387,7 +387,7 @@ export function DocsExampleCard({
                 <span className="sr-only"> for {title}</span>
                 <KeyboardArrowDownIcon
                   aria-hidden="true"
-                  className={`transition-transform ${expanded ? "rotate-180" : ""}`}
+                  className={`transition-transform duration-[var(--bh-duration-accordion)] ease-[var(--bh-easing-emphasized)] ${expanded ? "rotate-180" : ""}`}
                 />
               </Button>
             </div>

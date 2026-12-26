@@ -22,12 +22,22 @@ export function PinnedStage({
   className?: string
 }) {
   const [stage, setStage] = React.useState<HTMLDivElement | null>(null)
+  // Overlays that are open from the start appear in place, without an entrance. Once someone clicks or presses a
+  // key, they open and close with the component's own motion.
+  const [still, setStill] = React.useState(true)
+  const wake = still ? () => setStill(false) : undefined
 
   return (
     <div
       ref={setStage}
-      className={cn("relative w-full [contain:layout] [&_.bh-popup-motion]:animate-none", className)}
+      className={cn(
+        "relative w-full [contain:layout] data-[still]:[&_.bh-popup-motion]:[animation-duration:0s] data-[still]:[&_.bh-tooltip-motion]:[animation-duration:0s]",
+        className
+      )}
       data-pinned-stage=""
+      data-still={still ? "" : undefined}
+      onClickCapture={wake}
+      onKeyDownCapture={wake}
     >
       <PinnedStageContext.Provider value={stage}>
         {children}
