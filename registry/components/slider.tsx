@@ -21,9 +21,153 @@ type SliderThumbLabel =
   | React.ReactNode
   | ((value: number, index: number, values: number[]) => React.ReactNode)
 
+/** Pointer travel (px) before a press counts as a drag rather than a click. */
+const SLIDER_CLICK_THRESHOLD = 3
+/** Steps at least this wide (px) glide during a drag; finer ones track the pointer. */
+const SLIDER_GLIDE_MIN_STEP = 8
+/** The most a slider stretches past an end, and the pull (px) that gets it halfway. */
+const SLIDER_STRETCH_MAX = 12
+const SLIDER_STRETCH_HALF = 36
+
+type SliderRootProps = React.ComponentPropsWithoutRef<typeof SliderPrimitive.Root>
+
+/**
+ * Lengthens a slider toward the pointer once a drag passes one of its ends. The
+ * bar really gets longer instead of being scaled, so its text and thumb stay sharp.
+ */
+function useSliderStretch(style: React.CSSProperties | undefined, held = { end: true, start: true }) {
+  // Signed length to add: negative is past the left or top end.
+  const [added, setAdded] = React.useState(0)
+  const start = held.start ? Math.max(0, -added) : 0
+  const end = held.end ? Math.max(0, added) : 0
+
+  /** `past` is the signed distance beyond an end: negative is left or top. */
+  const pull = (past: number) => {
+    const distance = Math.abs(past)
+    const length = (SLIDER_STRETCH_MAX * distance) / (distance + SLIDER_STRETCH_HALF)
+    setAdded(Math.sign(past) * Number(length.toFixed(2)))
+  }
+
+  return {
+    pull,
+    stretchProps: {
+      "data-stretch": start || end ? "" : undefined,
+      style: {
+        "--bh-slider-stretch-end": `${end}px`,
+        "--bh-slider-stretch-start": `${start}px`,
+        ...style,
+      } as React.CSSProperties,
+    },
+  }
+}
+
+/**
+ * Focuses a thumb for a drag. A thumb the keyboard left focused would keep its
+ * focus ring on after the pointer lets go, so that focus is given up first.
+ */
+function focusForDrag(thumb: HTMLElement | null) {
+  if (thumb?.matches(":focus-visible")) thumb.blur()
+  thumb?.focus({ focusVisible: false, preventScroll: true } as FocusOptions)
+}
+
+/**
+ * Adds the shared motion to a slider whose dragging Radix handles: the thumb
+ * glides between steps, and the bar stretches when pulled past an end.
+ */
+function useSliderMotion({
+  held,
+  onFocus,
+  onPointerCancel,
+  onPointerDown,
+  onPointerMove,
+  onPointerUp,
+  orientation = "horizontal",
+  stepCount,
+  style,
+}: Pick<
+  SliderRootProps,
+  | "onFocus"
+  | "onPointerCancel"
+  | "onPointerDown"
+  | "onPointerMove"
+  | "onPointerUp"
+  | "orientation"
+  | "style"
+> & {
+  /** Which physical ends a thumb rests against; only those can be pulled. */
+  held: { end: boolean; start: boolean }
+  stepCount: number
+}) {
+  const pressRef = React.useRef<{
+    dragged: boolean
+    rect: DOMRect
+    x: number
+    y: number
+  } | null>(null)
+  // Radix nudges the thumbs into place after mount, so nothing glides until used.
+  const [used, setUsed] = React.useState(false)
+  const [tracking, setTracking] = React.useState(false)
+  const { pull, stretchProps } = useSliderStretch(style, held)
+  const vertical = orientation === "vertical"
+
+  const endPress = () => {
+    pressRef.current = null
+    setTracking(false)
+    pull(0)
+  }
+
+  return {
+    ...stretchProps,
+    "data-glide": used && !tracking ? "" : undefined,
+    onFocus: (event: React.FocusEvent<HTMLDivElement>) => {
+      onFocus?.(event)
+      setUsed(true)
+    },
+    onPointerCancel: (event: React.PointerEvent<HTMLDivElement>) => {
+      onPointerCancel?.(event)
+      endPress()
+    },
+    onPointerDown: (event: React.PointerEvent<HTMLDivElement>) => {
+      onPointerDown?.(event)
+      if (event.defaultPrevented) return
+      focusForDrag(event.currentTarget.querySelector<HTMLElement>("[role=slider]:focus-visible"))
+      setUsed(true)
+      pressRef.current = {
+        dragged: false,
+        rect: event.currentTarget.getBoundingClientRect(),
+        x: event.clientX,
+        y: event.clientY,
+      }
+    },
+    onPointerMove: (event: React.PointerEvent<HTMLDivElement>) => {
+      onPointerMove?.(event)
+      const press = pressRef.current
+      if (!press) return
+      const { rect } = press
+      const size = vertical ? rect.height : rect.width
+      if (
+        !press.dragged &&
+        Math.hypot(event.clientX - press.x, event.clientY - press.y) > SLIDER_CLICK_THRESHOLD
+      ) {
+        press.dragged = true
+        setTracking(size / Math.max(1, stepCount) < SLIDER_GLIDE_MIN_STEP)
+      }
+      if (!press.dragged) return
+      const at = vertical ? event.clientY - rect.top : event.clientX - rect.left
+      pull(at < 0 ? at : Math.max(0, at - size))
+    },
+    onPointerUp: (event: React.PointerEvent<HTMLDivElement>) => {
+      onPointerUp?.(event)
+      endPress()
+    },
+  }
+}
+
 const sliderVariants = cva(
   [
     "group/slider relative flex touch-none select-none items-center",
+    // Clicks, keys and wide steps glide.
+    "[&>span:has(>[data-slot=slider-thumb])]:transition-none data-[glide]:[&>span:has(>[data-slot=slider-thumb])]:transition-[left,right,top,bottom] [&>span:has(>[data-slot=slider-thumb])]:duration-[var(--bh-slider-glide-duration)] [&>span:has(>[data-slot=slider-thumb])]:ease-[var(--bh-slider-glide-easing)] motion-reduce:[&>span:has(>[data-slot=slider-thumb])]:transition-none!",
     "data-[disabled]:pointer-events-none data-[disabled]:opacity-[var(--bh-opacity-60)]",
     "data-[orientation=horizontal]:w-[var(--bh-slider-width)] data-[orientation=horizontal]:max-w-full",
     "data-[orientation=vertical]:h-[var(--bh-slider-vertical-height)] data-[orientation=vertical]:w-fit data-[orientation=vertical]:flex-col",
@@ -105,12 +249,20 @@ function Slider({
   defaultValue,
   dir,
   indicator,
+  inverted,
   max = 100,
   min = 0,
+  onFocus,
+  onPointerCancel,
+  onPointerDown,
+  onPointerMove,
+  onPointerUp,
   onValueChange,
   orientation = "horizontal",
   showTicks = false,
   size,
+  step = 1,
+  style,
   thumbLabel,
   thumbLabels,
   tickCount = 8,
@@ -136,6 +288,22 @@ function Slider({
   const resolvedIndicator =
     indicator ?? (hasExplicitThumbLabel ? "lower-text" : "none")
   const showIndicator = resolvedIndicator !== "none"
+  // The maximum sits at the right or bottom end, unless direction or `inverted` flips it.
+  const maxAtEnd =
+    orientation === "vertical" ? Boolean(inverted) : (direction === "ltr") !== Boolean(inverted)
+  const atMax = values.includes(max)
+  const atMin = values.includes(min)
+  const motion = useSliderMotion({
+    held: { end: maxAtEnd ? atMax : atMin, start: maxAtEnd ? atMin : atMax },
+    onFocus,
+    onPointerCancel,
+    onPointerDown,
+    onPointerMove,
+    onPointerUp,
+    orientation,
+    stepCount: (max - min) / step,
+    style,
+  })
 
   return (
     <SliderPrimitive.Root
@@ -143,6 +311,7 @@ function Slider({
       data-indicator={resolvedIndicator}
       data-slot="slider"
       dir={direction}
+      inverted={inverted}
       defaultValue={isControlled ? undefined : initialValueRef.current}
       max={max}
       min={min}
@@ -155,13 +324,15 @@ function Slider({
         onValueChange?.(nextValue)
       }}
       orientation={orientation}
+      step={step}
       value={value}
       className={cn(sliderVariants({ size, tone }), className)}
+      {...motion}
       {...props}
     >
       <SliderPrimitive.Track
         data-slot="slider-track"
-        className="relative isolate grow overflow-hidden rounded-[var(--bh-slider-track-radius)] bg-[var(--bh-slider-track-bg)] data-[orientation=horizontal]:h-[var(--bh-slider-track-size-current)] data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-[var(--bh-slider-track-size-current)]"
+        className="relative isolate grow overflow-hidden data-[orientation=horizontal]:mr-[calc(var(--bh-slider-stretch-end)*-1)] data-[orientation=horizontal]:ml-[calc(var(--bh-slider-stretch-start)*-1)] data-[orientation=vertical]:mt-[calc(var(--bh-slider-stretch-start)*-1)] data-[orientation=vertical]:mb-[calc(var(--bh-slider-stretch-end)*-1)] transition-[margin] duration-[var(--bh-slider-glide-duration)] ease-[var(--bh-slider-glide-easing)] group-data-[stretch]/slider:transition-none motion-reduce:m-0! motion-reduce:transition-none rounded-[var(--bh-slider-track-radius)] bg-[var(--bh-slider-track-bg)] data-[orientation=horizontal]:h-[var(--bh-slider-track-size-current)] data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-[var(--bh-slider-track-size-current)]"
       >
         {showTicks ? (
           <span
@@ -180,7 +351,7 @@ function Slider({
         ) : null}
         <SliderPrimitive.Range
           data-slot="slider-range"
-          className="absolute z-[var(--bh-z-raised)] bg-[var(--bh-slider-range-bg)] data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"
+          className="absolute z-[var(--bh-z-raised)] bg-[var(--bh-slider-range-bg)] data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full transition-none group-data-[glide]/slider:transition-[left,right,top,bottom] duration-[var(--bh-slider-glide-duration)] ease-[var(--bh-slider-glide-easing)] motion-reduce:transition-none!"
         />
       </SliderPrimitive.Track>
 
@@ -211,9 +382,16 @@ function Slider({
               values,
             })}
             data-has-indicator={showIndicator ? "true" : undefined}
+            data-pull={
+              thumbValue === max
+                ? maxAtEnd ? "end" : "start"
+                : thumbValue === min
+                  ? maxAtEnd ? "start" : "end"
+                  : undefined
+            }
             data-slot="slider-thumb"
             key={index}
-            className="relative z-[var(--bh-z-popover)] flex size-[var(--bh-slider-thumb-size-current)] shrink-0 items-center justify-center rounded-[var(--bh-slider-thumb-radius)] border-[length:var(--bh-slider-thumb-ring-width-current)] border-[var(--bh-slider-thumb-ring-bg)] bg-[var(--bh-slider-thumb-bg)] text-[var(--bh-content-default)] shadow-[var(--elevation-slider-thumb-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-slider-thumb-ring)] transition-[background-color,border-color,box-shadow] focus-visible:[--bh-surface-ring:transparent] focus-visible:shadow-[var(--elevation-component-focus-ring),var(--elevation-slider-thumb-shadow)] group-data-[disabled]/slider:border-[var(--bh-bg-default)] group-data-[disabled]/slider:bg-[var(--bh-content-disabled)] group-data-[disabled]/slider:text-[var(--bh-content-disabled)]"
+            className="relative z-[var(--bh-z-popover)] flex size-[var(--bh-slider-thumb-size-current)] shrink-0 items-center justify-center rounded-[var(--bh-slider-thumb-radius)] border-[length:var(--bh-slider-thumb-ring-width-current)] border-[var(--bh-slider-thumb-ring-bg)] bg-[var(--bh-slider-thumb-bg)] text-[var(--bh-content-default)] shadow-[var(--elevation-slider-thumb-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-slider-thumb-ring)] data-[pull=end]:data-[orientation=horizontal]:left-[var(--bh-slider-stretch-end)] data-[pull=start]:data-[orientation=horizontal]:left-[calc(var(--bh-slider-stretch-start)*-1)] data-[pull=end]:data-[orientation=vertical]:top-[var(--bh-slider-stretch-end)] data-[pull=start]:data-[orientation=vertical]:top-[calc(var(--bh-slider-stretch-start)*-1)] transition-[background-color,left,top] duration-[var(--bh-slider-glide-duration)] ease-[var(--bh-slider-glide-easing)] group-data-[stretch]/slider:transition-none motion-reduce:inset-0! motion-reduce:transition-none focus-visible:[--bh-surface-ring:transparent] focus-visible:shadow-[var(--elevation-component-focus-ring),var(--elevation-slider-thumb-shadow)] group-data-[disabled]/slider:border-[var(--bh-bg-default)] group-data-[disabled]/slider:bg-[var(--bh-content-disabled)] group-data-[disabled]/slider:text-[var(--bh-content-disabled)]"
           >
             {showIndicator ? (
               <SliderThumbIndicator
@@ -369,11 +547,17 @@ function SteppedSlider({
   disabled,
   endLabel,
   markerStep,
+  onFocus,
+  onPointerCancel,
+  onPointerDown,
+  onPointerMove,
+  onPointerUp,
   onValueChange,
   onValueCommit,
   showGrip = false,
   startLabel,
   steps,
+  style,
   value,
   ...props
 }: SteppedSliderProps) {
@@ -396,6 +580,19 @@ function SteppedSlider({
       : ariaValueText
   const hasLabels =
     hasRenderableContent(startLabel) || hasRenderableContent(endLabel)
+  const maxAtEnd = direction === "ltr"
+  const atMax = currentValue === stepCount
+  const atMin = currentValue === 1
+  const motion = useSliderMotion({
+    held: { end: maxAtEnd ? atMax : atMin, start: maxAtEnd ? atMin : atMax },
+    onFocus,
+    onPointerCancel,
+    onPointerDown,
+    onPointerMove,
+    onPointerUp,
+    stepCount: stepCount - 1,
+    style,
+  })
 
   return (
     <div
@@ -428,17 +625,21 @@ function SteppedSlider({
         onValueCommit={([next]) => onValueCommit?.(next)}
         step={1}
         value={[currentValue]}
-        className="relative flex h-[var(--bh-stepped-slider-track-height)] w-full touch-none select-none items-center data-[disabled]:pointer-events-none"
+        className={cn(
+          "group/stepped-slider relative flex h-[var(--bh-stepped-slider-track-height)] w-full touch-none select-none items-center data-[disabled]:pointer-events-none",
+          "[&>span:has(>[data-slot=stepped-slider-thumb])]:transition-none data-[glide]:[&>span:has(>[data-slot=stepped-slider-thumb])]:transition-[left,right] [&>span:has(>[data-slot=stepped-slider-thumb])]:duration-[var(--bh-slider-glide-duration)] [&>span:has(>[data-slot=stepped-slider-thumb])]:ease-[var(--bh-slider-glide-easing)] motion-reduce:[&>span:has(>[data-slot=stepped-slider-thumb])]:transition-none!"
+        )}
+        {...motion}
         {...props}
       >
         <SliderPrimitive.Track
           data-slot="stepped-slider-track"
-          className="relative h-full w-full overflow-hidden rounded-[var(--bh-stepped-slider-radius)] bg-[var(--bh-stepped-slider-track-bg)]"
+          className="relative h-full w-full grow overflow-hidden rounded-[var(--bh-stepped-slider-radius)] bg-[var(--bh-stepped-slider-track-bg)] mr-[calc(var(--bh-slider-stretch-end)*-1)] ml-[calc(var(--bh-slider-stretch-start)*-1)] transition-[margin] duration-[var(--bh-slider-glide-duration)] ease-[var(--bh-slider-glide-easing)] group-data-[stretch]/stepped-slider:transition-none motion-reduce:m-0! motion-reduce:transition-none"
         >
           <span
             aria-hidden="true"
             data-slot="stepped-slider-indicator"
-            className="absolute inset-y-0 start-0 rounded-[var(--bh-stepped-slider-radius)] bg-[var(--bh-stepped-slider-indicator-bg)]"
+            className="absolute inset-y-0 start-0 rounded-[var(--bh-stepped-slider-radius)] bg-[var(--bh-stepped-slider-indicator-bg)] transition-none group-data-[glide]/stepped-slider:transition-[width] duration-[var(--bh-slider-glide-duration)] ease-[var(--bh-slider-glide-easing)] motion-reduce:transition-none!"
             style={{
               inlineSize: `calc(var(--bh-stepped-slider-thumb-width) + (100% - var(--bh-stepped-slider-thumb-width)) * ${fraction})`,
             }}
@@ -470,8 +671,9 @@ function SteppedSlider({
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledBy}
           aria-valuetext={valueText}
+          data-pull={atMax ? (maxAtEnd ? "end" : "start") : atMin ? (maxAtEnd ? "start" : "end") : undefined}
           data-slot="stepped-slider-thumb"
-          className="flex h-[var(--bh-stepped-slider-track-height)] w-[var(--bh-stepped-slider-thumb-width)] items-center justify-center overflow-hidden rounded-[var(--bh-stepped-slider-radius)] bg-[var(--bh-stepped-slider-thumb-bg)] shadow-[var(--elevation-stepped-slider-thumb-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-stepped-slider-thumb-ring)] transition-[box-shadow] focus-visible:shadow-[inset_0_0_0_var(--bh-border-width-strong)_var(--bh-border-focus),var(--elevation-stepped-slider-thumb-shadow)] data-[disabled]:shadow-none data-[disabled]:[--bh-surface-ring:transparent]"
+          className="flex h-[var(--bh-stepped-slider-track-height)] w-[var(--bh-stepped-slider-thumb-width)] items-center justify-center overflow-hidden rounded-[var(--bh-stepped-slider-radius)] bg-[var(--bh-stepped-slider-thumb-bg)] shadow-[var(--elevation-stepped-slider-thumb-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-stepped-slider-thumb-ring)] relative data-[pull=end]:left-[var(--bh-slider-stretch-end)] data-[pull=start]:left-[calc(var(--bh-slider-stretch-start)*-1)] transition-[left] duration-[var(--bh-slider-glide-duration)] ease-[var(--bh-slider-glide-easing)] group-data-[stretch]/stepped-slider:transition-none motion-reduce:left-0! motion-reduce:transition-none focus-visible:shadow-[inset_0_0_0_var(--bh-border-width-strong)_var(--bh-border-focus),var(--elevation-stepped-slider-thumb-shadow)] data-[disabled]:shadow-none data-[disabled]:[--bh-surface-ring:transparent]"
         >
           {showGrip ? (
             <span

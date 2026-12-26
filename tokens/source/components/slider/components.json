@@ -121,6 +121,14 @@
       "type": "alias",
       "value": "var(--bh-space-17xl-288)"
     },
+    "--bh-slider-glide-duration": {
+      "type": "alias",
+      "value": "var(--bh-duration-default)"
+    },
+    "--bh-slider-glide-easing": {
+      "type": "string",
+      "value": "cubic-bezier(0.18, 0.5, 0.45, 1)"
+    },
     "--bh-slider-indicator-gap": {
       "type": "alias",
       "value": "var(--bh-space-md-8)"

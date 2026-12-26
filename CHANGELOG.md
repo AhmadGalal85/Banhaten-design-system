@@ -34,6 +34,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - **Tooltip**: opens in 150ms and closes in 80ms. Moving along a row of triggers shows the next one at once.
 - **Sidebar**: tree items use one chevron that turns, instead of swapping two icons.
 - **Scroll Area**: the scrollbar fades in and out.
+- **Slider**: `Slider` and `SteppedSlider` glide on clicks, arrow keys and wide steps, and stretch when pulled past an end. New tokens: `--bh-slider-glide-duration` and `--bh-slider-glide-easing`.
 
 ### Fixed
 
@@ -41,6 +42,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - **Select** and **Menu** inside a Modal, Alert Dialog or Slideout are no longer cut off at its edge. There, the list now opens above the window and scrolls when it is taller than the space it has. On a page it still opens in place.
 - **Popover**, **Date Picker**, **Autocomplete**, **Hover Card**, **Context Menu** and **Menubar** no longer open behind a Modal, Alert Dialog or Slideout. To get these fixes, update the window components and the components you use inside them together.
 - **Hover Card**: clicking the trigger closes the card and it stays closed. It used to open again after the open delay, because the click also focused the trigger. Keyboard focus and taps still open it.
+- **Slider**: dragging any slider after using its arrow keys no longer leaves the focus ring on when you let go.
 - **Toast**: the closing motion plays to the end. The toast used to be removed halfway through.
 - Hover styles no longer stick after a tap on touch screens.
 - **Menu**, **Context Menu** and **Menubar** dividers have 6px above and below instead of 2px, so a highlighted row keeps the same space on every side.

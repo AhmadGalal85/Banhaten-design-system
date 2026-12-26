@@ -48,6 +48,8 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 | `indicator` | `none`, `lower-text`, `upper-text`, `lower-tooltip`, `upper-tooltip` |
 | `orientation` | `horizontal`, `vertical` |
 
+Clicks, arrow keys and wide steps glide the thumb to the new value; drags on fine steps follow the pointer. Pulling past an end stretches the bar by up to 12px, and it settles back on release. `SteppedSlider` moves the same way. Reduced motion turns both off.
+
 Use `showTicks` and `tickCount` for dotted track markers. Tooltip indicators are 28px high (6px/8px padding, 12/16 medium text); their forced-colors outline sits inside that box. Use `indicator` for Figma text/tooltip markers, `thumbLabel` or `thumbLabels` to customize marker text, and `ariaValueText` for assistive value formatting.
 
 ## Stepped slider
