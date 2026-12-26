@@ -1687,6 +1687,7 @@ function SelectCheckboxIndicator({
           // 1px line as an inset outline (snapped to whole device pixels), not an inset box-shadow.
           "pointer-events-none absolute left-1/2 top-1/2 size-[var(--bh-select-checkbox-size)] -translate-x-1/2 -translate-y-1/2 rounded-[var(--bh-select-checkbox-radius)] shadow-[var(--elevation-select-checkbox)] [--elevation-select-checkbox:var(--elevation-component-default)]",
           "outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)]",
+          "transition-[background-color,outline-color] duration-[var(--bh-duration-press)]",
           checked
             ? "bg-[var(--bh-interactive-checkbox-default)] outline-transparent"
             : "bg-[var(--bh-bg-default)] outline-[color:var(--bh-border-input)]",
@@ -1694,11 +1695,12 @@ function SelectCheckboxIndicator({
             "bg-[var(--bh-bg-disabled)] shadow-none outline-[color:var(--bh-border-disabled)]"
         )}
       />
-      {checked ? (
-        <span className="absolute left-1/2 top-1/2 flex size-[var(--bh-select-checkbox-icon-size)] -translate-x-1/2 -translate-y-1/2 items-center justify-center text-[var(--bh-interactive-checkbox-content)]">
-          <SelectIcon className="size-[var(--bh-select-checkbox-icon-size)]" name="check-fill" />
-        </span>
-      ) : null}
+      <span
+        data-checked={checked ? "true" : undefined}
+        className="bh-check-motion absolute left-1/2 top-1/2 flex size-[var(--bh-select-checkbox-icon-size)] -translate-x-1/2 -translate-y-1/2 items-center justify-center text-[var(--bh-interactive-checkbox-content)]"
+      >
+        <SelectIcon className="size-[var(--bh-select-checkbox-icon-size)]" name="check-fill" />
+      </span>
     </span>
   )
 }

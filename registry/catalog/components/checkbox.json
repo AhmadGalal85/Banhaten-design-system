@@ -126,6 +126,7 @@
     "--bh-content-default",
     "--bh-content-disabled",
     "--bh-content-subtle",
+    "--bh-duration-press",
     "--bh-interactive-checkbox-content",
     "--bh-interactive-checkbox-default",
     "--bh-interactive-checkbox-hover",

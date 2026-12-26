@@ -380,6 +380,7 @@
     "--bh-content-disabled",
     "--bh-content-muted",
     "--bh-content-subtle",
+    "--bh-duration-press",
     "--bh-font-weight-semibold",
     "--bh-interactive-checkbox-content",
     "--bh-interactive-checkbox-default",
