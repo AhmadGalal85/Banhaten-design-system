@@ -1,22 +1,22 @@
 import * as React from "react"
 import {
-  ArrowForward as ArrowForwardIcon,
-  CenterFocusWeak as CenterFocusWeakIcon,
-  CheckCircle as CheckCircleIcon,
-  ChevronRight as ChevronRightIcon,
-  Close as CloseIcon,
-  DesktopWindows as DesktopWindowsIcon,
-  FilterAlt as FilterAltIcon,
-  Flag as FlagIcon,
-  Mobile as MobileIcon,
-  ModeComment as ModeCommentIcon,
-  PlayArrow as PlayArrowIcon,
-  RotateLeft as RotateLeftIcon,
-  TabletMac as TabletMacIcon,
-  ViewColumn as ViewColumnIcon,
-  Visibility as VisibilityIcon,
-  Warning as WarningIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  ArrowForwardIcon,
+  CenterFocusWeakIcon,
+  ChatBubbleIcon,
+  CheckCircleIcon,
+  ChevronRightIcon,
+  CloseIcon,
+  DesktopWindowsIcon,
+  FilterAltIcon,
+  FlagIcon,
+  MobileIcon,
+  PlayArrowIcon,
+  ReplayIcon,
+  TabletMacIcon,
+  ViewColumnIcon,
+  VisibilityIcon,
+  WarningIcon,
+} from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -432,7 +432,7 @@ function ReviewDrawer({
           </div>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
-          <Button size="md" type="button" variant="outline"><ModeCommentIcon data-icon="inline-start" />Comment</Button>
+          <Button size="md" type="button" variant="outline"><ChatBubbleIcon data-icon="inline-start" />Comment</Button>
           <Button size="md" type="button" variant="outline" onClick={onInspect}>Open inspector<ArrowForwardIcon data-icon="inline-end" /></Button>
           {issue && !resolved ? <Button size="md" type="button" onClick={() => setResolved(true)}><CheckCircleIcon data-icon="inline-start" />Resolve diff</Button> : null}
           <Button aria-label="Close review drawer" size="icon-md" type="button" variant="ghost" onClick={onClose}><CloseIcon /></Button>

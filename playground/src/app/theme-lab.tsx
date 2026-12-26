@@ -1,13 +1,13 @@
 import * as React from "react"
 import {
-  Add as AddIcon,
-  Check as CheckIcon,
-  Delete as DeleteIcon,
-  Download as DownloadIcon,
-  Layers as LayersIcon,
-  Search as SearchIcon,
-  Tune as TuneIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  CheckIcon,
+  DeleteIcon,
+  DownloadIcon,
+  LayersIcon,
+  SearchIcon,
+  TuneIcon,
+} from "@/components/ui/icons"
 
 import { Banner } from "@/banban-components/Banner"
 import { Tabs } from "@/components/ui/tabs"

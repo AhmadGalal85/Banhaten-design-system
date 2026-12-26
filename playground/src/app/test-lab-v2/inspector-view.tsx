@@ -1,25 +1,24 @@
 import * as React from "react"
 import {
-  AccessibilityNew as AccessibilityNewIcon,
-  Add as AddIcon,
-  CenterFocusWeak as CenterFocusWeakIcon,
-  CheckCircle as CheckCircleIcon,
-  ChevronRight as ChevronRightIcon,
-  Computer as ComputerIcon,
-  ContentCopy as ContentCopyIcon,
-  CropFree as CropFreeIcon,
-  DesktopWindows as DesktopWindowsIcon,
-  Fullscreen as FullscreenIcon,
-  Mobile as MobileIcon,
-  ModeComment as ModeCommentIcon,
-  Remove as RemoveIcon,
-  RightPanelClose as RightPanelCloseIcon,
-  RotateLeft as RotateLeftIcon,
-  Search as SearchIcon,
-  Splitscreen as SplitscreenIcon,
-  TabletMac as TabletMacIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
-import { Circle as CircleFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
+  AccessibilityNewIcon,
+  AddIcon,
+  CenterFocusWeakIcon,
+  ChatBubbleIcon,
+  CheckCircleIcon,
+  ChevronRightIcon,
+  CircleFilledIcon,
+  ComputerIcon,
+  ContentCopyIcon,
+  DesktopWindowsIcon,
+  DockToRightIcon,
+  FullscreenIcon,
+  MobileIcon,
+  RemoveIcon,
+  ReplayIcon,
+  SearchIcon,
+  TableRowsIcon,
+  TabletMacIcon,
+} from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -221,13 +220,13 @@ export function InspectorView({
               <button aria-label="Zoom in" className="grid size-7 place-items-center text-muted-foreground hover:text-foreground" type="button" onClick={() => setZoom((current) => Math.min(120, current + 8))}><AddIcon className="size-3" /></button>
             </div>
             <Button aria-label="Toggle split comparison" aria-pressed={split} size="icon-sm" type="button" variant={split ? "soft" : "ghost"} onClick={() => setSplit((current) => !current)}>
-              <SplitscreenIcon />
+              <TableRowsIcon />
             </Button>
             <Button aria-label="Reset preview" size="icon-sm" type="button" variant="ghost" onClick={() => { setContext(defaultLabContext); setVisualState("default"); setZoom(100); setSplit(false) }}>
-              <RotateLeftIcon />
+              <ReplayIcon />
             </Button>
             <Button aria-label={inspectorOpen ? "Hide inspector" : "Show inspector"} size="icon-sm" type="button" variant={inspectorOpen ? "soft" : "ghost"} onClick={() => setInspectorOpen((current) => !current)}>
-              <RightPanelCloseIcon />
+              <DockToRightIcon />
             </Button>
           </div>
         </div>
@@ -392,11 +391,11 @@ export function InspectorView({
               <h3 id="inspector-baseline" className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Baseline</h3>
               <p className="mt-2 text-[10px] leading-4 text-muted-foreground">{captureStatus}</p>
               <Button className="mt-3 w-full" size="md" type="button" onClick={captureBaseline}>
-                <CropFreeIcon data-icon="inline-start" />Capture baseline
+                <FullscreenIcon data-icon="inline-start" />Capture baseline
               </Button>
               <div className="mt-2 grid grid-cols-2 gap-2">
                 <Button size="sm" type="button" variant="outline"><ContentCopyIcon data-icon="inline-start" />Copy link</Button>
-                <Button size="sm" type="button" variant="outline"><ModeCommentIcon data-icon="inline-start" />Comment</Button>
+                <Button size="sm" type="button" variant="outline"><ChatBubbleIcon data-icon="inline-start" />Comment</Button>
               </div>
             </section>
           </div>

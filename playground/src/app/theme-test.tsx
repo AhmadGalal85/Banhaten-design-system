@@ -1,57 +1,57 @@
 import * as React from "react"
 import {
-  AccountBalance as AccountBalanceIcon,
-  Add as AddIcon,
-  ArrowForward as ArrowForwardIcon,
-  AttachMoney as AttachMoneyIcon,
-  BarChart as BarChartIcon,
-  Bolt as BoltIcon,
-  CalendarToday as CalendarTodayIcon,
-  Check as CheckIcon,
-  Checklist as ChecklistIcon,
-  ChevronLeft as ChevronLeftIcon,
-  ChevronRight as ChevronRightIcon,
-  Close as CloseIcon,
-  CloudUpload as CloudUploadIcon,
-  Code as CodeIcon,
-  ContentCopy as ContentCopyIcon,
-  CreditCard as CreditCardIcon,
-  Database as DatabaseIcon,
-  Description as DescriptionIcon,
-  DockToRight as DockToRightIcon,
-  Download as DownloadIcon,
-  Draft as DraftIcon,
-  Group as GroupIcon,
-  Home as HomeIcon,
-  Image as ImageIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  Key as KeyIcon,
-  Link as LinkIcon,
-  Mail as MailIcon,
-  Mic as MicIcon,
-  MoreHoriz as MoreHorizIcon,
-  Notifications as NotificationsIcon,
-  PackageTwo as PackageTwoIcon,
-  Paid as PaidIcon,
-  PersonAdd as PersonAddIcon,
-  PhotoCamera as PhotoCameraIcon,
-  ProgressActivity as ProgressActivityIcon,
-  QrCodeTwo as QrCodeTwoIcon,
-  Refresh as RefreshIcon,
-  Schedule as ScheduleIcon,
-  Search as SearchIcon,
-  Settings as SettingsIcon,
-  ShoppingBag as ShoppingBagIcon,
-  Speed as SpeedIcon,
-  SsidChart as SsidChartIcon,
-  Star as StarIcon,
-  StarsTwo as StarsTwoIcon,
-  Target as TargetIcon,
-  Tune as TuneIcon,
-  Upload as UploadIcon,
-  VerifiedUser as VerifiedUserIcon,
-  VitalSigns as VitalSignsIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AccountBalanceIcon,
+  AddIcon,
+  ArrowForwardIcon,
+  AttachMoneyIcon,
+  BarChartIcon,
+  BoltIcon,
+  CalendarTodayIcon,
+  CheckIcon,
+  ChecklistIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  CloseIcon,
+  CloudUploadIcon,
+  CodeIcon,
+  ContentCopyIcon,
+  CreditCardIcon,
+  DatabaseIcon,
+  DescriptionIcon,
+  DockToRightIcon,
+  DownloadIcon,
+  DraftIcon,
+  GroupIcon,
+  HomeIcon,
+  ImageIcon,
+  KeyIcon,
+  KeyboardArrowDownIcon,
+  LinkIcon,
+  MailIcon,
+  MicIcon,
+  MoreHorizIcon,
+  NotificationsIcon,
+  Package2Icon,
+  PaidIcon,
+  PersonAddIcon,
+  PhotoCameraIcon,
+  ProgressActivityIcon,
+  QrCodeIcon,
+  RefreshIcon,
+  ScheduleIcon,
+  SearchIcon,
+  SettingsIcon,
+  ShoppingBagIcon,
+  ShowChartIcon,
+  SpeedIcon,
+  StarIcon,
+  Stars2Icon,
+  TargetIcon,
+  TuneIcon,
+  UploadIcon,
+  VerifiedUserIcon,
+  VitalSignsIcon,
+} from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -360,7 +360,7 @@ function Sparkline({
   path?: string
 }) {
   return (
-    <SsidChartIcon
+    <ShowChartIcon
       aria-hidden="true"
       className={cn("h-24 w-full text-muted-foreground/45", className)}
     />
@@ -1410,7 +1410,7 @@ function KitchenIslandCard() {
           ))}
         </div>
         <div className="mt-4 grid gap-3">
-          <SliderRow icon={<StarsTwoIcon className="size-4" />} label="Brightness" value={92} />
+          <SliderRow icon={<Stars2Icon className="size-4" />} label="Brightness" value={92} />
           <SliderRow icon={<SpeedIcon className="size-4" />} label="Color Temp" value={78} />
           <SliderRow icon={<NotificationsIcon className="size-4" />} label="Volume" value={55} />
           <SliderRow icon={<ScheduleIcon className="size-4" />} label="Fade" value={34} />

@@ -1,8 +1,5 @@
 import * as React from "react"
-import {
-  Check as CheckIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { CheckIcon, KeyboardArrowDownIcon } from "@/components/ui/icons"
 
 import { Select, SelectMenuItem } from "@/components/ui/select"
 import { cn } from "@/lib/utils"

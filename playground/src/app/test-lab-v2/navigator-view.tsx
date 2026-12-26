@@ -1,12 +1,12 @@
 import * as React from "react"
 import {
-  CheckCircle as CheckCircleIcon,
-  ChevronRight as ChevronRightIcon,
-  GridView as GridViewIcon,
-  PlayArrow as PlayArrowIcon,
-  Search as SearchIcon,
-  Tune as TuneIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  CheckCircleIcon,
+  ChevronRightIcon,
+  GridViewIcon,
+  PlayArrowIcon,
+  SearchIcon,
+  TuneIcon,
+} from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

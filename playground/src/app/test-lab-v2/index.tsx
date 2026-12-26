@@ -1,11 +1,11 @@
 import * as React from "react"
 import {
-  CenterFocusWeak as CenterFocusWeakIcon,
-  GridView as GridViewIcon,
-  History as HistoryIcon,
-  Science as ScienceIcon,
-  ViewColumn as ViewColumnIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  CenterFocusWeakIcon,
+  GridViewIcon,
+  HistoryIcon,
+  ScienceIcon,
+  ViewColumnIcon,
+} from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
