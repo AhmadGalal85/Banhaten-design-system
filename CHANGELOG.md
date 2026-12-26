@@ -4,6 +4,10 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ## Unreleased
 
+### Added
+
+- **Icons**: Banhaten has its own icons, 432 of them, each as an outline and a filled icon. They live in `icons.tsx`, which installs with the first component you add: `import { SearchIcon } from "@/components/ui/icons"`. Filled names end in `FilledIcon`.
+
 ## 0.15.1 - 2026-12-22
 
 ### Fixed

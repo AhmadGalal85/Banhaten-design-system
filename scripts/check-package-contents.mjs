@@ -17,7 +17,9 @@ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."
 // 0.12 ships all ten avatar portraits (about 250 KB packed).
 // 0.14 adds five AI components and their docs, and the registry index grows
 // with them (1.25 MB packed).
-const maxPackedSize = 1_350_000
+// The Banhaten icon file replaced an icon package: 864 drawings, about 90 KB
+// packed (1.43 MB packed).
+const maxPackedSize = 1_450_000
 const artifact = await createPackedArtifact(repoRoot)
 
 try {

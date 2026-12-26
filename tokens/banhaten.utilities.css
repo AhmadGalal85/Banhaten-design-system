@@ -301,13 +301,13 @@
  * before painting and the jagged edges return.
  *
  * Use only on fixed, centered flex slots. Zoom enlarges the layout box, so
- * applying this to inline icons would change spacing. Match the Material
- * Symbols SVG signature to leave spinners, logos and custom drawings alone.
+ * applying this to inline icons would change spacing. It matches
+ * Banhaten icons only, to leave spinners, logos and custom drawings alone.
  */
 @layer base {
   @media screen and (max-resolution: 2dppx) {
     @supports (zoom: 2) {
-      .bh-smooth-icon > :where(svg[viewBox="0 -960 960 960"][fill="currentColor"]:only-child) {
+      .bh-smooth-icon > :where(svg[data-bh-icon]:only-child) {
         flex-shrink: 0;
         zoom: 2;
         transform: scale(0.5);

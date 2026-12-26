@@ -12,6 +12,10 @@
       "target": "{{utils}}.ts"
     },
     {
+      "source": "components/icons.tsx",
+      "target": "{{ui}}/icons.tsx"
+    },
+    {
       "source": "hooks/use-direction.ts",
       "target": "{{hooks}}/use-direction.ts"
     },

@@ -190,6 +190,8 @@ Blocks combine components into screens. Select **View** and use the device icons
 
 ## Third-Party Libraries
 
+The icons are Banhaten's own. About 30 of the 432 started from [Material Symbols](https://github.com/google/material-design-icons) shapes (Apache-2.0) and were redrawn.
+
 Charts are powered by [Apache ECharts](https://echarts.apache.org/) (Apache-2.0) and [Recharts](https://recharts.org/) (MIT). Both are installed as dependencies of the Chart component and keep their own licenses. Chart designs and sample block data are adapted from the MIT-licensed [EvilCharts](https://github.com/legions-developer/evilcharts) repository; its notice ships in the installed chart files.
 
 ## Development

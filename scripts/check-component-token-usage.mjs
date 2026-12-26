@@ -326,6 +326,9 @@ function walk(dir) {
   });
 }
 
+// SVG path data such as "1.6s.6" is a curve command, not a duration.
+const iconPathLine = /^export const \w+Icon = \/\*#__PURE__\*\/ (?:line|solid)\("[^"]*"(?:, "[^"]*"(?:, [\d.]+)?)?\)$/;
+
 function shouldSkipLine(line) {
   const trimmed = line.trimStart();
 
@@ -333,7 +336,8 @@ function shouldSkipLine(line) {
     trimmed === "" ||
     trimmed.startsWith("//") ||
     trimmed.startsWith("/*") ||
-    trimmed.startsWith("*")
+    trimmed.startsWith("*") ||
+    iconPathLine.test(trimmed)
   );
 }
 

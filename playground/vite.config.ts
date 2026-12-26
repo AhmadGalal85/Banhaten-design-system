@@ -8,7 +8,7 @@ import { defineConfig, mergeConfig } from "vitest/config"
 
 import { exampleSourcesPlugin } from "./scripts/example-sources.mjs"
 import { agentDocsPlugin } from "./scripts/agent-docs.mjs"
-import { splitMaterialIconsPlugin } from "./scripts/split-material-icons.mjs"
+import { splitIconsPlugin } from "./scripts/split-icons.mjs"
 
 const root = path.dirname(fileURLToPath(import.meta.url))
 const registryRoot = path.resolve(root, "../registry")
@@ -48,11 +48,9 @@ export const sharedConfig = defineConfig({
   plugins: [
     react(),
     tailwindcss(),
-    // Build only: one module per Material Symbols icon, so icons ship with the
-    // pages that use them instead of all landing in the initial bundle.
-    splitMaterialIconsPlugin({
-      distRoot: path.resolve(root, "node_modules/@nine-thirty-five/material-symbols-react/dist"),
-    }),
+    // Build only: one module per icon, so icons ship with the pages that use
+    // them instead of all landing in the initial bundle.
+    splitIconsPlugin({ iconsFile: path.resolve(registryRoot, "components/icons.tsx") }),
   ],
   build: {
     // Load font subsets on demand and share one cacheable logo across guide pages.
