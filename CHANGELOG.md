@@ -22,6 +22,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - **Button Group**: the selected background slides to the new item.
 - **Pagination**: the current page slides to the new one, and page buttons shrink slightly while pressed.
 - **Checkbox**: the check mark draws in, and unchecking is quicker.
+- **Toggle**: the handle goes just past the end when it turns on, then settles.
 
 ### Fixed
 

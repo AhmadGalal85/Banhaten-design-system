@@ -76,7 +76,7 @@ const Toggle = React.forwardRef<
     >
       <SwitchPrimitive.Thumb
         data-slot="toggle-thumb"
-        className="pointer-events-none block size-[var(--bh-toggle-handle-size)] translate-x-0 rounded-[var(--bh-radius-full)] bg-[var(--bh-interactive-switch-handle)] shadow-[var(--elevation-03-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-03-ring)] transition-[background-color,translate] group-data-[disabled]/toggle:bg-[var(--bh-interactive-switch-handle-disabled)] group-data-[state=checked]/toggle:translate-x-[var(--bh-toggle-offset)] rtl:group-data-[state=checked]/toggle:-translate-x-[var(--bh-toggle-offset)]"
+        className="pointer-events-none block size-[var(--bh-toggle-handle-size)] translate-x-0 rounded-[var(--bh-radius-full)] bg-[var(--bh-interactive-switch-handle)] shadow-[var(--elevation-03-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-03-ring)] transition-[background-color,translate] duration-[var(--bh-duration-moderate)] ease-[var(--bh-easing-emphasized)] group-data-[state=checked]/toggle:ease-[var(--bh-easing-pop)] group-data-[disabled]/toggle:bg-[var(--bh-interactive-switch-handle-disabled)] group-data-[state=checked]/toggle:translate-x-[var(--bh-toggle-offset)] rtl:group-data-[state=checked]/toggle:-translate-x-[var(--bh-toggle-offset)]"
       />
     </SwitchPrimitive.Root>
   )
