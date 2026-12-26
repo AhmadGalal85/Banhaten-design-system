@@ -161,6 +161,7 @@
     "leading-dropdown",
     "quantity",
     "quantity-2",
+    "quantity-compact",
     "trailing-button",
     "leading-button"
   ],
@@ -286,6 +287,7 @@
     "--bh-radius-full",
     "--bh-scale-press-icon",
     "--bh-space-3xl-16",
+    "--bh-space-6xl-32",
     "--bh-text-body-sm-medium-font-size",
     "--bh-text-body-sm-medium-font-weight",
     "--bh-text-body-sm-medium-letter-spacing",

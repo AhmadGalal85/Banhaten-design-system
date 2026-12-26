@@ -12,6 +12,7 @@ type InputKind =
   | "leading-dropdown"
   | "quantity"
   | "quantity-2"
+  | "quantity-compact"
   | "trailing-button"
   | "leading-button"
 

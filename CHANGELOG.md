@@ -7,12 +7,15 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 ### Added
 
 - **Icons**: Banhaten has its own icons, 432 of them, each as an outline and a filled icon. They live in `icons.tsx`, which installs with the first component you add: `import { SearchIcon } from "@/components/ui/icons"`. Filled names end in `FilledIcon`.
+- **Input**: `kind="quantity-compact"` is a small quantity stepper for cart lines, table rows and settings rows. It hugs its content, has no dividers, and the number grows with its digits. It comes in the same three sizes as the other kinds.
 - `useSlidingIndicator` slides the selected background between items. It installs with the components that use it.
 - Motion tokens: `--bh-duration-press`, `--bh-duration-hover`, `--bh-easing-pop` and the `--bh-scale-*` set. Shared classes: `bh-press`, `bh-tooltip-motion`, `bh-page-motion` and `bh-check-motion`.
 
 ### Changed
 
 - **Icons**: every component now draws Banhaten icons instead of Google Material Symbols, and no component needs `@nine-thirty-five/material-symbols-react` any more. If your own code does not import that package, you can remove it.
+- **Input**: the number in the `quantity` kind is now centered between the buttons, with equal-width digits. It used to start at the leading edge. Pass `controlClassName="text-start"` to keep the old alignment.
+- **Input**: `kind="quantity-2"` now stacks an up and a down arrow at the end of the field, matching Quantity 2 in the Figma library. It used to draw the same minus and plus buttons as `quantity`; use `quantity` to keep them.
 - Motion is retuned across every component, with one set of timings: hover colors arrive in 120ms and leave in 200ms, menus, popovers and dialogs open in 250ms and close in 150ms, side panels and toasts open in 350ms and close in 200ms or less, and accordions and chevrons take 250ms. The rules are in `docs/design-system/motion.md`.
 - Focus rings now show at once. They used to fade in over 160 to 200ms, and the Input halo used to grow.
 - Tokens: `--bh-duration-fast` is 150ms (was 160ms), `--bh-duration-moderate` is 250ms (was 280ms), `--bh-duration-slower` is 500ms (was 560ms), and `--bh-duration-accordion` follows `--bh-duration-moderate` (was 200ms). `--bh-sidebar-motion-duration` and `--bh-sidebar-motion-easing` follow the shared scale.

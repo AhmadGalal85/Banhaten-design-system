@@ -67,7 +67,7 @@ type InputKindSpecificProps = InputModeRenderProps &
           | "leading-button"
           | "trailing-button"
       }
-    | { kind: "quantity" | "quantity-2" }
+    | { kind: "quantity" | "quantity-2" | "quantity-compact" }
   )
 
 type InputDynamicKindProps = { kind?: InputKind } & InputModeRenderProps
@@ -308,6 +308,14 @@ const inputStepperButton = cva(
   }
 )
 
+// Compact quantity: the number starts as wide as the buttons beside it and grows with its digits.
+// Browsers without field-sizing keep the starting width.
+const inputCompactValue: Record<InputSize, string> = {
+  sm: "w-[var(--bh-input-sm-height)] min-w-[var(--bh-input-sm-height)]",
+  md: "w-[var(--bh-input-md-height)] min-w-[var(--bh-input-md-height)]",
+  lg: "w-[var(--bh-input-lg-height)] min-w-[var(--bh-input-lg-height)]",
+}
+
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
   (
     {
@@ -378,7 +386,10 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const isInvalid = visualState === "error" && !isDisabled
     const isSemanticallyRequired = isRequired || Boolean(required)
     const isTagInput = kind === "tags" || kind === "inline-tags"
-    const isQuantity = kind === "quantity" || kind === "quantity-2"
+    const isQuantity = isQuantityKind(kind)
+    const isCompactQuantity = kind === "quantity-compact"
+    // quantity-2 stacks its arrows at the end, so its number starts at the edge like any other value.
+    const isCenteredQuantity = isQuantity && kind !== "quantity-2"
     const selectedLabel = label
     const selectedOptionalText = optionalText
     const inferredPlaceholder = getInputPlaceholder({
@@ -513,7 +524,12 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         data-state={visualState}
         data-variant={variant}
         dir={resolvedDir}
-        className={cn(inputRoot(), className)}
+        className={cn(
+          inputRoot(),
+          // The compact field hugs its content instead of filling the container.
+          isCompactQuantity && "w-fit [contain:none]",
+          className
+        )}
       >
         {shouldRenderLabel ? (
           <InputLabel
@@ -547,6 +563,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                 state: visualState,
                 variant,
               }),
+              isCompactQuantity && "w-fit max-w-full",
               surfaceClassName
             )}
             onClick={focusInput}
@@ -559,7 +576,10 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                 inputContent({ size: resolvedSize }),
                 kind === "shortcut" &&
                   resolvedSize === "md" &&
-                  "px-[var(--bh-input-sm-padding-x)]"
+                  "px-[var(--bh-input-sm-padding-x)]",
+                // The value inset would push a centered number off center.
+                isCenteredQuantity && "[&>[data-slot=input-control]:first-child]:ps-0",
+                isCompactQuantity && "px-0"
               )}
             >
               {shouldShowLeadingIcon ? (
@@ -593,7 +613,12 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                 {...valueProps}
                 className={cn(
                   inputControl(),
+                  isCenteredQuantity && "text-center tabular-nums",
                   isQuantity && "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none",
+                  isCompactQuantity && [
+                    "flex-none supports-[field-sizing:content]:w-auto supports-[field-sizing:content]:[field-sizing:content]",
+                    inputCompactValue[resolvedSize],
+                  ],
                   controlClassName
                 )}
                 {...props}
@@ -962,11 +987,15 @@ function InputSegment({
   )
 }
 
+// divided: a line between the button and the value. plain: no line. stacked: one half of the arrow column.
+type InputStepperLayout = "divided" | "plain" | "stacked"
+
 function InputStepperButton({
   buttonProps,
   children,
   disabled,
   label,
+  layout,
   onStep,
   side,
   size,
@@ -975,6 +1004,7 @@ function InputStepperButton({
   children: React.ReactNode
   disabled: boolean
   label: string
+  layout: InputStepperLayout
   onStep: () => void
   side: "leading" | "trailing"
   size: InputSize
@@ -988,9 +1018,10 @@ function InputStepperButton({
       disabled={disabled || buttonProps?.disabled}
       type="button"
       className={cn(
-        inputStepperButton({ side }),
+        inputStepperButton({ side: layout === "divided" ? side : null }),
         size === "sm" && "w-[var(--bh-input-sm-height)]",
         size === "lg" && "w-[var(--bh-input-lg-height)]",
+        layout === "stacked" && "h-auto min-h-0 w-full flex-1",
         buttonProps?.className
       )}
       onClick={(event) => {
@@ -1023,13 +1054,52 @@ function renderInputSegment({
   buttonLabel, buttonProps, decreaseButtonProps, increaseButtonProps,
   disabled, kind, leadingAddon, onStep, quantityLabel, readOnly, side, size, trailingAddon,
 }: InputSegmentRenderContext) {
-  if (kind === "quantity" || kind === "quantity-2") {
+  if (kind === "quantity-2") {
+    if (side === "leading") return null
+    const stepperProps = { disabled: disabled || readOnly, layout: "stacked", side, size } as const
+    return (
+      <span
+        data-slot="input-stepper"
+        className={cn(
+          "flex h-full w-[var(--bh-space-6xl-32)] shrink-0 flex-col border-s border-[var(--bh-border-input)]",
+          stepperProps.disabled && "border-[var(--bh-border-disabled)]"
+        )}
+      >
+        <InputStepperButton
+          {...stepperProps}
+          buttonProps={increaseButtonProps}
+          label={formatStepperLabel("Increase", quantityLabel)}
+          onStep={() => onStep(1)}
+        >
+          <ArrowUpIcon />
+        </InputStepperButton>
+        <span
+          aria-hidden="true"
+          className={cn(
+            "h-0 border-t border-[var(--bh-border-input)]",
+            stepperProps.disabled && "border-[var(--bh-border-disabled)]"
+          )}
+        />
+        <InputStepperButton
+          {...stepperProps}
+          buttonProps={decreaseButtonProps}
+          label={formatStepperLabel("Decrease", quantityLabel)}
+          onStep={() => onStep(-1)}
+        >
+          <ArrowDownIcon />
+        </InputStepperButton>
+      </span>
+    )
+  }
+
+  if (isQuantityKind(kind)) {
     const isDecrease = side === "leading"
     return (
       <InputStepperButton
         buttonProps={isDecrease ? decreaseButtonProps : increaseButtonProps}
         disabled={disabled || readOnly}
         label={formatStepperLabel(isDecrease ? "Decrease" : "Increase", quantityLabel)}
+        layout={kind === "quantity-compact" ? "plain" : "divided"}
         onStep={() => onStep(isDecrease ? -1 : 1)}
         side={side}
         size={size}
@@ -1087,6 +1157,26 @@ function ChevronIcon() {
   )
 }
 
+function ArrowUpIcon() {
+  return (
+    <KeyboardArrowUpIcon
+      aria-hidden="true"
+      className="size-[var(--bh-input-stepper-icon-size)]"
+      focusable="false"
+    />
+  )
+}
+
+function ArrowDownIcon() {
+  return (
+    <KeyboardArrowDownIcon
+      aria-hidden="true"
+      className="size-[var(--bh-input-stepper-icon-size)]"
+      focusable="false"
+    />
+  )
+}
+
 function MinusIcon() {
   return (
     <RemoveIcon
@@ -1105,6 +1195,10 @@ function PlusIcon() {
       focusable="false"
     />
   )
+}
+
+function isQuantityKind(kind: InputKind) {
+  return kind === "quantity" || kind === "quantity-2" || kind === "quantity-compact"
 }
 
 function shouldRenderLeadingIcon(kind: InputKind) {
@@ -1127,6 +1221,7 @@ function shouldRenderInfoIcon(kind: InputKind, hasInformationIcon: boolean) {
     "trailing-button",
     "quantity",
     "quantity-2",
+    "quantity-compact",
   ].includes(kind)
 }
 

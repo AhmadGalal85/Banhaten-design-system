@@ -84,6 +84,7 @@ export function InputDemo() {
         <Input {...demoInputProps} {...kindCopy.promo} kind="trailing-button" />
         <Input {...demoInputProps} {...kindCopy.guests} kind="quantity" state="filled" />
         <Input {...demoInputProps} {...kindCopy.guests} kind="quantity-2" state="filled" />
+        <Input {...demoInputProps} {...kindCopy.guests} kind="quantity-compact" state="filled" />
       </div>
 
       <div className="flex flex-wrap items-start gap-[var(--bh-space-5xl-24)]">

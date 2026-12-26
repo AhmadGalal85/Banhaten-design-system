@@ -4,7 +4,7 @@ import { expect, test, vi } from "vitest"
 
 import { Input, type InputProps } from "@/components/ui/input"
 
-test.each(["quantity", "quantity-2"] as const)("%s steps an uncontrolled value and emits native input changes", (kind) => {
+test.each(["quantity", "quantity-2", "quantity-compact"] as const)("%s steps an uncontrolled value and emits native input changes", (kind) => {
   const onChange = vi.fn()
   const onInput = vi.fn()
   const onSubmit = vi.fn((event: React.FormEvent) => event.preventDefault())
@@ -40,6 +40,32 @@ test.each(["quantity", "quantity-2"] as const)("%s steps an uncontrolled value a
   expect(onSubmit).not.toHaveBeenCalled()
   act(() => container.querySelector("form")!.reset())
   expect(input).toHaveValue(2)
+})
+
+test("plus and minus quantity kinds center the number, and compact hugs it without dividers", () => {
+  const { container, rerender } = render(<Input kind="quantity" aria-label="Items" defaultValue="2" />)
+  const surface = () => container.querySelector("[data-slot=input-surface]")!
+  expect(screen.getByRole("spinbutton")).toHaveClass("text-center")
+  expect(screen.getByRole("spinbutton")).not.toHaveClass("text-start")
+  expect(surface()).toHaveClass("w-full")
+  expect(screen.getByRole("button", { name: "Decrease" })).toHaveClass("border-e")
+  rerender(<Input kind="quantity-compact" aria-label="Items" defaultValue="2" />)
+  expect(screen.getByRole("spinbutton")).toHaveClass("text-center")
+  expect(surface()).toHaveClass("w-fit")
+  expect(surface()).not.toHaveClass("w-full")
+  expect(screen.getByRole("button", { name: "Decrease" })).not.toHaveClass("border-e")
+  expect(screen.getByRole("button", { name: "Increase" })).not.toHaveClass("border-s")
+})
+
+test("quantity-2 stacks the increase arrow over the decrease arrow and keeps the number at the start", () => {
+  const { container } = render(<Input kind="quantity-2" aria-label="Seats" quantityLabel="seats" defaultValue="2" />)
+  const stepper = container.querySelector("[data-slot=input-stepper]")!
+  expect(stepper.previousElementSibling).toHaveAttribute("data-slot", "input-content")
+  expect([...stepper.querySelectorAll("button")].map((button) => button.getAttribute("aria-label")))
+    .toEqual(["Increase seats", "Decrease seats"])
+  expect(screen.getAllByRole("button")).toHaveLength(2)
+  expect(screen.getByRole("spinbutton")).toHaveClass("text-start")
+  expect(screen.getByRole("spinbutton")).not.toHaveClass("text-center")
 })
 
 test("quantity buttons update a controlled value through onChange", () => {

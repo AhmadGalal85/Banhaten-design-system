@@ -47,7 +47,7 @@ Generated from `doDont` in the component's registry contract.
 
 | Prop | Type / values | Default | Notes |
 | --- | --- | --- | --- |
-| `kind` | `default`, `shortcut`, `add-on`, `inline-add-on`, `tags`, `inline-tags`, `trailing-dropdown`, `leading-dropdown`, `quantity`, `quantity-2`, `trailing-button`, `leading-button` | `default` | Selects the input composition. |
+| `kind` | `default`, `shortcut`, `add-on`, `inline-add-on`, `tags`, `inline-tags`, `trailing-dropdown`, `leading-dropdown`, `quantity`, `quantity-2`, `quantity-compact`, `trailing-button`, `leading-button` | `default` | Selects the input composition. |
 | `variant` | `default`, `soft` | `default` | Selects the input surface. Soft is a fill with no stroke or shadow; the error state adds the 1px danger stroke. InputOTP and Autocomplete soft follow the same rule. |
 | `size` | `sm` (32px), `md` (36px), `lg` (40px) | `md` | Selects the control height, on the same scale as Button. |
 | `state` | `default`, `filled`, `error`, `disabled` | `default` | Selects the visual state. |
@@ -91,6 +91,23 @@ const [quantity, setQuantity] = React.useState("1")
   value={query}
   onChange={(event) => setQuery(event.currentTarget.value)}
   buttonProps={{ onClick: () => runSearch(query) }}
+/>
+```
+
+`quantity` fills its container like any field, with the number centered between a
+minus and a plus button. `quantity-2` keeps the number at the start and stacks an
+up and a down arrow at the end. `quantity-compact` hugs its content for cart
+lines, table rows and settings rows: the number starts as wide as the buttons,
+grows with its digits, and has no dividers.
+
+```tsx
+<Input
+  kind="quantity-compact"
+  aria-label="Tickets"
+  quantityLabel="tickets"
+  min={1}
+  max={10}
+  defaultValue="2"
 />
 ```
 

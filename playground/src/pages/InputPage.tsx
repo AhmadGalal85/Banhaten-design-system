@@ -159,6 +159,30 @@ function QuantityExample() {
   )
 }
 
+function CompactQuantityExample() {
+  const [tickets, setTickets] = React.useState("2")
+
+  return (
+    <div className="flex w-full items-center justify-between gap-4">
+      <div className="grid">
+        <span className="text-sm font-medium text-[var(--bh-content-default)]">Workshop ticket</span>
+        <span className="text-sm text-[var(--bh-content-subtle)]">
+          EGP {Number(tickets || 0) * 150}
+        </span>
+      </div>
+      <Input
+        aria-label="Workshop tickets"
+        kind="quantity-compact"
+        max={10}
+        min={0}
+        onChange={(event) => setTickets(event.currentTarget.value)}
+        quantityLabel="workshop tickets"
+        value={tickets}
+      />
+    </div>
+  )
+}
+
 /* ------------------------------------------------------------------ */
 /* Examples, one per variation                                         */
 /* ------------------------------------------------------------------ */
@@ -594,6 +618,54 @@ return (
   </div>
 )`,
     children: <QuantityExample />,
+  },
+  {
+    id: "quantity-2",
+    title: "Quantity with arrows",
+    code: `<Input
+  defaultValue="12"
+  kind="quantity-2"
+  label="Seats per table"
+  max={20}
+  min={1}
+  quantityLabel="seats per table"
+/>`,
+    children: (
+      <Input
+        defaultValue="12"
+        kind="quantity-2"
+        label="Seats per table"
+        max={20}
+        min={1}
+        quantityLabel="seats per table"
+      />
+    ),
+  },
+  {
+    id: "quantity-compact",
+    title: "Compact quantity",
+    code: `const [tickets, setTickets] = React.useState("2")
+
+return (
+  <div className="flex w-full items-center justify-between gap-4">
+    <div className="grid">
+      <span className="text-sm font-medium text-[var(--bh-content-default)]">Workshop ticket</span>
+      <span className="text-sm text-[var(--bh-content-subtle)]">
+        EGP {Number(tickets || 0) * 150}
+      </span>
+    </div>
+    <Input
+      aria-label="Workshop tickets"
+      kind="quantity-compact"
+      max={10}
+      min={0}
+      onChange={(event) => setTickets(event.currentTarget.value)}
+      quantityLabel="workshop tickets"
+      value={tickets}
+    />
+  </div>
+)`,
+    children: <CompactQuantityExample />,
   },
   {
     id: "controlled",

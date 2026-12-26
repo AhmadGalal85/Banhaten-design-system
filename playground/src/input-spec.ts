@@ -12,6 +12,7 @@ export type InputKind =
   | "leading-dropdown"
   | "quantity"
   | "quantity-2"
+  | "quantity-compact"
   | "trailing-button"
   | "leading-button"
 export type InputDirection = "ltr" | "rtl"
@@ -59,6 +60,7 @@ export const inputKinds: {
   { id: "leading-dropdown", label: "Leading Dropdown" },
   { id: "quantity", label: "Quantity" },
   { id: "quantity-2", label: "Quantity 2" },
+  { id: "quantity-compact", label: "Quantity Compact" },
   { id: "trailing-button", label: "Trailing Button" },
   { id: "leading-button", label: "Leading Button" },
 ]
