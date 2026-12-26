@@ -1,11 +1,11 @@
 import * as React from "react"
 import {
-  Check as CheckIcon,
-  ContentCopy as CopyIcon,
-  DesktopWindows as WebIcon,
-  Mobile as MobileIcon,
-  TabletMac as TabletIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  CheckIcon,
+  ContentCopyIcon,
+  DesktopWindowsIcon,
+  MobileIcon,
+  TabletMacIcon,
+} from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/button-group"
@@ -17,8 +17,8 @@ import { ExampleCanvas, WhenVisible } from "./example-frame"
 import type { ExampleMeta } from "./types"
 
 const devices = [
-  { id: "web", label: "Web", icon: WebIcon },
-  { id: "tablet", label: "Tablet", icon: TabletIcon },
+  { id: "web", label: "Web", icon: DesktopWindowsIcon },
+  { id: "tablet", label: "Tablet", icon: TabletMacIcon },
   { id: "mobile", label: "Mobile", icon: MobileIcon },
 ] as const
 
@@ -194,7 +194,7 @@ function CopyCodeButton({ code, onBlocked }: { code: string; onBlocked: () => vo
         size="sm"
         variant="secondary"
       >
-        {state === "copied" ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
+        {state === "copied" ? <CheckIcon aria-hidden="true" /> : <ContentCopyIcon aria-hidden="true" />}
         <span aria-live="polite">{state === "copied" ? "Copied" : "Copy code"}</span>
       </Button>
       {state === "blocked" && (

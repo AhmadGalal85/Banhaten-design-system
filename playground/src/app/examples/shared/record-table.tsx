@@ -1,5 +1,5 @@
 import type * as React from "react"
-import { KeyboardArrowDown as ExpandRowIcon } from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { KeyboardArrowDownIcon } from "@/components/ui/icons"
 
 import { Checkbox } from "@/components/ui/checkbox"
 import { Table, type TableProps, type TableRowBase } from "@/components/ui/expanded/Table"
@@ -54,7 +54,7 @@ export function RecordTable<Row extends TableRowBase>({
                     <span className="bh-text-body-xs-regular text-[var(--bh-content-subtle)]">{caption}</span>
                   </span>
                   <span className="max-w-[40%] text-end bh-text-body-sm-medium">{value}</span>
-                  <ExpandRowIcon className="size-[18px] shrink-0 text-[var(--bh-content-muted)] group-open/record:rotate-180" />
+                  <KeyboardArrowDownIcon className="size-[18px] shrink-0 text-[var(--bh-content-muted)] group-open/record:rotate-180" />
                 </summary>
                 <dl className="mt-3 grid gap-2 rounded-lg bg-[var(--bh-bg-subtle)] p-3 bh-text-body-sm-regular">
                   {details.map(([label, content]) => (

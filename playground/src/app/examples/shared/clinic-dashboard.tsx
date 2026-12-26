@@ -1,16 +1,16 @@
 import * as React from "react"
 import {
-  Add as AddIcon,
-  ArrowOutward as ArrowOutwardIcon,
-  CalendarMonth as CalendarMonthIcon,
-  Download as DownloadIcon,
-  Group as GroupIcon,
-  InsertChart as InsertChartIcon,
-  Person as PersonIcon,
-  ReceiptLong as ReceiptLongIcon,
-  SouthEast as SouthEastIcon,
-  SpaceDashboard as SpaceDashboardIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  AddIcon,
+  ArrowOutwardIcon,
+  CalendarMonthIcon,
+  DownloadIcon,
+  GroupIcon,
+  InsertChartIcon,
+  PersonIcon,
+  ReceiptLongIcon,
+  SouthEastIcon,
+  SpaceDashboardIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

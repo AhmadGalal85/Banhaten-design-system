@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Menu as SettingsMenuIcon } from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { MenuIcon } from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 
@@ -16,7 +16,7 @@ export function SettingsMenu({ children }: { children: React.ReactNode }) {
         aria-expanded={open}
         onClick={() => setOpen(!open)}
       >
-        <SettingsMenuIcon />
+        <MenuIcon />
         Settings menu
       </Button>
       <div id={id} className={open ? "w-full @min-5xl/block:contents" : "hidden @min-5xl/block:contents"}>

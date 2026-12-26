@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Menu as MenuIcon } from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { MenuIcon } from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { SidebarProvider } from "@/components/ui/sidebar"

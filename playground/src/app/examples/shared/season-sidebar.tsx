@@ -1,13 +1,13 @@
 import {
-  Bolt as BoltIcon,
-  CalendarToday as CalendarTodayIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  ReceiptLong as ReceiptLongIcon,
-  Search as SearchIcon,
-  Settings as SettingsIcon,
-  Speed as SpeedIcon,
-  VitalSigns as VitalSignsIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  BoltIcon,
+  CalendarTodayIcon,
+  KeyboardArrowDownIcon,
+  ReceiptLongIcon,
+  SearchIcon,
+  SettingsIcon,
+  SpeedIcon,
+  VitalSignsIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

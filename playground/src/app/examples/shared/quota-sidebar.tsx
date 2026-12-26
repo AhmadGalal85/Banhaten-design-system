@@ -1,14 +1,14 @@
 import type * as React from "react"
 import {
-  Bolt as BoltIcon,
-  CheckCircle as CheckCircleIcon,
-  Eco as EcoIcon,
-  Home as HomeIcon,
-  Hub as HubIcon,
-  PartlyCloudyDay as PartlyCloudyDayIcon,
-  Schedule as ScheduleIcon,
-  Target as TargetIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  BoltIcon,
+  CheckCircleIcon,
+  EcoIcon,
+  HomeIcon,
+  HubIcon,
+  PartlyCloudyDayIcon,
+  ScheduleIcon,
+  TargetIcon,
+} from "@/components/ui/icons"
 
 import {
   SidebarBody,
