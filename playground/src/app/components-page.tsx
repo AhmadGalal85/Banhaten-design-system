@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Search } from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { SearchIcon } from "@/components/ui/icons"
 
 import { Input } from "@/components/ui/input"
 import { ComponentPageHeader } from "../playground/shared"
@@ -18,7 +18,7 @@ export function ComponentsPage() {
             type="search"
             aria-label="Search components"
             placeholder="Search components"
-            leadingIcon={<Search aria-hidden="true" />}
+            leadingIcon={<SearchIcon aria-hidden="true" />}
             hasLabel={false}
             hasHelperText={false}
             state={query ? "filled" : "default"}

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Search as SearchIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { SearchIcon } from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"

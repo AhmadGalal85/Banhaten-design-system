@@ -1,11 +1,11 @@
 import * as React from "react"
 import {
-  CheckCircle as CheckCircleIcon,
-  Pending as PendingIcon,
-  Search as SearchIcon,
-  TableRows as TableRowsIcon,
-  Warning as WarningIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  CheckCircleIcon,
+  PendingIcon,
+  SearchIcon,
+  TableRowsIcon,
+  WarningIcon,
+} from "@/components/ui/icons"
 
 import { Badge, type BadgeColor, type BadgeStyle } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
