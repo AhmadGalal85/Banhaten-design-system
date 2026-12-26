@@ -454,6 +454,10 @@
           "test": "styles the white and outlined variants and honors label and aria-label"
         },
         {
+          "file": "playground/src/test/hover-card.test.tsx",
+          "test": "keeps a button trigger at its size while it is pressed"
+        },
+        {
           "file": "playground/src/test/icon-geometry.test.tsx",
           "test": "keeps default button glyphs at 18px with a 20px margin box"
         },
@@ -464,6 +468,10 @@
         {
           "file": "playground/src/test/page-header-comfortable.test.tsx",
           "test": "exposes the Button variant so page actions can size primary and secondary Buttons"
+        },
+        {
+          "file": "playground/src/test/tooltip-press.test.tsx",
+          "test": "a button with a tooltip keeps its size while it is pressed"
         }
       ],
       "rtl": []
@@ -851,6 +859,10 @@
       "semantics": [
         {
           "file": "playground/src/test/hover-card.test.tsx",
+          "test": "keeps a button trigger at its size while it is pressed"
+        },
+        {
+          "file": "playground/src/test/hover-card.test.tsx",
           "test": "keeps controlled open state and onOpenChange working"
         },
         {
@@ -940,6 +952,10 @@
         },
         {
           "file": "playground/src/test/input-actions.test.tsx",
+          "test": "plus and minus quantity kinds center the number, and compact hugs it without dividers"
+        },
+        {
+          "file": "playground/src/test/input-actions.test.tsx",
           "test": "quantity button props support localized labels, refs, and cancellation in RTL"
         },
         {
@@ -949,6 +965,10 @@
         {
           "file": "playground/src/test/input-actions.test.tsx",
           "test": "quantity stepping respects decimal steps and bounds without redundant changes"
+        },
+        {
+          "file": "playground/src/test/input-actions.test.tsx",
+          "test": "quantity-2 stacks the increase arrow over the decrease arrow and keeps the number at the start"
         },
         {
           "file": "playground/src/test/input-clear.test.tsx",
@@ -1077,6 +1097,10 @@
         {
           "file": "playground/src/test/overlay-behavior.test.tsx",
           "test": "uses the canonical interactive menu for keyboard selection"
+        },
+        {
+          "file": "playground/src/test/overlay-layers.test.tsx",
+          "test": "lists in a Slideout follow its container, and MenuPortal keeps its own"
         }
       ],
       "semantics": [
@@ -1103,6 +1127,10 @@
         {
           "file": "playground/src/test/overlay-behavior.test.tsx",
           "test": "uses the canonical interactive menu for keyboard selection"
+        },
+        {
+          "file": "playground/src/test/overlay-layers.test.tsx",
+          "test": "lists in a Slideout follow its container, and MenuPortal keeps its own"
         }
       ],
       "rtl": []
@@ -1580,11 +1608,20 @@
       "rtl": []
     },
     "slideout": {
-      "keyboard": [],
+      "keyboard": [
+        {
+          "file": "playground/src/test/overlay-layers.test.tsx",
+          "test": "lists in a Slideout follow its container, and MenuPortal keeps its own"
+        }
+      ],
       "semantics": [
         {
           "file": "playground/src/test/component-smoke.test.tsx",
           "test": "opens Slideout as a named dialog whose header and footer actions are owned Buttons"
+        },
+        {
+          "file": "playground/src/test/overlay-layers.test.tsx",
+          "test": "lists in a Slideout follow its container, and MenuPortal keeps its own"
         }
       ],
       "rtl": []
@@ -2037,15 +2074,40 @@
       "rtl": []
     },
     "tooltip": {
-      "keyboard": [],
+      "keyboard": [
+        {
+          "file": "playground/e2e/tooltip-track-cursor.spec.ts",
+          "test": "keyboard focus places a cursor-following tooltip at the trigger"
+        }
+      ],
       "semantics": [
         {
           "file": "playground/e2e/tooltip-shortcut-direction.spec.ts",
           "test": "keeps a tooltip shortcut in physical order inside RTL content"
         },
         {
+          "file": "playground/e2e/tooltip-track-cursor.spec.ts",
+          "test": "${name} follows the cursor on its own axes only (${direction})"
+        },
+        {
+          "file": "playground/e2e/tooltip-track-cursor.spec.ts",
+          "test": "closes as soon as the cursor leaves the trigger"
+        },
+        {
+          "file": "playground/e2e/tooltip-track-cursor.spec.ts",
+          "test": "flips below the cursor and stays inside the screen"
+        },
+        {
+          "file": "playground/e2e/tooltip-track-cursor.spec.ts",
+          "test": "keyboard focus places a cursor-following tooltip at the trigger"
+        },
+        {
           "file": "playground/src/test/tooltip-popover-parts.test.tsx",
           "test": "large tooltip renders a decorative icon before the text"
+        },
+        {
+          "file": "playground/src/test/tooltip-press.test.tsx",
+          "test": "a button with a tooltip keeps its size while it is pressed"
         }
       ],
       "rtl": [

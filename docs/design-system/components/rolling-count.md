@@ -50,7 +50,7 @@ Primary registry example: `examples/rolling-count-demo.tsx`.
 
 ## Token Contract
 
-Glyphs use tabular figures and inherit the surrounding type scale and color. Each roll runs on the `--bh-duration-slow` foundation duration with `--bh-easing-standard`, and a digit returns to plain text when its roll transition ends.
+Glyphs use tabular figures and inherit the surrounding type scale and color. Each roll runs on the `--bh-duration-slow` foundation duration with `--bh-easing-emphasized`, and a digit returns to plain text when its roll transition ends.
 
 Covered source files: `components/rolling-count.tsx` and `components/rolling-count.css`.
 
@@ -99,5 +99,5 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `props.value` | `string; default null; Text to show; each changed character rolls up or down into place.` |
 | `props.aria-label` | `string; default null; What assistive technology reads instead of the value, for example 2 of 5 done.` |
 | `props.dir` | `"ltr" \| "rtl"; default "ltr"; Glyph order. Stays left-to-right by default so values like 2/5 keep their order inside RTL copy.` |
-| `tokens` | `--bh-duration-slow`, `--bh-easing-standard` |
+| `tokens` | `--bh-duration-slow`, `--bh-easing-emphasized` |
 <!-- registry-contract:end -->

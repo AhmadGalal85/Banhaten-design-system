@@ -81,7 +81,7 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 | --- | --- | --- |
 | Automated scan | Covered by CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
 | Keyboard | Tested, 1 test | `playground/src/test/hover-card.test.tsx` (1) |
-| Roles, names and states | Tested, 4 tests | `playground/src/test/hover-card.test.tsx` (4) |
+| Roles, names and states | Tested, 5 tests | `playground/src/test/hover-card.test.tsx` (5) |
 | Right to left | Covered by CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. |
 | Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
 <!-- accessibility-status:end -->
@@ -118,6 +118,10 @@ Open the live component page or run `npx banhaten docs hover-card` to inspect so
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
+### Next release
+
+- **Fixed:** **Hover Card**: clicking the trigger closes the card and it stays closed. It used to open again after the open delay, because the click also focused the trigger. Keyboard focus and taps still open it.
+
 ### 0.14.0 (2026-11-30)
 
 - **Added:** `HoverCard` has parts for a structured preview: `HoverCardHeader` (an Avatar, the heading and an optional Badge in one row), `HoverCardHeading`, `HoverCardTitle` (14/20 medium, like `PopoverTitle`), `HoverCardSubtitle` and `HoverCardDescription` (13/20 subtle), `HoverCardMeta` with `HoverCardMetaItem` (icon + text rows; the 16px icon is muted, one step quieter than its text) and `HoverCardFooter` for up to two small Link Buttons. `HoverCardContent` takes `size` (`sm` 224, `md` 288, the default, `lg` 384 or `auto`) and `showArrow` (Popover's arrow, off by default). The docs page shows a profile, a profile with Following and Followers as Attribute items, a link preview and a plan, with inline Link Button triggers.
@@ -139,5 +143,5 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `parts` | `HoverCard`, `HoverCardTrigger`, `HoverCardContent`, `HoverCardHeader`, `HoverCardHeading`, `HoverCardTitle`, `HoverCardSubtitle`, `HoverCardDescription`, `HoverCardMeta`, `HoverCardMetaItem`, `HoverCardFooter`, `HoverCardPortal` |
 | `registryDependencies` | None |
 | `features` | `hover preview`, `focus preview`, `open delay`, `close delay`, `sizes`, `optional arrow`, `structured parts` |
-| `tokens` | `--bh-border-width-default`, `--bh-content-default`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-font-family`, `--bh-popover-arrow-depth`, `--bh-popover-arrow-width`, `--bh-popover-bg`, `--bh-popover-lg-width`, `--bh-popover-max-width`, `--bh-popover-md-width`, `--bh-popover-offset-default`, `--bh-popover-padding`, `--bh-popover-radius`, `--bh-popover-sm-width`, `--bh-radius-sm-4`, `--bh-shadow-behind`, `--bh-space-3xl-16`, `--bh-space-sm-6`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-surface-ring`, `--bh-text-base-letter-spacing`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-xs-regular-font-size`, `--bh-text-body-xs-regular-font-weight`, `--bh-text-body-xs-regular-letter-spacing`, `--bh-text-body-xs-regular-line-height`, `--bh-z-popover`, `--elevation-component-focus-ring-sm`, `--elevation-popover-ring`, `--elevation-popover-shadow` |
+| `tokens` | `--bh-border-width-default`, `--bh-content-default`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-font-family`, `--bh-popover-arrow-depth`, `--bh-popover-arrow-width`, `--bh-popover-bg`, `--bh-popover-lg-width`, `--bh-popover-max-width`, `--bh-popover-md-width`, `--bh-popover-offset-default`, `--bh-popover-padding`, `--bh-popover-radius`, `--bh-popover-sm-width`, `--bh-radius-sm-4`, `--bh-shadow-behind`, `--bh-space-3xl-16`, `--bh-space-sm-6`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-surface-ring`, `--bh-text-base-letter-spacing`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-xs-regular-font-size`, `--bh-text-body-xs-regular-font-weight`, `--bh-text-body-xs-regular-letter-spacing`, `--bh-text-body-xs-regular-line-height`, `--bh-z-overlay`, `--elevation-component-focus-ring-sm`, `--elevation-popover-ring`, `--elevation-popover-shadow` |
 <!-- registry-contract:end -->

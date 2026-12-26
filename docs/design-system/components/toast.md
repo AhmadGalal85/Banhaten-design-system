@@ -124,6 +124,10 @@ Open the live component page or run `npx banhaten docs toast` to inspect source 
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
+### Next release
+
+- **Fixed:** **Toast**: the closing motion plays to the end. The toast used to be removed halfway through.
+
 ### 0.15.0 (2026-12-20)
 
 - **Fixed:** `Toaster` uses `messages={arabicToastMessages}` for the notification region and close button. RTL alone now leaves the close button in English.
@@ -154,5 +158,5 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `features` | `semantic shortcuts`, `action and cancel links`, `close button`, `loading and promise toasts`, `logical placement` |
 | `intents` | `default`, `success`, `danger`, `warning`, `info`, `loading` |
 | `sides` | `start`, `end` |
-| `tokens` | `--bh-bg-raised`, `--bh-content-danger-default`, `--bh-content-default`, `--bh-content-information-default`, `--bh-content-subtle`, `--bh-content-success-default`, `--bh-content-warning-default`, `--bh-font-family`, `--bh-icon-size-default`, `--bh-icon-slot-size-default`, `--bh-radius-2xl-12`, `--bh-space-3xl-16`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-surface-ring`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-width-sm-384`, `--elevation-05`, `--elevation-05-ring`, `--elevation-05-shadow`, `--elevation-component-focus-ring-md` |
+| `tokens` | `--bh-bg-raised`, `--bh-content-danger-default`, `--bh-content-default`, `--bh-content-information-default`, `--bh-content-subtle`, `--bh-content-success-default`, `--bh-content-warning-default`, `--bh-duration-fast`, `--bh-duration-slow`, `--bh-easing-emphasized`, `--bh-font-family`, `--bh-icon-size-default`, `--bh-icon-slot-size-default`, `--bh-radius-2xl-12`, `--bh-space-3xl-16`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-surface-ring`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-width-sm-384`, `--elevation-05`, `--elevation-05-ring`, `--elevation-05-shadow`, `--elevation-component-focus-ring-md` |
 <!-- registry-contract:end -->

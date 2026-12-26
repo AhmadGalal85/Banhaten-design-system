@@ -421,13 +421,14 @@
   --bh-sage-dark-900: #DDE8E2;
   --bh-sage-dark-950: #FAFCFB;
   --bh-scrubber-bg: var(--bh-bg-neutral-subtle);
-  --bh-scrubber-brand-handle-bg: var(--bh-border-brand-strong);
+  --bh-scrubber-brand-handle-bg: var(--bh-border-brand-subtle);
   --bh-scrubber-brand-handle-bg-active: var(--bh-content-brand-default);
+  --bh-scrubber-brand-handle-bg-hover: var(--bh-border-brand-strong);
   --bh-scrubber-brand-indicator-bg: var(--bh-bg-brand-subtle);
   --bh-scrubber-brand-indicator-bg-hover: var(--bh-bg-brand-soft);
   --bh-scrubber-content: var(--bh-content-subtle);
   --bh-scrubber-content-hover: var(--bh-content-default);
-  --bh-scrubber-handle-bg: var(--bh-content-muted);
+  --bh-scrubber-handle-bg: var(--bh-content-disabled);
   --bh-scrubber-handle-bg-active: var(--bh-content-default);
   --bh-scrubber-handle-bg-hover: var(--bh-content-subtle);
   --bh-scrubber-indicator-bg: var(--bh-bg-neutral-soft);
@@ -1072,15 +1073,18 @@
   --bh-date-trigger-icon-size: var(--bh-icon-size-default);
   --bh-date-trigger-icon-slot-size: var(--bh-icon-slot-size-default);
   --bh-date-trigger-width: var(--bh-width-3xs-256);
-  --bh-duration-accordion: 200ms;
+  --bh-duration-accordion: var(--bh-duration-moderate);
   --bh-duration-default: 200ms;
-  --bh-duration-fast: 160ms;
-  --bh-duration-moderate: 280ms;
+  --bh-duration-fast: 150ms;
+  --bh-duration-hover: 120ms;
+  --bh-duration-moderate: 250ms;
+  --bh-duration-press: 80ms;
   --bh-duration-reduced-motion: 0.01ms;
   --bh-duration-slow: 350ms;
-  --bh-duration-slower: 560ms;
+  --bh-duration-slower: 500ms;
   --bh-easing-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
   --bh-easing-out: ease-out;
+  --bh-easing-pop: cubic-bezier(0.34, 1.36, 0.64, 1);
   --bh-easing-standard: ease;
   --bh-empty-state-icon-stroke-width: 2;
   --bh-expanded-breakpoint-lg: var(--bh-breakpoint-lg-1024);
@@ -1226,7 +1230,7 @@
   --bh-menu-action-padding-x: var(--bh-space-sm-6);
   --bh-menu-badge-height: var(--bh-space-5xl-24);
   --bh-menu-badge-padding-x: var(--bh-space-md-8);
-  --bh-menu-divider-padding-y: var(--bh-space-xxs-2);
+  --bh-menu-divider-padding-y: var(--bh-space-sm-6);
   --bh-menu-gap: var(--bh-space-none);
   --bh-menu-icon-padding: var(--bh-space-xxs-2);
   --bh-menu-item-action-height: var(--bh-space-8xl-48);
@@ -1348,22 +1352,27 @@
   --bh-radius-sm-4: 4px;
   --bh-radius-xl-10: 10px;
   --bh-radius-xs-2: 2px;
+  --bh-scale-dialog: 0.96;
+  --bh-scale-popup: 0.97;
+  --bh-scale-popup-exit: 0.99;
+  --bh-scale-press: 0.97;
+  --bh-scale-press-icon: 0.95;
+  --bh-scale-tooltip: 0.98;
   --bh-scrubber-disabled-opacity: var(--bh-opacity-50);
-  --bh-scrubber-glide-duration: var(--bh-duration-moderate);
-  --bh-scrubber-glide-easing: cubic-bezier(0.22, 1.2, 0.36, 1);
-  --bh-scrubber-handle-dodge-opacity: var(--bh-opacity-10);
-  --bh-scrubber-handle-height: var(--bh-space-3xl-16);
-  --bh-scrubber-handle-height-active: var(--bh-space-4xl-20);
-  --bh-scrubber-handle-height-hover: 18px;
-  --bh-scrubber-handle-width: var(--bh-border-width-strong);
-  --bh-scrubber-handle-width-active: 3px;
+  --bh-scrubber-fill-min: 30px;
+  --bh-scrubber-glide-duration: var(--bh-slider-glide-duration);
+  --bh-scrubber-glide-easing: var(--bh-slider-glide-easing);
+  --bh-scrubber-handle-gap: var(--bh-space-md-8);
+  --bh-scrubber-handle-height: 14px;
+  --bh-scrubber-handle-width: 3px;
   --bh-scrubber-height-md: var(--bh-space-6xl-32);
   --bh-scrubber-height-sm: 28px;
-  --bh-scrubber-padding-x: var(--bh-space-lg-10);
+  --bh-scrubber-padding-x: var(--bh-space-3xl-16);
+  --bh-scrubber-press-grow: var(--bh-border-width-strong);
   --bh-scrubber-radius-md: var(--bh-radius-xl-10);
   --bh-scrubber-radius-sm: var(--bh-radius-lg-8);
   --bh-scrubber-tick-height: var(--bh-space-md-8);
-  --bh-scrubber-tick-width: var(--bh-border-width-default);
+  --bh-scrubber-tick-width: var(--bh-border-width-strong);
   --bh-scrubber-width: var(--bh-space-17xl-288);
   --bh-shimmer-text-duration: 2.25s;
   --bh-sidebar-active-guide-height: 15px;
@@ -1387,9 +1396,9 @@
   --bh-sidebar-level-2-indent-width: var(--bh-sidebar-icon-slot-size);
   --bh-sidebar-min-height: 900px;
   --bh-sidebar-motion-delay-content: 40ms;
-  --bh-sidebar-motion-duration: var(--bh-duration-default);
+  --bh-sidebar-motion-duration: var(--bh-duration-moderate);
   --bh-sidebar-motion-duration-content: var(--bh-duration-fast);
-  --bh-sidebar-motion-easing: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --bh-sidebar-motion-easing: var(--bh-easing-emphasized);
   --bh-sidebar-padding: var(--bh-space-lg-10);
   --bh-sidebar-rail-width: 16px;
   --bh-sidebar-section-gap: var(--bh-space-3xl-16);
@@ -1406,6 +1415,8 @@
   --bh-skeleton-duration: 1.4s;
   --bh-skeleton-shimmer-width: 62%;
   --bh-skeleton-width: 100%;
+  --bh-slider-glide-duration: var(--bh-duration-default);
+  --bh-slider-glide-easing: cubic-bezier(0.18, 0.5, 0.45, 1);
   --bh-slider-indicator-gap: var(--bh-space-md-8);
   --bh-slider-thumb-radius: var(--bh-radius-full);
   --bh-slider-thumb-ring-width-lg: 9px;
@@ -2983,7 +2994,7 @@
 @theme inline {
   --font-sans: var(--bh-font-family);
   --default-border-width: var(--bh-border-width-default);
-  --default-transition-duration: var(--bh-duration-default);
+  --default-transition-duration: var(--bh-duration-state, var(--bh-duration-default));
   --default-transition-timing-function: var(--bh-easing-standard);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -3017,19 +3028,31 @@
 @custom-variant rtl (&:where([dir="rtl"], [dir="rtl"] *));
 @custom-variant ltr (&:where([dir="ltr"], [dir="ltr"] *));
 
+/* Motion. The rules behind these classes are in docs/design-system/motion.md. */
+
+/* State colors answer the pointer quickly and let go softly. Transition utilities without a duration read
+ * --bh-duration-state: the hover speed while the pointer is on a control, the default once it leaves. */
+@layer base {
+  @media (hover: hover) {
+    :where(a, button, label, summary, [role="button"]):hover {
+      --bh-duration-state: var(--bh-duration-hover);
+    }
+  }
+}
+
 /* Radix keeps a closing surface mounted until its exit animation ends.
  * Leave no transform on the resting surface so text stays sharp. */
 @keyframes bh-surface-in {
   from {
     opacity: 0;
-    transform: translate(var(--bh-enter-x, 0), var(--bh-enter-y, 0)) scale(0.96);
+    transform: scale(var(--bh-surface-scale-in));
   }
 }
 
 @keyframes bh-surface-out {
   to {
     opacity: 0;
-    transform: scale(0.96);
+    transform: scale(var(--bh-surface-scale-out));
   }
 }
 
@@ -3049,37 +3072,158 @@
   to { translate: var(--bh-slideout-offset); }
 }
 
+@keyframes bh-page-in {
+  from {
+    opacity: 0;
+    translate: var(--bh-page-offset) 0;
+  }
+}
+
+@keyframes bh-page-out {
+  to {
+    opacity: 0;
+    translate: var(--bh-page-offset) 0;
+  }
+}
+
 @layer components {
+  /* Buttons: colors follow the pointer, and the button gives slightly while it is held. Focus rings, borders and
+   * the disabled look are not listed, so they change at once. Set --bh-press-scale-current to 1 to opt out. */
+  .bh-press {
+    transition:
+      background-color var(--bh-duration-state, var(--bh-duration-default)) var(--bh-easing-standard),
+      color var(--bh-duration-state, var(--bh-duration-default)) var(--bh-easing-standard),
+      opacity var(--bh-duration-state, var(--bh-duration-default)) var(--bh-easing-standard),
+      scale var(--bh-duration-fast) var(--bh-easing-emphasized);
+  }
+
+  .bh-press:is(:disabled, [aria-disabled="true"]) {
+    transition: none;
+  }
+
+  /* A mark that is drawn when its control turns on and leaves faster than it came. It stays mounted, so a control
+   * that starts checked is simply checked, and a quick second click reverses from wherever the mark is. */
+  .bh-check-motion {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+    transition:
+      clip-path 0s var(--bh-duration-press),
+      opacity var(--bh-duration-press) var(--bh-easing-out);
+  }
+
+  .bh-check-motion[data-checked="true"],
+  [data-state="checked"] > .bh-check-motion[data-mark="check"],
+  [data-state="indeterminate"] > .bh-check-motion[data-mark="indeterminate"] {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transition:
+      clip-path var(--bh-duration-moderate) var(--bh-easing-emphasized),
+      opacity var(--bh-duration-press) var(--bh-easing-out);
+  }
+
+  /* The selected look on its way from one tab, segment or page to the next (use-sliding-indicator). The item under
+   * it holds its own back until it lands. */
+  .bh-sliding-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    box-sizing: border-box;
+    pointer-events: none;
+    transition-property: translate, width, height;
+    transition-duration: var(--bh-duration-moderate);
+    transition-timing-function: var(--bh-easing-emphasized);
+  }
+
+  [data-indicator-moving] {
+    background-color: transparent !important;
+  }
+
+  [data-indicator-moving="surface"] {
+    border-color: transparent !important;
+    box-shadow: none !important;
+    outline-color: transparent !important;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
-    .bh-popup-motion {
-      transform-origin: var(--radix-popper-transform-origin, center top);
-      --bh-enter-x: 0;
-      --bh-enter-y: 0;
+    /* A trigger that opens a menu keeps its size, because the menu is placed against it. */
+    .bh-press:active:not(:disabled, [aria-disabled="true"], [aria-haspopup="menu"], [aria-haspopup="listbox"], [data-press="still"]) {
+      scale: var(--bh-press-scale-current, var(--bh-scale-press));
+      transition-duration: var(--bh-duration-hover), var(--bh-duration-hover), var(--bh-duration-hover), var(--bh-duration-press);
     }
 
-    .bh-popup-motion[data-side="bottom"] { --bh-enter-y: calc(-1 * var(--bh-space-xs-4)); }
-    .bh-popup-motion[data-side="top"] { --bh-enter-y: var(--bh-space-xs-4); }
-    .bh-popup-motion[data-side="right"] { --bh-enter-x: calc(-1 * var(--bh-space-xs-4)); }
-    .bh-popup-motion[data-side="left"] { --bh-enter-x: var(--bh-space-xs-4); }
+    /* Anchored surfaces grow from their trigger, and close faster and quieter than they open. */
+    .bh-popup-motion {
+      --bh-surface-scale-in: var(--bh-scale-popup);
+      --bh-surface-scale-out: var(--bh-scale-popup-exit);
+      transform-origin: var(--radix-popper-transform-origin, center top);
+    }
 
-    .bh-popup-motion:is([data-state="open"], [data-state="delayed-open"], [data-state="instant-open"]) {
-      animation: bh-surface-in var(--bh-duration-fast) var(--bh-easing-out);
+    .bh-popup-motion[data-state="open"] {
+      animation: bh-surface-in var(--bh-duration-moderate) var(--bh-easing-emphasized);
+    }
+
+    .bh-dialog-motion {
+      --bh-surface-scale-in: var(--bh-scale-dialog);
+      --bh-surface-scale-out: var(--bh-scale-dialog);
     }
 
     .bh-dialog-motion[data-state="open"] {
-      animation: bh-surface-in var(--bh-duration-default) var(--bh-easing-out);
+      animation: bh-surface-in var(--bh-duration-moderate) var(--bh-easing-emphasized);
     }
 
     :is(.bh-popup-motion, .bh-dialog-motion)[data-state="closed"] {
-      animation: bh-surface-out var(--bh-duration-fast) var(--bh-easing-standard);
+      animation: bh-surface-out var(--bh-duration-fast) var(--bh-easing-emphasized);
+    }
+
+    /* Tooltips appear after a short wait, leave at once, and do not replay while the pointer moves along a row of
+     * triggers (Radix marks those instant-open). */
+    .bh-tooltip-motion {
+      --bh-surface-scale-in: var(--bh-scale-tooltip);
+      --bh-surface-scale-out: 1;
+      transform-origin: var(--radix-popper-transform-origin, center top);
+    }
+
+    .bh-tooltip-motion[data-state="delayed-open"] {
+      animation: bh-surface-in var(--bh-duration-fast) var(--bh-easing-out);
+    }
+
+    .bh-tooltip-motion[data-state="closed"] {
+      animation: bh-surface-out var(--bh-duration-press) var(--bh-easing-out);
     }
 
     .bh-backdrop-motion[data-state="open"] {
-      animation: bh-backdrop-in var(--bh-duration-default) var(--bh-easing-out);
+      animation: bh-backdrop-in var(--bh-duration-moderate) var(--bh-easing-emphasized);
     }
 
     .bh-backdrop-motion[data-state="closed"] {
-      animation: bh-backdrop-out var(--bh-duration-fast) var(--bh-easing-standard);
+      animation: bh-backdrop-out var(--bh-duration-fast) var(--bh-easing-emphasized);
+    }
+
+    /* Content that replaces other content in the same place: a menu panel, a calendar month. It moves a few pixels
+     * the way the person went. */
+    .bh-page-motion {
+      --bh-page-travel: var(--bh-space-md-8);
+    }
+
+    .bh-page-motion:dir(rtl) {
+      --bh-page-travel: calc(-1 * var(--bh-space-md-8));
+    }
+
+    .bh-page-motion:is([data-motion="from-end"], [data-motion="to-end"]) {
+      --bh-page-offset: var(--bh-page-travel);
+    }
+
+    .bh-page-motion:is([data-motion="from-start"], [data-motion="to-start"]) {
+      --bh-page-offset: calc(-1 * var(--bh-page-travel));
+    }
+
+    .bh-page-motion[data-motion^="from-"] {
+      animation: bh-page-in var(--bh-duration-moderate) var(--bh-easing-emphasized);
+    }
+
+    .bh-page-motion[data-motion^="to-"] {
+      animation: bh-page-out var(--bh-duration-fast) var(--bh-easing-emphasized);
     }
 
     /* Include the floating panel's gutter when moving it off screen. */
@@ -3099,11 +3243,11 @@
     .bh-slideout-bottom { --bh-slideout-offset: 0 var(--bh-slideout-travel); }
 
     .bh-slideout-motion[data-state="open"] {
-      animation: bh-slideout-in var(--bh-duration-moderate) var(--bh-easing-emphasized);
+      animation: bh-slideout-in var(--bh-duration-slow) var(--bh-easing-emphasized);
     }
 
     .bh-slideout-motion[data-state="closed"] {
-      animation: bh-slideout-out var(--bh-duration-default) var(--bh-easing-standard);
+      animation: bh-slideout-out var(--bh-duration-default) var(--bh-easing-emphasized);
     }
   }
 }
@@ -3247,13 +3391,13 @@
  * before painting and the jagged edges return.
  *
  * Use only on fixed, centered flex slots. Zoom enlarges the layout box, so
- * applying this to inline icons would change spacing. Match the Material
- * Symbols SVG signature to leave spinners, logos and custom drawings alone.
+ * applying this to inline icons would change spacing. It matches
+ * Banhaten icons only, to leave spinners, logos and custom drawings alone.
  */
 @layer base {
   @media screen and (max-resolution: 2dppx) {
     @supports (zoom: 2) {
-      .bh-smooth-icon > :where(svg[viewBox="0 -960 960 960"][fill="currentColor"]:only-child) {
+      .bh-smooth-icon > :where(svg[data-bh-icon]:only-child) {
         flex-shrink: 0;
         zoom: 2;
         transform: scale(0.5);

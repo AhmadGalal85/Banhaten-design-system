@@ -136,7 +136,11 @@ This component relies on `@radix-ui/react-slot` for its base accessibility behav
 <!-- recent-changes:start -->
 ## Recent changes
 
-Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 7; the [changelog](../../../CHANGELOG.md) has the rest.
+
+### Next release
+
+- **Changed:** **Button Group**: the selected background slides to the new item.
 
 ### 0.14.0 (2026-11-30)
 
@@ -148,10 +152,6 @@ Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../..
 - **Changed:** **Button Group**: items fit their content (`itemWidth` now defaults to `"content"`), and the fill is `--bh-interactive-secondary-default`.
 - **Fixed:** Button Group keeps the dividers on both sides of the selected item, as the Figma Button Group Item 1.2 does. The 0.8.0 change that hid them is reverted for ButtonGroup, ToggleGroup and SegmentedControl.
 - **Migration:** Button Group items and Social Buttons get narrower. Pass `itemWidth="fixed"` or a width class to keep the old widths.
-
-### 0.8.0 (2026-11-08)
-
-- **Fixed:** Button Group hides the dividers on both sides of the selected item.
 <!-- recent-changes:end -->
 
 <!-- registry-contract:start -->

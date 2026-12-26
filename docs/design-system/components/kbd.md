@@ -97,6 +97,10 @@ Open the live component page or run `npx banhaten docs kbd` to inspect source fi
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
+### Next release
+
+- **Fixed:** **Kbd**, **Shortcut**, **Command**, **Menu**, **Context Menu**, **Menubar**, **Tooltip** and **Sidebar** draw ⌘ ⇧ ⌥ ⌃ ↵ ⌫ with Banhaten icons. As text they came from whichever font the system fell back to. Keep writing them as text; the new `ShortcutKeys` from `kbd` does the same in your own elements.
+
 ### 0.15.0 (2026-12-20)
 
 - **Migration:** `Kbd` still accepts its deprecated size option and ignores it. The deprecated shortcut style export is retained. Use `kbdVariants` for new code.
@@ -121,13 +125,13 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | --- | --- |
 | `lifecycle` | `stable` |
 | `since` | `0.1.3` |
-| `supportedExports` | `components/kbd.tsx: Kbd, KbdGroup, KbdShortcut, Shortcut, kbdVariants, shortcutVariants` |
-| `parts` | `Kbd`, `KbdGroup`, `KbdShortcut`, `Shortcut` |
+| `supportedExports` | `components/kbd.tsx: Kbd, KbdGroup, KbdShortcut, Shortcut, ShortcutKeys, kbdVariants, shortcutVariants` |
+| `parts` | `Kbd`, `KbdGroup`, `KbdShortcut`, `Shortcut`, `ShortcutKeys` |
 | `registryDependencies` | None |
 | `props.dir` | `"ltr" \| "rtl" \| "auto"; default "ltr"; Keeps physical key and modifier order stable inside RTL interfaces. Override only for localized non-shortcut key names.` |
 | `props.keys` | `readonly string[]; default null; Used by KbdShortcut and Shortcut. Use Mod for the platform primary modifier; KbdShortcut separates keys while Shortcut combines them.` |
 | `props.platform` | `"auto" \| "mac" \| "windows" \| "linux"; default "auto"; Resolves Mod to Command on Apple platforms and Control elsewhere.` |
 | `props.disabled` | `boolean; default false; Uses disabled surface and content tokens and sets aria-disabled, for shortcuts of unavailable actions.` |
 | `props.size` | `"sm" \| "md"; default null; Deprecated and ignored: Kbd has one size, 20px. Kept for compatibility.` |
-| `tokens` | `--bh-content-disabled`, `--bh-content-subtle`, `--bh-font-family`, `--bh-interactive-soft-default`, `--bh-interactive-soft-disabled`, `--bh-radius-md-6`, `--bh-space-4xl-20`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-text-body-2xs-medium-font-size`, `--bh-text-body-2xs-medium-font-weight`, `--bh-text-body-2xs-medium-letter-spacing`, `--bh-text-body-2xs-medium-line-height`, `--bh-tooltip-fg` |
+| `tokens` | `--bh-content-disabled`, `--bh-content-subtle`, `--bh-font-family`, `--bh-interactive-soft-default`, `--bh-interactive-soft-disabled`, `--bh-radius-md-6`, `--bh-space-4xl-20`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-text-body-2xs-medium-font-size`, `--bh-text-body-2xs-medium-font-weight`, `--bh-text-body-2xs-medium-letter-spacing`, `--bh-text-body-2xs-medium-line-height`, `--bh-tooltip-fg` |
 <!-- registry-contract:end -->

@@ -127,7 +127,11 @@ Open the live component page or run `npx banhaten docs tabs` to inspect source f
 <!-- recent-changes:start -->
 ## Recent changes
 
-Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 7; the [changelog](../../../CHANGELOG.md) has the rest.
+Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 8; the [changelog](../../../CHANGELOG.md) has the rest.
+
+### Next release
+
+- **Changed:** **Tabs**: the selected tab slides to the new one.
 
 ### 0.15.1 (2026-12-22)
 
@@ -145,9 +149,6 @@ Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 
 ### 0.12.0 (2026-11-17)
 
 - **Added:** Tabs `variant="pill"` and `"brand-pill"`.
-- **Changed:** **Tabs**:
-  - Segment and rounded tabs are 4px shorter at sm (36/32) and xs (32/28).
-  - The underline divider sits inside the 56/48px row.
 <!-- recent-changes:end -->
 
 <!-- registry-contract:start -->
@@ -165,6 +166,6 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `registryDependencies` | None |
 | `features` | `Radix keyboard behavior`, `controlled active index`, `controlled value`, `optional panels`, `content-hug tabs`, `content-safe full-width tabs`, `horizontal overflow without label overlap`, `comfortable view-navigation size: 48px underline tabs 8px apart, inset indicator, no divider`, `pill style (Figma Tab Item Grey bill): trackless radius-8 chips with a 1px inside outline when active` |
 | `sizes` | `sm`, `md`, `lg`, `comfortable` |
-| `tokens` | `--bh-bg-default`, `--bh-bg-neutral-subtle`, `--bh-border-default`, `--bh-border-focus`, `--bh-border-strong`, `--bh-border-width-default`, `--bh-content-brand-default`, `--bh-content-default`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-duration-fast`, `--bh-easing-standard`, `--bh-focus-ring-width`, `--bh-font-family`, `--bh-font-weight-medium`, `--bh-interactive-ghost-hover`, `--bh-opacity-60`, `--bh-radius-full`, `--bh-radius-lg-8`, `--bh-radius-md-6`, `--bh-space-3xl-16`, `--bh-space-4xl-20`, `--bh-space-5xl-24`, `--bh-space-6xl-32`, `--bh-space-7xl-40`, `--bh-space-8xl-48`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-sm-6`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-space-xxxs-1`, `--bh-surface-bg`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--elevation-button-soft`, `--elevation-component-focus-outline-halo`, `--elevation-component-focus-ring-inset` |
+| `tokens` | `--bh-bg-default`, `--bh-bg-neutral-subtle`, `--bh-border-default`, `--bh-border-focus`, `--bh-border-strong`, `--bh-border-width-default`, `--bh-content-brand-default`, `--bh-content-default`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-duration-default`, `--bh-duration-state`, `--bh-easing-standard`, `--bh-focus-ring-width`, `--bh-font-family`, `--bh-font-weight-medium`, `--bh-interactive-ghost-hover`, `--bh-opacity-60`, `--bh-radius-full`, `--bh-radius-lg-8`, `--bh-radius-md-6`, `--bh-space-3xl-16`, `--bh-space-4xl-20`, `--bh-space-5xl-24`, `--bh-space-6xl-32`, `--bh-space-7xl-40`, `--bh-space-8xl-48`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-sm-6`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-space-xxxs-1`, `--bh-surface-bg`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--elevation-button-soft`, `--elevation-component-focus-outline-halo`, `--elevation-component-focus-ring-inset` |
 | `variants` | `underline`, `segment`, `rounded`, `pill` |
 <!-- registry-contract:end -->

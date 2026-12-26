@@ -140,6 +140,10 @@ Keep visible labels, focus feedback, status text and live regions. Offer an acce
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
+### Next release
+
+- **Changed:** **Sounds** now have softer taps and gentler notification tones. Slider ticks are shorter and vary with position. Repeated backspaces have the same slight pitch variation as typing.
+
 ### 0.15.0 (2026-12-20)
 
 - **Added:** `SoundProvider` (beta) adds 21 original Web Audio cues for controls, typing, navigation and notifications. Sound is off by default. Try the controls in Foundation → Sounds, adjust the mix or mute individual cues.

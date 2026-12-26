@@ -150,7 +150,7 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 | --- | --- | --- |
 | Automated scan | Covered by CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
 | Keyboard | Tested, 1 test | `playground/src/test/input-actions.test.tsx` (1) |
-| Roles, names and states | Tested, 16 tests | `playground/e2e/input-required.spec.ts` (1), `playground/src/test/component-smoke.test.tsx` (2), `playground/src/test/input-actions.test.tsx` (5), `playground/src/test/input-clear.test.tsx` (4), `playground/src/test/input-inset.test.tsx` (1), `playground/src/test/input-label-info.test.tsx` (1), `playground/src/test/input-required.test.tsx` (1), `playground/src/test/sounds.test.tsx` (1) |
+| Roles, names and states | Tested, 18 tests | `playground/e2e/input-required.spec.ts` (1), `playground/src/test/component-smoke.test.tsx` (2), `playground/src/test/input-actions.test.tsx` (7), `playground/src/test/input-clear.test.tsx` (4), `playground/src/test/input-inset.test.tsx` (1), `playground/src/test/input-label-info.test.tsx` (1), `playground/src/test/input-required.test.tsx` (1), `playground/src/test/sounds.test.tsx` (1) |
 | Right to left | Covered by CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. Plus `playground/src/test/input-actions.test.tsx` (1). |
 | Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
 <!-- accessibility-status:end -->
@@ -181,27 +181,19 @@ Open the live component page or run `npx banhaten docs input` to inspect source 
 <!-- recent-changes:start -->
 ## Recent changes
 
-Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 10; the [changelog](../../../CHANGELOG.md) has the rest.
+Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 13; the [changelog](../../../CHANGELOG.md) has the rest.
+
+### Next release
+
+- **Added:** **Input**: `kind="quantity-compact"` is a small quantity stepper for cart lines, table rows and settings rows. It hugs its content, has no dividers, and the number grows with its digits. It comes in the same three sizes as the other kinds.
+- **Changed:** **Input**: the number in the `quantity` kind is now centered between the buttons, with equal-width digits. It used to start at the leading edge. Pass `controlClassName="text-start"` to keep the old alignment.
+- **Changed:** **Input**: `kind="quantity-2"` now stacks an up and a down arrow at the end of the field, matching Quantity 2 in the Figma library. It used to draw the same minus and plus buttons as `quantity`; use `quantity` to keep them.
 
 ### 0.14.0 (2026-11-30)
 
 - **Added:** `Input` has a clear (×) button for search fields. With `type="search"` it appears at the end of the field as soon as there is a value, and clicking it empties the field, fires `onChange` with an empty value (so controlled fields update), returns focus to the field and calls the new `onClear`. Turn it off with `clearable={false}`, turn it on for any other Input with `clearable`, and rename it with `clearButtonLabel` (default "Clear"). It is hidden while the field is disabled or read-only.
 - **Fixed:** `Input` ends text that does not fit in "…" instead of cutting it mid-letter, for both the placeholder and a value that is not being edited. With `type="search"` it also hides the browser's own clear button (a blue × in Chrome) and search decoration, so a search field looks like every other Input; Escape still clears the value.
 - **Fixed:** `Input` and `InputOTP` draw their 1px outline and focus line as a real border, so the line is the same width all the way round at 125%, 150% and 175% screen scaling. It was an inset box-shadow, which browsers do not snap to device pixels: at 150% each side was a dark and a grey pixel, and the line thinned out on the rounded corners. It looks the same at 100% and 200%. The overlay shadow variables `--elevation-input-overlay`, `--elevation-input-focus-overlay` and `--elevation-input-disabled-overlay` are replaced by the line colours `--bh-input-rest-line`, `--bh-input-focus-line` and `--bh-input-soft-line`.
-
-### 0.13.0 (2026-11-19)
-
-- **Fixed:** `Input`, `Textarea`, `InputOTP`, `NativeSelect` and `Autocomplete` show `message` (or `helperText`) in the error state when no `errorMessage` is given, instead of an empty helper row.
-
-### 0.12.0 (2026-11-17)
-
-- **Added:** Input takes `hasLabelInformationIcon`.
-- **Changed:** **Input**:
-  - Add-ons use 12px padding (`--bh-input-addon-padding-x`) and 14/20 medium text.
-  - Button segment labels use the default text color, and leading icons are `content/subtle`.
-  - InputGroup inputs pad 12px at the start.
-  - Field rows have a 6px label gap.
-  - Native Select values start 12px in.
 <!-- recent-changes:end -->
 
 <!-- registry-contract:start -->
@@ -236,9 +228,9 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `props.shortcutKeys` | `readonly string[]; default "Mod,K"; Renders the shortcut kind as one compact platform-aware Shortcut chip. Use Mod for the primary modifier.` |
 | `props.shortcut` | `React.ReactNode; default null; Deprecated compact-chip content escape hatch. Prefer shortcutKeys for a structured platform-aware chord.` |
 | `densities` | `compact`, `default`, `comfortable` |
-| `kinds` | `default`, `shortcut`, `add-on`, `inline-add-on`, `tags`, `inline-tags`, `trailing-dropdown`, `leading-dropdown`, `quantity`, `quantity-2`, `trailing-button`, `leading-button` |
+| `kinds` | `default`, `shortcut`, `add-on`, `inline-add-on`, `tags`, `inline-tags`, `trailing-dropdown`, `leading-dropdown`, `quantity`, `quantity-2`, `quantity-compact`, `trailing-button`, `leading-button` |
 | `sizes` | `sm`, `md`, `lg` |
 | `states` | `default`, `filled`, `error`, `disabled` |
-| `tokens` | `--bh-border-danger-strong`, `--bh-border-default`, `--bh-border-disabled`, `--bh-border-focus`, `--bh-border-input`, `--bh-border-width-default`, `--bh-content-danger-default`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-control-md`, `--bh-focus-ring-width`, `--bh-input-addon-padding-x`, `--bh-input-border`, `--bh-input-chevron-size`, `--bh-input-content-gap`, `--bh-input-content-padding-x`, `--bh-input-focus-halo`, `--bh-input-focus-line`, `--bh-input-helper-gap`, `--bh-input-icon-size`, `--bh-input-icon-slot-size`, `--bh-input-info-icon-size`, `--bh-input-inline-gap`, `--bh-input-inline-tags-gap`, `--bh-input-label-gap`, `--bh-input-lg-height`, `--bh-input-lg-padding-x`, `--bh-input-md-height`, `--bh-input-radius`, `--bh-input-rest-line`, `--bh-input-segment-gap`, `--bh-input-segment-label-padding-x`, `--bh-input-segment-padding-x`, `--bh-input-sm-height`, `--bh-input-sm-padding-x`, `--bh-input-soft-line`, `--bh-input-stepper-icon-size`, `--bh-input-stepper-width`, `--bh-input-tag-height`, `--bh-input-tag-padding-x`, `--bh-input-value-inset`, `--bh-input-width`, `--bh-interactive-ghost-hover`, `--bh-interactive-input-default`, `--bh-interactive-input-disabled`, `--bh-interactive-input-soft`, `--bh-interactive-input-soft-disabled`, `--bh-interactive-secondary-default`, `--bh-interactive-secondary-disabled`, `--bh-interactive-secondary-hover`, `--bh-radius-full`, `--bh-space-3xl-16`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-text-body-xs-medium-font-size`, `--bh-text-body-xs-medium-font-weight`, `--bh-text-body-xs-medium-letter-spacing`, `--bh-text-body-xs-medium-line-height`, `--bh-text-body-xs-regular-font-size`, `--bh-text-body-xs-regular-font-weight`, `--bh-text-body-xs-regular-letter-spacing`, `--bh-text-body-xs-regular-line-height`, `--bh-z-raised`, `--elevation-component-default`, `--elevation-component-focus-ring-sm`, `--elevation-input`, `--elevation-input-focus-surface`, `--elevation-input-surface` |
+| `tokens` | `--bh-border-danger-strong`, `--bh-border-default`, `--bh-border-disabled`, `--bh-border-focus`, `--bh-border-input`, `--bh-border-width-default`, `--bh-content-danger-default`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-control-md`, `--bh-focus-ring-width`, `--bh-input-addon-padding-x`, `--bh-input-border`, `--bh-input-chevron-size`, `--bh-input-content-gap`, `--bh-input-content-padding-x`, `--bh-input-focus-halo`, `--bh-input-focus-line`, `--bh-input-helper-gap`, `--bh-input-icon-size`, `--bh-input-icon-slot-size`, `--bh-input-info-icon-size`, `--bh-input-inline-gap`, `--bh-input-inline-tags-gap`, `--bh-input-label-gap`, `--bh-input-lg-height`, `--bh-input-lg-padding-x`, `--bh-input-md-height`, `--bh-input-radius`, `--bh-input-rest-line`, `--bh-input-segment-gap`, `--bh-input-segment-label-padding-x`, `--bh-input-segment-padding-x`, `--bh-input-sm-height`, `--bh-input-sm-padding-x`, `--bh-input-soft-line`, `--bh-input-stepper-icon-size`, `--bh-input-stepper-width`, `--bh-input-tag-height`, `--bh-input-tag-padding-x`, `--bh-input-value-inset`, `--bh-input-width`, `--bh-interactive-ghost-hover`, `--bh-interactive-input-default`, `--bh-interactive-input-disabled`, `--bh-interactive-input-soft`, `--bh-interactive-input-soft-disabled`, `--bh-interactive-secondary-default`, `--bh-interactive-secondary-disabled`, `--bh-interactive-secondary-hover`, `--bh-press-scale-current`, `--bh-radius-full`, `--bh-scale-press-icon`, `--bh-space-3xl-16`, `--bh-space-6xl-32`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-text-body-xs-medium-font-size`, `--bh-text-body-xs-medium-font-weight`, `--bh-text-body-xs-medium-letter-spacing`, `--bh-text-body-xs-medium-line-height`, `--bh-text-body-xs-regular-font-size`, `--bh-text-body-xs-regular-font-weight`, `--bh-text-body-xs-regular-letter-spacing`, `--bh-text-body-xs-regular-line-height`, `--bh-z-raised`, `--elevation-component-default`, `--elevation-component-focus-ring-sm`, `--elevation-input`, `--elevation-input-focus-surface`, `--elevation-input-surface` |
 | `variants` | `default`, `soft` |
 <!-- registry-contract:end -->

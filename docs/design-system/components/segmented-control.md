@@ -106,6 +106,10 @@ Provide `aria-label` on every Segmented Control. Items expose pressed state thro
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
+### Next release
+
+- **Changed:** **Segmented Control**: the selected background slides to the new item.
+
 ### 0.2.0 (2026-08-08)
 
 - **Added:** `SegmentedControl` and `KbdShortcut` primitives with accessibility, RTL, registry metadata, examples, and tests.

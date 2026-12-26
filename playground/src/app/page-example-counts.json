@@ -40,7 +40,7 @@
   "file-upload": 10,
   "hover-card": 12,
   "inline-citations": 6,
-  "input": 26,
+  "input": 28,
   "input-group": 10,
   "input-otp": 16,
   "item": 13,
@@ -93,6 +93,6 @@
   "toggle": 11,
   "tool-button": 5,
   "toolbar": 22,
-  "tooltip": 11,
+  "tooltip": 12,
   "usage-card": 3
 }

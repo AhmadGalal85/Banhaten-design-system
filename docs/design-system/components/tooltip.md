@@ -144,8 +144,8 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 | Check | Status | Evidence |
 | --- | --- | --- |
 | Automated scan | Covered by CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
-| Keyboard | Not tested | No component test presses keys yet. |
-| Roles, names and states | Tested, 2 tests | `playground/e2e/tooltip-shortcut-direction.spec.ts` (1), `playground/src/test/tooltip-popover-parts.test.tsx` (1) |
+| Keyboard | Tested, 1 test | `playground/e2e/tooltip-track-cursor.spec.ts` (1) |
+| Roles, names and states | Tested, 7 tests | `playground/e2e/tooltip-shortcut-direction.spec.ts` (1), `playground/e2e/tooltip-track-cursor.spec.ts` (4), `playground/src/test/tooltip-popover-parts.test.tsx` (1), `playground/src/test/tooltip-press.test.tsx` (1) |
 | Right to left | Covered by CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. Plus `playground/e2e/tooltip-shortcut-direction.spec.ts` (1), `playground/src/test/tooltip-direction.test.tsx` (1). |
 | Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
 <!-- accessibility-status:end -->
@@ -158,6 +158,11 @@ This component relies on `@radix-ui/react-tooltip` for its base accessibility be
 ## Recent changes
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Added:** **Tooltip**: `trackCursor` on `Tooltip` keeps the tooltip beside the cursor on wide targets: `both`, sideways only (`x`) or up and down only (`y`). The default, `none`, keeps it at the trigger. Opened with the keyboard, it always appears at the trigger.
+- **Changed:** **Tooltip**: opens in 150ms and closes in 80ms. Moving along a row of triggers shows the next one at once.
 
 ### 0.15.0 (2026-12-20)
 
@@ -180,10 +185,11 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `since` | `0.1.1` |
 | `supportedExports` | `components/tooltip.tsx: Tooltip, TooltipCloseButton, TooltipContent, TooltipPortal, TooltipProvider, TooltipRoot, TooltipShortcut, TooltipTrigger, tooltipContentVariants` |
 | `parts` | `Tooltip`, `TooltipRoot`, `TooltipTrigger`, `TooltipContent`, `TooltipProvider`, `TooltipPortal`, `TooltipShortcut`, `TooltipCloseButton` |
-| `registryDependencies` | None |
+| `registryDependencies` | `kbd` |
+| `props.trackCursor` | `"none" \| "both" \| "x" \| "y"; default "none"; Tooltip only: keeps the tooltip beside the cursor while it moves over the trigger, in both directions, sideways only (x) or up and down only (y). It then sits above the cursor without a pointer unless pointerPosition is set. Keyboard focus still places it at the trigger.` |
 | `props.dir` | `"ltr" \| "rtl" \| "auto"; default "ltr"; TooltipShortcut only: keeps key glyphs in physical order inside RTL tooltips. Override only for localized non-shortcut text.` |
 | `pointerPositions` | `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center`, `bottom-right`, `center-right`, `center-left`, `none` |
 | `sizes` | `sm`, `lg` |
-| `tokens` | `--bh-bg-always-dark`, `--bh-bg-neutral-soft`, `--bh-bg-neutral-subtle`, `--bh-bg-raised`, `--bh-border-inverse-subtle`, `--bh-border-subtle`, `--bh-border-width-default`, `--bh-content-default`, `--bh-content-on-color`, `--bh-content-subtle`, `--bh-font-family`, `--bh-interactive-ghost-hover`, `--bh-radius-full`, `--bh-radius-sm-4`, `--bh-shadow-behind`, `--bh-space-md-8`, `--bh-space-none`, `--bh-space-xs-4`, `--bh-surface-ring`, `--bh-text-base-letter-spacing`, `--bh-text-body-2xs-medium-font-size`, `--bh-text-body-2xs-medium-font-weight`, `--bh-text-body-2xs-medium-letter-spacing`, `--bh-text-body-2xs-medium-line-height`, `--bh-text-body-2xs-regular-font-size`, `--bh-text-body-2xs-regular-font-weight`, `--bh-text-body-2xs-regular-letter-spacing`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-tooltip-bg`, `--bh-tooltip-close-fg`, `--bh-tooltip-close-icon-size`, `--bh-tooltip-close-size`, `--bh-tooltip-elevation`, `--bh-tooltip-elevation-shadow`, `--bh-tooltip-fg`, `--bh-tooltip-icon-fg`, `--bh-tooltip-icon-size`, `--bh-tooltip-lg-padding`, `--bh-tooltip-lg-radius`, `--bh-tooltip-lg-width`, `--bh-tooltip-max-width`, `--bh-tooltip-pointer-inline-offset`, `--bh-tooltip-pointer-width`, `--bh-tooltip-ring`, `--bh-tooltip-shortcut-bg`, `--bh-tooltip-shortcut-border`, `--bh-tooltip-shortcut-height`, `--bh-tooltip-shortcut-min-width`, `--bh-tooltip-sm-max-width`, `--bh-tooltip-sm-padding-x`, `--bh-tooltip-sm-padding-y`, `--bh-tooltip-sm-radius`, `--bh-z-overlay`, `--bh-z-raised`, `--elevation-04`, `--elevation-04-ring`, `--elevation-04-shadow`, `--elevation-button-focus` |
+| `tokens` | `--bh-bg-always-dark`, `--bh-bg-neutral-soft`, `--bh-bg-neutral-subtle`, `--bh-bg-raised`, `--bh-border-inverse-subtle`, `--bh-border-subtle`, `--bh-border-width-default`, `--bh-content-default`, `--bh-content-on-color`, `--bh-content-subtle`, `--bh-font-family`, `--bh-interactive-ghost-hover`, `--bh-press-scale-current`, `--bh-radius-full`, `--bh-radius-sm-4`, `--bh-scale-press-icon`, `--bh-shadow-behind`, `--bh-space-md-8`, `--bh-space-none`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-surface-ring`, `--bh-text-base-letter-spacing`, `--bh-text-body-2xs-medium-font-size`, `--bh-text-body-2xs-medium-font-weight`, `--bh-text-body-2xs-medium-letter-spacing`, `--bh-text-body-2xs-medium-line-height`, `--bh-text-body-2xs-regular-font-size`, `--bh-text-body-2xs-regular-font-weight`, `--bh-text-body-2xs-regular-letter-spacing`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-tooltip-bg`, `--bh-tooltip-close-fg`, `--bh-tooltip-close-icon-size`, `--bh-tooltip-close-size`, `--bh-tooltip-elevation`, `--bh-tooltip-elevation-shadow`, `--bh-tooltip-fg`, `--bh-tooltip-icon-fg`, `--bh-tooltip-icon-size`, `--bh-tooltip-lg-padding`, `--bh-tooltip-lg-radius`, `--bh-tooltip-lg-width`, `--bh-tooltip-max-width`, `--bh-tooltip-pointer-inline-offset`, `--bh-tooltip-pointer-width`, `--bh-tooltip-ring`, `--bh-tooltip-shortcut-bg`, `--bh-tooltip-shortcut-border`, `--bh-tooltip-shortcut-height`, `--bh-tooltip-shortcut-min-width`, `--bh-tooltip-sm-max-width`, `--bh-tooltip-sm-padding-x`, `--bh-tooltip-sm-padding-y`, `--bh-tooltip-sm-radius`, `--bh-z-overlay`, `--bh-z-raised`, `--elevation-04`, `--elevation-04-ring`, `--elevation-04-shadow`, `--elevation-button-focus` |
 | `variants` | `dark`, `default` |
 <!-- registry-contract:end -->
