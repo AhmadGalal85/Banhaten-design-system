@@ -163,7 +163,7 @@
     },
     "--bh-sidebar-motion-duration": {
       "type": "alias",
-      "value": "var(--bh-duration-default)"
+      "value": "var(--bh-duration-moderate)"
     },
     "--bh-sidebar-motion-duration-content": {
       "type": "alias",
@@ -174,8 +174,8 @@
       "value": "40ms"
     },
     "--bh-sidebar-motion-easing": {
-      "type": "cubicBezier",
-      "value": "cubic-bezier(0.2, 0, 0.38, 0.9)"
+      "type": "alias",
+      "value": "var(--bh-easing-emphasized)"
     },
     "--bh-sidebar-min-height": {
       "type": "dimension",

@@ -321,7 +321,7 @@ function assertAdaptiveSystemModes(css, failures) {
     failures,
   );
   assert(
-    css.includes("--default-transition-duration: var(--bh-duration-default)"),
+    css.includes("--default-transition-duration: var(--bh-duration-state, var(--bh-duration-default))"),
     "Tailwind default transition duration must resolve through --bh-duration-default",
     failures,
   );

@@ -10,6 +10,7 @@ Use these docs with the live playground.
 - [Form Recipes](./form-recipes.md): accessible Field composition, validation, selection, dates, and RTL.
 - [Layout](./layout.md): breakpoints, the page grid, app regions, content widths and the width scale.
 - [Density and Elevation](./density-and-elevation.md): supported size contracts and semantic shadow layers.
+- [Motion](./motion.md): durations, curves, shared motion classes and the sliding selection hook.
 - [Support Matrix](./support-matrix.md): framework, runtime, browser, font, and package-manager baseline.
 - [Release Policy](./release-policy.md): stability tiers, versioning, deprecation, and launch gates.
 - [Roadmap](./roadmap.md): explicitly deferred product-specific components and promotion gates.

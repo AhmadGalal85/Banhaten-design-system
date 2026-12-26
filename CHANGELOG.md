@@ -7,10 +7,13 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 ### Added
 
 - **Icons**: Banhaten has its own icons, 432 of them, each as an outline and a filled icon. They live in `icons.tsx`, which installs with the first component you add: `import { SearchIcon } from "@/components/ui/icons"`. Filled names end in `FilledIcon`.
+- Motion tokens: `--bh-duration-press`, `--bh-duration-hover`, `--bh-easing-pop` and the `--bh-scale-*` set. Shared classes: `bh-press`, `bh-tooltip-motion`, `bh-page-motion` and `bh-check-motion`.
 
 ### Changed
 
 - **Icons**: every component now draws Banhaten icons instead of Google Material Symbols, and no component needs `@nine-thirty-five/material-symbols-react` any more. If your own code does not import that package, you can remove it.
+- Motion is retuned across every component, with one set of timings: hover colors arrive in 120ms and leave in 200ms, menus, popovers and dialogs open in 250ms and close in 150ms, side panels and toasts open in 350ms and close in 200ms or less, and accordions and chevrons take 250ms. The rules are in `docs/design-system/motion.md`.
+- Tokens: `--bh-duration-fast` is 150ms (was 160ms), `--bh-duration-moderate` is 250ms (was 280ms), `--bh-duration-slower` is 500ms (was 560ms), and `--bh-duration-accordion` follows `--bh-duration-moderate` (was 200ms). `--bh-sidebar-motion-duration` and `--bh-sidebar-motion-easing` follow the shared scale.
 
 ### Fixed
 
