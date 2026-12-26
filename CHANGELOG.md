@@ -12,6 +12,10 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 - **Icons**: every component now draws Banhaten icons instead of Google Material Symbols, and no component needs `@nine-thirty-five/material-symbols-react` any more. If your own code does not import that package, you can remove it.
 
+### Removed
+
+- The icon pack explorer on the playground's Icons page, which compared outside icon packs. The page now shows only Banhaten icons.
+
 ## 0.15.1 - 2026-12-22
 
 ### Fixed

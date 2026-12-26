@@ -1,7 +1,3 @@
-.bh-expanded-icons .icons-page {
-  min-height: 780px;
-}
-
 /* Matrices show at full height: docs examples never scroll inside the page. */
 .bh-expanded-matrix {
   min-width: 0;
