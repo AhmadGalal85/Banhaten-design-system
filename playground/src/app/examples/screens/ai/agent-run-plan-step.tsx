@@ -1,12 +1,12 @@
 import * as React from "react"
 import {
-  Check as CheckIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  KeyboardArrowUp as KeyboardArrowUpIcon,
-  Pending as PendingIcon,
-  Send as SendIcon,
-  SubdirectoryArrowRight as SubdirectoryArrowRightIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  CheckIcon,
+  KeyboardArrowDownIcon,
+  KeyboardArrowUpIcon,
+  PendingIcon,
+  SendIcon,
+  SubdirectoryArrowRightIcon,
+} from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { Divider } from "@/components/ui/divider"

@@ -1,25 +1,23 @@
 import * as React from "react"
 import {
-  Add as AddIcon,
-  ArrowBack as ArrowBackIcon,
-  ArrowUpward as ArrowUpwardIcon,
-  CheckCircle as CheckCircleIcon,
-  Checklist as ChecklistIcon,
-  ChevronLeft as ChevronLeftIcon,
-  ChevronRight as ChevronRightIcon,
-  Circle as CircleIcon,
-  Contrast as ContrastIcon,
-  Event as EventIcon,
-  Group as GroupIcon,
-  PersonAdd as PersonAddIcon,
-  RadioButtonChecked as RadioButtonCheckedIcon,
-  UnfoldMore as UnfoldMoreIcon,
-  VitalSigns as VitalSignsIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
-import {
-  CheckCircle as CheckCircleFilledIcon,
-  Sell as SellFilledIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500/filled"
+  AddIcon,
+  ArrowBackIcon,
+  ArrowUpwardIcon,
+  CheckCircleFilledIcon,
+  CheckCircleIcon,
+  ChecklistIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  CircleIcon,
+  ContrastIcon,
+  EventIcon,
+  GroupIcon,
+  PersonAddIcon,
+  RadioButtonCheckedIcon,
+  SellFilledIcon,
+  UnfoldMoreIcon,
+  VitalSignsIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

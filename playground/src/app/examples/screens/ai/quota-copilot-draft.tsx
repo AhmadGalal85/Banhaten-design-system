@@ -1,20 +1,20 @@
 import * as React from "react"
 import {
-  Add as AddIcon,
-  Apartment as ApartmentIcon,
-  ContentCopy as ContentCopyIcon,
-  Crown as CrownIcon,
-  Forum as ForumIcon,
-  IdCard as IdCardIcon,
-  Mail as MailIcon,
-  Notifications as NotificationsIcon,
-  ProgressActivity as ProgressActivityIcon,
-  Schedule as ScheduleIcon,
-  StickyNoteTwo as StickyNoteIcon,
-  SubdirectoryArrowRight as SubdirectoryArrowRightIcon,
-  Target as TargetIcon,
-  Videocam as VideocamIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  AddIcon,
+  ApartmentIcon,
+  ContentCopyIcon,
+  CrownIcon,
+  ForumIcon,
+  IdCardIcon,
+  MailIcon,
+  NotificationsIcon,
+  ProgressActivityIcon,
+  ScheduleIcon,
+  StickyNote2Icon,
+  SubdirectoryArrowRightIcon,
+  TargetIcon,
+  VideocamIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -182,7 +182,7 @@ export function Screen() {
               className="flex flex-col gap-[var(--bh-space-xl-12)] rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-grouped)] p-[var(--bh-space-3xl-16)]"
             >
               <div className="flex items-center gap-[var(--bh-space-md-8)]">
-                <StickyNoteIcon aria-hidden="true" className={`${icon16} text-[var(--bh-content-subtle)]`} />
+                <StickyNote2Icon aria-hidden="true" className={`${icon16} text-[var(--bh-content-subtle)]`} />
                 <h3 className="m-0 flex-1 bh-text-body-sm-medium text-[var(--bh-content-default)]">Memory</h3>
                 <span className="bh-text-body-2xs-regular text-[var(--bh-content-subtle)]">2d ago via Slack</span>
               </div>

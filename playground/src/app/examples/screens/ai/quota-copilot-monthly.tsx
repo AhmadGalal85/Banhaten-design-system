@@ -1,14 +1,14 @@
 import * as React from "react"
 import {
-  DirectionsWalk as DirectionsWalkIcon,
-  FindInPage as FindInPageIcon,
-  Flag as FlagIcon,
-  GraphicEq as GraphicEqIcon,
-  Language as LanguageIcon,
-  Notifications as NotificationsIcon,
-  Radar as RadarIcon,
-  Target as TargetIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  DirectionsWalkIcon,
+  FindInPageIcon,
+  FlagIcon,
+  GraphicEqIcon,
+  LanguageIcon,
+  NotificationsIcon,
+  RadarIcon,
+  TargetIcon,
+} from "@/components/ui/icons"
 
 import { AgentInput, type AgentInputModel, type AgentInputSkill } from "@/components/ui/agent-input"
 import { Button } from "@/components/ui/button"
