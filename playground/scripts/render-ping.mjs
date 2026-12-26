@@ -56,7 +56,7 @@ function launch() {
   return chromium.launchPersistentContext(path.join(project, "output/ping-render-profile"), {
     timeout: 30000,
     headless: true, colorScheme: "light", locale: "en-US", viewport: { width: 1920, height: 1080 },
-    channel: process.platform === "win32" && !existsSync(chromium.executablePath()) ? "msedge" : "chromium",
+    channel: process.platform === "win32" && !existsSync(chromium.executablePath()) ? "msedge" : undefined,
     ignoreDefaultArgs: [`--disable-features=${defaults.join(",")}`],
     args: [`--disable-features=${[...merged].join(",")}`, "--disable-background-timer-throttling"],
   })

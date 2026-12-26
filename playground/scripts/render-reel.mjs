@@ -45,7 +45,7 @@ export async function renderReel({
     if (defaults.length < 5) throw Error("Cannot determine the browser's default feature exclusions")
     const features = new Set([...defaults, "AutofillAiWalletPrivatePasses", "AutofillAmbientAutofill"])
     const context = await chromium.launchPersistentContext(path.join(base, `output/${id}-render-profile`), {
-      channel: process.platform === "win32" && !existsSync(chromium.executablePath()) ? "msedge" : "chromium",
+      channel: process.platform === "win32" && !existsSync(chromium.executablePath()) ? "msedge" : undefined,
       headless: true,
       colorScheme: "light",
       reducedMotion: "no-preference",

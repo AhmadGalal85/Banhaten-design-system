@@ -18,12 +18,27 @@ const renderOnly = process.argv.includes("--render")
 const file = i => `frames/${String(i + 1).padStart(2, "0")}.png`
 const basename = aspect => aspect === "landscape" ? "Banhaten" : `Banhaten-${aspect}`
 
+// Chromium reads only the last --disable-features argument. Preserve Playwright's
+// defaults and add the two Windows autofill safeguards in the same argument.
+async function launch(viewport) {
+  const bundle = await readFile(path.join(root, "node_modules/playwright-core/lib/coreBundle.js"), "utf8")
+  const source = bundle.match(/disabledFeatures = \[([\s\S]*?)\]\.filter\(Boolean\)/)?.[1]
+  const defaults = [...(source ?? "").matchAll(/^\s*"([^"]+)",?\s*$/gm)].map(m => m[1])
+  if (defaults.length < 5) throw new Error("Unable to read Playwright's disabled features")
+  const merged = new Set([...defaults, "AutofillAiWalletPrivatePasses", "AutofillAmbientAutofill"])
+  return chromium.launchPersistentContext(path.join(root, "output/mark-render-profile"), {
+    headless: true, colorScheme: "light", viewport,
+    ignoreDefaultArgs: [`--disable-features=${defaults.join(",")}`],
+    args: [`--disable-features=${[...merged].join(",")}`],
+  })
+}
+
 async function capture(folder, shots, aspect) {
   const { width, height } = formats[aspect]
   await mkdir(path.join(folder, "frames"))
-  const browser = await chromium.launch()
+  const context = await launch({ width, height })
   try {
-    const page = await browser.newPage({ viewport: { width, height }, colorScheme: "light" })
+    const page = context.pages()[0] ?? await context.newPage()
     page.on("pageerror", error => console.error(error))
     await page.goto(`${editor}?render`, { timeout: 90000 })
     await page.waitForFunction(() => typeof window.renderMark === "function", null, { timeout: 60000 })
@@ -38,7 +53,7 @@ async function capture(folder, shots, aspect) {
     }
     return shots.map(shot => shot.frames)
   } finally {
-    await browser.close()
+    await context.close()
   }
 }
 
