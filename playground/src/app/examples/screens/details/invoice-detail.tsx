@@ -1,9 +1,9 @@
 import {
-  Check as CheckIcon,
-  EventBusy as EventBusyIcon,
-  QrCodeTwo as QrCode2Icon,
-  Send as SendIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  CheckIcon,
+  EventBusyIcon,
+  QrCodeIcon,
+  SendIcon,
+} from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -145,7 +145,7 @@ export function Screen() {
                 </div>
               </div>
               <div className="flex rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-default)] p-[var(--bh-space-xs-4)]">
-                <QrCode2Icon aria-label="QR code for banha.to/r/c23877" className="size-[var(--bh-space-9xl-64)] text-[var(--bh-content-subtle)]" role="img" />
+                <QrCodeIcon aria-label="QR code for banha.to/r/c23877" className="size-[var(--bh-space-9xl-64)] text-[var(--bh-content-subtle)]" role="img" />
               </div>
             </div>
           </div>

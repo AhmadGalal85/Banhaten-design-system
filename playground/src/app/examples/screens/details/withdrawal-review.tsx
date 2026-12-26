@@ -1,11 +1,11 @@
 import * as React from "react"
 import {
-  AccountBalance as AccountBalanceIcon,
-  AccountBalanceWallet as AccountBalanceWalletIcon,
-  Download as DownloadIcon,
-  FilterList as FilterListIcon,
-  Search as SearchIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  AccountBalanceIcon,
+  AccountBalanceWalletIcon,
+  DownloadIcon,
+  FilterListIcon,
+  SearchIcon,
+} from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { Divider } from "@/components/ui/divider"

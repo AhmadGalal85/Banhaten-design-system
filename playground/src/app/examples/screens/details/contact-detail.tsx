@@ -1,21 +1,21 @@
 import * as React from "react"
 import {
-  ArrowSelectorTool as ArrowSelectorToolIcon,
-  CalendarToday as CalendarTodayIcon,
-  Campaign as CampaignIcon,
-  Cancel as CancelIcon,
-  Check as CheckIcon,
-  CheckCircle as CheckCircleIcon,
-  ContentCopy as ContentCopyIcon,
-  Delete as DeleteIcon,
-  Group as GroupIcon,
-  Mail as MailIcon,
-  Send as SendIcon,
-  Star as StarIcon,
-  Tag as TagIcon,
-  VitalSigns as VitalSignsIcon,
-  Visibility as VisibilityIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  ArrowSelectorToolIcon,
+  CalendarTodayIcon,
+  CampaignIcon,
+  CancelIcon,
+  CheckCircleIcon,
+  CheckIcon,
+  ContentCopyIcon,
+  DeleteIcon,
+  GroupIcon,
+  MailIcon,
+  SendIcon,
+  StarIcon,
+  TagIcon,
+  VisibilityIcon,
+  VitalSignsIcon,
+} from "@/components/ui/icons"
 
 import { AttributeHeader, AttributeItem, AttributeList } from "@/components/ui/attribute"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"

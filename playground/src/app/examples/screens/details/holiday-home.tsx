@@ -1,16 +1,16 @@
 import * as React from "react"
 import {
-  Bookmark as BookmarkIcon,
-  CalendarMonth as CalendarMonthIcon,
-  Event as EventIcon,
-  EventAvailable as EventAvailableIcon,
-  EventBusy as EventBusyIcon,
-  Hotel as HotelIcon,
-  Share as ShareIcon,
-  Star as StarIcon,
-  ThumbDown as ThumbDownIcon,
-  ThumbUp as ThumbUpIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  BookmarkIcon,
+  CalendarMonthIcon,
+  EventAvailableIcon,
+  EventBusyIcon,
+  EventIcon,
+  HotelIcon,
+  ShareIcon,
+  StarIcon,
+  ThumbDownIcon,
+  ThumbUpIcon,
+} from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { RangeCalendar } from "@/components/ui/date-picker"
