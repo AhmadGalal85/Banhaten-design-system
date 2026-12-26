@@ -32,7 +32,7 @@ const smButtonSize =
 // Secondary and Outlined Close draw their 1px line as an inset outline (snapped to whole device pixels), not an
 // inset box-shadow. Its style is scoped to data-variant so a wrapping trigger's outline-none (asChild) cannot drop it.
 const buttonVariants = cva(
-  "group/button inline-flex min-w-0 items-center justify-center whitespace-nowrap rounded-[var(--bh-control-default)] text-[length:var(--bh-text-button-font-size)] font-[var(--bh-text-button-font-weight)] leading-[var(--bh-text-button-line-height)] tracking-[var(--bh-text-button-letter-spacing)] outline-none transition-[background-color,border-color,color,box-shadow] focus-visible:shadow-[var(--elevation-button-focus)] disabled:pointer-events-none disabled:shadow-none aria-invalid:border-[length:var(--bh-border-width-default)] aria-invalid:border-[var(--bh-border-danger-strong)] aria-invalid:shadow-[var(--elevation-button-danger-focus)] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[var(--bh-button-icon-size)] [&_svg:not([class*='size-'])]:m-[calc((var(--bh-button-icon-slot-size)-var(--bh-button-icon-size))/2)] [&_svg[data-icon='inline-start']]:ms-[calc(var(--bh-button-icon-offset)+(var(--bh-button-icon-slot-size)-var(--bh-button-icon-size))/2)] [&_svg[data-icon='inline-end']]:me-[calc(var(--bh-button-icon-offset)+(var(--bh-button-icon-slot-size)-var(--bh-button-icon-size))/2)] rtl:[&_svg[data-rtl-flip='true']]:-scale-x-100",
+  "group/button inline-flex min-w-0 items-center justify-center whitespace-nowrap rounded-[var(--bh-control-default)] text-[length:var(--bh-text-button-font-size)] font-[var(--bh-text-button-font-weight)] leading-[var(--bh-text-button-line-height)] tracking-[var(--bh-text-button-letter-spacing)] outline-none bh-press focus-visible:shadow-[var(--elevation-button-focus)] disabled:pointer-events-none disabled:shadow-none aria-invalid:border-[length:var(--bh-border-width-default)] aria-invalid:border-[var(--bh-border-danger-strong)] aria-invalid:shadow-[var(--elevation-button-danger-focus)] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[var(--bh-button-icon-size)] [&_svg:not([class*='size-'])]:m-[calc((var(--bh-button-icon-slot-size)-var(--bh-button-icon-size))/2)] [&_svg[data-icon='inline-start']]:ms-[calc(var(--bh-button-icon-offset)+(var(--bh-button-icon-slot-size)-var(--bh-button-icon-size))/2)] [&_svg[data-icon='inline-end']]:me-[calc(var(--bh-button-icon-offset)+(var(--bh-button-icon-slot-size)-var(--bh-button-icon-size))/2)] rtl:[&_svg[data-rtl-flip='true']]:-scale-x-100",
   {
     variants: {
       variant: {
@@ -77,13 +77,13 @@ const buttonVariants = cva(
         "2xl":
           "h-[var(--bh-button-2xl-height)] gap-[var(--bh-button-gap)] py-[var(--bh-button-2xl-padding-y)] [--bh-button-padding-x-current:var(--bh-button-xl-padding-x)] [--bh-button-pill-edge-current:var(--bh-button-xl-pill-edge)] [--bh-button-pill-icon-inset-current:var(--bh-button-2xl-pill-icon-inset)] [--bh-button-icon-inset-current:var(--bh-button-xl-icon-inset)] " +
           buttonPaddingX,
-        "icon-xs": "size-[var(--bh-button-xs-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
-        "icon-sm": "size-[var(--bh-button-sm-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
-        "icon-md": "size-[var(--bh-button-md-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
-        icon: "size-[var(--bh-button-lg-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
-        "icon-lg": "size-[var(--bh-button-lg-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
-        "icon-xl": "size-[var(--bh-button-xl-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
-        "icon-2xl": "size-[var(--bh-button-2xl-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
+        "icon-xs": "[--bh-press-scale-current:var(--bh-scale-press-icon)] size-[var(--bh-button-xs-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
+        "icon-sm": "[--bh-press-scale-current:var(--bh-scale-press-icon)] size-[var(--bh-button-sm-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
+        "icon-md": "[--bh-press-scale-current:var(--bh-scale-press-icon)] size-[var(--bh-button-md-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
+        icon: "[--bh-press-scale-current:var(--bh-scale-press-icon)] size-[var(--bh-button-lg-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
+        "icon-lg": "[--bh-press-scale-current:var(--bh-scale-press-icon)] size-[var(--bh-button-lg-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
+        "icon-xl": "[--bh-press-scale-current:var(--bh-scale-press-icon)] size-[var(--bh-button-xl-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
+        "icon-2xl": "[--bh-press-scale-current:var(--bh-scale-press-icon)] size-[var(--bh-button-2xl-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
       },
       /** Figma Icon Button `form`: `pill` rounds the button fully and switches text sizes to pill padding. */
       shape: {
@@ -313,7 +313,7 @@ function resolveButtonSize(
  */
 const closeButtonVariants = cva(
   [
-    "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[var(--bh-radius-full)] border-0 p-[var(--bh-space-none)] outline-none transition-[background-color,box-shadow,color,opacity]",
+    "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[var(--bh-radius-full)] border-0 p-[var(--bh-space-none)] outline-none bh-press [--bh-press-scale-current:var(--bh-scale-press-icon)]",
     "size-[var(--bh-button-close-size-current)] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:size-[var(--bh-button-close-icon-size-current)]",
     "focus-visible:shadow-[var(--elevation-component-focus-ring-sm)] disabled:pointer-events-none disabled:cursor-not-allowed",
   ],

@@ -199,6 +199,8 @@ const PopoverTrigger = React.forwardRef<
         "focus-visible:shadow-[var(--elevation-button-focus)] disabled:pointer-events-none disabled:text-[var(--bh-content-disabled)]",
         className
       )}
+      // The surface is placed against the trigger, so a button used here keeps its size while it is pressed.
+      data-press="still"
       data-slot="popover-trigger"
       ref={ref}
       onFocus={(event) => {
@@ -365,7 +367,7 @@ const PopoverClose = React.forwardRef<HTMLButtonElement, PopoverCloseProps>(
         asChild={asChild}
         className={cn(
           "inline-flex size-[var(--bh-popover-close-size)] shrink-0 items-center justify-center rounded-[var(--bh-radius-full)]",
-          "border-0 bg-transparent p-0 text-[var(--bh-content-subtle)] outline-none transition-[background-color,box-shadow,color]",
+          "border-0 bg-transparent p-0 text-[var(--bh-content-subtle)] outline-none bh-press [--bh-press-scale-current:var(--bh-scale-press-icon)]",
           "hover:bg-[var(--bh-interactive-ghost-hover)] hover:text-[var(--bh-content-default)] focus-visible:shadow-[var(--elevation-component-focus-ring-sm)]",
           className
         )}

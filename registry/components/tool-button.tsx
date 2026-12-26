@@ -54,7 +54,7 @@ const ToolButton = React.forwardRef<HTMLButtonElement, ToolButtonProps>(
         }}
         ref={ref}
         type={type}
-        className={cn("min-w-0", className)}
+        className={cn("bh-press min-w-0", iconOnly && "[--bh-press-scale-current:var(--bh-scale-press-icon)]", className)}
         {...props}
       >
         {icon ? (

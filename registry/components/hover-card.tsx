@@ -109,6 +109,8 @@ const HoverCardTrigger = React.forwardRef<
     <HoverCardPrimitive.Trigger
       aria-describedby={describedByIds}
       asChild={asChild}
+      // The card is placed against the trigger, so a button used here keeps its size while it is pressed.
+      data-press="still"
       data-slot="hover-card-trigger"
       href={href}
       ref={ref}

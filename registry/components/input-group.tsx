@@ -117,9 +117,10 @@ const InputGroupButton = React.forwardRef<HTMLButtonElement, InputGroupButtonPro
         size={size}
         variant={variant}
         // Library Input Button: the button fills the field frame edge to edge (no inset), so the
-        // group keeps the Input height (32 / 36) with a button inside.
+        // group keeps the Input height (32 / 36) with a button inside. It is part of the field, so it does not
+        // shrink away from the edges while it is pressed.
         className={cn(
-          "m-[var(--bh-space-none)] h-auto shrink-0 self-stretch rounded-none py-[var(--bh-space-none)]",
+          "[--bh-press-scale-current:1] m-[var(--bh-space-none)] h-auto shrink-0 self-stretch rounded-none py-[var(--bh-space-none)]",
           className
         )}
         {...props}

@@ -84,6 +84,7 @@
     "--bh-interactive-input-default",
     "--bh-interactive-input-disabled",
     "--bh-interactive-input-soft",
+    "--bh-press-scale-current",
     "--bh-space-none",
     "--bh-space-sm-6",
     "--bh-space-xl-12",

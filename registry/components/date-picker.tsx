@@ -276,7 +276,7 @@ const pickerTrigger = cva(
 const monthButton = cva(
   [
     "flex size-[var(--bh-date-nav-button-size)] shrink-0 items-center justify-center rounded-[var(--bh-control-default)]",
-    "bg-[var(--bh-interactive-soft-default)] text-[var(--bh-content-default)] outline-none transition-[background-color,box-shadow,color]",
+    "bg-[var(--bh-interactive-soft-default)] text-[var(--bh-content-default)] outline-none bh-press [--bh-press-scale-current:var(--bh-scale-press-icon)]",
     "hover:bg-[var(--bh-interactive-soft-hover)] focus-visible:shadow-[var(--elevation-button-focus)] disabled:opacity-[var(--bh-opacity-0)]",
     "[&_[data-slot=date-picker-nav-icon]>svg]:size-[var(--bh-date-nav-icon-size)]",
     "rtl:[&_svg[data-rtl-flip='true']]:-scale-x-100",

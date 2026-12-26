@@ -838,7 +838,7 @@ function InputClearButton({
       type="button"
       className={cn(
         "flex size-[var(--bh-input-icon-slot-size)] shrink-0 items-center justify-center rounded-[var(--bh-radius-full)]",
-        "text-[var(--bh-content-muted)] outline-none transition-[background-color,color,box-shadow]",
+        "text-[var(--bh-content-muted)] outline-none bh-press [--bh-press-scale-current:var(--bh-scale-press-icon)]",
         "hover:bg-[var(--bh-interactive-ghost-hover)] hover:text-[var(--bh-content-default)]",
         "focus-visible:text-[var(--bh-content-default)] focus-visible:shadow-[var(--elevation-component-focus-ring-sm)]"
       )}

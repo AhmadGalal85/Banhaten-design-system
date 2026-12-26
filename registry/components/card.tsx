@@ -565,7 +565,7 @@ function CardMoreButton({
       className={cn(
         "inline-flex size-[var(--bh-card-more-size)] shrink-0 items-center justify-center",
         "rounded-[var(--bh-control-default)] outline-none",
-        "transition-[background-color,color,box-shadow]",
+        "bh-press [--bh-press-scale-current:var(--bh-scale-press-icon)]",
         "focus-visible:shadow-[var(--elevation-button-focus)]",
         onImage
           ? "text-[var(--bh-content-on-color)] hover:bg-[var(--bh-interactive-ghost-hover)]"

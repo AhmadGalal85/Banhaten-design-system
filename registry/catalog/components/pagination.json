@@ -136,6 +136,8 @@
     "--bh-pagination-radius",
     "--bh-pagination-root-gap",
     "--bh-pagination-simple-width",
+    "--bh-press-scale-current",
+    "--bh-scale-press-icon",
     "--bh-space-md-8",
     "--elevation-pagination-active",
     "--elevation-pagination-control",

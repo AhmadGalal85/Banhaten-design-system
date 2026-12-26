@@ -113,7 +113,7 @@ const paginationControlVariants = cva(
     "text-[color:var(--bh-pagination-control-content)]",
     "text-[length:var(--bh-pagination-control-font-size)] font-[var(--bh-pagination-control-font-weight)]",
     "leading-[var(--bh-pagination-control-line-height)] tracking-[var(--bh-pagination-control-letter-spacing)]",
-    "outline-none transition-[background-color,border-color,color,box-shadow]",
+    "outline-none bh-press",
     "focus-visible:shadow-[var(--elevation-pagination-focus)]",
     "disabled:pointer-events-none disabled:text-[var(--bh-content-disabled)]",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
@@ -128,7 +128,7 @@ const paginationControlVariants = cva(
           "bg-[var(--bh-pagination-control-ghost-bg)] hover:bg-[var(--bh-pagination-control-ghost-hover)] active:bg-[var(--bh-pagination-control-ghost-pressed)]",
       },
       mode: {
-        icon: "w-[var(--bh-pagination-item-size)] p-0",
+        icon: "[--bh-press-scale-current:var(--bh-scale-press-icon)] w-[var(--bh-pagination-item-size)] p-0",
         text:
           "gap-[var(--bh-pagination-control-text-gap)] px-[var(--bh-pagination-control-text-padding-x)] py-[var(--bh-space-md-8)] rtl:gap-[var(--bh-pagination-control-text-rtl-gap)] rtl:px-[var(--bh-pagination-control-text-rtl-padding-x)]",
       },
@@ -158,11 +158,11 @@ const paginationControlLabelVariants = cva(
 
 const paginationItemVariants = cva(
   [
-    "relative inline-flex size-[var(--bh-pagination-item-size)] shrink-0 items-center justify-center",
+    "[--bh-press-scale-current:var(--bh-scale-press-icon)] relative inline-flex size-[var(--bh-pagination-item-size)] shrink-0 items-center justify-center",
     "rounded-[var(--bh-pagination-radius)] border border-transparent text-center",
     "text-[length:var(--bh-pagination-font-size)] font-[var(--bh-pagination-label-font-weight)]",
     "leading-[var(--bh-pagination-line-height)] tracking-[var(--bh-pagination-letter-spacing)]",
-    "outline-none transition-[background-color,border-color,color,box-shadow]",
+    "outline-none bh-press",
     "disabled:pointer-events-none disabled:text-[var(--bh-content-disabled)]",
   ],
   {
