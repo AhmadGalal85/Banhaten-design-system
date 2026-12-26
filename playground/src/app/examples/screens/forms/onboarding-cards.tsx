@@ -1,9 +1,9 @@
 import * as React from "react"
 import {
-  ArrowForward as ArrowForwardIcon,
-  Check as CheckIcon,
-  ChevronRight as ChevronRightIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  ArrowForwardIcon,
+  CheckIcon,
+  ChevronRightIcon,
+} from "@/components/ui/icons"
 
 import { Button, CloseButton } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"

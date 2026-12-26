@@ -1,12 +1,12 @@
 import * as React from "react"
 import {
-  BarChart as BarChartIcon,
-  Campaign as CampaignIcon,
-  Code as CodeIcon,
-  Palette as PaletteIcon,
-  PhotoCamera as PhotoCameraIcon,
-  Translate as TranslateIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  BarChartIcon,
+  CampaignIcon,
+  CodeIcon,
+  PaletteIcon,
+  PhotoCameraIcon,
+  TranslateIcon,
+} from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { CheckboxCard } from "@/components/ui/checkbox"

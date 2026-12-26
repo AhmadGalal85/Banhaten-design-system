@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Person as PersonIcon } from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { PersonIcon } from "@/components/ui/icons"
 
 import { Avatar, AvatarFallback, AvatarIcon } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"

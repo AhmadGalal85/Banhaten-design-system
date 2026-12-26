@@ -1,14 +1,14 @@
 import * as React from "react"
 import {
-  Check as CheckIcon,
-  Close as CloseIcon,
-  Help as HelpIcon,
-  Home as HomeIcon,
-  Logout as LogoutIcon,
-  Notifications as NotificationsIcon,
-  Search as SearchIcon,
-  Settings as SettingsIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  CheckIcon,
+  CloseIcon,
+  HelpIcon,
+  HomeIcon,
+  LogoutIcon,
+  NotificationsIcon,
+  SearchIcon,
+  SettingsIcon,
+} from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { Divider } from "@/components/ui/divider"

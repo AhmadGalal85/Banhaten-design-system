@@ -1,9 +1,9 @@
 import * as React from "react"
 import {
-  MedicalServices as MedicalServicesIcon,
-  Search as SearchIcon,
-  Stethoscope as StethoscopeIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  MedicalServicesIcon,
+  SearchIcon,
+  StethoscopeIcon,
+} from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { Divider } from "@/components/ui/divider"

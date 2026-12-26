@@ -1,9 +1,9 @@
 import {
-  ArrowBack as ArrowBackIcon,
-  ArrowForward as ArrowForwardIcon,
-  CalendarToday as CalendarTodayIcon,
-  Delete as DeleteIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  ArrowBackIcon,
+  ArrowForwardIcon,
+  CalendarTodayIcon,
+  DeleteIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"

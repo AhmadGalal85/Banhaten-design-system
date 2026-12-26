@@ -1,10 +1,10 @@
 import * as React from "react"
 import {
-  ContentCopy as ContentCopyIcon,
-  Delete as DeleteIcon,
-  Info as InfoIcon,
-  Search as SearchIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  ContentCopyIcon,
+  DeleteIcon,
+  InfoIcon,
+  SearchIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button, CloseButton } from "@/components/ui/button"

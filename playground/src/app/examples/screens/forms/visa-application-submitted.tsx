@@ -1,11 +1,11 @@
 import {
-  ArrowBack as ArrowBackIcon,
-  Check as CheckIcon,
-  CheckCircle as CheckCircleIcon,
-  Download as DownloadIcon,
-  Help as HelpIcon,
-  LocationOn as LocationOnIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  ArrowBackIcon,
+  CheckCircleIcon,
+  CheckIcon,
+  DownloadIcon,
+  HelpIcon,
+  LocationOnIcon,
+} from "@/components/ui/icons"
 
 import { Alert } from "@/components/ui/alert"
 import { AttributeItem, AttributeList } from "@/components/ui/attribute"

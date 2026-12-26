@@ -1,12 +1,12 @@
 import * as React from "react"
 import {
-  Add as AddIcon,
-  ArrowBack as ArrowBackIcon,
-  ArrowUpward as ArrowUpwardIcon,
-  Cloud as CloudIcon,
-  Database as DatabaseIcon,
-  Hexagon as HexagonIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  AddIcon,
+  ArrowBackIcon,
+  ArrowUpwardIcon,
+  CloudIcon,
+  DatabaseIcon,
+  HexagonIcon,
+} from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Chat as ChatIcon, Lock as LockIcon, Mobile as MobileIcon } from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { ChatIcon, LockIcon, MobileIcon } from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { CheckboxField } from "@/components/ui/checkbox"

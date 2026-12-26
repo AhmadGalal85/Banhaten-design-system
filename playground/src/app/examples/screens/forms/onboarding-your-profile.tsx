@@ -1,10 +1,10 @@
 import {
-  ArrowBack as ArrowBackIcon,
-  ArrowForward as ArrowForwardIcon,
-  ChevronRight as ChevronRightIcon,
-  Delete as DeleteIcon,
-  Settings as SettingsIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  ArrowBackIcon,
+  ArrowForwardIcon,
+  ChevronRightIcon,
+  DeleteIcon,
+  SettingsIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"

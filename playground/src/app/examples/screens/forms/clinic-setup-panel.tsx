@@ -1,13 +1,13 @@
 import {
-  CalendarMonth as CalendarMonthIcon,
-  Check as CheckIcon,
-  CheckCircle as CheckCircleIcon,
-  Group as GroupIcon,
-  Help as HelpIcon,
-  KeyboardArrowUp as KeyboardArrowUpIcon,
-  Payments as PaymentsIcon,
-  PlayArrow as PlayArrowIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  CalendarMonthIcon,
+  CheckCircleIcon,
+  CheckIcon,
+  GroupIcon,
+  HelpIcon,
+  KeyboardArrowUpIcon,
+  PaymentsIcon,
+  PlayArrowIcon,
+} from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
