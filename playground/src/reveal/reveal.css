@@ -202,6 +202,8 @@
   animation: bh-film-lift 2100ms var(--film-ease) calc(var(--m) * 1ms) both paused;
 }
 .bh-film__root { display: contents; }
+/* Screens measure their own column, which collapses here because an item has no set width. */
+.bh-film__root > * { container-type: normal; }
 /* The lines of the item ride on it, above the surface, until each part replaces its line. */
 .bh-film__ghost {
   position: absolute;
