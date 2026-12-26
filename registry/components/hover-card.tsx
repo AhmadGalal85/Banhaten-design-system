@@ -91,15 +91,29 @@ function HoverCard({
 // Radix renders the trigger as an <a>. Without an href an <a> is not
 // focusable, so keyboard and touch users could never open the card. A plain
 // text trigger joins the tab order; an href or an asChild element keeps its
-// own focus behaviour.
+// own focus behaviour. A mouse click also focuses the trigger; that focus does
+// not count, or the card a click just closed would open again.
 const HoverCardTrigger = React.forwardRef<
   React.ElementRef<typeof HoverCardPrimitive.Trigger>,
   HoverCardTriggerProps
 >(function HoverCardTrigger(
-  { "aria-describedby": describedBy, asChild, className, href, tabIndex, ...props },
+  {
+    "aria-describedby": describedBy,
+    asChild,
+    className,
+    href,
+    onFocus,
+    onPointerDown,
+    tabIndex,
+    ...props
+  },
   ref
 ) {
   const context = React.useContext(HoverCardContext)
+  const pressedRef = React.useRef(false)
+  const release = React.useCallback(() => {
+    pressedRef.current = false
+  }, [])
   const describedByIds =
     [describedBy, context?.open ? context.contentId : undefined]
       .filter(Boolean)
@@ -113,6 +127,20 @@ const HoverCardTrigger = React.forwardRef<
       data-press="still"
       data-slot="hover-card-trigger"
       href={href}
+      onFocus={(event) => {
+        onFocus?.(event)
+        // Radix opens the card on focus unless the event is prevented. Focus itself still moves.
+        if (pressedRef.current) event.preventDefault()
+      }}
+      onPointerDown={(event) => {
+        onPointerDown?.(event)
+        // A tap has no hover, so its focus still opens the card.
+        if (event.pointerType === "touch") return
+        pressedRef.current = true
+        const { ownerDocument } = event.currentTarget
+        ownerDocument.addEventListener("pointerup", release, { once: true })
+        ownerDocument.addEventListener("pointercancel", release, { once: true })
+      }}
       ref={ref}
       tabIndex={tabIndex ?? (asChild || href !== undefined ? undefined : 0)}
       className={cn(

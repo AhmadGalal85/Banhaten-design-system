@@ -93,6 +93,7 @@ Radix manages the hover and focus timing. Banhaten adds the rest:
 - A text trigger with no `href` and no `asChild` joins the tab order, shows the small focus ring and opens on focus. On touch screens a tap focuses it, so the card opens there too. A trigger with an `href` stays a normal link, and a tap follows it.
 - While the card is open, the trigger points `aria-describedby` at it, so screen readers read the preview as the trigger's description.
 - Escape closes the card and focus stays on the trigger.
+- Clicking the trigger with a mouse closes the card, and it stays closed until the pointer comes back or the trigger is focused from the keyboard.
 - Keyboard users cannot Tab into the card. Radix takes links inside it out of the tab order. Never put anything only in a hover card: anything in it must also be on the page the trigger leads to, or reachable another way.
 
 ## Install

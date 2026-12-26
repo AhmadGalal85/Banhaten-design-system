@@ -176,3 +176,59 @@ it("keeps controlled open state and onOpenChange working", () => {
   expect(screen.getByText("Between 2:00 and 4:00 PM today.")).toBeInTheDocument()
   expect(trigger).toHaveAttribute("aria-describedby")
 })
+
+// The card is placed against its trigger. A button that shrinks while it is pressed drags the card along.
+it("keeps a button trigger at its size while it is pressed", () => {
+  render(
+    <HoverCard>
+      <HoverCardTrigger asChild>
+        <Button variant="secondary">Plan details</Button>
+      </HoverCardTrigger>
+      <HoverCardContent>Team plan</HoverCardContent>
+    </HoverCard>
+  )
+
+  expect(screen.getByRole("button", { name: "Plan details" })).toHaveAttribute("data-press", "still")
+})
+
+it.each([
+  { pointerType: "mouse", opens: false },
+  { pointerType: "touch", opens: true },
+])("focus that comes from a $pointerType press opens the card: $opens", ({ pointerType, opens }) => {
+  render(
+    <HoverCard>
+      <HoverCardTrigger asChild>
+        <Button variant="secondary">Plan details</Button>
+      </HoverCardTrigger>
+      <HoverCardContent>Team plan</HoverCardContent>
+    </HoverCard>
+  )
+
+  const trigger = screen.getByRole("button", { name: "Plan details" })
+  fireEvent.pointerDown(trigger, { pointerType })
+  act(() => trigger.focus())
+  fireEvent.pointerUp(trigger, { pointerType })
+  openAfterDelay()
+
+  expect(trigger).toHaveFocus()
+  expect(screen.queryAllByText("Team plan")).toHaveLength(opens ? 1 : 0)
+})
+
+it("still opens from the keyboard after a click", () => {
+  render(
+    <HoverCard>
+      <HoverCardTrigger>Plan details</HoverCardTrigger>
+      <HoverCardContent>Team plan</HoverCardContent>
+    </HoverCard>
+  )
+
+  const trigger = screen.getByText("Plan details")
+  fireEvent.pointerDown(trigger, { pointerType: "mouse" })
+  act(() => trigger.focus())
+  fireEvent.pointerUp(document, { pointerType: "mouse" })
+  act(() => trigger.blur())
+  act(() => trigger.focus())
+  openAfterDelay()
+
+  expect(screen.getByText("Team plan")).toBeInTheDocument()
+})
