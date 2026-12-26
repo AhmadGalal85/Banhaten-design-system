@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ChevronRight as ChevronRightIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { ChevronRightIcon } from "@/components/ui/icons"
 import { Bar, BarChart, Cell, XAxis } from "recharts"
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar"

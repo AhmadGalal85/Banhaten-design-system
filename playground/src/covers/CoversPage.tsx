@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowForward as ArrowForwardIcon, OpenInNew as OpenInNewIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { ArrowForwardIcon, OpenInNewIcon } from "@/components/ui/icons"
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { AppHeader, AppHeaderEnd, AppHeaderStart } from "@/components/ui/app-header"

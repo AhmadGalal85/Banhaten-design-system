@@ -1,12 +1,12 @@
 import * as React from "react"
 import {
-  Add as AddIcon,
-  Check as CheckIcon,
-  Event as EventIcon,
-  Remove as RemoveIcon,
-  Search as SearchIcon,
-  Send as SendIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  CheckIcon,
+  EventIcon,
+  RemoveIcon,
+  SearchIcon,
+  SendIcon,
+} from "@/components/ui/icons"
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Alert } from "@/components/ui/alert"

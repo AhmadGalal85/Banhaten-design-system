@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Add as AddIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { AddIcon } from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"

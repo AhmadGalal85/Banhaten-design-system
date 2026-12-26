@@ -1,10 +1,10 @@
 import * as React from "react"
 import {
-  Delete as DeleteIcon,
-  Edit as EditIcon,
-  MoreHoriz as MoreHorizIcon,
-  Send as SendIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  DeleteIcon,
+  EditIcon,
+  MoreHorizIcon,
+  SendIcon,
+} from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import {

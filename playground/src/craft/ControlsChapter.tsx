@@ -1,8 +1,5 @@
 import * as React from "react"
-import {
-  Add as AddIcon,
-  Tune as TuneIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { AddIcon, TuneIcon } from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

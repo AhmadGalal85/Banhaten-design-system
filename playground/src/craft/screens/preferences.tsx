@@ -1,9 +1,9 @@
 import * as React from "react"
 import {
-  Mail as MailIcon,
-  ModeComment as ModeCommentIcon,
-  Notifications as NotificationsIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  ChatBubbleIcon,
+  MailIcon,
+  NotificationsIcon,
+} from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { Checkbox, CheckboxCard } from "@/components/ui/checkbox"
@@ -78,7 +78,7 @@ const copy = {
   },
 } as const
 
-const channelIcons = { email: MailIcon, push: NotificationsIcon, sms: ModeCommentIcon }
+const channelIcons = { email: MailIcon, push: NotificationsIcon, sms: ChatBubbleIcon }
 
 export function Demo({ direction }: { direction: DemoDirection }) {
   const text = copy[direction]

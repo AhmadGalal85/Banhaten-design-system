@@ -1,8 +1,5 @@
 import * as React from "react"
-import {
-  Pause as PauseIcon,
-  PlayArrow as PlayArrowIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { PauseIcon, PlayArrowIcon } from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { DirectionProvider } from "@/hooks/use-direction"

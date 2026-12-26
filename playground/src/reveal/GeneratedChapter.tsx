@@ -1,5 +1,5 @@
 import * as React from "react"
-import { WandStars as WandStarsIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+import { WandStarsIcon } from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"

@@ -1,9 +1,5 @@
 import * as React from "react"
-import {
-  Add as AddIcon,
-  LocationOn as LocationOnIcon,
-  Remove as RemoveIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { AddIcon, LocationOnIcon, RemoveIcon } from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { CardSurface } from "@/components/ui/card"

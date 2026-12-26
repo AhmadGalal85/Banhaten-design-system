@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowForward as ArrowForwardIcon } from "@nine-thirty-five/material-symbols-react/rounded"
+import { ArrowForwardIcon } from "@/components/ui/icons"
 
 import { AppHeader, AppHeaderEnd, AppHeaderStart } from "@/components/ui/app-header"
 import { Button } from "@/components/ui/button"

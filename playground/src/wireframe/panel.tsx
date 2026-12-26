@@ -1,11 +1,11 @@
 import * as React from "react"
 import {
-  Close as CloseIcon,
-  Description as DescriptionIcon,
-  Map as MapIcon,
-  Mic as MicIcon,
-  TableChart as TableChartIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  CloseIcon,
+  DescriptionIcon,
+  MapIcon,
+  MicIcon,
+  TableChartIcon,
+} from "@/components/ui/icons"
 
 import { AgentInput } from "@/components/ui/agent-input"
 import { Button } from "@/components/ui/button"

@@ -1,9 +1,5 @@
 import * as React from "react"
-import {
-  Pause as PauseIcon,
-  PlayArrow as PlayArrowIcon,
-  Replay as ReplayIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+import { PauseIcon, PlayArrowIcon, ReplayIcon } from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"

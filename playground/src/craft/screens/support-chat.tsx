@@ -1,8 +1,5 @@
 import * as React from "react"
-import {
-  AttachFile as AttachFileIcon,
-  Send as SendIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { AttachFileIcon, SendIcon } from "@/components/ui/icons"
 
 import { Avatar, AvatarFallback, AvatarImage, AvatarStatus } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
