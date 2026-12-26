@@ -3,6 +3,8 @@ import { Badge } from "@/components/ui/badge"
 import { ComponentPageHeader } from "@/pages/shared/inspector"
 import { DocsAnchorNav, DocsSection } from "@/pages/shared/docs"
 
+import { showcaseDay, showcaseItems } from "./showcase-page"
+
 type Tone = "pending" | "accepted" | "live"
 
 export type Exploration = {
@@ -10,8 +12,6 @@ export type Exploration = {
   summary: string
   title: string
   href: string
-  /** When it was built or last changed. */
-  date?: string
   status?: { label: string; tone: Tone }
 }
 
@@ -24,43 +24,71 @@ export type ExplorationSection = {
 
 const awaitingVerdict = { label: "Awaiting your verdict", tone: "pending" } as const
 
+// Dates and order come from the Showcase list, so the two pages always agree.
+const added = new Map(showcaseItems.map((item, index) => [item.href, { date: item.date, index }]))
+const newestFirst = (items: Exploration[]) =>
+  [...items].sort((a, b) => (added.get(a.href)?.index ?? 0) - (added.get(b.href)?.index ?? 0))
+
 export const explorationSections: ExplorationSection[] = [
   {
     id: "explorations-showing",
     title: "Ways to show the system",
     intro:
       "Full-screen experiments in presenting Banhaten with live components and tokens. Each opens on its own page; use Back to return here.",
-    items: [
+    items: newestFirst([
       {
-        date: "23 Dec 2026",
+        href: "#breakpoint-ruler",
+        status: awaitingVerdict,
+        title: "Breakpoint ruler",
+        summary:
+          "Ten of our examples under a pixel ruler. Drag the edge, or press Play, and every wrap, cut, overflow and layout change drops a mark where it happens. Turn the breakpoints off, or switch to long text or Arabic, to see what they save.",
+      },
+      {
+        href: "#brand",
+        status: awaitingVerdict,
+        title: "Brand directions",
+        summary:
+          "Three complete directions for a Banhaten brand, after Gusto’s rebrand: Skyline from the name, Honey from the city and Dot from the mark. Each has a living surface, a line in both languages, lettering, colors, a voice and pieces in use.",
+      },
+      {
+        href: "#ground-up",
+        status: awaitingVerdict,
+        title: "From the ground up",
+        summary:
+          "The whole system built in 15 steps from the word on one button, after Michael Nowak’s drafting animation. Every number is measured from the live components, and changing the typeface, height, corner or color measures them again.",
+      },
+      {
+        href: "#anatomy",
+        status: awaitingVerdict,
+        title: "Anatomy of a card",
+        summary:
+          "The Upcoming call card rebuilt from its first corner, after Michael Nowak’s and Sarkhan Meshadiev’s drafting animations. Every number is read from the live component and named by its token.",
+      },
+      {
         href: "#inspect-spacing",
         status: awaitingVerdict,
         title: "Spacing studio",
         summary: "Switch between a search bar, a wireframe and a full gallery. Pick a group to measure its padding and change the gaps between its children.",
       },
       {
-        date: "23 Dec 2026",
         href: "#pulse",
         status: awaitingVerdict,
         title: "Banhaten Pulse",
         summary: "Watch English and Arabic type give way to buttons, a calendar and a guest list for design night in Banha. Each cut follows the music.",
       },
       {
-        date: "23 Dec 2026",
         href: "#morph",
         status: awaitingVerdict,
         title: "Shape shift",
         summary: "One control moves through eight shapes. Pick any two to try the transition, or turn on guides to see how the parts fit.",
       },
       {
-        date: "23 Dec 2026",
         href: "#illustrations/files",
         status: awaitingVerdict,
         title: "File states",
         summary: "Try six illustrated states for files, from an empty folder through upload, recovery and completion.",
       },
       {
-        date: "23 Dec 2026",
         href: "#style-board",
         status: awaitingVerdict,
         title: "Style board",
@@ -68,21 +96,18 @@ export const explorationSections: ExplorationSection[] = [
           "Tune the brand color, neutrals, fonts, corners, spacing and shadows, and watch the tokens, components, patterns and 18 cards follow.",
       },
       {
-        date: "23 Dec 2026",
         href: "#focus",
         status: awaitingVerdict,
         title: "In focus",
-        summary: "Scroll to bring studio controls, components and charts into focus, or jump to an example by name.",
+        summary: "Scroll to bring the basic components into focus, or jump to one by name.",
       },
       {
-        date: "23 Dec 2026",
         href: "#illustrations/diagrams",
         status: awaitingVerdict,
         summary: "Compare twelve animated diagrams in monochrome and green, from file scans to sorting and sync.",
         title: "Line diagrams",
       },
       {
-        date: "23 Dec 2026",
         href: "#illustrations",
         status: awaitingVerdict,
         summary:
@@ -90,7 +115,6 @@ export const explorationSections: ExplorationSection[] = [
         title: "State illustrations",
       },
       {
-        date: "23 Dec 2026",
         href: "#popovers",
         status: awaitingVerdict,
         summary:
@@ -98,7 +122,20 @@ export const explorationSections: ExplorationSection[] = [
         title: "Popover in motion",
       },
       {
-        date: "23 Dec 2026",
+        href: "#dinner-club",
+        status: awaitingVerdict,
+        summary:
+          "Split a dinner bill: change the guest list, adjust the tip and watch the payments settle one at a time.",
+        title: "Dinner club",
+      },
+      {
+        href: "#ping",
+        status: awaitingVerdict,
+        summary:
+          "A 40-second promo. A bell opens an invitation, then a concert ticket and a music player, and the last eight windows form the Banhaten mark.",
+        title: "Banhaten Ping",
+      },
+      {
         href: "#signal",
         status: awaitingVerdict,
         summary:
@@ -106,7 +143,6 @@ export const explorationSections: ExplorationSection[] = [
         title: "Banhaten Signal",
       },
       {
-        date: "23 Dec 2026",
         href: "#orbit",
         status: awaitingVerdict,
         summary:
@@ -114,7 +150,6 @@ export const explorationSections: ExplorationSection[] = [
         title: "Banhaten Orbit",
       },
       {
-        date: "20 Dec 2026",
         href: "#mark-reel",
         status: awaitingVerdict,
         summary:
@@ -122,7 +157,6 @@ export const explorationSections: ExplorationSection[] = [
         title: "Banhaten Mark",
       },
       {
-        date: "20 Dec 2026",
         href: "#store-film",
         status: awaitingVerdict,
         summary:
@@ -130,7 +164,6 @@ export const explorationSections: ExplorationSection[] = [
         title: "Store in motion",
       },
       {
-        date: "28 Nov 2026",
         href: "#craft",
         status: awaitingVerdict,
         summary:
@@ -138,7 +171,6 @@ export const explorationSections: ExplorationSection[] = [
         title: "Craft",
       },
       {
-        date: "2 Dec 2026",
         href: "#reveal",
         status: { label: "Second version accepted", tone: "accepted" },
         summary:
@@ -146,7 +178,6 @@ export const explorationSections: ExplorationSection[] = [
         title: "Reveal",
       },
       {
-        date: "2 Dec 2026",
         href: "#wall",
         status: awaitingVerdict,
         summary:
@@ -154,7 +185,6 @@ export const explorationSections: ExplorationSection[] = [
         title: "Live wall",
       },
       {
-        date: "2 Dec 2026",
         href: "#cole",
         status: awaitingVerdict,
         summary:
@@ -162,7 +192,6 @@ export const explorationSections: ExplorationSection[] = [
         title: "Cole version",
       },
       {
-        date: "4 Dec 2026",
         href: "#wireframe",
         status: awaitingVerdict,
         summary:
@@ -170,7 +199,6 @@ export const explorationSections: ExplorationSection[] = [
         title: "Wireframe reveal",
       },
       {
-        date: "7 Dec 2026",
         href: "#one-more-test",
         status: awaitingVerdict,
         summary:
@@ -178,7 +206,6 @@ export const explorationSections: ExplorationSection[] = [
         title: "One more test",
       },
       {
-        date: "7 Dec 2026",
         href: "#morph/library",
         status: awaitingVerdict,
         summary:
@@ -186,7 +213,6 @@ export const explorationSections: ExplorationSection[] = [
         title: "Shape shift · Library",
       },
       {
-        date: "7 Dec 2026",
         href: "#film",
         status: awaitingVerdict,
         summary:
@@ -194,22 +220,20 @@ export const explorationSections: ExplorationSection[] = [
         title: "Showcase film",
       },
       {
-        date: "7 Dec 2026",
         href: "#dimensional-drawing",
         status: awaitingVerdict,
         summary:
           "A component drawn like hardware, after Enes Ozturk’s dimensional-drawing skill: a plan with every distance named, exploded layers, detail views and tables that tie each code to its token. Modal, Card and Button, all measured from the live component.",
         title: "Dimensional drawing",
       },
-    ],
+    ]),
   },
   {
     id: "explorations-covers",
     title: "Covers and landing pages",
     intro: "Ways to introduce Banhaten to people who have not seen it yet.",
-    items: [
+    items: newestFirst([
       {
-        date: "15 Dec 2026",
         href: "#bento",
         status: awaitingVerdict,
         summary:
@@ -217,7 +241,6 @@ export const explorationSections: ExplorationSection[] = [
         title: "Bento",
       },
       {
-        date: "14 Dec 2026",
         href: "#inspect",
         status: { label: "Live", tone: "live" },
         summary:
@@ -225,7 +248,6 @@ export const explorationSections: ExplorationSection[] = [
         title: "Inspect Banhaten",
       },
       {
-        date: "1 Dec 2026",
         href: "#covers",
         status: { label: "Pick one of D1–D6", tone: "pending" },
         summary:
@@ -233,20 +255,18 @@ export const explorationSections: ExplorationSection[] = [
         title: "Covers",
       },
       {
-        date: "27 Nov 2026",
         href: "#welcome",
         summary:
           "The landing page: a profile card with big and small showcase cards, and a Cards / Components switch. The look changes every 2 seconds.",
         title: "Card landing page",
       },
       {
-        date: "12 Oct 2026",
         href: "#landing",
         status: { label: "Live", tone: "live" },
         summary: "The October component gallery: widgets for money, people, work and settings.",
         title: "Component gallery",
       },
-    ],
+    ]),
   },
 ]
 
@@ -257,6 +277,7 @@ const toneBadge = {
 } as const
 
 function ExplorationCard({ item }: { item: Exploration }) {
+  const date = added.get(item.href)?.date
   return (
     <a
       className="flex min-w-0 flex-col gap-2 rounded-lg border border-border bg-card p-4 transition-colors hover:bg-accent"
@@ -272,8 +293,8 @@ function ExplorationCard({ item }: { item: Exploration }) {
         ) : null}
       </span>
       <span className="text-sm leading-6 text-muted-foreground">{item.summary}</span>
-      {item.date ? (
-        <span className="mt-auto text-xs text-muted-foreground">{item.date}</span>
+      {date ? (
+        <time className="mt-auto text-xs text-muted-foreground" dateTime={date}>{showcaseDay(date)}</time>
       ) : null}
     </a>
   )
