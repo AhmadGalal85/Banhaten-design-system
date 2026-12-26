@@ -122,7 +122,7 @@ const selectMenuItem = cva(
 const selectMenuItemContent = cva(
   [
     "relative flex min-w-0 flex-1 items-center gap-[var(--bh-select-item-gap)] rounded-[var(--bh-select-item-radius)]",
-    "p-[var(--bh-select-item-content-padding)] transition-colors",
+    "p-[var(--bh-select-item-content-padding)]",
     "group-hover/select-menu-item:bg-[var(--bh-select-item-hover-bg)] group-data-[disabled=true]/select-menu-item:bg-transparent",
   ],
   {

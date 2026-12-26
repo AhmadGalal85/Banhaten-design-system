@@ -25,6 +25,8 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - **Toggle**: the handle goes just past the end when it turns on, then settles.
 - **Date Picker**: a new month slides in from the side you moved to, the chevron in the title turns when the month list opens, and days highlight without a fade.
 - **Navigation Menu**: moving between menus slides the panel content toward the menu you moved to.
+- **Menu**: rows highlight without a fade, so nothing trails behind the pointer.
+- **Select**: options highlight without a fade.
 
 ### Fixed
 

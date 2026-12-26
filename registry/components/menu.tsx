@@ -40,7 +40,7 @@ const menuVariants = cva(
 )
 
 const menuItemVariants = cva(
-  "group/menu-item relative flex w-full items-center bg-[var(--bh-menu-item-bg)] outline-none transition-colors data-[disabled=true]:pointer-events-none",
+  "group/menu-item relative flex w-full items-center bg-[var(--bh-menu-item-bg)] outline-none data-[disabled=true]:pointer-events-none",
   {
     variants: {
       kind: {
@@ -63,7 +63,7 @@ const menuItemVariants = cva(
 )
 
 const menuItemContentVariants = cva(
-  "flex min-w-0 flex-1 transition-colors group-data-[disabled=true]/menu-item:bg-transparent [&_svg]:shrink-0 rtl:[&_svg[data-rtl-flip='true']]:-scale-x-100",
+  "flex min-w-0 flex-1 group-data-[disabled=true]/menu-item:bg-transparent [&_svg]:shrink-0 rtl:[&_svg[data-rtl-flip='true']]:-scale-x-100",
   {
     variants: {
       kind: {
