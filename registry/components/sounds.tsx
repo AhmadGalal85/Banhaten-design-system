@@ -108,7 +108,7 @@ class SoundPlayer {
         buffer.getChannelData(0).set(samples)
         const source = context.createBufferSource()
         source.buffer = buffer
-        if (name === "type") {
+        if (name === "type" || name === "erase") {
           // Small mechanical variations are independent of the input value.
           source.detune.value = [0, -49, 32, -17, 56][this.keystroke++ % 5]
         }

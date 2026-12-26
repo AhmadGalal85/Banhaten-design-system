@@ -15,6 +15,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 ### Changed
 
 - **Icons**: every component now draws Banhaten icons instead of Google Material Symbols, and no component needs `@nine-thirty-five/material-symbols-react` any more. If your own code does not import that package, you can remove it.
+- **Sounds** now have softer taps and gentler notification tones. Slider ticks are shorter and vary with position. Repeated backspaces have the same slight pitch variation as typing.
 - **Input**: the number in the `quantity` kind is now centered between the buttons, with equal-width digits. It used to start at the leading edge. Pass `controlClassName="text-start"` to keep the old alignment.
 - **Input**: `kind="quantity-2"` now stacks an up and a down arrow at the end of the field, matching Quantity 2 in the Figma library. It used to draw the same minus and plus buttons as `quantity`; use `quantity` to keep them.
 - Motion is retuned across every component, with one set of timings: hover colors arrive in 120ms and leave in 200ms, menus, popovers and dialogs open in 250ms and close in 150ms, side panels and toasts open in 350ms and close in 200ms or less, and accordions and chevrons take 250ms. The rules are in `docs/design-system/motion.md`.
