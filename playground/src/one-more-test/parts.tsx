@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Asterisk as AsteriskIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { AsteriskIcon } from "@/components/ui/icons"
 
 import { accountLogos } from "@/lib/brands/account-logos"
 import { appLogos } from "@/lib/brands/app-logos"

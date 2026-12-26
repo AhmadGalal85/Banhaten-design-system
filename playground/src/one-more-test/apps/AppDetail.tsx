@@ -1,15 +1,15 @@
 import * as React from "react"
 import {
-  Add as AddIcon,
-  ArrowForward as ArrowForwardIcon,
-  Check as CheckIcon,
-  Close as CloseIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  Logout as LogoutIcon,
-  Sync as SyncIcon,
-  Tag as TagIcon,
-  Warning as WarningIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  ArrowForwardIcon,
+  CheckIcon,
+  CloseIcon,
+  KeyboardArrowDownIcon,
+  LogoutIcon,
+  SyncIcon,
+  TagIcon,
+  WarningIcon,
+} from "@/components/ui/icons"
 
 import { findAccount } from "../data"
 import { Logo } from "../parts"

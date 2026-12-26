@@ -1,12 +1,12 @@
 import {
-  Add as AddIcon,
-  Lock as LockIcon,
-  Logout as LogoutIcon,
-  Mobile as MobileIcon,
-  Monitor as MonitorIcon,
-  Schedule as ScheduleIcon,
-  Upload as UploadIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  DesktopWindowsIcon,
+  LockIcon,
+  LogoutIcon,
+  MobileIcon,
+  ScheduleIcon,
+  UploadIcon,
+} from "@/components/ui/icons"
 import * as React from "react"
 
 import { Button, PageHead, Row, Section, Select, Switch, useFilePicker, useToast } from "./kit"
@@ -246,7 +246,7 @@ export function ProfilePage({ workspace }: { workspace: Workspace }) {
       >
         <div className="omt-se-card">
           {sessions.map((session) => {
-            const Glyph = session.kind === "phone" ? MobileIcon : MonitorIcon
+            const Glyph = session.kind === "phone" ? MobileIcon : DesktopWindowsIcon
             return (
               <Row
                 key={session.id}

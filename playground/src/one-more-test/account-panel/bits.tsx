@@ -1,11 +1,11 @@
 import * as React from "react"
 import {
-  Bolt as BoltIcon,
-  Call as CallIcon,
-  Description as DescriptionIcon,
-  Mail as MailIcon,
-  Videocam as VideocamIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  BoltIcon,
+  CallIcon,
+  DescriptionIcon,
+  MailIcon,
+  VideocamIcon,
+} from "@/components/ui/icons"
 
 import { type Account, stageTone } from "../data"
 import type { Icon } from "../parts"

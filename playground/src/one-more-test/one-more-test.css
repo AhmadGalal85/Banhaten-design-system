@@ -71,7 +71,6 @@
   width: var(--omt-icon);
   height: var(--omt-icon);
   color: var(--omt-muted);
-  fill: currentColor;
 }
 
 .omt-icon--sm {
@@ -152,7 +151,7 @@
 .omt-brand-mark svg {
   width: var(--bh-space-xl-12);
   height: var(--bh-space-xl-12);
-  fill: var(--bh-bg-always-white);
+  color: var(--bh-bg-always-white);
 }
 
 .omt-brand-name {
@@ -334,7 +333,7 @@
 .omt-logo svg {
   width: var(--bh-space-xl-12);
   height: var(--bh-space-xl-12);
-  fill: var(--bh-bg-always-white);
+  color: var(--bh-bg-always-white);
 }
 
 .omt-logo[data-size="sm"] {

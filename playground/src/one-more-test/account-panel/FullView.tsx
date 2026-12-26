@@ -1,41 +1,41 @@
 import * as React from "react"
 import {
-  Add as AddIcon,
-  ArrowDownward as ArrowDownwardIcon,
-  ArrowUpward as ArrowUpwardIcon,
-  AttachFile as AttachFileIcon,
-  AttachMoney as AttachMoneyIcon,
-  Autorenew as AutorenewIcon,
-  Bolt as BoltIcon,
-  BusinessCenter as BusinessCenterIcon,
-  Call as CallIcon,
-  ChatBubble as ChatBubbleIcon,
-  Check as CheckIcon,
-  CheckCircle as CheckCircleIcon,
-  CreditCard as CreditCardIcon,
-  Description as DescriptionIcon,
-  Download as DownloadIcon,
-  Ecg as EcgIcon,
-  Edit as EditIcon,
-  Error as ErrorIcon,
-  Flag as FlagIcon,
-  GridView as GridViewIcon,
-  Group as GroupIcon,
-  Inbox as InboxIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  Language as LanguageIcon,
-  LocationOn as LocationOnIcon,
-  Mail as MailIcon,
-  OpenInNew as OpenInNewIcon,
-  Person as PersonIcon,
-  Repeat as RepeatIcon,
-  Schedule as ScheduleIcon,
-  Send as SendIcon,
-  TrackChanges as TrackChangesIcon,
-  TrendingUp as TrendingUpIcon,
-  Videocam as VideocamIcon,
-  WorkspacePremium as WorkspacePremiumIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  ArrowDownwardIcon,
+  ArrowUpwardIcon,
+  AttachFileIcon,
+  AttachMoneyIcon,
+  BoltIcon,
+  CallIcon,
+  ChatBubbleIcon,
+  CheckCircleIcon,
+  CheckIcon,
+  CreditCardIcon,
+  DescriptionIcon,
+  DownloadIcon,
+  EditIcon,
+  ErrorIcon,
+  FlagIcon,
+  GridViewIcon,
+  GroupIcon,
+  InboxIcon,
+  KeyboardArrowDownIcon,
+  LanguageIcon,
+  LocationOnIcon,
+  MailIcon,
+  OpenInNewIcon,
+  PersonIcon,
+  RepeatIcon,
+  ScheduleIcon,
+  SendIcon,
+  SyncIcon,
+  TargetIcon,
+  TrendingUpIcon,
+  VideocamIcon,
+  VitalSignsIcon,
+  WorkIcon,
+  WorkspacePremiumIcon,
+} from "@/components/ui/icons"
 
 import { type Account, accounts, formatArr, owners, stageTone, stageWeight } from "../data"
 import { type Icon, Logo } from "../parts"
@@ -411,7 +411,7 @@ function Overview({ account, info, index, E }: { account: Account; info: Account
 
 /* ---------- Deal score tab ---------- */
 
-const criterionIcon: Icon[] = [TrackChangesIcon, TrendingUpIcon, EcgIcon, AttachMoneyIcon]
+const criterionIcon: Icon[] = [TargetIcon, TrendingUpIcon, VitalSignsIcon, AttachMoneyIcon]
 
 function DealScore({ account, index, E, onAskCopilot, onOpenAccount }: {
   account: Account
@@ -939,7 +939,7 @@ const TABS: { id: TabId; label: string; icon: Icon }[] = [
   { id: "s", label: "Deal score", icon: WorkspacePremiumIcon },
   { id: "a", label: "Activity", icon: RepeatIcon },
   { id: "p", label: "People", icon: GroupIcon },
-  { id: "d", label: "Opportunities", icon: TrackChangesIcon },
+  { id: "d", label: "Opportunities", icon: TargetIcon },
   { id: "e", label: "Emails", icon: MailIcon },
   { id: "f", label: "Files", icon: AttachFileIcon },
   { id: "n", label: "Notes", icon: DescriptionIcon },
@@ -1131,7 +1131,7 @@ export function FullView({ account, info, index, activity, onAskCopilot, onOpenA
                 <OpenInNewIcon className="omt-icon omt-icon--sm" aria-hidden="true" />
               </a>
             </DlRow>
-            <DlRow icon={BusinessCenterIcon} label="Industry">{info.industry}</DlRow>
+            <DlRow icon={WorkIcon} label="Industry">{info.industry}</DlRow>
             <DlRow icon={LocationOnIcon} label="HQ">{info.hq}</DlRow>
             <DlRow icon={GroupIcon} label="Employees">{info.size}</DlRow>
             <DlRow icon={WorkspacePremiumIcon} label="Founded">{E.founded}</DlRow>
@@ -1152,7 +1152,7 @@ export function FullView({ account, info, index, activity, onAskCopilot, onOpenA
               {account.stage}
             </DlRow>
             <DlRow icon={CreditCardIcon} label="Plan">{E.si === 4 ? "Business · annual" : "Trial → Business"}</DlRow>
-            <DlRow icon={AutorenewIcon} label="Renewal">{E.renew}</DlRow>
+            <DlRow icon={SyncIcon} label="Renewal">{E.renew}</DlRow>
             <DlRow icon={InboxIcon} label="Billing">Invoice · net 30</DlRow>
             <DlRow icon={ScheduleIcon} label="Last touch">{account.touched}</DlRow>
           </dl>

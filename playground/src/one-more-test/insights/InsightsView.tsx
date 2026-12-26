@@ -1,17 +1,17 @@
 import * as React from "react"
 import {
-  ArrowDownward as ArrowDownwardIcon,
-  ArrowUpward as ArrowUpwardIcon,
-  BarChart as BarChartIcon,
-  Bolt as BoltIcon,
-  ChatBubble as ChatBubbleIcon,
-  Download as DownloadIcon,
-  Error as ErrorIcon,
-  Flag as FlagIcon,
-  Sync as SyncIcon,
-  TrendingUp as TrendingUpIcon,
-  VitalSigns as VitalSignsIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  ArrowDownwardIcon,
+  ArrowUpwardIcon,
+  BarChartIcon,
+  BoltIcon,
+  ChatBubbleIcon,
+  DownloadIcon,
+  ErrorIcon,
+  FlagIcon,
+  SyncIcon,
+  TrendingUpIcon,
+  VitalSignsIcon,
+} from "@/components/ui/icons"
 
 import { type OwnerId, findAccount, owners } from "../data"
 import { Initials, Logo } from "../parts"

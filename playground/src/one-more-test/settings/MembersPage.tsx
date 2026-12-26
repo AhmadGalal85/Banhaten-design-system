@@ -1,12 +1,12 @@
 import {
-  ContentCopy as ContentCopyIcon,
-  Delete as DeleteIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  Mail as MailIcon,
-  MoreHoriz as MoreHorizIcon,
-  Search as SearchIcon,
-  Send as SendIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  ContentCopyIcon,
+  DeleteIcon,
+  KeyboardArrowDownIcon,
+  MailIcon,
+  MoreHorizIcon,
+  SearchIcon,
+  SendIcon,
+} from "@/components/ui/icons"
 import * as React from "react"
 
 import { Button, Meter, MenuItem, PageHead, Popover, Section, Segmented, Select, useToast } from "./kit"

@@ -1,10 +1,10 @@
 import {
-  ContentCopy as ContentCopyIcon,
-  Delete as DeleteIcon,
-  Download as DownloadIcon,
-  Layers as LayersIcon,
-  Upload as UploadIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  ContentCopyIcon,
+  DeleteIcon,
+  DownloadIcon,
+  LayersIcon,
+  UploadIcon,
+} from "@/components/ui/icons"
 import * as React from "react"
 
 import { Button, Dialog, PageHead, Row, Section, Segmented, Select, Switch, useFilePicker, useToast } from "./kit"

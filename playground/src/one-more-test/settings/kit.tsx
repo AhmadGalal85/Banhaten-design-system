@@ -1,9 +1,9 @@
 import {
-  Check as CheckIcon,
-  CheckCircle as CheckCircleIcon,
-  Close as CloseIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  CheckCircleIcon,
+  CheckIcon,
+  CloseIcon,
+  KeyboardArrowDownIcon,
+} from "@/components/ui/icons"
 import * as React from "react"
 
 import type { Icon } from "../parts"

@@ -54,7 +54,7 @@
 .omt-co-mark svg {
   width: var(--bh-space-xl-12);
   height: var(--bh-space-xl-12);
-  fill: var(--bh-bg-always-white);
+  color: var(--bh-bg-always-white);
 }
 
 .omt-co-mark--lg {
@@ -297,10 +297,7 @@
   flex: none;
   width: calc(var(--bh-space-3xl-16) + var(--bh-space-xxs-2)); /* 18 */
   height: calc(var(--bh-space-3xl-16) + var(--bh-space-xxs-2));
-  fill: none;
-  stroke: var(--omt-text);
-  stroke-width: 2.2;
-  stroke-linecap: round;
+  color: var(--omt-text);
 }
 
 .omt-co-work:disabled .omt-co-star {
@@ -360,7 +357,7 @@
 .omt-co-check svg {
   width: var(--bh-space-xl-12);
   height: var(--bh-space-xl-12);
-  fill: var(--bh-bg-always-white);
+  color: var(--bh-bg-always-white);
   opacity: 0;
   transition: opacity var(--bh-duration-fast) var(--bh-easing-out);
 }

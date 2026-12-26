@@ -1,21 +1,22 @@
 import {
-  Add as AddIcon,
-  ArrowUpward as ArrowUpwardIcon,
-  AttachFile as AttachFileIcon,
-  BarChart as BarChartIcon,
-  Bolt as BoltIcon,
-  ChatBubble as ChatBubbleIcon,
-  Check as CheckIcon,
-  ChevronRight as ChevronRightIcon,
-  Close as CloseIcon,
-  ContentCopy as ContentCopyIcon,
-  Description as DescriptionIcon,
-  GridView as GridViewIcon,
-  Mail as MailIcon,
-  SubdirectoryArrowRight as SubdirectoryArrowRightIcon,
-  ThumbDown as ThumbDownIcon,
-  ThumbUp as ThumbUpIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  ArrowUpwardIcon,
+  AsteriskIcon,
+  AttachFileIcon,
+  BarChartIcon,
+  BoltIcon,
+  ChatBubbleIcon,
+  CheckIcon,
+  ChevronRightIcon,
+  CloseIcon,
+  ContentCopyIcon,
+  DescriptionIcon,
+  GridViewIcon,
+  MailIcon,
+  SubdirectoryArrowRightIcon,
+  ThumbDownIcon,
+  ThumbUpIcon,
+} from "@/components/ui/icons"
 import * as React from "react"
 
 import { accounts, fitMeter } from "../data"
@@ -461,9 +462,7 @@ function Answer({ id, spec, live, busy, onDone, onTick, onAsk, onOpenAccount }: 
         aria-label={working ? undefined : `Worked for ${seconds}s, show steps`}
         onClick={() => setStepsOpen((open) => !open)}
       >
-        <svg className="omt-co-star" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" />
-        </svg>
+        <AsteriskIcon className="omt-co-star" aria-hidden="true" />
         <span>{working ? "Working…" : `Worked for ${seconds}s`}</span>
         {working ? null : <ChevronRightIcon className="omt-icon omt-icon--sm omt-co-chev" aria-hidden="true" />}
       </button>

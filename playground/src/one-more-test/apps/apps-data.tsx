@@ -1,21 +1,21 @@
 import * as React from "react"
 import {
-  Bolt as BoltIcon,
-  CalendarMonth as CalendarMonthIcon,
-  ChatBubble as ChatBubbleIcon,
-  Check as CheckIcon,
-  CheckBox as CheckBoxGlyph,
-  CheckCircle as CheckCircleIcon,
-  Description as DescriptionIcon,
-  VitalSigns as TimelineGlyph,
-  Edit as EditIcon,
-  Group as GroupIcon,
-  Mail as MailIcon,
-  Notifications as NotificationsIcon,
-  Person as PersonIcon,
-  Schedule as ScheduleIcon,
-  Tag as TagIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  BoltIcon,
+  CalendarMonthIcon,
+  ChatBubbleIcon,
+  CheckBoxIcon,
+  CheckCircleIcon,
+  CheckIcon,
+  DescriptionIcon,
+  EditIcon,
+  GroupIcon,
+  MailIcon,
+  NotificationsIcon,
+  PersonIcon,
+  ScheduleIcon,
+  TagIcon,
+  VitalSignsIcon,
+} from "@/components/ui/icons"
 
 import type { appLogos } from "@/lib/brands/app-logos"
 import type { Icon } from "../parts"
@@ -173,7 +173,7 @@ export function genericDetail(name: string): Detail {
 export function genericPreview(name: string): PreviewTab {
   return {
     label: "Account timeline",
-    channel: { icon: TimelineGlyph, label: "Account timeline", large: true },
+    channel: { icon: VitalSignsIcon, label: "Account timeline", large: true },
     aside: "Preview",
     message: {
       from: "app",
@@ -435,7 +435,7 @@ const details: Record<string, Detail> = {
           body: "45 min · Ola Nowak, Jonas Weber, Mia Chen",
           chips: [
             { kind: "logged", account: "linear" },
-            { kind: "note", icon: CheckBoxGlyph, text: "Prep task created" },
+            { kind: "note", icon: CheckBoxIcon, text: "Prep task created" },
           ],
         },
       },

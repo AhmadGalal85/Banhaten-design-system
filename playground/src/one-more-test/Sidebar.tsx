@@ -1,20 +1,20 @@
 import {
-  BarChart as BarChartIcon,
-  ChatBubble as ChatBubbleIcon,
-  DarkMode as DarkModeIcon,
-  DeployedCode as DeployedCodeIcon,
-  Description as DescriptionIcon,
-  Draft as DraftIcon,
-  GridView as GridViewIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  Layers as LayersIcon,
-  LeftPanelClose as LeftPanelCloseIcon,
-  LightMode as LightModeIcon,
-  MenuBook as MenuBookIcon,
-  MoreHoriz as MoreHorizIcon,
-  Search as SearchIcon,
-  Settings as SettingsIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  BarChartIcon,
+  ChatBubbleIcon,
+  DarkModeIcon,
+  DeployedCodeIcon,
+  DescriptionIcon,
+  DockToLeftIcon,
+  DraftIcon,
+  GridViewIcon,
+  KeyboardArrowDownIcon,
+  LayersIcon,
+  LightModeIcon,
+  MenuBookIcon,
+  MoreHorizIcon,
+  SearchIcon,
+  SettingsIcon,
+} from "@/components/ui/icons"
 import * as React from "react"
 
 import { threads } from "./data"
@@ -92,7 +92,7 @@ export function Sidebar({
             <ModeIcon className="omt-icon" aria-hidden="true" />
           </button>
           <button type="button" className="omt-icon-button" aria-label="Collapse sidebar">
-            <LeftPanelCloseIcon className="omt-icon" aria-hidden="true" />
+            <DockToLeftIcon className="omt-icon" aria-hidden="true" />
           </button>
         </span>
       </div>

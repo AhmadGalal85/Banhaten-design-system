@@ -674,7 +674,7 @@
 .omt-se-logo svg {
   width: var(--bh-space-4xl-20);
   height: var(--bh-space-4xl-20);
-  fill: var(--bh-bg-always-white);
+  color: var(--bh-bg-always-white);
 }
 
 .omt-se-logo img,

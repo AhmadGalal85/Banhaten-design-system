@@ -273,7 +273,7 @@
 .omt-pop-mark svg {
   width: var(--bh-space-xl-12);
   height: var(--bh-space-xl-12);
-  fill: var(--bh-bg-always-white);
+  color: var(--bh-bg-always-white);
 }
 
 .omt-pop-label {

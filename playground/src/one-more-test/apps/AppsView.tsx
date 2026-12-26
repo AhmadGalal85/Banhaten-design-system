@@ -1,11 +1,11 @@
 import * as React from "react"
 import {
-  Add as AddIcon,
-  DeployedCode as DeployedCodeIcon,
-  Search as SearchIcon,
-  Settings as SettingsIcon,
-  Sync as SyncIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  DeployedCodeIcon,
+  SearchIcon,
+  SettingsIcon,
+  SyncIcon,
+} from "@/components/ui/icons"
 
 import { useRoute } from "../route"
 import { AppDetail } from "./AppDetail"

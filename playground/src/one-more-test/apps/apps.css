@@ -435,7 +435,7 @@
 .omt-ap-mark svg {
   width: var(--omt-ap-g);
   height: var(--omt-ap-g);
-  fill: var(--bh-bg-always-white);
+  color: var(--bh-bg-always-white);
 }
 
 .omt-ap-mark[data-size="32"] { --omt-ap-s: var(--bh-space-6xl-32); --omt-ap-g: var(--bh-space-4xl-20); --omt-ap-r: var(--bh-radius-lg-8); }
@@ -721,7 +721,7 @@
 .omt-ap-task-icon svg {
   width: calc(var(--bh-space-3xl-16) + var(--bh-space-xxxs-1)); /* 17 */
   height: calc(var(--bh-space-3xl-16) + var(--bh-space-xxxs-1));
-  fill: var(--bh-content-accent-purple-strong);
+  color: var(--bh-content-accent-purple-strong);
 }
 
 .omt-ap-task-title {
@@ -907,7 +907,7 @@
 .omt-ap-dst-icon svg {
   width: var(--bh-space-2xl-14);
   height: var(--bh-space-2xl-14);
-  fill: var(--bh-content-subtle);
+  color: var(--bh-content-subtle);
 }
 
 .omt-ap-quiet {
@@ -1464,7 +1464,7 @@
 .omt-ap-dlg-ok svg {
   width: var(--bh-space-3xl-16);
   height: var(--bh-space-3xl-16);
-  fill: var(--bh-content-success-strong);
+  color: var(--bh-content-success-strong);
 }
 
 .omt-ap-dlg-title {
@@ -1595,7 +1595,7 @@
 .omt-ap-step-mark svg {
   width: var(--bh-space-lg-10);
   height: var(--bh-space-lg-10);
-  fill: var(--bh-bg-always-white);
+  color: var(--bh-bg-always-white);
 }
 
 .omt-ap-dlg-actions {

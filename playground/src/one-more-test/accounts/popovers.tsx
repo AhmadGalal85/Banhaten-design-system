@@ -1,12 +1,13 @@
 import * as React from "react"
 import {
-  ArrowDownward as ArrowDownwardIcon,
-  ArrowUpward as ArrowUpwardIcon,
-  Check as CheckIcon,
-  DragIndicator as DragIndicatorIcon,
-  RestartAlt as RestartAltIcon,
-  Search as SearchIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  ArrowDownwardIcon,
+  ArrowUpwardIcon,
+  CheckIcon,
+  DragIndicatorIcon,
+  KeyboardReturnIcon,
+  RestartAltIcon,
+  SearchIcon,
+} from "@/components/ui/icons"
 
 import { type OwnerId, type Stage, accounts, owners, stages } from "../data"
 import { Initials, StageDot, useDismiss } from "../parts"
@@ -404,7 +405,7 @@ function CellFooter() {
   return (
     <div className="omt-pop-footer omt-pop-footer--keys">
       <span>
-        <kbd>↵</kbd> save
+        <kbd><KeyboardReturnIcon /></kbd> save
       </span>
       <span>
         <kbd>Tab</kbd> next field

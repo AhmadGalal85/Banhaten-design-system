@@ -1,17 +1,17 @@
 import {
-  ArrowBack as ArrowBackIcon,
-  ArrowOutward as ArrowOutwardIcon,
-  ChatBubble as ChatBubbleIcon,
-  CreditCard as CreditCardIcon,
-  DeployedCode as DeployedCodeIcon,
-  Group as GroupIcon,
-  LightMode as LightModeIcon,
-  Notifications as NotificationsIcon,
-  Person as PersonIcon,
-  Settings as SettingsIcon,
-  Tune as TuneIcon,
-  ViewColumn as ViewColumnIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  ArrowBackIcon,
+  ArrowOutwardIcon,
+  ChatBubbleIcon,
+  CreditCardIcon,
+  DeployedCodeIcon,
+  GroupIcon,
+  LightModeIcon,
+  NotificationsIcon,
+  PersonIcon,
+  SettingsIcon,
+  TuneIcon,
+  ViewColumnIcon,
+} from "@/components/ui/icons"
 import * as React from "react"
 
 import type { Icon } from "../parts"

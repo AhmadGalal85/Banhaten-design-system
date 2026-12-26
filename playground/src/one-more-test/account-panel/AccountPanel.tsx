@@ -1,21 +1,21 @@
 import * as React from "react"
 import {
-  BusinessCenter as BusinessCenterIcon,
-  CalendarToday as CalendarIcon,
-  ChatBubble as ChatBubbleIcon,
-  CheckCircle as CheckCircleIcon,
-  Close as CloseIcon,
-  CloseFullscreen as CloseFullscreenIcon,
-  Edit as EditIcon,
-  Error as ErrorIcon,
-  Group as GroupIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  KeyboardArrowUp as KeyboardArrowUpIcon,
-  LocationOn as LocationOnIcon,
-  Mail as MailIcon,
-  OpenInFull as OpenInFullIcon,
-  Send as SendIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  CalendarTodayIcon,
+  ChatBubbleIcon,
+  CheckCircleIcon,
+  CloseFullscreenIcon,
+  CloseIcon,
+  EditIcon,
+  ErrorIcon,
+  GroupIcon,
+  KeyboardArrowDownIcon,
+  KeyboardArrowUpIcon,
+  LocationOnIcon,
+  MailIcon,
+  OpenInFullIcon,
+  SendIcon,
+  WorkIcon,
+} from "@/components/ui/icons"
 
 import { type Account, formatArr, owners, stages, stageTone } from "../data"
 import { Logo } from "../parts"
@@ -125,7 +125,7 @@ function DrawerBody({ account, info, index, activity }: {
           ))}
         </div>
         <div className="omt-pa-next">
-          <CalendarIcon className="omt-icon" aria-hidden="true" />
+          <CalendarTodayIcon className="omt-icon" aria-hidden="true" />
           <span>
             <span className="omt-pa-muted">Next step · </span>
             {info.next}
@@ -331,7 +331,7 @@ export function AccountPanel({ account, index, total, onClose, onStep, onAskCopi
         aria-labelledby="omt-pa-name"
       >
         <div className="omt-pa-head">
-          <BusinessCenterIcon className="omt-icon" aria-hidden="true" />
+          <WorkIcon className="omt-icon" aria-hidden="true" />
           {full ? (
             <span className="omt-pa-crumb">
               Accounts <span className="omt-pa-faint">/</span> <b>{account.name}</b>

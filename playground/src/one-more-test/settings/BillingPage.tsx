@@ -1,10 +1,10 @@
 import {
-  Add as AddIcon,
-  ArrowOutward as ArrowOutwardIcon,
-  Download as DownloadIcon,
-  Remove as RemoveIcon,
-  Warning as WarningIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  ArrowOutwardIcon,
+  DownloadIcon,
+  RemoveIcon,
+  WarningIcon,
+} from "@/components/ui/icons"
 
 import { Button, Meter, PageHead, Section, useToast } from "./kit"
 import { PRICE, money } from "./settings-data"

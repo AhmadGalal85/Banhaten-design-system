@@ -1,10 +1,13 @@
 import * as React from "react"
 import {
-  Close as CloseIcon,
-  Flag as FlagIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  Refresh as RefreshIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  CloseIcon,
+  FlagIcon,
+  KeyboardArrowDownIcon,
+  KeyboardCommandKeyIcon,
+  KeyboardReturnIcon,
+  RefreshIcon,
+  Stars2FilledIcon,
+} from "@/components/ui/icons"
 
 import { appLogos } from "@/lib/brands/app-logos"
 import { type Account, formatArr } from "../data"
@@ -150,16 +153,6 @@ function contextChips(account: Account, info: AccountDetails) {
     { kind: "call" as const, label: `Call · ${call}` },
     { kind: "flag" as const, label: `${account.stage} · ${formatArr(account.arr)}` },
   ]
-}
-
-/** Two sparkles, Copilot's mark (drawn in viewBox units). */
-function Spark() {
-  return (
-    <svg className="omt-pa-spark" viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M6.5 3.5C7 7 9 9 12.5 9.5 9 10 7 12 6.5 15.5 6 12 4 10 .5 9.5 4 9 6 7 6.5 3.5Z" />
-      <path d="M13 .5c.2 1.5 1 2.3 2.5 2.5-1.5.2-2.3 1-2.5 2.5-.2-1.5-1-2.3-2.5-2.5 1.5-.2 2.3-1 2.5-2.5Z" />
-    </svg>
-  )
 }
 
 const reduce = () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
@@ -381,7 +374,7 @@ export function Composer({ account, info, docked, restore, onClose, onSend }: {
 
       <div className="omt-pa-em-ai">
         <span className="omt-pa-em-ai-label">
-          <Spark />
+          <Stars2FilledIcon className="omt-pa-spark" aria-hidden="true" />
           Copilot
         </span>
         <div className="omt-pa-switch" role="group" aria-label="Tone">
@@ -441,7 +434,7 @@ export function Composer({ account, info, docked, restore, onClose, onSend }: {
         </button>
         <button type="button" className="omt-pa-em-send" disabled={writing} onClick={send}>
           Send
-          <kbd className="omt-pa-kbd">⌘↵</kbd>
+          <kbd className="omt-pa-kbd"><KeyboardCommandKeyIcon /><KeyboardReturnIcon /></kbd>
         </button>
       </div>
     </div>

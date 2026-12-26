@@ -1,19 +1,20 @@
 import * as React from "react"
 import {
-  Add as AddIcon,
-  ArrowDownward as ArrowDownwardIcon,
-  ArrowUpward as ArrowUpwardIcon,
-  Bolt as BoltIcon,
-  Close as CloseIcon,
-  FilterAlt as FilterAltIcon,
-  FormatListBulleted as FormatListBulletedIcon,
-  GridView as GridViewIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  StarShine as StarShineIcon,
-  Tune as TuneIcon,
-  TrendingUp as TrendingUpIcon,
-  ViewColumn as ViewColumnIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  ArrowDownwardIcon,
+  ArrowUpwardIcon,
+  BoltIcon,
+  CloseIcon,
+  FilterAltIcon,
+  GridViewIcon,
+  KeyboardArrowDownIcon,
+  KeyboardReturnIcon,
+  ListIcon,
+  Stars2Icon,
+  TrendingUpIcon,
+  TuneIcon,
+  ViewColumnIcon,
+} from "@/components/ui/icons"
 
 import { type Account, type OwnerId, type Stage, formatArr, owners } from "../data"
 import { FitMeter, Logo, OwnerName, StageTag, Unread } from "../parts"
@@ -267,7 +268,7 @@ export function AccountsView({ onOpenAccount }: { onOpenAccount: (slug: string) 
               aria-pressed={state.layout === "table"}
               onClick={() => setAccountsState({ layout: "table" })}
             >
-              <FormatListBulletedIcon className="omt-icon omt-icon--sm" aria-hidden="true" />
+              <ListIcon className="omt-icon omt-icon--sm" aria-hidden="true" />
               Table
             </button>
             <button
@@ -394,7 +395,7 @@ export function AccountsView({ onOpenAccount }: { onOpenAccount: (slug: string) 
         })}
         {state.aiQuery ? (
           <span className="omt-ai-chip" title={state.aiQuery}>
-            <StarShineIcon className="omt-icon omt-icon--xs" aria-hidden="true" />
+            <Stars2Icon className="omt-icon omt-icon--xs" aria-hidden="true" />
             “{state.aiQuery.length > 36 ? state.aiQuery.slice(0, 36) : state.aiQuery}”
           </span>
         ) : null}
@@ -574,7 +575,7 @@ function NewAccountRow({ span, onAdd }: { span: number; onAdd: (text: string) =>
             }}
           />
           <span className="omt-hint">
-            <kbd>↵</kbd> Add
+            <kbd><KeyboardReturnIcon /></kbd> Add
           </span>
           <span className="omt-hint">
             <kbd>Esc</kbd> Cancel

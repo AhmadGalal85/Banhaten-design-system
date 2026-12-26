@@ -1,15 +1,16 @@
 import * as React from "react"
 import {
-  Bolt as BoltIcon,
-  CalendarToday as CalendarTodayIcon,
-  CheckCircle as CheckCircleIcon,
-  Error as ErrorIcon,
-  Group as GroupIcon,
-  LocationOn as LocationOnIcon,
-  Mail as MailIcon,
-  Stacks as StacksIcon,
-  SubdirectoryArrowRight as SubdirectoryArrowRightIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  BoltIcon,
+  CalendarTodayIcon,
+  CheckCircleIcon,
+  ErrorIcon,
+  GroupIcon,
+  KeyboardReturnIcon,
+  LayersIcon,
+  LocationOnIcon,
+  MailIcon,
+  SubdirectoryArrowRightIcon,
+} from "@/components/ui/icons"
 
 import { type Account, formatArr, owners, stageTone, stages } from "../data"
 import { FitBars, Initials, Logo, StageTag } from "../parts"
@@ -69,7 +70,7 @@ export function HoverCard({
           {extra.size}
         </span>
         <span className="omt-hc-fact">
-          <StacksIcon className="omt-icon omt-icon--xs" aria-hidden="true" />
+          <LayersIcon className="omt-icon omt-icon--xs" aria-hidden="true" />
           {extra.seats} seats
         </span>
       </div>
@@ -182,7 +183,7 @@ export function HoverCard({
           Ask Copilot
         </button>
         <button type="button" className="omt-hc-open" onClick={onOpen}>
-          Open <span aria-hidden="true">↵</span>
+          Open <KeyboardReturnIcon />
         </button>
       </div>
     </div>

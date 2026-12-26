@@ -1,26 +1,27 @@
 import * as React from "react"
 import {
-  Add as AddIcon,
-  BarChart as BarChartIcon,
-  Bolt as BoltIcon,
-  ChatBubble as ChatBubbleIcon,
-  CreditCard as CreditCardIcon,
-  DarkMode as DarkModeIcon,
-  DeployedCode as DeployedCodeIcon,
-  Description as DescriptionIcon,
-  Draft as DraftIcon,
-  EditNote as EditNoteIcon,
-  GridView as GridViewIcon,
-  Group as GroupIcon,
-  MenuBook as MenuBookIcon,
-  Palette as PaletteIcon,
-  Person as PersonIcon,
-  PersonAdd as PersonAddIcon,
-  Search as SearchIcon,
-  Settings as SettingsIcon,
-  StarShine as StarShineIcon,
-  SwapHoriz as SwapHorizIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  BarChartIcon,
+  BoltIcon,
+  ChatBubbleIcon,
+  CreditCardIcon,
+  DarkModeIcon,
+  DeployedCodeIcon,
+  DescriptionIcon,
+  DraftIcon,
+  EditNoteIcon,
+  GridViewIcon,
+  GroupIcon,
+  KeyboardReturnIcon,
+  MenuBookIcon,
+  PaletteIcon,
+  PersonAddIcon,
+  PersonIcon,
+  SearchIcon,
+  SettingsIcon,
+  Stars2Icon,
+  SwapHorizIcon,
+} from "@/components/ui/icons"
 
 import { clearedFilters, matches, setAccountsState, useAccountsState } from "../accounts/store"
 import { type Account, formatArr } from "../data"
@@ -295,7 +296,7 @@ export function CommandPalette({
           {ai ? (
             <div className="omt-pal-ai">
               <div className="omt-pal-section omt-pal-section--ai">
-                <StarShineIcon className="omt-icon omt-icon--sm" aria-hidden="true" />
+                <Stars2Icon className="omt-icon omt-icon--sm" aria-hidden="true" />
                 Filter with AI
               </div>
               <div className="omt-pal-ai-card">
@@ -307,7 +308,7 @@ export function CommandPalette({
                     </span>
                   ))}
                   <button type="button" className="omt-pal-apply" onClick={() => applyAi(ai)}>
-                    Apply <Kbd>↵</Kbd>
+                    Apply <Kbd><KeyboardReturnIcon /></Kbd>
                   </button>
                 </div>
                 <div className="omt-pal-ai-result">
@@ -325,7 +326,7 @@ export function CommandPalette({
             </div>
           ) : visible.length === 0 ? (
             <p className="omt-pal-empty">
-              No results. Press <Kbd>↵</Kbd> to filter accounts with this request.
+              No results. Press <Kbd><KeyboardReturnIcon /></Kbd> to filter accounts with this request.
             </p>
           ) : (
             visible.map((section) => (
@@ -373,7 +374,7 @@ export function CommandPalette({
                         ) : null}
                         {on ? (
                           <span className="omt-pal-hint">
-                            {hint[item.kind]} <Kbd>↵</Kbd>
+                            {hint[item.kind]} <Kbd><KeyboardReturnIcon /></Kbd>
                           </span>
                         ) : null}
                       </span>
@@ -396,7 +397,7 @@ export function CommandPalette({
               <Kbd>↓</Kbd> Navigate
             </span>
             <span>
-              <Kbd>↵</Kbd> {footerHint}
+              <Kbd><KeyboardReturnIcon /></Kbd> {footerHint}
             </span>
             <span>
               <Kbd>Tab</Kbd> Filter

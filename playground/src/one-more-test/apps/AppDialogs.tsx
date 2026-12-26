@@ -1,9 +1,5 @@
 import * as React from "react"
-import {
-  Check as CheckIcon,
-  Close as CloseIcon,
-  Lock as LockIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { CheckIcon, CloseIcon, LockIcon } from "@/components/ui/icons"
 
 import { type AppInfo, importStep, permissions } from "./apps-data"
 import { AppTile, FieldnoteMark } from "./apps-parts"

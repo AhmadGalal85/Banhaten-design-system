@@ -1,13 +1,13 @@
 import * as React from "react"
 import {
-  Add as AddIcon,
-  Check as CheckIcon,
-  Layers as LayersIcon,
-  Logout as LogoutIcon,
-  PersonAdd as PersonAddIcon,
-  Search as SearchIcon,
-  Settings as SettingsIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  CheckIcon,
+  LayersIcon,
+  LogoutIcon,
+  PersonAddIcon,
+  SearchIcon,
+  SettingsIcon,
+} from "@/components/ui/icons"
 
 import { useDismiss } from "../parts"
 import type { Route } from "../route"
