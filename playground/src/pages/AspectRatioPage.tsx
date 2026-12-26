@@ -1,4 +1,4 @@
-import { Image as ImageIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { ImageIcon } from "@/components/ui/icons"
 
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
@@ -292,7 +292,7 @@ return (
   {
     id: "placeholder",
     title: "Empty state",
-    code: `import { Image as ImageIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+    code: `import { ImageIcon } from "@/components/ui/icons"
 
 <div className="w-full max-w-xl">
   <AspectRatio ratio={16 / 9}>

@@ -1,9 +1,5 @@
 import * as React from "react"
-import {
-  GridView as GridViewIcon,
-  List as ListIcon,
-  ViewKanban as ViewKanbanIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { GridViewIcon, ListIcon, ViewKanbanIcon } from "@/components/ui/icons"
 
 import {
   SegmentedControl,

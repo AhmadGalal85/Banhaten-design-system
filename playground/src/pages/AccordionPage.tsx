@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Info as InfoIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { InfoIcon } from "@/components/ui/icons"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import { Badge } from "@/components/ui/badge"
@@ -473,7 +473,7 @@ return (
   {
     id: "icon",
     title: "With icon",
-    code: `import { Info as InfoIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+    code: `import { InfoIcon } from "@/components/ui/icons"
 
 <Accordion
   className="w-full max-w-xl"

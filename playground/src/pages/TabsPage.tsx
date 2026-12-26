@@ -1,9 +1,9 @@
 import * as React from "react"
 import {
-  Dashboard as DashboardIcon,
-  Description as DescriptionIcon,
-  VitalSigns as VitalSignsIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  DashboardIcon,
+  DescriptionIcon,
+  VitalSignsIcon,
+} from "@/components/ui/icons"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import {
@@ -159,10 +159,10 @@ return (
 )`
 
 const iconsCode = `import {
-  Dashboard as DashboardIcon,
-  Description as DescriptionIcon,
-  VitalSigns as VitalSignsIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  DashboardIcon,
+  DescriptionIcon,
+  VitalSignsIcon,
+} from "@/components/ui/icons"
 
 import { TabsContent, TabsList, TabsRoot, TabsTrigger } from "@/components/ui/tabs"
 

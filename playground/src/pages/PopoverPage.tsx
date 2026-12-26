@@ -1,23 +1,23 @@
 import * as React from "react"
 import { Bar, BarChart, Cell } from "recharts"
 import {
-  Call as CallIcon,
-  ChevronRight as ChevronRightIcon,
-  Delete as DeleteIcon,
-  Download as DownloadIcon,
-  Info as InfoIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  MoreVert as MoreVertIcon,
-  Notifications as NotificationsIcon,
-  Print as PrintIcon,
-  ProgressActivity as ProgressActivityIcon,
-  Search as SearchIcon,
-  Settings as SettingsIcon,
-  Share as ShareIcon,
-  TrendingUp as TrendingUpIcon,
-  Tune as TuneIcon,
-  Warning as WarningIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  CallIcon,
+  ChevronRightIcon,
+  DeleteIcon,
+  DownloadIcon,
+  InfoIcon,
+  KeyboardArrowDownIcon,
+  MoreVertIcon,
+  NotificationsIcon,
+  PrintIcon,
+  ProgressActivityIcon,
+  SearchIcon,
+  SettingsIcon,
+  ShareIcon,
+  TrendingUpIcon,
+  TuneIcon,
+  WarningIcon,
+} from "@/components/ui/icons"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import { PinnedStage, usePinnedStage } from "./shared/pinned-stage"
@@ -73,7 +73,7 @@ const baseCode = `import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { Button } from "@/components/ui/button"
-import { Info as InfoIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { InfoIcon } from "@/components/ui/icons"
 
 export function PopoverBase() {
   return (

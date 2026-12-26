@@ -1,14 +1,14 @@
 import {
-  Add as AddIcon,
-  BarChart as BarChartIcon,
-  BeachAccess as BeachAccessIcon,
-  Dashboard as DashboardIcon,
-  Group as GroupIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  Notifications as NotificationsIcon,
-  Payments as PaymentsIcon,
-  Search as SearchIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  BarChartIcon,
+  BeachAccessIcon,
+  DashboardIcon,
+  GroupIcon,
+  KeyboardArrowDownIcon,
+  NotificationsIcon,
+  PaymentsIcon,
+  SearchIcon,
+} from "@/components/ui/icons"
 
 import { Breadcrumbs } from "@/banban-components/Breadcrumbs"
 import {
@@ -181,10 +181,7 @@ const notificationsCode = `<AppHeaderAction
 /* Base example                                                        */
 /* ------------------------------------------------------------------ */
 
-const baseCode = `import {
-  Notifications as NotificationsIcon,
-  Search as SearchIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+const baseCode = `import { NotificationsIcon, SearchIcon } from "@/components/ui/icons"
 
 import {
   AppHeader,

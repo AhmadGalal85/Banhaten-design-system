@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Layers as LayersIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { LayersIcon } from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

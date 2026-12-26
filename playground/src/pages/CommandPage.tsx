@@ -1,13 +1,13 @@
 import * as React from "react"
 import {
-  CalendarToday as CalendarTodayIcon,
-  Description as DescriptionIcon,
-  Group as GroupIcon,
-  KeyboardReturn as KeyboardReturnIcon,
-  Person as PersonIcon,
-  Settings as SettingsIcon,
-  SwapVert as SwapVertIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  CalendarTodayIcon,
+  DescriptionIcon,
+  GroupIcon,
+  KeyboardReturnIcon,
+  PersonIcon,
+  SettingsIcon,
+  SwapVertIcon,
+} from "@/components/ui/icons"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import {
@@ -76,10 +76,10 @@ const shortcutsCode = `<Command>
 </Command>`
 
 const iconsCode = `import {
-  CalendarToday as CalendarTodayIcon,
-  Group as GroupIcon,
-  Settings as SettingsIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  CalendarTodayIcon,
+  GroupIcon,
+  SettingsIcon,
+} from "@/components/ui/icons"
 
 <Command>
   <CommandInput />
@@ -161,10 +161,7 @@ return (
   </Command>
 )`
 
-const footerCode = `import {
-  KeyboardReturn as KeyboardReturnIcon,
-  SwapVert as SwapVertIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+const footerCode = `import { KeyboardReturnIcon, SwapVertIcon } from "@/components/ui/icons"
 
 <Command>
   <CommandInput shortcut="⌘K" />

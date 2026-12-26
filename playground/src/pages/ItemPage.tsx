@@ -1,24 +1,24 @@
 import * as React from "react"
 import {
-  ChevronRight as ChevronRightIcon,
-  Cloud as CloudIcon,
-  ContentCopy as ContentCopyIcon,
-  CreditCard as CreditCardIcon,
-  Delete as DeleteIcon,
-  Description as DescriptionIcon,
-  Download as DownloadIcon,
-  Group as GroupIcon,
-  Language as LanguageIcon,
-  Lock as LockIcon,
-  Logout as LogoutIcon,
-  Mail as MailIcon,
-  MoreVert as MoreVertIcon,
-  Person as PersonIcon,
-  ReceiptLong as ReceiptLongIcon,
-  RocketLaunch as RocketLaunchIcon,
-  Settings as SettingsIcon,
-  Shield as ShieldIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  ChevronRightIcon,
+  CloudIcon,
+  ContentCopyIcon,
+  CreditCardIcon,
+  DeleteIcon,
+  DescriptionIcon,
+  DownloadIcon,
+  GroupIcon,
+  LanguageIcon,
+  LockIcon,
+  LogoutIcon,
+  MailIcon,
+  MoreVertIcon,
+  PersonIcon,
+  ReceiptLongIcon,
+  RocketLaunchIcon,
+  SettingsIcon,
+  ShieldIcon,
+} from "@/components/ui/icons"
 
 import { castPortrait } from "../lib/portraits"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -70,7 +70,7 @@ const itemSizes = [
 const wrap = "grid w-full max-w-[var(--bh-width-md-448)] gap-[var(--bh-space-md-8)]"
 const chevronClass = "text-[var(--bh-content-muted)]"
 
-const baseCode = `import { RocketLaunch as RocketLaunchIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+const baseCode = `import { RocketLaunchIcon } from "@/components/ui/icons"
 
 import { Toggle } from "@/components/ui/toggle"
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item"

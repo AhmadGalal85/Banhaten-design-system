@@ -1,8 +1,4 @@
-import {
-  ContentCopy as ContentCopyIcon,
-  Search as SearchIcon,
-  Send as SendIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { ContentCopyIcon, SearchIcon, SendIcon } from "@/components/ui/icons"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import {
@@ -251,7 +247,7 @@ const inputGroupAlternatives: DocAlternative[] = [
   {
     id: "icons",
     title: "With icon",
-    code: `import { Search as SearchIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+    code: `import { SearchIcon } from "@/components/ui/icons"
 
 <InputGroup>
   <InputGroupAddon>
@@ -285,10 +281,7 @@ const inputGroupAlternatives: DocAlternative[] = [
   {
     id: "icon-button",
     title: "Icon button",
-    code: `import {
-  ContentCopy as ContentCopyIcon,
-  Send as SendIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+    code: `import { ContentCopyIcon, SendIcon } from "@/components/ui/icons"
 
 <div className="grid gap-4">
   <InputGroup>
@@ -324,7 +317,7 @@ const inputGroupAlternatives: DocAlternative[] = [
   {
     id: "rtl",
     title: "Right to left",
-    code: `import { Search as SearchIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+    code: `import { SearchIcon } from "@/components/ui/icons"
 
 <div dir="rtl" className="grid gap-4">
   <InputGroup dir="rtl">

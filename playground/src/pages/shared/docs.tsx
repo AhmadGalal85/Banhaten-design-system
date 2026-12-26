@@ -1,9 +1,9 @@
 import * as React from "react"
 import {
-  Check as CheckIcon,
-  ContentCopy as ContentCopyIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  CheckIcon,
+  ContentCopyIcon,
+  KeyboardArrowDownIcon,
+} from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import {

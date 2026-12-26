@@ -2,11 +2,11 @@
 
 import * as React from "react"
 import {
-  Add as AddIcon,
-  Download as DownloadIcon,
-  FilterAlt as FilterAltIcon,
-  MoreVert as MoreVertIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  DownloadIcon,
+  FilterAltIcon,
+  MoreVertIcon,
+} from "@/components/ui/icons"
 
 import {
   Toolbar,
@@ -39,10 +39,7 @@ import {
   type ToolbarStyleId,
 } from "./shared/specs"
 
-const baseCode = `import {
-  Add as AddIcon,
-  Download as DownloadIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+const baseCode = `import { AddIcon, DownloadIcon } from "@/components/ui/icons"
 
 import {
   Toolbar,

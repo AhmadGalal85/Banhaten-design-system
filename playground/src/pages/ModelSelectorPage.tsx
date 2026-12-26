@@ -1,9 +1,5 @@
 import * as React from "react"
-import {
-  Bolt as BoltIcon,
-  Neurology as NeurologyIcon,
-  Speed as SpeedIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { BoltIcon, NeurologyIcon, SpeedIcon } from "@/components/ui/icons"
 
 import { MenuItem } from "@/components/ui/menu"
 import { ModelSelector, type ModelSelectorModel } from "@/components/ui/model-selector"

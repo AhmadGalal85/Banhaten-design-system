@@ -1,4 +1,4 @@
-import { AttachFile as AttachFileIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { AttachFileIcon } from "@/components/ui/icons"
 
 import { castPortrait } from "../lib/portraits"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
@@ -303,7 +303,7 @@ const chatBubbleAlternatives: DocAlternative[] = [
   {
     id: "attachment",
     title: "With attachment",
-    code: `import { AttachFile as AttachFileIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+    code: `import { AttachFileIcon } from "@/components/ui/icons"
 
 import { Tag } from "@/components/ui/tag"
 

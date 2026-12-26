@@ -1,4 +1,4 @@
-import { ArrowForward as ArrowForwardIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { ArrowForwardIcon } from "@/components/ui/icons"
 import { ChartBlock, chartBlocks } from "@/components/ui/chart-block"
 import { DataChart } from "@/components/ui/data-chart"
 import type { ChartFamily } from "@/components/ui/chart-options"

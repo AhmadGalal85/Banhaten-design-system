@@ -1,8 +1,8 @@
 import {
-  ArrowUpward as ArrowUpwardIcon,
-  KeyboardCommandKey as KeyboardCommandKeyIcon,
-  Search as SearchIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  ArrowUpwardIcon,
+  KeyboardCommandKeyIcon,
+  SearchIcon,
+} from "@/components/ui/icons"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import { Button } from "@/components/ui/button"
@@ -122,10 +122,10 @@ const kbdAlternatives: DocAlternative[] = [
     id: "icons",
     title: "With icon",
     code: `import {
-  ArrowUpward as ArrowUpwardIcon,
-  KeyboardCommandKey as KeyboardCommandKeyIcon,
-  Search as SearchIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  ArrowUpwardIcon,
+  KeyboardCommandKeyIcon,
+  SearchIcon,
+} from "@/components/ui/icons"
 
 // An icon without its own size class is drawn at 12px.
 <div className="flex flex-wrap items-center gap-2">

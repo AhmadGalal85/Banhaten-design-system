@@ -1,9 +1,5 @@
 import * as React from "react"
-import {
-  FindInPage as FindInPageIcon,
-  Language as LanguageIcon,
-  StarsTwo as StarsTwoIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { FindInPageIcon, LanguageIcon, Stars2Icon } from "@/components/ui/icons"
 
 import {
   AgentInput,
@@ -17,7 +13,7 @@ import { Button } from "@/components/ui/button"
 import { Case, Log, useLog } from "./lab-kit"
 
 const models = [
-  { description: "Most capable for complex reasoning.", icon: <StarsTwoIcon />, id: "xl", meta: "200k", name: "Reasoning XL" },
+  { description: "Most capable for complex reasoning.", icon: <Stars2Icon />, id: "xl", meta: "200k", name: "Reasoning XL" },
   { description: "Fast all-rounder.", id: "pro", name: "General Pro" },
 ]
 

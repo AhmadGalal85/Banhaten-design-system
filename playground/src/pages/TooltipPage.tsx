@@ -1,10 +1,10 @@
 import * as React from "react"
 import {
-  ContentCopy as ContentCopyIcon,
-  Info as InfoIcon,
-  Lock as LockIcon,
-  Settings as SettingsIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  ContentCopyIcon,
+  InfoIcon,
+  LockIcon,
+  SettingsIcon,
+} from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -54,7 +54,7 @@ const pointerPositionsArrayCode = `const pointerPositions = [
   "center-right",
 ] as const`
 
-const baseCode = `import { Info as InfoIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+const baseCode = `import { InfoIcon } from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -317,7 +317,7 @@ const multilineCode = `<TooltipProvider delayDuration={0}>
   </Tooltip>
 </TooltipProvider>`
 
-const iconCode = `import { Lock as LockIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+const iconCode = `import { LockIcon } from "@/components/ui/icons"
 
 <TooltipProvider delayDuration={0}>
   <Tooltip>

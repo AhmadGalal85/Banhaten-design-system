@@ -1,10 +1,10 @@
 import {
-  Add as AddIcon,
-  Inbox as InboxIcon,
-  MenuBook as MenuBookIcon,
-  Search as SearchIcon,
-  WifiOff as WifiOffIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  InboxIcon,
+  MenuBookIcon,
+  SearchIcon,
+  WifiOffIcon,
+} from "@/components/ui/icons"
 
 import { EmptyState } from "@/banban-components/EmptyState"
 import {
@@ -27,7 +27,7 @@ function NoResultsIllustration() {
 const captionClassName = "text-sm text-[var(--bh-content-subtle)]"
 
 const baseCode = `import { EmptyState } from "@/components/ui/expanded/EmptyState"
-import { Search as SearchIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { SearchIcon } from "@/components/ui/icons"
 
 export function EmptyStateBase() {
   return (

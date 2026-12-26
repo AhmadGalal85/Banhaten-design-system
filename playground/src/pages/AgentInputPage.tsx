@@ -1,12 +1,12 @@
 import * as React from "react"
 import {
-  FindInPage as FindInPageIcon,
-  Language as LanguageIcon,
-  Neurology as NeurologyIcon,
-  Segment as SegmentIcon,
-  SmartToy as SmartToyIcon,
-  StarsTwo as StarsTwoIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  FindInPageIcon,
+  LanguageIcon,
+  NeurologyIcon,
+  SegmentIcon,
+  SmartToyIcon,
+  Stars2Icon,
+} from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { ContextMeter } from "@/components/ui/context-meter"
@@ -26,7 +26,7 @@ const models: AgentInputModel[] = [
   {
     description: "Most capable for complex, multi-step reasoning.",
     hint: "Smartest",
-    icon: <StarsTwoIcon />,
+    icon: <Stars2Icon />,
     id: "reasoning-xl",
     meta: "200k context",
     name: "Reasoning XL",
@@ -53,7 +53,7 @@ const skills: AgentInputSkill[] = [
   { icon: <FindInPageIcon />, id: "deep-research", name: "Deep research" },
   { icon: <SegmentIcon />, id: "code-review", name: "Code review" },
   { icon: <LanguageIcon />, id: "web-search", name: "Search", pinned: true },
-  { icon: <StarsTwoIcon />, id: "summarize", name: "Summarize" },
+  { icon: <Stars2Icon />, id: "summarize", name: "Summarize" },
 ]
 
 const arabicSkills: AgentInputSkill[] = [
@@ -70,18 +70,14 @@ async function mockEnhance(_prompt: string, signal: AbortSignal) {
 
 /* Source snippets shared by the example code strings. */
 
-const modelsSource = `import {
-  Neurology as NeurologyIcon,
-  SmartToy as SmartToyIcon,
-  StarsTwo as StarsTwoIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+const modelsSource = `import { NeurologyIcon, SmartToyIcon, Stars2Icon } from "@/components/ui/icons"
 import { AgentInput, type AgentInputModel } from "@/components/ui/agent-input"
 
 const models: AgentInputModel[] = [
   {
     description: "Most capable for complex, multi-step reasoning.",
     hint: "Smartest",
-    icon: <StarsTwoIcon />,
+    icon: <Stars2Icon />,
     id: "reasoning-xl",
     meta: "200k context",
     name: "Reasoning XL",
@@ -105,18 +101,18 @@ const models: AgentInputModel[] = [
 ]`
 
 const skillsSource = `import {
-  FindInPage as FindInPageIcon,
-  Language as LanguageIcon,
-  Segment as SegmentIcon,
-  StarsTwo as StarsTwoIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  FindInPageIcon,
+  LanguageIcon,
+  SegmentIcon,
+  Stars2Icon,
+} from "@/components/ui/icons"
 import { AgentInput, type AgentInputSkill } from "@/components/ui/agent-input"
 
 const skills: AgentInputSkill[] = [
   { icon: <FindInPageIcon />, id: "deep-research", name: "Deep research" },
   { icon: <SegmentIcon />, id: "code-review", name: "Code review" },
   { icon: <LanguageIcon />, id: "web-search", name: "Search", pinned: true },
-  { icon: <StarsTwoIcon />, id: "summarize", name: "Summarize" },
+  { icon: <Stars2Icon />, id: "summarize", name: "Summarize" },
 ]`
 
 const enhanceSource = `async function mockEnhance(_prompt: string, signal: AbortSignal) {

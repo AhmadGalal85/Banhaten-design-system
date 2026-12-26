@@ -1,8 +1,8 @@
 import * as React from "react"
 import {
-  AccountBalance as AccountBalanceIcon,
-  AccountBalanceWallet as AccountBalanceWalletIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AccountBalanceIcon,
+  AccountBalanceWalletIcon,
+} from "@/components/ui/icons"
 
 import { castPortrait } from "../lib/portraits"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"

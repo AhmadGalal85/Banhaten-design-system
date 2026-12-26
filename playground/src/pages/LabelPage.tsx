@@ -1,4 +1,4 @@
-import { Info as InfoIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { InfoIcon } from "@/components/ui/icons"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -148,7 +148,7 @@ const labelAlternatives: DocAlternative[] = [
   {
     id: "icons",
     title: "With icon",
-    code: `import { Info as InfoIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+    code: `import { InfoIcon } from "@/components/ui/icons"
 
 <Label>
   <span className="inline-flex items-center gap-[var(--bh-space-xs-4)]">

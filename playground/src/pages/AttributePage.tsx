@@ -1,12 +1,12 @@
 import * as React from "react"
 import {
-  AttachFile as AttachFileIcon,
-  Call as CallIcon,
-  ContentCopy as ContentCopyIcon,
-  Language as LanguageIcon,
-  LocationOn as LocationOnIcon,
-  OpenInNew as OpenInNewIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AttachFileIcon,
+  CallIcon,
+  ContentCopyIcon,
+  LanguageIcon,
+  LocationOnIcon,
+  OpenInNewIcon,
+} from "@/components/ui/icons"
 
 import {
   AttributeCard,
@@ -414,10 +414,7 @@ return (
   {
     id: "icons",
     title: "Labels with icons",
-    code: `import {
-  Language as LanguageIcon,
-  LocationOn as LocationOnIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+    code: `import { LanguageIcon, LocationOnIcon } from "@/components/ui/icons"
 
 <AttributeCard className="w-full max-w-xl">
   <AttributeList>
@@ -473,7 +470,7 @@ return (
   {
     id: "copyable",
     title: "With copy button",
-    code: `import { ContentCopy as ContentCopyIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+    code: `import { ContentCopyIcon } from "@/components/ui/icons"
 
 <AttributeCard className="w-full max-w-xl">
   <AttributeList>
@@ -589,7 +586,7 @@ return (
   {
     id: "attachments",
     title: "Full-width value",
-    code: `import { AttachFile as AttachFileIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+    code: `import { AttachFileIcon } from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 
@@ -673,7 +670,7 @@ import { Button } from "@/components/ui/button"
   {
     id: "value-direction",
     title: "Value direction",
-    code: `import { Call as CallIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+    code: `import { CallIcon } from "@/components/ui/icons"
 
 <AttributeCard className="w-full max-w-xl" dir="rtl">
   <AttributeList>

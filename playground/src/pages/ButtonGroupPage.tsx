@@ -1,15 +1,15 @@
 import * as React from "react"
 import {
-  Add as AddIcon,
-  CalendarMonth as CalendarMonthIcon,
-  ChevronLeft as ChevronLeftIcon,
-  ChevronRight as ChevronRightIcon,
-  FormatAlignCenter as FormatAlignCenterIcon,
-  FormatAlignLeft as FormatAlignLeftIcon,
-  FormatAlignRight as FormatAlignRightIcon,
-  GridView as GridViewIcon,
-  List as ListIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  CalendarMonthIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  FormatAlignCenterIcon,
+  FormatAlignLeftIcon,
+  FormatAlignRightIcon,
+  GridViewIcon,
+  ListIcon,
+} from "@/components/ui/icons"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import type { Direction } from "./shared/inspector"
@@ -34,7 +34,7 @@ const buttonGroupLabels: Record<ButtonGroupDirection, string[]> = {
 }
 
 const baseCode = `import { ButtonGroup, ButtonGroupItem } from "@/components/ui/button-group"
-import { Add as AddIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { AddIcon } from "@/components/ui/icons"
 
 export function ButtonGroupBase() {
   return (

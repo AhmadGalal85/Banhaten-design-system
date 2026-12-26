@@ -1,8 +1,8 @@
 import {
-  ConfirmationNumber as ConfirmationNumberIcon,
-  LocationOn as LocationOnIcon,
-  Train as TrainIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  ConfirmationNumberIcon,
+  LocationOnIcon,
+  TrainIcon,
+} from "@/components/ui/icons"
 
 import {
   Timeline,

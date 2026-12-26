@@ -1,5 +1,5 @@
 import * as React from "react"
-import { RocketLaunch as RocketLaunchIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { RocketLaunchIcon } from "@/components/ui/icons"
 
 import {
   Banner,

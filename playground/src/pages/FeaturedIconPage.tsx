@@ -1,11 +1,11 @@
 import {
-  CheckCircle as CheckCircleIcon,
-  CloudUpload as CloudUploadIcon,
-  Error as ErrorIcon,
-  Info as InfoIcon,
-  RocketLaunch as RocketLaunchIcon,
-  Warning as WarningIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  CheckCircleIcon,
+  CloudUploadIcon,
+  ErrorIcon,
+  InfoIcon,
+  RocketLaunchIcon,
+  WarningIcon,
+} from "@/components/ui/icons"
 
 import { FeaturedIcon } from "@/components/ui/featured-icon"
 

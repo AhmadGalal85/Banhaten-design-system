@@ -2,8 +2,12 @@
 
 import * as React from "react"
 import {
-  Celebration, Pause, PlayArrow, Repeat, RestartAlt,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  CelebrationIcon,
+  PauseIcon,
+  PlayArrowIcon,
+  RepeatIcon,
+  RestartAltIcon,
+} from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { Confetti, type ConfettiIntensity, type ConfettiOrigin } from "@/components/ui/confetti"
@@ -52,7 +56,7 @@ function previewCode(settings: Settings) {
     .join("\n")
 
   return `import * as React from "react"
-import { Celebration } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { CelebrationIcon } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { Confetti } from "@/components/ui/confetti"
 
@@ -67,7 +71,7 @@ ${options}
       />
       <Button className="${buttonClass}" shape="pill" variant="white"
         onClick={() => setBurst((n) => n + 1)}>
-        <Celebration aria-hidden="true" />
+        <CelebrationIcon aria-hidden="true" />
         Celebrate
       </Button>
     </div>
@@ -130,7 +134,7 @@ function Stage({ settings }: { settings: Settings }) {
       ) : (
         <>
           <Button className={buttonClass} shape="pill" variant="white" onClick={launch}>
-            <Celebration aria-hidden="true" />
+            <CelebrationIcon aria-hidden="true" />
             Celebrate
           </Button>
           <div className="absolute inset-x-0 bottom-0 flex items-center gap-3 bg-linear-to-t from-[var(--bh-gray-dark-50)] to-transparent px-4 pt-8 pb-3 text-[var(--bh-base-white)]">
@@ -141,7 +145,7 @@ function Stage({ settings }: { settings: Settings }) {
               variant="ghost"
               onClick={() => progress === 1 ? launch() : setPlaying(!playing)}
             >
-              {playing ? <Pause aria-hidden="true" /> : <PlayArrow aria-hidden="true" />}
+              {playing ? <PauseIcon aria-hidden="true" /> : <PlayArrowIcon aria-hidden="true" />}
             </Button>
             <Slider
               ariaLabels={["Playback position"]}
@@ -163,7 +167,7 @@ function Stage({ settings }: { settings: Settings }) {
               variant="ghost"
               onClick={() => setLoop(!loop)}
             >
-              <Repeat aria-hidden="true" />
+              <RepeatIcon aria-hidden="true" />
             </Button>
           </div>
         </>
@@ -262,7 +266,7 @@ function Controls({ settings, update }: { settings: Settings; update: (patch: Pa
         ))}
       </div>
       <Button size="sm" variant="secondary" onClick={() => update(initialSettings)}>
-        <RestartAlt aria-hidden="true" />
+        <RestartAltIcon aria-hidden="true" />
         Reset settings
       </Button>
     </div>

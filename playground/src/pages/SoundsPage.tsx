@@ -2,8 +2,13 @@
 
 import * as React from "react"
 import {
-  Check, PlayArrow, RestartAlt, Tune, VolumeOff, VolumeUp,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  CheckIcon,
+  PlayArrowIcon,
+  RestartAltIcon,
+  TuneIcon,
+  VolumeOffIcon,
+  VolumeUpIcon,
+} from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { CheckboxField } from "@/components/ui/checkbox"
@@ -175,7 +180,7 @@ function Tuning({ name }: { name: SoundName }) {
         <ToggleField label={`Use “${labels[name][0]}” in components`} size="sm"
           checked={!mix.muted} onCheckedChange={(value) => tune({ muted: !value })} />
         <Button size="sm" variant="ghost" onClick={reset} disabled={!settings.mixes[name]}>
-          <RestartAlt aria-hidden="true" /> Reset sound
+          <RestartAltIcon aria-hidden="true" /> Reset sound
         </Button>
       </div>
       <div className="grid min-w-0 gap-5 @lg:grid-cols-3">
@@ -209,7 +214,7 @@ function TryControls() {
         )}
       </Select>
       <Button onClick={() => toast.success("Changes saved")}>
-        <Check aria-hidden="true" /> Save
+        <CheckIcon aria-hidden="true" /> Save
       </Button>
     </div>
   )
@@ -244,7 +249,7 @@ function Samples({ sample, select }: {
           <div className="min-w-0">
             <h4 className="flex items-center gap-2 text-lg font-semibold">
               {title}
-              {mix?.muted && <VolumeOff className="size-4" aria-label="Muted in components" />}
+              {mix?.muted && <VolumeOffIcon className="size-4" aria-label="Muted in components" />}
             </h4>
             <p className="text-sm text-[var(--bh-gray-dark-800)]">{description}</p>
           </div>
@@ -256,7 +261,7 @@ function Samples({ sample, select }: {
             variant="white"
             onClick={() => preview(sample.name, sample.position)}
           >
-            <PlayArrow aria-hidden="true" /> Play sample
+            <PlayArrowIcon aria-hidden="true" /> Play sample
           </Button>
         </div>
         <Waveform options={options} sample={sample} />
@@ -283,7 +288,7 @@ function Samples({ sample, select }: {
         </div>
         <Button size="sm" variant={editing ? "secondary" : "outline"}
           aria-expanded={editing} aria-controls={editing ? editorId : undefined} onClick={() => setEditing(!editing)}>
-          <Tune aria-hidden="true" /> Tune sound
+          <TuneIcon aria-hidden="true" /> Tune sound
         </Button>
       </div>
       {editing && <div id={editorId}><Tuning name={sample.name} /></div>}
@@ -300,7 +305,7 @@ function Samples({ sample, select }: {
               {sounds.map((name) => {
                 const active = sample.name === name
                 const muted = settings.mixes[name]?.muted
-                const Icon = muted ? VolumeOff : active ? VolumeUp : PlayArrow
+                const Icon = muted ? VolumeOffIcon : active ? VolumeUpIcon : PlayArrowIcon
                 return (
                   <Button key={name} size="sm" variant={active ? "default" : "outline"}
                     aria-label={`Preview ${labels[name][0].toLowerCase()}${muted ? ", muted in components" : ""}`}

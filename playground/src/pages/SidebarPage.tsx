@@ -1,26 +1,26 @@
 import * as React from "react"
 import {
-  Add as AddIcon,
-  BarChart as BarChartIcon,
-  BugReport as BugReportIcon,
-  Build as BuildIcon,
-  CreditCard as CreditCardIcon,
-  Draft as DraftIcon,
-  Experiment as ExperimentIcon,
-  Folder as FolderIcon,
-  GridView as GridViewIcon,
-  Group as GroupIcon,
-  Image as ImageIcon,
-  Inbox as InboxIcon,
-  Logout as LogoutIcon,
-  MoreHoriz as MoreHorizIcon,
-  Palette as PaletteIcon,
-  Person as PersonIcon,
-  Search as SearchIcon,
-  Settings as SettingsIcon,
-  StarsTwo as StarsTwoIcon,
-  Tune as TuneIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  BarChartIcon,
+  BugReportIcon,
+  BuildIcon,
+  CreditCardIcon,
+  DraftIcon,
+  FolderIcon,
+  GridViewIcon,
+  GroupIcon,
+  ImageIcon,
+  InboxIcon,
+  LogoutIcon,
+  MoreHorizIcon,
+  PaletteIcon,
+  PersonIcon,
+  ScienceIcon,
+  SearchIcon,
+  SettingsIcon,
+  Stars2Icon,
+  TuneIcon,
+} from "@/components/ui/icons"
 
 import { castPortrait, castPortraitPath } from "../lib/portraits"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
@@ -350,18 +350,18 @@ ${indent(accountItemCode("LogoutIcon", "Sign out"), 12)}
 }
 
 const baseCode = `import {
-  BarChart as BarChartIcon,
-  CreditCard as CreditCardIcon,
-  GridView as GridViewIcon,
-  Group as GroupIcon,
-  Inbox as InboxIcon,
-  Logout as LogoutIcon,
-  MoreHoriz as MoreHorizIcon,
-  Palette as PaletteIcon,
-  Person as PersonIcon,
-  Settings as SettingsIcon,
-  Tune as TuneIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  BarChartIcon,
+  CreditCardIcon,
+  GridViewIcon,
+  GroupIcon,
+  InboxIcon,
+  LogoutIcon,
+  MoreHorizIcon,
+  PaletteIcon,
+  PersonIcon,
+  SettingsIcon,
+  TuneIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
@@ -1533,7 +1533,7 @@ const sidebarAlternatives: DocAlternative[] = [
         <SidebarMenuItem>
           <SidebarMenuButton
             badge={<Badge color="purple" size="xs">New</Badge>}
-            icon={<StarsTwoIcon />}
+            icon={<Stars2Icon />}
           >
             AI Assistant
           </SidebarMenuButton>
@@ -1541,7 +1541,7 @@ const sidebarAlternatives: DocAlternative[] = [
         <SidebarMenuItem>
           <SidebarMenuButton
             badge={<Badge color="sky" size="xs">Beta</Badge>}
-            icon={<ExperimentIcon />}
+            icon={<ScienceIcon />}
           >
             Playground
           </SidebarMenuButton>

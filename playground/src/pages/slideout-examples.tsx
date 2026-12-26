@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { Apartment as ApartmentIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { ApartmentIcon } from "@/components/ui/icons"
 
 import { castPortrait, portraits } from "../lib/portraits"
 import {

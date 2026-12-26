@@ -1,8 +1,5 @@
 import * as React from "react"
-import {
-  CreditCard as CreditCardIcon,
-  Search as SearchIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { CreditCardIcon, SearchIcon } from "@/components/ui/icons"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import type { Direction } from "./shared/inspector"
@@ -314,7 +311,7 @@ const inputAlternatives: DocAlternative[] = [
   {
     id: "icons",
     title: "Leading icon",
-    code: `import { Search as SearchIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+    code: `import { SearchIcon } from "@/components/ui/icons"
 
 <Input
   label="Search"
@@ -334,7 +331,7 @@ const inputAlternatives: DocAlternative[] = [
   {
     id: "trailing-icon",
     title: "Trailing icon",
-    code: `import { CreditCard as CreditCardIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+    code: `import { CreditCardIcon } from "@/components/ui/icons"
 
 <Input
   inputMode="numeric"

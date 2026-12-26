@@ -1,11 +1,11 @@
 import * as React from "react"
 import {
-  Add as AddIcon,
-  ArrowForward as ArrowForwardIcon,
-  ChevronRight as ChevronRightIcon,
-  Delete as DeleteIcon,
-  OpenInNew as OpenInNewIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  ArrowForwardIcon,
+  ChevronRightIcon,
+  DeleteIcon,
+  OpenInNewIcon,
+} from "@/components/ui/icons"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import { type ForcedState, useForcedStates } from "./shared/forced-states"
