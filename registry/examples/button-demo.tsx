@@ -1,9 +1,9 @@
 import {
-  Add as AddIcon,
-  ArrowForward as ArrowForwardIcon,
-  ChevronRight as ChevronRightIcon,
-  Delete as DeleteIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  ArrowForwardIcon,
+  ChevronRightIcon,
+  DeleteIcon,
+} from "@/components/ui/icons"
 
 import { Button, CloseButton } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"

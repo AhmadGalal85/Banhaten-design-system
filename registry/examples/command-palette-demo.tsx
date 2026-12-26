@@ -1,21 +1,21 @@
 import * as React from "react"
 import {
-  AccountTree as AccountTreeIcon,
-  Check as CheckIcon,
-  Close as CloseIcon,
-  Cloud as CloudIcon,
-  Description as DescriptionIcon,
-  Edit as EditIcon,
-  GridView as GridViewIcon,
-  ModeComment as ModeCommentIcon,
-  PackageTwo as PackageTwoIcon,
-  PullRequest as PullRequestIcon,
-  Search as SearchIcon,
-  Sync as SyncIcon,
-  Tune as TuneIcon,
-  VerifiedUser as VerifiedUserIcon,
-  Visibility as VisibilityIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AccountTreeIcon,
+  ChatBubbleIcon,
+  CheckIcon,
+  CloseIcon,
+  CloudIcon,
+  DescriptionIcon,
+  EditIcon,
+  GridViewIcon,
+  Package2Icon,
+  PullRequestIcon,
+  SearchIcon,
+  SyncIcon,
+  TuneIcon,
+  VerifiedUserIcon,
+  VisibilityIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarIcon, AvatarStatus } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -78,10 +78,10 @@ const popularTools: ToolItem[] = [
 
 // Servers the workspace connects to.
 const serverTools: ToolItem[] = [
-  { icon: PackageTwoIcon, title: "Delivery tracker", tone: "blue" },
+  { icon: Package2Icon, title: "Delivery tracker", tone: "blue" },
   { icon: CloudIcon, title: "Online store", tone: "green" },
   { icon: TuneIcon, title: "Inventory", tone: "amber" },
-  { icon: ModeCommentIcon, title: "Clinic bookings", tone: "sky" },
+  { icon: ChatBubbleIcon, title: "Clinic bookings", tone: "sky" },
   { icon: AccountTreeIcon, title: "Student portal", tone: "blue" },
   { icon: DescriptionIcon, title: "City Bookshop" },
   { icon: VerifiedUserIcon, title: "Corner pharmacy" },

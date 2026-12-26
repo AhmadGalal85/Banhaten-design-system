@@ -1,12 +1,12 @@
 import * as React from "react"
 import {
-  FindInPage as FindInPageIcon,
-  Language as LanguageIcon,
-  Neurology as NeurologyIcon,
-  Segment as SegmentIcon,
-  SmartToy as SmartToyIcon,
-  StarsTwo as StarsTwoIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  FindInPageIcon,
+  LanguageIcon,
+  NeurologyIcon,
+  SegmentIcon,
+  SmartToyIcon,
+  Stars2Icon,
+} from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -21,7 +21,7 @@ import {
 const models: AgentInputModel[] = [
   {
     description: "Most capable for complex, multi-step reasoning.",
-    icon: <StarsTwoIcon />,
+    icon: <Stars2Icon />,
     id: "reasoning-xl",
     meta: "200k context",
     name: "Reasoning XL",
@@ -46,7 +46,7 @@ const skills: AgentInputSkill[] = [
   { icon: <FindInPageIcon />, id: "deep-research", name: "Deep research" },
   { icon: <SegmentIcon />, id: "code-review", name: "Code review" },
   { icon: <LanguageIcon />, id: "web-search", name: "Web search" },
-  { icon: <StarsTwoIcon />, id: "summarize", name: "Summarize" },
+  { icon: <Stars2Icon />, id: "summarize", name: "Summarize" },
 ]
 
 const enhanced =

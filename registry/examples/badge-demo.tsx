@@ -1,9 +1,9 @@
 import {
-  ArrowOutward as ArrowOutwardIcon,
-  Bookmark as BookmarkIcon,
-  ChevronRight as ChevronRightIcon,
-  Verified as VerifiedIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  ArrowOutwardIcon,
+  BookmarkIcon,
+  ChevronRightIcon,
+  VerifiedIcon,
+} from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Spinner } from "@/components/ui/spinner"

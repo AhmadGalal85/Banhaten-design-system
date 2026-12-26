@@ -1,10 +1,10 @@
 import {
-  CreditCard as CreditCardIcon,
-  GridView as GridViewIcon,
-  Group as GroupIcon,
-  Inbox as InboxIcon,
-  Settings as SettingsIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  CreditCardIcon,
+  GridViewIcon,
+  GroupIcon,
+  InboxIcon,
+  SettingsIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {

@@ -1,4 +1,4 @@
-import { Add as AddIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { AddIcon } from "@/components/ui/icons"
 
 import { Tag } from "@/components/ui/tag"
 

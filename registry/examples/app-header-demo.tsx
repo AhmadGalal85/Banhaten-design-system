@@ -1,7 +1,4 @@
-import {
-  Notifications as NotificationsIcon,
-  Search as SearchIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { NotificationsIcon, SearchIcon } from "@/components/ui/icons"
 
 import {
   AppHeader,

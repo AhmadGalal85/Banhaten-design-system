@@ -1,8 +1,5 @@
 import * as React from "react"
-import {
-  Language as LanguageIcon,
-  Tune as TuneIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { LanguageIcon, TuneIcon } from "@/components/ui/icons"
 
 import { ToolButton } from "@/components/ui/tool-button"
 

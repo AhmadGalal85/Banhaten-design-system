@@ -1,7 +1,4 @@
-import {
-  Add as AddIcon,
-  Download as DownloadIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { AddIcon, DownloadIcon } from "@/components/ui/icons"
 
 import {
   Toolbar,

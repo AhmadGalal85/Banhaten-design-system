@@ -1,8 +1,8 @@
 import {
-  AttachFile as AttachFileIcon,
-  ContentCopy as ContentCopyIcon,
-  OpenInNew as OpenInNewIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AttachFileIcon,
+  ContentCopyIcon,
+  OpenInNewIcon,
+} from "@/components/ui/icons"
 
 import {
   AttributeCard,

@@ -1,17 +1,17 @@
 import {
-  ChevronRight as ChevronRightIcon,
-  Delete as DeleteIcon,
-  Download as DownloadIcon,
-  Info as InfoIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  MoreVert as MoreVertIcon,
-  Notifications as NotificationsIcon,
-  Print as PrintIcon,
-  Search as SearchIcon,
-  Settings as SettingsIcon,
-  Share as ShareIcon,
-  Tune as TuneIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  ChevronRightIcon,
+  DeleteIcon,
+  DownloadIcon,
+  InfoIcon,
+  KeyboardArrowDownIcon,
+  MoreVertIcon,
+  NotificationsIcon,
+  PrintIcon,
+  SearchIcon,
+  SettingsIcon,
+  ShareIcon,
+  TuneIcon,
+} from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

@@ -1,8 +1,4 @@
-import {
-  Add as AddIcon,
-  Inbox as InboxIcon,
-  Search as SearchIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { AddIcon, InboxIcon, SearchIcon } from "@/components/ui/icons"
 
 import {
   EmptyState,

@@ -1,4 +1,4 @@
-import { RocketLaunch as RocketLaunchIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { RocketLaunchIcon } from "@/components/ui/icons"
 
 import { FeaturedIcon } from "@/components/ui/featured-icon"
 

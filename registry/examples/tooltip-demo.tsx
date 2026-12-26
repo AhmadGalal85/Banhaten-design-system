@@ -1,7 +1,4 @@
-import {
-  Info as InfoIcon,
-  Settings as SettingsIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { InfoIcon, SettingsIcon } from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import {

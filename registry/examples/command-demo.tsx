@@ -1,10 +1,10 @@
 import {
-  Description as DescriptionIcon,
-  KeyboardReturn as KeyboardReturnIcon,
-  Person as PersonIcon,
-  Settings as SettingsIcon,
-  SwapVert as SwapVertIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  DescriptionIcon,
+  KeyboardReturnIcon,
+  PersonIcon,
+  SettingsIcon,
+  SwapVertIcon,
+} from "@/components/ui/icons"
 
 import {
   Command,

@@ -1,15 +1,15 @@
 import {
-  Add as AddIcon,
-  ChevronRight as ChevronRightIcon,
-  ContentCopy as ContentCopyIcon,
-  DockToLeft as DockToLeftIcon,
-  Download as DownloadIcon,
-  Edit as EditIcon,
-  Folder as FolderIcon,
-  InventoryTwo as InventoryTwoIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  NoteAdd as NoteAddIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  ChevronRightIcon,
+  ContentCopyIcon,
+  DockToLeftIcon,
+  DownloadIcon,
+  EditIcon,
+  FolderIcon,
+  Inventory2Icon,
+  KeyboardArrowDownIcon,
+  NoteAddIcon,
+} from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -108,7 +108,7 @@ export function MenuDemo() {
             </MenuItem>
             <MenuItem disabled>
               <MenuItemIcon>
-                <InventoryTwoIcon aria-hidden="true" />
+                <Inventory2Icon aria-hidden="true" />
               </MenuItemIcon>
               <MenuItemText>
                 <MenuItemTitle>Archive</MenuItemTitle>

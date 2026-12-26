@@ -1,9 +1,9 @@
 import {
-  ChevronRight as ChevronRightIcon,
-  Mail as MailIcon,
-  RocketLaunch as RocketLaunchIcon,
-  Shield as ShieldIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  ChevronRightIcon,
+  MailIcon,
+  RocketLaunchIcon,
+  ShieldIcon,
+} from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import {
