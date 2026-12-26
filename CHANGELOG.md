@@ -20,6 +20,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - **Tabs**: the selected tab slides to the new one.
 - **Segmented Control**: the selected background slides to the new item.
 - **Button Group**: the selected background slides to the new item.
+- **Pagination**: the current page slides to the new one, and page buttons shrink slightly while pressed.
 
 ### Fixed
 

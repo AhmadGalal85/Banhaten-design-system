@@ -3,6 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { ChevronLeftIcon, ChevronRightIcon } from "@/components/ui/icons"
 
 import { useSoundChange } from "@/hooks/use-interaction-sound"
+import { useSlidingIndicator } from "@/hooks/use-sliding-indicator"
 import { cn } from "@/lib/utils"
 import { useResolvedDirection } from "@/hooks/use-direction"
 
@@ -432,11 +433,17 @@ function PaginationControls({
   children: React.ReactNode
   type: "actions" | "numeric"
 }) {
+  // On the controls, not the page list: the compact layout counts the list's children.
+  const controlsRef = useSlidingIndicator<HTMLDivElement>(undefined, {
+    selected: '[aria-current="page"]',
+  })
+
   return (
     <div
       data-slot="pagination-controls"
+      ref={controlsRef}
       className={cn(
-        "ds-pagination__controls flex max-w-full min-w-0 shrink-0 items-center",
+        "ds-pagination__controls relative isolate flex max-w-full min-w-0 shrink-0 items-center",
         type === "numeric"
           ? "gap-[var(--bh-pagination-control-gap)]"
           : "gap-[var(--bh-pagination-action-gap)]"

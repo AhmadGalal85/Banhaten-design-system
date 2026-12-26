@@ -17,6 +17,18 @@
   "parts": [
     "Pagination"
   ],
+  "supportedExports": [
+    {
+      "source": "components/pagination.tsx",
+      "values": [
+        "Pagination",
+        "arabicPaginationMessages",
+        "paginationControlVariants",
+        "paginationItemVariants",
+        "paginationVariants"
+      ]
+    }
+  ],
   "props": {
     "pageCount": {
       "type": "number",
@@ -37,18 +49,6 @@
       "since": "0.15.0"
     }
   },
-  "supportedExports": [
-    {
-      "source": "components/pagination.tsx",
-      "values": [
-        "Pagination",
-        "arabicPaginationMessages",
-        "paginationControlVariants",
-        "paginationItemVariants",
-        "paginationVariants"
-      ]
-    }
-  ],
   "types": [
     "numeric",
     "simple",
