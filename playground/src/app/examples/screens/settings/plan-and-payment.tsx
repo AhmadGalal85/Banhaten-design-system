@@ -1,14 +1,14 @@
 import * as React from "react"
 import {
-  Add as AddIcon,
-  CreditCard as CreditCardIcon,
-  Folder as FolderIcon,
-  Group as GroupIcon,
-  Inbox as InboxIcon,
-  Redeem as RedeemIcon,
-  Settings as SettingsIcon,
-  SpaceDashboard as SpaceDashboardIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  AddIcon,
+  CreditCardIcon,
+  FolderIcon,
+  GroupIcon,
+  InboxIcon,
+  RedeemIcon,
+  SettingsIcon,
+  SpaceDashboardIcon,
+} from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

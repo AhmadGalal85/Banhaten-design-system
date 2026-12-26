@@ -1,29 +1,29 @@
 import * as React from "react"
 import {
-  AccountCircle as AccountCircleIcon,
-  AlternateEmail as AlternateEmailIcon,
-  Apartment as ApartmentIcon,
-  BusinessCenter as BusinessCenterIcon,
-  Code as CodeIcon,
-  ContentCopy as ContentCopyIcon,
-  Description as DescriptionIcon,
-  Group as GroupIcon,
-  Groups as GroupsIcon,
-  Hub as HubIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  Language as LanguageIcon,
-  Layers as LayersIcon,
-  Lightbulb as LightbulbIcon,
-  Lock as LockIcon,
-  ManageAccounts as ManageAccountsIcon,
-  Notifications as NotificationsIcon,
-  Public as PublicIcon,
-  ReceiptLong as ReceiptLongIcon,
-  SearchInsights as SearchInsightsIcon,
-  StarsTwo as StarsTwoIcon,
-  Sync as SyncIcon,
-  Tune as TuneIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  AccountCircleIcon,
+  AlternateEmailIcon,
+  ApartmentIcon,
+  CodeIcon,
+  ContentCopyIcon,
+  DescriptionIcon,
+  GroupIcon,
+  GroupsIcon,
+  HubIcon,
+  KeyboardArrowDownIcon,
+  LanguageIcon,
+  LayersIcon,
+  LightbulbIcon,
+  LockIcon,
+  ManageAccountsIcon,
+  NotificationsIcon,
+  PublicIcon,
+  ReceiptLongIcon,
+  SearchInsightsIcon,
+  Stars2Icon,
+  SyncIcon,
+  TuneIcon,
+  WorkIcon,
+} from "@/components/ui/icons"
 
 import { Button, CloseButton } from "@/components/ui/button"
 import { CompanyLogo } from "@/components/ui/company-logo"
@@ -64,7 +64,7 @@ const navGroups: { label: string; items: NavItem[]; workspace?: boolean }[] = [
     label: "Company settings",
     workspace: true,
     items: [
-      { label: "General", icon: <BusinessCenterIcon /> },
+      { label: "General", icon: <WorkIcon /> },
       { label: "Members", icon: <GroupsIcon /> },
       { label: "Teams", icon: <GroupIcon /> },
     ],
@@ -221,7 +221,7 @@ export function Screen() {
             <section aria-label="AI features" className="flex flex-col gap-[var(--bh-space-4xl-20)]">
               <div className="flex items-center gap-[var(--bh-space-sm-6)]">
                 <SectionTitle>AI features</SectionTitle>
-                <StarsTwoIcon aria-hidden="true" className="size-[var(--bh-space-3xl-16)] text-[var(--bh-content-warning-default)]" />
+                <Stars2Icon aria-hidden="true" className="size-[var(--bh-space-3xl-16)] text-[var(--bh-content-warning-default)]" />
               </div>
               <SettingRow
                 action={

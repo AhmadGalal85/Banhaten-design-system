@@ -1,16 +1,16 @@
 import * as React from "react"
 import {
-  Add as AddIcon,
-  CalendarToday as CalendarTodayIcon,
-  Info as InfoIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  OpenInNew as OpenInNewIcon,
-  Paid as PaidIcon,
-  Person as PersonIcon,
-  ReceiptLong as ReceiptLongIcon,
-  Shield as ShieldIcon,
-  Tune as TuneIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  AddIcon,
+  CalendarTodayIcon,
+  InfoIcon,
+  KeyboardArrowDownIcon,
+  OpenInNewIcon,
+  PaidIcon,
+  PersonIcon,
+  ReceiptLongIcon,
+  ShieldIcon,
+  TuneIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
