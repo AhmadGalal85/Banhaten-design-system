@@ -2,13 +2,11 @@
 
 import * as React from "react"
 import {
-  Info as InfoIcon,
-  ProgressActivity as ProgressActivityIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
-import {
-  Cancel as CancelFilledIcon,
-  CheckCircle as CheckCircleFilledIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
+  CancelFilledIcon,
+  CheckCircleFilledIcon,
+  InfoIcon,
+  ProgressActivityIcon,
+} from "@/components/ui/icons"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"

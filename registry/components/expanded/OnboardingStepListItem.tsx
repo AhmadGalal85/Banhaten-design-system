@@ -1,6 +1,6 @@
 import {
-  CheckCircle as MaterialCheckCircleIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500";
+  CheckCircleIcon as BaseCheckCircleIcon,
+} from "@/components/ui/icons";
 
 import "./onboardingStepListItem.css";
 
@@ -53,7 +53,7 @@ export function OnboardingStepListItem({
 function CheckCircleIcon() {
   return (
     <span className="ds-onboarding-step__check-slot" aria-hidden="true">
-      <MaterialCheckCircleIcon
+      <BaseCheckCircleIcon
         className="ds-onboarding-step__check"
       />
     </span>

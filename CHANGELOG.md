@@ -8,6 +8,10 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 - **Icons**: Banhaten has its own icons, 432 of them, each as an outline and a filled icon. They live in `icons.tsx`, which installs with the first component you add: `import { SearchIcon } from "@/components/ui/icons"`. Filled names end in `FilledIcon`.
 
+### Changed
+
+- **Icons**: every component now draws Banhaten icons instead of Google Material Symbols, and no component needs `@nine-thirty-five/material-symbols-react` any more. If your own code does not import that package, you can remove it.
+
 ## 0.15.1 - 2026-12-22
 
 ### Fixed

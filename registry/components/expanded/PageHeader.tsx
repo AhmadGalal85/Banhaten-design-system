@@ -1,5 +1,5 @@
 import { isValidElement, type ElementType, type ReactNode } from "react";
-import { Home as MaterialHomeIcon } from "@nine-thirty-five/material-symbols-react/rounded/500";
+import { HomeIcon as BaseHomeIcon } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs as OwnedBreadcrumbs } from "./Breadcrumbs";
 import { Tabs, type TabsProps } from "../tabs";
@@ -67,7 +67,7 @@ function isActionData(actions: PageHeaderProps["actions"]): actions is PageHeade
 }
 
 function HomeIcon() {
-  return <MaterialHomeIcon aria-hidden="true" className="ds-page-header__home-icon" />;
+  return <BaseHomeIcon aria-hidden="true" className="ds-page-header__home-icon" />;
 }
 
 function Action({ action, density }: { action: PageHeaderAction; density: "default" | "comfortable" }) {

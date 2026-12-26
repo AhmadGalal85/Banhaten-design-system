@@ -1,6 +1,7 @@
 import * as React from "react"
 import * as TooltipPrimitive from "@radix-ui/react-tooltip"
-import { Close as CloseIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { CloseIcon } from "@/components/ui/icons"
+import { ShortcutKeys } from "@/components/ui/kbd"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"

@@ -1,13 +1,14 @@
 import * as React from "react"
 import { cva } from "class-variance-authority"
 import {
-  AlternateEmail as AlternateEmailIcon,
-  Close as CloseIcon,
-  Info as InfoIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  Add as MaterialAddIcon,
-  Remove as MaterialRemoveIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  AlternateEmailIcon,
+  CloseIcon,
+  InfoIcon,
+  KeyboardArrowDownIcon,
+  KeyboardArrowUpIcon,
+  RemoveIcon,
+} from "@/components/ui/icons"
 
 import { isSensitiveField, useInteractionSound, useTypingSound } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
@@ -1089,7 +1090,7 @@ function ChevronIcon() {
 
 function MinusIcon() {
   return (
-    <MaterialRemoveIcon
+    <RemoveIcon
       aria-hidden="true"
       className="size-[var(--bh-input-stepper-icon-size)]"
       focusable="false"
@@ -1099,7 +1100,7 @@ function MinusIcon() {
 
 function PlusIcon() {
   return (
-    <MaterialAddIcon
+    <AddIcon
       aria-hidden="true"
       className="size-[var(--bh-input-stepper-icon-size)]"
       focusable="false"

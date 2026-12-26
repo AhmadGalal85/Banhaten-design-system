@@ -29,9 +29,7 @@
     "composition": "The showcase composes the owned Breadcrumbs, Button, Tag, File Upload, and Table components and includes explicit RTL surfaces.",
     "spacing": "Catalog dividers use logical flex order and gaps, so labels and actions remain centered in either direction."
   },
-  "dependencies": {
-    "@nine-thirty-five/material-symbols-react": "^2.7.0"
-  },
+  "dependencies": {},
   "registryDependencies": [
     "breadcrumbs",
     "button",

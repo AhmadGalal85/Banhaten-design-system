@@ -638,12 +638,10 @@
   width: var(--bh-space-3xl-16);
   height: var(--bh-space-3xl-16);
   flex: 0 0 auto;
-  fill: transparent;
 }
 
 .ds-table-rating .is-filled {
   color: var(--bh-bg-accent-golden-default);
-  fill: currentColor;
 }
 
 .ds-table-avatar-stack .ds-table-avatar {

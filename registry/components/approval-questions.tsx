@@ -2,10 +2,10 @@
 
 import * as React from "react"
 import {
-  ContactSupport as ContactSupportIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  KeyboardArrowUp as KeyboardArrowUpIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  ContactSupportIcon,
+  KeyboardArrowDownIcon,
+  KeyboardArrowUpIcon,
+} from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { Shortcut } from "@/components/ui/kbd"

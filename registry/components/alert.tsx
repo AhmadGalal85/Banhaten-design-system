@@ -1,13 +1,13 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import {
-  CheckCircle as CheckCircleIcon,
-  Error as ErrorIcon,
-  Info as InfoIcon,
-  Close as MaterialCloseIcon,
-  Star as StarIcon,
-  Warning as WarningIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  CheckCircleIcon,
+  CloseIcon as BaseCloseIcon,
+  ErrorIcon,
+  InfoIcon,
+  StarIcon,
+  WarningIcon,
+} from "@/components/ui/icons"
 
 import { cn } from "@/lib/utils"
 import { useResolvedDirection } from "@/hooks/use-direction"
@@ -293,7 +293,7 @@ function AlertStatusIcon({ status }: { status: AlertStatus }) {
 
 function CloseIcon() {
   return (
-    <MaterialCloseIcon aria-hidden="true" className="size-[var(--bh-space-3xl-16)]" />
+    <BaseCloseIcon aria-hidden="true" className="size-[var(--bh-space-3xl-16)]" />
   )
 }
 

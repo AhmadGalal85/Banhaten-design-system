@@ -4,6 +4,7 @@ import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { CloseIcon } from "@/components/ui/icons"
 import { useSoundChange } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
 
@@ -387,21 +388,8 @@ const CloseButton = React.forwardRef<HTMLButtonElement, CloseButtonProps>(
   }
 )
 
-// Material Symbols "close" (Rounded, weight 400), inlined so Button needs no
-// icon package.
 function CloseButtonIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      data-slot="close-button-icon"
-      fill="currentColor"
-      focusable="false"
-      viewBox="0 -960 960 960"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path d="M480-424 284-228q-11 11-28 11t-28-11-11-28 11-28l196-196-196-196q-11-11-11-28t11-28 28-11 28 11l196 196 196-196q11-11 28-11t28 11 11 28-11 28L536-480l196 196q11 11 11 28t-11 28-28 11-28-11z" />
-    </svg>
-  )
+  return <CloseIcon data-slot="close-button-icon" focusable="false" />
 }
 
 export { Button, buttonVariants, CloseButton, closeButtonVariants }

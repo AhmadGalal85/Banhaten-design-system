@@ -26,10 +26,13 @@ import {
 const registry = JSON.parse(
   await fs.readFile(path.join(repoRoot, "registry", "index.json"), "utf8")
 )
-const requiredIconRange = registry.components.pagination.dependencies["@nine-thirty-five/material-symbols-react"]
+const requiredRange = registry.components["context-menu"].dependencies["@radix-ui/react-context-menu"]
 const tempRoot = await fs.mkdtemp(
   path.join(os.tmpdir(), "banhaten-cli-dependencies-")
 )
+
+// Range rules are checked against a fixed sample, apart from any real dependency.
+const sampleRange = "^2.7.0"
 
 try {
   for (const declared of [
@@ -43,7 +46,7 @@ try {
     "2.7.0+build.2",
   ]) {
     assert.deepEqual(
-      reconcileDependencyRange(declared, requiredIconRange),
+      reconcileDependencyRange(declared, sampleRange),
       { status: "satisfied", range: declared }
     )
   }
@@ -60,8 +63,8 @@ try {
     "^2.7.0-beta.1",
   ]) {
     assert.deepEqual(
-      reconcileDependencyRange(declared, requiredIconRange),
-      { status: "strengthened", range: requiredIconRange }
+      reconcileDependencyRange(declared, sampleRange),
+      { status: "strengthened", range: sampleRange }
     )
   }
 
@@ -70,23 +73,23 @@ try {
     "partial-overlap"
   )
   assert.equal(
-    reconcileDependencyRange(">=2.10.0", requiredIconRange).status,
+    reconcileDependencyRange(">=2.10.0", sampleRange).status,
     "partial-overlap"
   )
   assert.equal(
-    reconcileDependencyRange("^3.0.0", requiredIconRange).status,
+    reconcileDependencyRange("^3.0.0", sampleRange).status,
     "conflict"
   )
   assert.equal(
-    reconcileDependencyRange("2.7.0-beta.1", requiredIconRange).status,
+    reconcileDependencyRange("2.7.0-beta.1", sampleRange).status,
     "conflict"
   )
   assert.equal(
-    reconcileDependencyRange(">2 <1", requiredIconRange).status,
+    reconcileDependencyRange(">2 <1", sampleRange).status,
     "conflict"
   )
   assert.equal(
-    reconcileDependencyRange(requiredIconRange, ">2 <1").status,
+    reconcileDependencyRange(sampleRange, ">2 <1").status,
     "invalid-required"
   )
   assert.equal(
@@ -111,7 +114,7 @@ try {
     "git+https://example.com/package.git",
   ]) {
     assert.equal(
-      reconcileDependencyRange(declared, requiredIconRange).status,
+      reconcileDependencyRange(declared, requiredRange).status,
       "unsupported"
     )
   }
@@ -286,16 +289,16 @@ try {
   )
 
   const broadRoot = path.join(tempRoot, "broad-with-stale-lock")
-  await prepareDependencyProject(broadRoot, { iconRange: ">=2.0.0" })
+  await prepareDependencyProject(broadRoot, { declaredRange: ">=2.0.0" })
   const staleLockBefore = await fs.readFile(
     path.join(broadRoot, "package-lock.json"),
     "utf8"
   )
-  const broadResult = await runCliFrom(broadRoot, "add", "pagination")
+  const broadResult = await runCliFrom(broadRoot, "add", "context-menu")
   const broadPackage = JSON.parse(
     await fs.readFile(path.join(broadRoot, "package.json"), "utf8")
   )
-  assert.equal(broadPackage.dependencies["@nine-thirty-five/material-symbols-react"], requiredIconRange)
+  assert.equal(broadPackage.dependencies["@radix-ui/react-context-menu"], requiredRange)
   assert.match(broadResult.stdout, /updated package\.json/)
   assert.match(broadResult.stdout, /Next: run npm install/)
   assert.match(broadResult.stdout, /install the dependency changes/)
@@ -309,13 +312,13 @@ try {
   await prepareDependencyProject(safeRoot, {
     installDependencies: true,
     lockedVersion: "2.7.4",
-    iconRange: "2.7.x",
+    declaredRange: "2.7.x",
   })
   const safePackageBefore = await fs.readFile(
     path.join(safeRoot, "package.json"),
     "utf8"
   )
-  const safeResult = await runCliFrom(safeRoot, "add", "pagination")
+  const safeResult = await runCliFrom(safeRoot, "add", "context-menu")
   assert.match(safeResult.stdout, /kept package\.json/)
   assert.doesNotMatch(safeResult.stdout, /Next: run/)
   assert.equal(
@@ -326,12 +329,12 @@ try {
   const missingInstallRoot = path.join(tempRoot, "missing-install")
   await prepareDependencyProject(missingInstallRoot, {
     lockedVersion: "2.7.4",
-    iconRange: "2.7.x",
+    declaredRange: "2.7.x",
   })
   const missingInstallResult = await runCliFrom(
     missingInstallRoot,
     "add",
-    "pagination"
+    "context-menu"
   )
   assert.match(missingInstallResult.stdout, /kept package\.json/)
   assert.match(missingInstallResult.stdout, /Next: run npm install/)
@@ -339,14 +342,14 @@ try {
   const staleInstallRoot = path.join(tempRoot, "stale-install")
   await prepareDependencyProject(staleInstallRoot, {
     installDependencies: true,
-    installedVersions: { "@nine-thirty-five/material-symbols-react": "2.0.0" },
+    installedVersions: { "@radix-ui/react-context-menu": "2.0.0" },
     lockedVersion: "2.7.4",
-    iconRange: "2.7.x",
+    declaredRange: "2.7.x",
   })
   const staleInstallResult = await runCliFrom(
     staleInstallRoot,
     "add",
-    "pagination"
+    "context-menu"
   )
   assert.match(staleInstallResult.stdout, /kept package\.json/)
   assert.match(staleInstallResult.stdout, /Next: run npm install/)
@@ -354,14 +357,14 @@ try {
   const staleLockRoot = path.join(tempRoot, "stale-lock-compatible-install")
   await prepareDependencyProject(staleLockRoot, {
     installDependencies: true,
-    installedVersions: { "@nine-thirty-five/material-symbols-react": "2.7.4" },
+    installedVersions: { "@radix-ui/react-context-menu": "2.7.4" },
     lockedVersion: "2.0.0",
-    iconRange: "2.7.x",
+    declaredRange: "2.7.x",
   })
   const staleLockResult = await runCliFrom(
     staleLockRoot,
     "add",
-    "pagination"
+    "context-menu"
   )
   assert.match(staleLockResult.stdout, /kept package\.json/)
   assert.match(staleLockResult.stdout, /Next: run npm install/)
@@ -370,11 +373,11 @@ try {
   await prepareDependencyProject(staleLockSpecRoot, {
     installDependencies: true,
     lockedVersion: "2.7.4",
-    iconRange: "2.7.x",
+    declaredRange: "2.7.x",
   })
   const staleSpecLockPath = path.join(staleLockSpecRoot, "package-lock.json")
   const staleSpecLock = JSON.parse(await fs.readFile(staleSpecLockPath, "utf8"))
-  staleSpecLock.packages[""].dependencies["@nine-thirty-five/material-symbols-react"] = "^2.7.0"
+  staleSpecLock.packages[""].dependencies["@radix-ui/react-context-menu"] = "^2.7.0"
   await fs.writeFile(
     staleSpecLockPath,
     `${JSON.stringify(staleSpecLock, null, 2)}\n`
@@ -382,7 +385,7 @@ try {
   const staleLockSpecResult = await runCliFrom(
     staleLockSpecRoot,
     "add",
-    "pagination"
+    "context-menu"
   )
   assert.match(staleLockSpecResult.stdout, /Next: run npm install/)
 
@@ -390,38 +393,38 @@ try {
   await prepareDependencyProject(noLockRoot, {
     installDependencies: true,
     lockedVersion: "2.7.4",
-    iconRange: "2.7.x",
+    declaredRange: "2.7.x",
   })
   await fs.rm(path.join(noLockRoot, "package-lock.json"))
-  const noLockResult = await runCliFrom(noLockRoot, "add", "pagination")
+  const noLockResult = await runCliFrom(noLockRoot, "add", "context-menu")
   assert.doesNotMatch(noLockResult.stdout, /Next: run/)
 
   const duplicateRoot = path.join(tempRoot, "duplicate-sections")
   await prepareDependencyProject(duplicateRoot, {
-    iconRange: ">=2.0.0",
+    declaredRange: ">=2.0.0",
     extraSections: {
       peerDependencies: {
-        "@nine-thirty-five/material-symbols-react": "2.7.x",
+        "@radix-ui/react-context-menu": "2.7.x",
       },
     },
   })
-  await runCliFrom(duplicateRoot, "add", "pagination")
+  await runCliFrom(duplicateRoot, "add", "context-menu")
   const duplicatePackage = JSON.parse(
     await fs.readFile(path.join(duplicateRoot, "package.json"), "utf8")
   )
   assert.equal(
-    duplicatePackage.dependencies["@nine-thirty-five/material-symbols-react"],
-    requiredIconRange
+    duplicatePackage.dependencies["@radix-ui/react-context-menu"],
+    requiredRange
   )
-  assert.equal(duplicatePackage.peerDependencies["@nine-thirty-five/material-symbols-react"], "2.7.x")
+  assert.equal(duplicatePackage.peerDependencies["@radix-ui/react-context-menu"], "2.7.x")
 
   const dryRunRoot = path.join(tempRoot, "dry-run-strengthening")
-  await prepareDependencyProject(dryRunRoot, { iconRange: "2.x" })
+  await prepareDependencyProject(dryRunRoot, { declaredRange: "2.x" })
   const dryRunBefore = await snapshotDirectory(dryRunRoot)
   const dryRunResult = await runCliFrom(
     dryRunRoot,
     "add",
-    "pagination",
+    "context-menu",
     "--dry-run"
   )
   assert.match(dryRunResult.stdout, /would update package\.json/)
@@ -429,9 +432,9 @@ try {
   assert.deepEqual(await snapshotDirectory(dryRunRoot), dryRunBefore)
 
   const jsonRoot = path.join(tempRoot, "json-install-action")
-  await prepareDependencyProject(jsonRoot, { iconRange: "2.x" })
+  await prepareDependencyProject(jsonRoot, { declaredRange: "2.x" })
   const jsonResult = JSON.parse(
-    (await runCliFrom(jsonRoot, "add", "pagination", "--json")).stdout
+    (await runCliFrom(jsonRoot, "add", "context-menu", "--json")).stdout
   )
   assert.deepEqual(jsonResult.install, {
     command: "npm install",
@@ -440,7 +443,7 @@ try {
   })
 
   const safeJsonResult = JSON.parse(
-    (await runCliFrom(safeRoot, "add", "pagination", "--json")).stdout
+    (await runCliFrom(safeRoot, "add", "context-menu", "--json")).stdout
   )
   assert.deepEqual(safeJsonResult.install, {
     command: null,
@@ -452,7 +455,7 @@ try {
   await prepareDependencyProject(pnpmRoot, {
     installDependencies: true,
     lockedVersion: "2.7.4",
-    iconRange: "2.7.x",
+    declaredRange: "2.7.x",
   })
   await fs.rm(path.join(pnpmRoot, "package-lock.json"))
   await fs.writeFile(
@@ -460,7 +463,7 @@ try {
     "lockfileVersion: '9.0'\n",
     "utf8"
   )
-  const pnpmResult = await runCliFrom(pnpmRoot, "add", "pagination")
+  const pnpmResult = await runCliFrom(pnpmRoot, "add", "context-menu")
   assert.match(pnpmResult.stdout, /Next: run pnpm install/)
 
   for (const [lockfile, packageManager] of [
@@ -471,14 +474,14 @@ try {
     const managerRoot = path.join(tempRoot, `${packageManager}-${lockfile}`)
     await prepareDependencyProject(managerRoot, {
       lockedVersion: "2.7.4",
-      iconRange: "2.7.x",
+      declaredRange: "2.7.x",
     })
     await fs.rm(path.join(managerRoot, "package-lock.json"))
     await fs.writeFile(path.join(managerRoot, lockfile), "opaque lock\n")
     const managerResult = await runCliFrom(
       managerRoot,
       "add",
-      "pagination"
+      "context-menu"
     )
     assert.match(
       managerResult.stdout,
@@ -510,13 +513,13 @@ try {
   )
   await prepareDependencyProject(workspaceApp, {
     lockedVersion: "2.7.4",
-    iconRange: "2.7.x",
+    declaredRange: "2.7.x",
   })
   await fs.rm(path.join(workspaceApp, "package-lock.json"))
   const workspaceResult = await runCliFrom(
     workspaceApp,
     "add",
-    "pagination"
+    "context-menu"
   )
   assert.match(workspaceResult.stdout, /Next: run pnpm install/)
   assert.match(
@@ -549,14 +552,14 @@ try {
   )
   await prepareDependencyProject(excludedWorkspaceApp, {
     lockedVersion: "2.7.4",
-    iconRange: "2.7.x",
+    declaredRange: "2.7.x",
   })
   await fs.rm(path.join(excludedWorkspaceApp, "package-lock.json"))
   const excludedWorkspaceResult = JSON.parse(
     (await runCliFrom(
       excludedWorkspaceApp,
       "add",
-      "pagination",
+      "context-menu",
       "--json"
     )).stdout
   )
@@ -591,7 +594,7 @@ try {
   )
   await prepareDependencyProject(managerConflictApp, {
     lockedVersion: "2.7.4",
-    iconRange: "2.7.x",
+    declaredRange: "2.7.x",
   })
   const managerConflictPackagePath = path.join(
     managerConflictApp,
@@ -609,7 +612,7 @@ try {
   const managerConflictResult = await runCliFailureFrom(
     managerConflictApp,
     "add",
-    "pagination"
+    "context-menu"
   )
   assert.match(
     managerConflictResult.stderr,
@@ -633,7 +636,7 @@ try {
   )
   await prepareDependencyProject(npmWorkspaceApp, {
     lockedVersion: "2.7.4",
-    iconRange: "2.7.x",
+    declaredRange: "2.7.x",
   })
   const workspacePackage = JSON.parse(
     await fs.readFile(path.join(npmWorkspaceApp, "package.json"), "utf8")
@@ -644,7 +647,7 @@ try {
     `${JSON.stringify(workspacePackage, null, 2)}\n`
   )
   const workspaceVersions = resolvePackageVersions(workspacePackage, {
-    "@nine-thirty-five/material-symbols-react": "2.7.4",
+    "@radix-ui/react-context-menu": "2.7.4",
   })
   await fs.rm(path.join(npmWorkspaceApp, "package-lock.json"))
   await writeNpmLock(npmWorkspaceRoot, workspacePackage, workspaceVersions, {
@@ -654,17 +657,17 @@ try {
   const npmWorkspaceResult = await runCliFrom(
     npmWorkspaceApp,
     "add",
-    "pagination"
+    "context-menu"
   )
   assert.doesNotMatch(npmWorkspaceResult.stdout, /Next: run/)
   await fs.rm(
-    path.join(npmWorkspaceRoot, "node_modules", "@nine-thirty-five/material-symbols-react"),
+    path.join(npmWorkspaceRoot, "node_modules", "@radix-ui/react-context-menu"),
     { recursive: true }
   )
   const npmWorkspaceMissingResult = await runCliFrom(
     npmWorkspaceApp,
     "add",
-    "pagination"
+    "context-menu"
   )
   assert.match(npmWorkspaceMissingResult.stdout, /Next: run npm install/)
   assert.match(
@@ -676,7 +679,7 @@ try {
   const boundaryProject = path.join(boundaryRoot, "standalone")
   await prepareDependencyProject(boundaryProject, {
     lockedVersion: "2.7.4",
-    iconRange: "2.7.x",
+    declaredRange: "2.7.x",
   })
   const boundaryPackage = JSON.parse(
     await fs.readFile(path.join(boundaryProject, "package.json"), "utf8")
@@ -685,12 +688,12 @@ try {
   await fs.mkdir(path.join(boundaryProject, ".git"))
   await writeInstalledPackages(
     boundaryRoot,
-    resolvePackageVersions(boundaryPackage, { "@nine-thirty-five/material-symbols-react": "2.7.4" })
+    resolvePackageVersions(boundaryPackage, { "@radix-ui/react-context-menu": "2.7.4" })
   )
   const boundaryResult = await runCliFrom(
     boundaryProject,
     "add",
-    "pagination"
+    "context-menu"
   )
   assert.match(boundaryResult.stdout, /Next: run npm install/)
 
@@ -698,12 +701,12 @@ try {
   const malformedChild = path.join(malformedParent, "child")
   await fs.mkdir(malformedParent, { recursive: true })
   await fs.writeFile(path.join(malformedParent, "package.json"), "{broken\n")
-  await prepareDependencyProject(malformedChild, { iconRange: "2.x" })
+  await prepareDependencyProject(malformedChild, { declaredRange: "2.x" })
   await fs.rm(path.join(malformedChild, "package-lock.json"))
   const malformedParentResult = await runCliFrom(
     malformedChild,
     "add",
-    "pagination"
+    "context-menu"
   )
   assert.match(malformedParentResult.stdout, /updated package\.json/)
   assert.match(malformedParentResult.stdout, /Next: run npm install/)
@@ -711,11 +714,11 @@ try {
   const unrelatedCaller = path.join(tempRoot, "unrelated-caller")
   const cwdTarget = path.join(tempRoot, "cwd-target")
   await fs.mkdir(unrelatedCaller, { recursive: true })
-  await prepareDependencyProject(cwdTarget, { iconRange: "2.x" })
+  await prepareDependencyProject(cwdTarget, { declaredRange: "2.x" })
   const cwdResult = await runCliFrom(
     unrelatedCaller,
     "add",
-    "pagination",
+    "context-menu",
     "--cwd",
     cwdTarget
   )
@@ -725,7 +728,7 @@ try {
   const mixedLockRoot = path.join(tempRoot, "mixed-lockfiles")
   await prepareDependencyProject(mixedLockRoot, {
     lockedVersion: "2.7.4",
-    iconRange: "2.7.x",
+    declaredRange: "2.7.x",
   })
   await fs.writeFile(
     path.join(mixedLockRoot, "pnpm-lock.yaml"),
@@ -735,7 +738,7 @@ try {
   const mixedLockResult = await runCliFailureFrom(
     mixedLockRoot,
     "add",
-    "pagination"
+    "context-menu"
   )
   assert.match(mixedLockResult.stderr, /lockfiles for multiple package managers/)
   assert.deepEqual(await snapshotDirectory(mixedLockRoot), mixedLockBefore)
@@ -743,28 +746,28 @@ try {
   const failures = [
     {
       name: "partial-overlap",
-      iconRange: ">=2.10.0",
+      declaredRange: ">=2.10.0",
       error: /only partially overlaps/,
-      args: ["add", "pagination"],
+      args: ["add", "context-menu"],
     },
     {
       name: "disjoint-force",
-      iconRange: "^3.0.0",
+      declaredRange: "^3.0.0",
       error: /dependency version conflict/,
-      args: ["add", "pagination", "--force"],
+      args: ["add", "context-menu", "--force"],
     },
     {
       name: "opaque-workspace",
-      iconRange: "workspace:*",
+      declaredRange: "workspace:*",
       error: /unsupported non-semver spec/,
-      args: ["add", "pagination"],
+      args: ["add", "context-menu"],
     },
   ]
 
   for (const testCase of failures) {
     const projectRoot = path.join(tempRoot, testCase.name)
     await prepareDependencyProject(projectRoot, {
-      iconRange: testCase.iconRange,
+      declaredRange: testCase.declaredRange,
     })
     const before = await snapshotDirectory(projectRoot)
     const result = await runCliFailureFrom(projectRoot, ...testCase.args)
@@ -779,10 +782,10 @@ try {
     "incompatible-duplicate"
   )
   await prepareDependencyProject(incompatibleDuplicateRoot, {
-    iconRange: ">=2.0.0",
+    declaredRange: ">=2.0.0",
     extraSections: {
       optionalDependencies: {
-        "@nine-thirty-five/material-symbols-react": "^3.0.0",
+        "@radix-ui/react-context-menu": "^3.0.0",
       },
     },
   })
@@ -790,7 +793,7 @@ try {
   const duplicateFailure = await runCliFailureFrom(
     incompatibleDuplicateRoot,
     "add",
-    "pagination"
+    "context-menu"
   )
   assert.match(duplicateFailure.stderr, /optionalDependencies declares/)
   assert.deepEqual(
@@ -810,7 +813,7 @@ async function prepareDependencyProject(
     installDependencies = false,
     installedVersions = {},
     lockedVersion = "2.0.0",
-    iconRange,
+    declaredRange,
   }
 ) {
   const packageJson = {
@@ -819,8 +822,8 @@ async function prepareDependencyProject(
     private: true,
     dependencies: {
       ...registry.base.dependencies,
-      ...registry.components.pagination.dependencies,
-      "@nine-thirty-five/material-symbols-react": iconRange,
+      ...registry.components["context-menu"].dependencies,
+      "@radix-ui/react-context-menu": declaredRange,
     },
     devDependencies: {
       tailwindcss: "^4.0.0",
@@ -829,7 +832,7 @@ async function prepareDependencyProject(
   }
   await writeMinimalProject(root, { packageJson })
   const resolvedVersions = resolvePackageVersions(packageJson, {
-    "@nine-thirty-five/material-symbols-react": lockedVersion,
+    "@radix-ui/react-context-menu": lockedVersion,
   })
   await writeNpmLock(root, packageJson, resolvedVersions)
 

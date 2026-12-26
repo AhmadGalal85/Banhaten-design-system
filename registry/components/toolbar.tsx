@@ -2,11 +2,11 @@ import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
 import {
-  FilterAlt as FilterAltIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  MoreVert as MoreVertIcon,
-  Search as SearchIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  FilterAltIcon,
+  KeyboardArrowDownIcon,
+  MoreVertIcon,
+  SearchIcon,
+} from "@/components/ui/icons"
 
 import { cn } from "@/lib/utils"
 import {

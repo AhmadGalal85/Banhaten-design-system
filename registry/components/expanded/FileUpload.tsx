@@ -5,17 +5,15 @@ import { Button } from "@/components/ui/button";
 import { Divider } from "@/components/ui/divider";
 import { Progress } from "@/components/ui/progress";
 import {
-  AttachFile as AttachFileIcon,
-  Close as CloseIcon,
-  CloudUpload as CloudUploadIcon,
-  Delete as DeleteIcon,
-  MoreHoriz as MoreHorizIcon,
-  ProgressActivity as ProgressActivityIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500";
-import {
-  CheckCircle as CheckCircleFilledIcon,
-  Error as ErrorFilledIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500/filled";
+  AttachFileIcon,
+  CheckCircleFilledIcon,
+  CloseIcon,
+  CloudUploadIcon,
+  DeleteIcon,
+  ErrorFilledIcon,
+  MoreHorizIcon,
+  ProgressActivityIcon,
+} from "@/components/ui/icons";
 
 import "./fileUpload.css";
 

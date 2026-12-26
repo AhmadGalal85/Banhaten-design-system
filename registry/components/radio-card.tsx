@@ -1,10 +1,10 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import {
-  Apartment as ApartmentIcon,
-  CreditCard as CreditCardIcon,
-  Person as PersonIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  ApartmentIcon,
+  CreditCardIcon,
+  PersonIcon,
+} from "@/components/ui/icons"
 
 import { useResolvedDirection, type Direction } from "@/hooks/use-direction"
 import { useSoundChange } from "@/hooks/use-interaction-sound"

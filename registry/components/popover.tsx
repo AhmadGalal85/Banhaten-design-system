@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import * as PopoverPrimitive from "@radix-ui/react-popover"
-import { Close as CloseIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { CloseIcon } from "@/components/ui/icons"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { useInteractionSound } from "@/hooks/use-interaction-sound"

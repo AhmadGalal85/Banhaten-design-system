@@ -205,7 +205,6 @@
 .ds-banner__icon,
 .ds-banner__close-icon {
   display: block;
-  fill: currentColor;
 }
 
 .ds-banner__title-only,

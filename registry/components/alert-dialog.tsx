@@ -3,7 +3,7 @@
 import * as React from "react"
 import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog"
 import { cva, type VariantProps } from "class-variance-authority"
-import { Warning as WarningIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { WarningIcon } from "@/components/ui/icons"
 
 import { Button, type ButtonProps } from "@/components/ui/button"
 import { useOpenSound } from "@/hooks/use-interaction-sound"

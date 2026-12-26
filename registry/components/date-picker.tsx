@@ -2,12 +2,11 @@
 
 import * as React from "react"
 import {
-  CalendarMonth as CalendarMonthIcon,
-  ChevronLeft as ChevronLeftIcon,
-  ChevronRight as ChevronRightIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  KeyboardArrowUp as KeyboardArrowUpIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  CalendarMonthIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  KeyboardArrowDownIcon,
+} from "@/components/ui/icons"
 import { cva } from "class-variance-authority"
 
 import { useInteractionSound } from "@/hooks/use-interaction-sound"

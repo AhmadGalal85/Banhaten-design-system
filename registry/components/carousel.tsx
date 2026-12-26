@@ -4,10 +4,7 @@ import * as React from "react"
 import useEmblaCarousel, {
   type UseEmblaCarouselType,
 } from "embla-carousel-react"
-import {
-  ArrowBack as ArrowBackIcon,
-  ArrowForward as ArrowForwardIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { ArrowBackIcon, ArrowForwardIcon } from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { useInteractionSound } from "@/hooks/use-interaction-sound"

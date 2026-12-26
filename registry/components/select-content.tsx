@@ -1,14 +1,14 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import {
-  Add as AddIcon,
-  Check as CheckIcon,
-  Error as ErrorIcon,
-  Info as InfoIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  Monitoring as MonitoringIcon,
-  Person as PersonIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  CheckIcon,
+  ErrorIcon,
+  InfoIcon,
+  KeyboardArrowDownIcon,
+  MonitoringIcon,
+  PersonIcon,
+} from "@/components/ui/icons"
 
 import { cn } from "@/lib/utils"
 

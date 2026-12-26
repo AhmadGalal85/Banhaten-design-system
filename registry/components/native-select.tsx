@@ -2,10 +2,7 @@
 
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import {
-  Info as InfoIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { InfoIcon, KeyboardArrowDownIcon } from "@/components/ui/icons"
 
 import { Label } from "@/components/ui/label"
 import { useSoundChange } from "@/hooks/use-interaction-sound"

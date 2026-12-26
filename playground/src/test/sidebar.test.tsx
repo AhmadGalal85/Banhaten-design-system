@@ -1,10 +1,10 @@
 import { fireEvent, render, screen } from "@testing-library/react"
 import {
-  Folder as FolderIcon,
-  Home as HomeIcon,
-  Inbox as InboxIcon,
-  MoreHoriz as MoreHorizIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  FolderIcon,
+  HomeIcon,
+  InboxIcon,
+  MoreHorizIcon,
+} from "@/components/ui/icons"
 import { describe, expect, it, vi } from "vitest"
 
 import {

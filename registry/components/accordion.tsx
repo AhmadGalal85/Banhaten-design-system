@@ -2,9 +2,7 @@
 
 import * as React from "react"
 import * as AccordionPrimitive from "@radix-ui/react-accordion"
-import {
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { KeyboardArrowDownIcon } from "@/components/ui/icons"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { useSoundChange } from "@/hooks/use-interaction-sound"

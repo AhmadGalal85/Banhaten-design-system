@@ -19,9 +19,7 @@
       }
     ]
   },
-  "dependencies": {
-    "@nine-thirty-five/material-symbols-react": "^2.7.0"
-  },
+  "dependencies": {},
   "registryDependencies": [
     "tooltip"
   ],

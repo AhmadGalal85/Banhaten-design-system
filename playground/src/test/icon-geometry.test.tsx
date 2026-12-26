@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react"
-import { Add as AddIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { AddIcon, InfoIcon, SearchIcon } from "@/components/ui/icons"
 import { expect, it } from "vitest"
 
 import { Alert } from "@/components/ui/alert"
@@ -122,4 +122,17 @@ it("uses the same 18px glyph and 20px slot in the collapsed sidebar rail", () =>
   const iconSlot = container.querySelector('[data-slot="sidebar-menu-icon"]')
   expectClassToken(iconSlot, "--bh-sidebar-icon-slot-size")
   expectClassToken(iconSlot, "--bh-sidebar-icon-size-collapsed")
+})
+
+it("keeps outline icons hollow when a parent sets a fill", () => {
+  const { container } = render(
+    <>
+      <SearchIcon style={{ fill: "currentColor" }} />
+      <InfoIcon className="fill-current" />
+    </>
+  )
+
+  const lines = [...container.querySelectorAll("path[stroke]")]
+  expect(lines.length).toBeGreaterThanOrEqual(2)
+  lines.forEach((line) => expect(line).toHaveAttribute("fill", "none"))
 })

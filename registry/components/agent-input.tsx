@@ -2,13 +2,13 @@
 
 import * as React from "react"
 import {
-  ArrowUpward as ArrowUpwardIcon,
-  Close as CloseIcon,
-  Mic as MicIcon,
-  StarsTwo as StarsTwoIcon,
-  Undo as UndoIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
-import { Stop as StopFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
+  ArrowUpwardIcon,
+  CloseIcon,
+  MicIcon,
+  Stars2Icon,
+  StopFilledIcon,
+  UndoIcon,
+} from "@/components/ui/icons"
 
 import { useInteractionSound, useTypingSound } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
@@ -496,7 +496,7 @@ const AgentInput = React.forwardRef<HTMLDivElement, AgentInputProps>(
                     ref={pill.ref}
                   >
                     <ToolButton
-                      icon={enhancement.phase === "enhanced" ? <UndoIcon /> : <StarsTwoIcon />}
+                      icon={enhancement.phase === "enhanced" ? <UndoIcon /> : <Stars2Icon />}
                       iconOnly
                       onClick={() => {
                         if (enhancement.phase === "enhanced") {

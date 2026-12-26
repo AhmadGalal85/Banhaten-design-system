@@ -4,15 +4,13 @@ import * as React from "react"
 import * as AvatarPrimitive from "@radix-ui/react-avatar"
 import { cva, type VariantProps } from "class-variance-authority"
 import {
-  Add as AddIcon,
-  Block as BlockIcon,
-  Close as CloseIcon,
-  Person as PersonIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
-import {
-  Edit as EditFilledIcon,
-  Verified as VerifiedFilledIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
+  AddIcon,
+  BlockIcon,
+  CloseIcon,
+  EditFilledIcon,
+  PersonIcon,
+  VerifiedFilledIcon,
+} from "@/components/ui/icons"
 
 import { cn } from "@/lib/utils"
 

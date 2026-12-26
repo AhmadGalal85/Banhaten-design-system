@@ -2,7 +2,8 @@
 
 import * as React from "react"
 import { Command as CommandPrimitive } from "cmdk"
-import { Search as SearchIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { SearchIcon } from "@/components/ui/icons"
+import { ShortcutKeys } from "@/components/ui/kbd"
 
 import { useSoundChange, useTypingSound } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"

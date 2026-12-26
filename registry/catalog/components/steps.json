@@ -79,9 +79,7 @@
     "layout": "Markers, connectors, labels, support copy, and actions follow inherited direction through :dir(rtl) and logical spacing.",
     "composition": "Step actions compose Button, and ordered progress structures preserve their semantic list order."
   },
-  "dependencies": {
-    "@nine-thirty-five/material-symbols-react": "^2.7.0"
-  },
+  "dependencies": {},
   "registryDependencies": [
     "button"
   ],

@@ -34,9 +34,7 @@
     "layout": "Marker lines and label alignment follow inherited direction through logical CSS and :dir(rtl).",
     "semantics": "Decorative progress geometry is hidden from assistive technology while the visible label remains readable."
   },
-  "dependencies": {
-    "@nine-thirty-five/material-symbols-react": "^2.7.0"
-  },
+  "dependencies": {},
   "parts": [
     "OnboardingStepListItem"
   ],

@@ -4,11 +4,11 @@ import * as React from "react"
 import * as DialogPrimitive from "@radix-ui/react-dialog"
 import { cva, type VariantProps } from "class-variance-authority"
 import {
-  CheckCircle as CheckCircleIcon,
-  Close as CloseIcon,
-  Info as InfoIcon,
-  Warning as WarningIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  CheckCircleIcon,
+  CloseIcon,
+  InfoIcon,
+  WarningIcon,
+} from "@/components/ui/icons"
 
 import {
   AlertDialog,

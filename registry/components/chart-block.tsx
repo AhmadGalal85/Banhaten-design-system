@@ -3,11 +3,11 @@
 import * as React from "react"
 import type { EChartsOption, PieSeriesOption } from "echarts"
 import {
-  Bolt as BoltIcon,
-  DirectionsBike as DirectionsBikeIcon,
-  Landscape as LandscapeIcon,
-  Speed as SpeedIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  BoltIcon,
+  DirectionsBikeIcon,
+  LandscapeIcon,
+  SpeedIcon,
+} from "@/components/ui/icons"
 
 import { cn } from "@/lib/utils"
 import { Badge } from "./badge"

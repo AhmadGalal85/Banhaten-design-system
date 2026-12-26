@@ -3,10 +3,7 @@
 import * as React from "react"
 import * as CheckboxPrimitive from "@radix-ui/react-checkbox"
 import { cva, type VariantProps } from "class-variance-authority"
-import {
-  Check as CheckIcon,
-  Remove as RemoveIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { CheckIcon, RemoveIcon } from "@/components/ui/icons"
 
 import { useInteractionSound, useSoundChange } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"

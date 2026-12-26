@@ -1,9 +1,5 @@
 import type { ReactNode } from "react";
-import {
-  ChevronRight as ChevronRightIcon,
-  Folder as FolderIcon,
-  Home as HomeIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500";
+import { ChevronRightIcon, FolderIcon, HomeIcon } from "@/components/ui/icons";
 import "./breadcrumbs.css";
 
 export type BreadcrumbSeparator = "slash" | "chevron";

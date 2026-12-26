@@ -42,9 +42,7 @@
     "layout": "Marker, connector, date, title, and caption ordering follows inherited direction through :dir(rtl) and logical padding.",
     "keyboard": "Horizontal timelines are focusable and own local inline scrolling in narrow containers."
   },
-  "dependencies": {
-    "@nine-thirty-five/material-symbols-react": "^2.7.0"
-  },
+  "dependencies": {},
   "parts": [
     "Timeline",
     "TimelineItem"

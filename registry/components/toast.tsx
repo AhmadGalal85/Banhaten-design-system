@@ -2,11 +2,11 @@
 
 import * as React from "react"
 import {
-  CheckCircle as CheckCircleIcon,
-  Error as ErrorIcon,
-  Info as InfoIcon,
-  Warning as WarningIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  CheckCircleIcon,
+  ErrorIcon,
+  InfoIcon,
+  WarningIcon,
+} from "@/components/ui/icons"
 import {
   Toaster as SonnerToaster,
   toast as sonnerToast,

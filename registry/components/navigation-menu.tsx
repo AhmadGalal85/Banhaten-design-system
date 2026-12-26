@@ -3,9 +3,7 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
 import * as NavigationMenuPrimitive from "@radix-ui/react-navigation-menu"
-import {
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { KeyboardArrowDownIcon } from "@/components/ui/icons"
 
 import { cn } from "@/lib/utils"
 

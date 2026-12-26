@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import {
-  Campaign as MaterialCampaignIcon,
-  Close as MaterialCloseIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500";
+  CampaignIcon,
+  CloseIcon as BaseCloseIcon,
+} from "@/components/ui/icons";
 
 import { Button, type ButtonProps } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -38,11 +38,11 @@ export type BannerProps = {
 };
 
 function MegaphoneIcon() {
-  return <MaterialCampaignIcon aria-hidden="true" className="ds-banner__icon" />;
+  return <CampaignIcon aria-hidden="true" className="ds-banner__icon" />;
 }
 
 function CloseIcon() {
-  return <MaterialCloseIcon aria-hidden="true" className="ds-banner__close-icon" />;
+  return <BaseCloseIcon aria-hidden="true" className="ds-banner__close-icon" />;
 }
 
 function getBannerActionVariant(color: BannerColor): ButtonProps["variant"] {

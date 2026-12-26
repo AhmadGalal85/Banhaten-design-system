@@ -1,13 +1,14 @@
 import { useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import {
-  Delete as MaterialDeleteIcon,
-  Draft as MaterialDraftIcon,
-  EditSquare as MaterialEditSquareIcon,
-  MoreHoriz as MoreHorizIcon,
-  Star as StarIcon,
-  SwapVert as SwapVertIcon,
-  Visibility as VisibilityIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500";
+  DeleteIcon as BaseDeleteIcon,
+  DraftIcon,
+  EditSquareIcon,
+  MoreHorizIcon,
+  StarFilledIcon,
+  StarIcon,
+  SwapVertIcon,
+  VisibilityIcon,
+} from "@/components/ui/icons";
 import { Pagination, type PaginationPage, type PaginationProps } from "@/components/ui/pagination";
 import { Spinner } from "@/components/ui/spinner";
 import { Avatar as AvatarPrimitive, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -1031,13 +1032,13 @@ function Rating({ max, value }: { max: number; value: number }) {
       className="ds-table-rating"
       role="img"
     >
-      {Array.from({ length: max }, (_, index) => (
-        <StarIcon
-          aria-hidden="true"
-          className={index < value ? "is-filled" : undefined}
-          key={index}
-        />
-      ))}
+      {Array.from({ length: max }, (_, index) =>
+        index < value ? (
+          <StarFilledIcon aria-hidden="true" className="is-filled" key={index} />
+        ) : (
+          <StarIcon aria-hidden="true" key={index} />
+        )
+      )}
     </span>
   );
 }
@@ -1111,15 +1112,15 @@ function ViewIcon() {
 }
 
 function EditIcon() {
-  return <MaterialEditSquareIcon aria-hidden="true" />;
+  return <EditSquareIcon aria-hidden="true" />;
 }
 
 function DeleteIcon() {
-  return <MaterialDeleteIcon aria-hidden="true" />;
+  return <BaseDeleteIcon aria-hidden="true" />;
 }
 
 function FileIcon() {
-  return <MaterialDraftIcon />;
+  return <DraftIcon />;
 }
 
 function BrandIcon() {

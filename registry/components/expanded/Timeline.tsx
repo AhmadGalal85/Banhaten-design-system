@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Check as MaterialCheckIcon } from "@nine-thirty-five/material-symbols-react/rounded/500";
+import { CheckIcon as BaseCheckIcon } from "@/components/ui/icons";
 import "./timeline.css";
 
 export type TimelineOrientation = "vertical" | "horizontal";
@@ -199,5 +199,5 @@ export function Timeline({
 }
 
 function CheckIcon() {
-  return <MaterialCheckIcon aria-hidden="true" className="ds-timeline__check" />;
+  return <BaseCheckIcon aria-hidden="true" className="ds-timeline__check" />;
 }

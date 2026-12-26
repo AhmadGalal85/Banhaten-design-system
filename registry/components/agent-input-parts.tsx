@@ -2,16 +2,16 @@
 
 import * as React from "react"
 import {
-  Add as AddIcon,
-  AttachFile as AttachFileIcon,
-  Check as CheckIcon,
-  Close as CloseIcon,
-  Image as ImageIcon,
-  PenSizeTwo as PenSizeTwoIcon,
-  Tune as TuneIcon,
-  UploadFile as UploadFileIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
-import { Error as ErrorFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
+  AddIcon,
+  AttachFileIcon,
+  CheckIcon,
+  CloseIcon,
+  ErrorFilledIcon,
+  ImageIcon,
+  SlashIcon,
+  TuneIcon,
+  UploadFileIcon,
+} from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -142,7 +142,7 @@ function ChipRow({ chips, disabled, labels, onExited, onRemove, skillName }: Chi
             <Tag
               closeLabel={labels.removeSkill(skillName(chip.skillId))}
               disabled={disabled}
-              icon={<PenSizeTwoIcon />}
+              icon={<SlashIcon />}
               onClose={() => onRemove(chip.key)}
               showCloseButton
               size="xs"

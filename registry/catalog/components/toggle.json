@@ -16,7 +16,6 @@
     ]
   },
   "dependencies": {
-    "@nine-thirty-five/material-symbols-react": "^2.7.0",
     "@radix-ui/react-switch": "^1.3.0",
     "class-variance-authority": "^0.7.1"
   },

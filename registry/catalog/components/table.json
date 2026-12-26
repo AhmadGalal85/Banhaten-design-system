@@ -110,7 +110,6 @@
     "narrowContainers": "The toolbar wraps and the table owns local horizontal scrolling instead of overlapping controls or overflowing the page."
   },
   "dependencies": {
-    "@nine-thirty-five/material-symbols-react": "^2.7.0",
     "@radix-ui/react-slot": "^1.2.3"
   },
   "registryDependencies": [

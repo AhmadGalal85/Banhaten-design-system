@@ -1,9 +1,7 @@
 "use client"
 
 import * as React from "react"
-import {
-  DragIndicator as DragIndicatorIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { DragIndicatorIcon } from "@/components/ui/icons"
 import {
   Group,
   Panel,

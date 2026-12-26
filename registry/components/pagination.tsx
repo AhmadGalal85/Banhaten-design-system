@@ -1,9 +1,6 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import {
-  ChevronLeft as ChevronLeftIcon,
-  ChevronRight as ChevronRightIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { ChevronLeftIcon, ChevronRightIcon } from "@/components/ui/icons"
 
 import { useSoundChange } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"

@@ -51,9 +51,7 @@
     "layout": "Dropzone copy, file metadata, progress, and owned Button actions mirror from inherited direction using logical spacing.",
     "semantics": "The native file input remains the owned component's intrinsic control; status graphics are decorative in rows and named only when standalone."
   },
-  "dependencies": {
-    "@nine-thirty-five/material-symbols-react": "^2.7.0"
-  },
+  "dependencies": {},
   "registryDependencies": [
     "button",
     "progress",

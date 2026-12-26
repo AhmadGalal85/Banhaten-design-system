@@ -1,9 +1,7 @@
 "use client"
 
 import * as React from "react"
-import {
-  KeyboardReturn as KeyboardReturnIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { KeyboardReturnIcon } from "@/components/ui/icons"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"

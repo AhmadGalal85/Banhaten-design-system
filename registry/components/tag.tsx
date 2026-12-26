@@ -2,10 +2,7 @@
 
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
-import {
-  Add as AddIcon,
-  Close as CloseIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { AddIcon, CloseIcon } from "@/components/ui/icons"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { useSoundChange } from "@/hooks/use-interaction-sound"

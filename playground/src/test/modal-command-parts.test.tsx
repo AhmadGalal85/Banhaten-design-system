@@ -1,8 +1,5 @@
 import { render, screen } from "@testing-library/react"
-import {
-  KeyboardReturn as KeyboardReturnIcon,
-  SwapVert as SwapVertIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { KeyboardReturnIcon, SwapVertIcon } from "@/components/ui/icons"
 import { describe, expect, it } from "vitest"
 
 import {

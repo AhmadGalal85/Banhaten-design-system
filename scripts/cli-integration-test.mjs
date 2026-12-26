@@ -407,20 +407,20 @@ export default defineConfig({
       name: "dependency-conflict",
       private: true,
       dependencies: {
-        "@nine-thirty-five/material-symbols-react": "^1.0.0",
+        "@radix-ui/react-context-menu": "^1.0.0",
       },
     },
   })
   const dependencyConflictResult = await runCliFailure(
     "add",
-    "pagination",
+    "context-menu",
     "--cwd",
     dependencyConflictRoot
   )
-  assert.match(dependencyConflictResult.stderr, /dependency version conflict for "@nine-thirty-five\/material-symbols-react"/)
+  assert.match(dependencyConflictResult.stderr, /dependency version conflict for "@radix-ui\/react-context-menu"/)
   await assertMissing(path.join(dependencyConflictRoot, "banhaten.config.json"))
   await assertMissing(
-    path.join(dependencyConflictRoot, "src", "components", "ui", "pagination.tsx")
+    path.join(dependencyConflictRoot, "src", "components", "ui", "context-menu.tsx")
   )
 
   const objectConfigRoot = path.join(tempRoot, "object-config")

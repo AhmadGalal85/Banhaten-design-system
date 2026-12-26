@@ -3,17 +3,18 @@
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import {
-  Apartment as ApartmentIcon,
-  ChevronRight as ChevronRightIcon,
-  DockToRight as DockToRightIcon,
-  Folder as FolderIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  MoreHoriz as MoreHorizIcon,
-  Person as PersonIcon,
-  Search as SearchIcon,
-  StarsTwo as StarsTwoIcon,
-  UnfoldMore as UnfoldMoreIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  ApartmentIcon,
+  ChevronRightIcon,
+  DockToRightIcon,
+  FolderIcon,
+  KeyboardArrowDownIcon,
+  MoreHorizIcon,
+  PersonIcon,
+  SearchIcon,
+  Stars2Icon,
+  UnfoldMoreIcon,
+} from "@/components/ui/icons"
+import { ShortcutKeys } from "@/components/ui/kbd"
 
 import {
   Tooltip,
@@ -373,7 +374,7 @@ function SidebarHeaderBrand({
           >
             {logo ?? (
               <span className="inline-flex size-full items-center justify-center bg-[var(--bh-bg-brand-default)] text-[var(--bh-content-on-brand)]">
-                <StarsTwoIcon
+                <Stars2Icon
                   aria-hidden="true"
                   className="size-[var(--bh-sidebar-icon-size)]"
                 />

@@ -3,10 +3,11 @@
 import * as React from "react"
 import * as MenubarPrimitive from "@radix-ui/react-menubar"
 import {
-  Check as CheckIcon,
-  ChevronRight as ChevronRightIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
-import { Circle as CircleFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
+  CheckIcon,
+  ChevronRightIcon,
+  CircleFilledIcon,
+} from "@/components/ui/icons"
+import { ShortcutKeys } from "@/components/ui/kbd"
 
 import { useSoundChange } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"

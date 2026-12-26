@@ -3,18 +3,16 @@
 import * as React from "react"
 import * as CollapsiblePrimitive from "@radix-ui/react-collapsible"
 import {
-  Block as BlockIcon,
-  Checklist as ChecklistIcon,
-  Circle as CircleIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  MoreHoriz as MoreHorizIcon,
-  Refresh as RefreshIcon,
-  Remove as RemoveIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
-import {
-  CheckCircle as CheckCircleFilledIcon,
-  Error as ErrorFilledIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500/filled"
+  BlockIcon,
+  CheckCircleFilledIcon,
+  ChecklistIcon,
+  CircleIcon,
+  ErrorFilledIcon,
+  KeyboardArrowDownIcon,
+  MoreHorizIcon,
+  RefreshIcon,
+  RemoveIcon,
+} from "@/components/ui/icons"
 
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"

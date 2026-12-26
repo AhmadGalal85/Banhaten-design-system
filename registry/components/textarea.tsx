@@ -1,10 +1,10 @@
 import * as React from "react"
 import { cva } from "class-variance-authority"
 import {
-  Error as ErrorIcon,
-  Info as InfoIcon,
-  Close as MaterialCloseIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  CloseIcon as BaseCloseIcon,
+  ErrorIcon,
+  InfoIcon,
+} from "@/components/ui/icons"
 
 import { useTypingSound } from "@/hooks/use-interaction-sound"
 import { cn } from "@/lib/utils"
@@ -575,7 +575,7 @@ function CloseIcon() {
       aria-hidden="true"
       className="flex size-[var(--bh-textarea-close-button-size)] items-center justify-center"
     >
-      <MaterialCloseIcon
+      <BaseCloseIcon
         aria-hidden="true"
         className="size-[var(--bh-textarea-close-icon-size)]"
         focusable="false"

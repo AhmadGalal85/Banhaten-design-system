@@ -2,12 +2,12 @@
 
 import * as React from "react"
 import {
-  Close as CloseIcon,
-  Download as DownloadIcon,
-  ListAltCheck as ListAltCheckIcon,
-  OpenInFull as OpenInFullIcon,
-  Terminal as TerminalIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  CloseIcon,
+  DownloadIcon,
+  ListAltCheckIcon,
+  OpenInFullIcon,
+  TerminalIcon,
+} from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { RollingCount } from "@/components/ui/rolling-count"
