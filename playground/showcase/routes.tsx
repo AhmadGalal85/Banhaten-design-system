@@ -25,6 +25,7 @@ export const fullScreenPages: Record<string, ComponentType<{ hash: string }>> = 
   "#signal": () => <ReelPage name="signal" />,
   "#orbit": () => <ReelPage name="orbit" />,
   "#anatomy": () => <ReelPage name="anatomy" />,
+  "#ping": () => <ReelPage name="ping" />,
   "#mark-reel": () => <ReelPage name="mark-reel" />,
   "#store-film": lazy(() => import("@/film/store/StoreFilmPage")),
   "#film": lazy(() => import("@/film/FilmPage")),

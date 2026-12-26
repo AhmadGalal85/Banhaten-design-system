@@ -34,6 +34,12 @@ const films = {
     labelAr:
       "يُعاد بناء بطاقة المكالمة القادمة بدءًا من زاويتها الأولى، وتقيس الخطوط كل زاوية وحشو ومسافة وحجم مع ظهور الأجزاء. موسيقى ومؤثرات صوتية.",
   },
+  ping: {
+    title: "Banhaten Ping",
+    titleAr: "رنّة بنهاتن",
+    label: "A click on an invitation leads to a concert ticket, a music player and the Banhaten logo. Music and sound effects.",
+    labelAr: "نقرة على دعوة تقود إلى تذكرة حفل ومشغّل موسيقى ثم شعار بنهاتن. موسيقى ومؤثرات صوتية.",
+  },
   orbit: {
     title: "Banhaten Orbit",
     titleAr: "مدار بنهاتن",
