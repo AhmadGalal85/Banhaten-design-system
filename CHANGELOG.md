@@ -29,6 +29,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - **Select**: options highlight without a fade.
 - **Tooltip**: opens in 150ms and closes in 80ms. Moving along a row of triggers shows the next one at once.
 - **Sidebar**: tree items use one chevron that turns, instead of swapping two icons.
+- **Scroll Area**: the scrollbar fades in and out.
 
 ### Fixed
 
