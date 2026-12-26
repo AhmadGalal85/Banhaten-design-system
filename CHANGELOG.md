@@ -17,6 +17,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - Focus rings now show at once. They used to fade in over 160 to 200ms, and the Input halo used to grow.
 - Tokens: `--bh-duration-fast` is 150ms (was 160ms), `--bh-duration-moderate` is 250ms (was 280ms), `--bh-duration-slower` is 500ms (was 560ms), and `--bh-duration-accordion` follows `--bh-duration-moderate` (was 200ms). `--bh-sidebar-motion-duration` and `--bh-sidebar-motion-easing` follow the shared scale.
 - **Button**: buttons shrink to 97% while pressed, icon buttons to 95%. Buttons that open a menu, list, popover or hover card, or that have a tooltip, keep their size.
+- **Tabs**: the selected tab slides to the new one.
 
 ### Fixed
 

@@ -4,6 +4,7 @@ import * as React from "react"
 import * as TabsPrimitive from "@radix-ui/react-tabs"
 
 import { useSoundChange } from "@/hooks/use-interaction-sound"
+import { useSlidingIndicator } from "@/hooks/use-sliding-indicator"
 import { cn } from "@/lib/utils"
 import { useResolvedDirection } from "@/hooks/use-direction"
 
@@ -83,6 +84,9 @@ const TabsList = React.forwardRef<
   ref
 ) {
   const isRtl = dir === "rtl"
+  const listRef = useSlidingIndicator<React.ElementRef<typeof TabsPrimitive.List>>(ref, {
+    selected: '[role="tab"][aria-selected="true"]',
+  })
 
   return (
     <TabsPrimitive.List
@@ -90,7 +94,7 @@ const TabsList = React.forwardRef<
       data-slot="tabs-list"
       data-variant={variant}
       dir={dir}
-      ref={ref}
+      ref={listRef}
       className={cn(
         "ds-tabs",
         `ds-tabs--${variant}`,
