@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CheckCircle as CheckCircleIcon } from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { CheckCircleIcon } from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

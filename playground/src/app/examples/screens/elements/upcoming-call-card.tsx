@@ -1,9 +1,9 @@
 import {
-  EditCalendar as EditCalendarIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  MoreHoriz as MoreHorizIcon,
-  Videocam as VideocamIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  CalendarEditIcon,
+  KeyboardArrowDownIcon,
+  MoreHorizIcon,
+  VideocamIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarGroup, AvatarGroupCount, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -99,7 +99,7 @@ export function Screen() {
             Join call
           </Button>
           <Button aria-label="Reschedule" title="Reschedule" size="icon-md" variant="outline">
-            <EditCalendarIcon aria-hidden="true" />
+            <CalendarEditIcon aria-hidden="true" />
           </Button>
         </div>
       </section>

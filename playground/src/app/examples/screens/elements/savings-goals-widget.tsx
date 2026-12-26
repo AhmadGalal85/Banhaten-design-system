@@ -1,10 +1,10 @@
 import * as React from "react"
 import {
-  ArrowOutward as ArrowOutwardIcon,
-  Computer as ComputerIcon,
-  Flight as FlightIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  ArrowOutwardIcon,
+  ComputerIcon,
+  FlightIcon,
+  KeyboardArrowDownIcon,
+} from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

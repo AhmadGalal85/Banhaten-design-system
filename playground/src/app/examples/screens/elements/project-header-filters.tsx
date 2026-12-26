@@ -1,10 +1,10 @@
 import * as React from "react"
 import {
-  Add as AddIcon,
-  FilterList as FilterListIcon,
-  Search as SearchIcon,
-  Share as ShareIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  AddIcon,
+  FilterListIcon,
+  SearchIcon,
+  ShareIcon,
+} from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

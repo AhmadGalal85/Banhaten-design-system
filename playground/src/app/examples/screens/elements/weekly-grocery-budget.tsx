@@ -1,9 +1,5 @@
 import * as React from "react"
-import {
-  Add as AddIcon,
-  Remove as RemoveIcon,
-  ShoppingBag as ShoppingBagIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { AddIcon, RemoveIcon, ShoppingBagIcon } from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { FeaturedIcon } from "@/components/ui/featured-icon"

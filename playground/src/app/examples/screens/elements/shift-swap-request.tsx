@@ -1,4 +1,4 @@
-import { ArrowForward as ArrowForwardIcon } from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { ArrowForwardIcon } from "@/components/ui/icons"
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

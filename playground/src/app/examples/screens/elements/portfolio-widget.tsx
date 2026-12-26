@@ -1,13 +1,13 @@
 import * as React from "react"
 import {
-  Add as AddIcon,
-  ArrowOutward as ArrowOutwardIcon,
-  ChevronLeft as ChevronLeftIcon,
-  ChevronRight as ChevronRightIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  ViewList as ViewListIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
-import { Dashboard as DashboardFilledIcon } from "@nine-thirty-five/material-symbols-react/sharp/500/filled"
+  AddIcon,
+  ArrowOutwardIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  DashboardFilledIcon,
+  KeyboardArrowDownIcon,
+  ListIcon,
+} from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -62,7 +62,7 @@ export function Screen() {
           <TabsRoot onValueChange={setView} value={view}>
             <TabsList aria-label="View" size="md" variant="segment">
               <TabsTrigger aria-label="List" value="list">
-                <ViewListIcon aria-hidden="true" className={iconClass} />
+                <ListIcon aria-hidden="true" className={iconClass} />
               </TabsTrigger>
               <TabsTrigger aria-label="Cards" value="cards">
                 <DashboardFilledIcon aria-hidden="true" className={iconClass} />

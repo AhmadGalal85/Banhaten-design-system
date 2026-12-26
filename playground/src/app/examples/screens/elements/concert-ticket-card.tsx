@@ -1,10 +1,10 @@
 import {
-  Coffee as CoffeeIcon,
-  LocalParking as LocalParkingIcon,
-  Luggage as LuggageIcon,
-  QrCodeTwo as QrCodeIcon,
-  Wallet as WalletIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  CoffeeIcon,
+  LocalParkingIcon,
+  LuggageIcon,
+  QrCodeIcon,
+  WalletIcon,
+} from "@/components/ui/icons"
 
 import { AttributeItem, AttributeList } from "@/components/ui/attribute"
 import { Badge } from "@/components/ui/badge"

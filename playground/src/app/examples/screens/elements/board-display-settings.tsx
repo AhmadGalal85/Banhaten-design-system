@@ -1,11 +1,11 @@
 import * as React from "react"
 import {
-  CalendarMonth as CalendarMonthIcon,
-  FilterList as FilterListIcon,
-  SwapVert as SwapVertIcon,
-  ViewKanban as ViewKanbanIcon,
-  ViewList as ViewListIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  CalendarMonthIcon,
+  FilterListIcon,
+  ListIcon,
+  SwapVertIcon,
+  ViewKanbanIcon,
+} from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { Divider } from "@/components/ui/divider"
@@ -64,7 +64,7 @@ export function Screen() {
           </TabsTrigger>
           <TabsTrigger value="list">
             <span className="flex items-center gap-[var(--bh-space-xs-4)]">
-              <ViewListIcon aria-hidden="true" className="size-[18px]" />
+              <ListIcon aria-hidden="true" className="size-[18px]" />
               List
             </span>
           </TabsTrigger>

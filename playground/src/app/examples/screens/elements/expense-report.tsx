@@ -1,9 +1,9 @@
 import {
-  Hotel as HotelIcon,
-  LocalTaxi as LocalTaxiIcon,
-  Restaurant as RestaurantIcon,
-  Train as TrainIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  HotelIcon,
+  LocalTaxiIcon,
+  RestaurantIcon,
+  TrainIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

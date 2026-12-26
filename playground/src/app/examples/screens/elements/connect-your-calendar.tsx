@@ -1,9 +1,9 @@
 import * as React from "react"
 import {
-  Lock as LockIcon,
-  NotificationsActive as NotificationsActiveIcon,
-  Sync as SyncIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  LockIcon,
+  NotificationsActiveIcon,
+  SyncIcon,
+} from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { CheckboxField } from "@/components/ui/checkbox"

@@ -1,8 +1,5 @@
 import * as React from "react"
-import {
-  Bedtime as BedtimeIcon,
-  Language as LanguageIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { DarkModeIcon, LanguageIcon } from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { Divider } from "@/components/ui/divider"
@@ -110,7 +107,7 @@ export function Screen() {
             aria-label="Quiet hours"
             className="w-[224px] max-w-full"
             defaultSelectValue="10-7"
-            leadingIcon={<BedtimeIcon aria-hidden="true" />}
+            leadingIcon={<DarkModeIcon aria-hidden="true" />}
             size="sm"
             state="filled"
           >

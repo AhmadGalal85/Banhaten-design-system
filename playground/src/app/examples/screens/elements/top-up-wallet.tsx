@@ -1,8 +1,5 @@
 import * as React from "react"
-import {
-  Payments as PaymentsIcon,
-  Verified as VerifiedIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { PaymentsIcon, VerifiedIcon } from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

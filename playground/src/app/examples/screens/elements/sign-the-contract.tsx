@@ -1,12 +1,10 @@
 import * as React from "react"
 import {
-  InkEraser as InkEraserIcon,
-  Undo as UndoIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
-import {
-  Edit as EditFilledIcon,
-  Error as ErrorFilledIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500/filled"
+  EditFilledIcon,
+  ErrorFilledIcon,
+  InkEraserIcon,
+  UndoIcon,
+} from "@/components/ui/icons"
 
 import { Button, CloseButton } from "@/components/ui/button"
 import { Divider } from "@/components/ui/divider"

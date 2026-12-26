@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Check as CheckIcon } from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { CheckIcon } from "@/components/ui/icons"
 
 import { Alert } from "@/components/ui/alert"
 import { Avatar, AvatarImage } from "@/components/ui/avatar"

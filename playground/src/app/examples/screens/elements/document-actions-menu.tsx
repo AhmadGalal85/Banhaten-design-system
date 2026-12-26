@@ -1,16 +1,16 @@
 import * as React from "react"
 import {
-  ChevronRight as ChevronRightIcon,
-  ContentCopy as ContentCopyIcon,
-  Delete as DeleteIcon,
-  Download as DownloadIcon,
-  Edit as EditIcon,
-  Folder as FolderIcon,
-  Group as GroupIcon,
-  MoreHoriz as MoreHorizIcon,
-  OpenInNew as OpenInNewIcon,
-  Star as StarIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  ChevronRightIcon,
+  ContentCopyIcon,
+  DeleteIcon,
+  DownloadIcon,
+  EditIcon,
+  FolderIcon,
+  GroupIcon,
+  MoreHorizIcon,
+  OpenInNewIcon,
+  StarIcon,
+} from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import {

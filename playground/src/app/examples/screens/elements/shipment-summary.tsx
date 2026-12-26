@@ -1,4 +1,4 @@
-import { InventoryTwo as InventoryIcon } from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { Inventory2Icon } from "@/components/ui/icons"
 
 import { Avatar, AvatarIcon } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -33,7 +33,7 @@ export function Screen() {
       <div className="flex items-center gap-[var(--bh-space-xl-12)]">
         <Avatar shape="rounded" size="2xl">
           <AvatarIcon>
-            <InventoryIcon aria-hidden="true" />
+            <Inventory2Icon aria-hidden="true" />
           </AvatarIcon>
         </Avatar>
         <div className="flex flex-col">

@@ -1,13 +1,13 @@
 import * as React from "react"
 import {
-  Keyboard as KeyboardIcon,
-  Logout as LogoutIcon,
-  NotificationsOff as NotificationsOffIcon,
-  Person as PersonIcon,
-  PersonAdd as PersonAddIcon,
-  Schedule as ScheduleIcon,
-  Settings as SettingsIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  KeyboardIcon,
+  LogoutIcon,
+  NotificationsOffIcon,
+  PersonAddIcon,
+  PersonIcon,
+  ScheduleIcon,
+  SettingsIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

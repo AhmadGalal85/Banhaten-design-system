@@ -1,4 +1,4 @@
-import { MoreHoriz as MoreHorizIcon } from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { MoreHorizIcon } from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button, CloseButton } from "@/components/ui/button"

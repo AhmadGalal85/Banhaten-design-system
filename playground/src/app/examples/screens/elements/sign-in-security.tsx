@@ -1,9 +1,5 @@
 import * as React from "react"
-import {
-  Computer as ComputerIcon,
-  Lock as LockIcon,
-  Mobile as MobileIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { ComputerIcon, LockIcon, MobileIcon } from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

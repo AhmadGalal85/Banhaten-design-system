@@ -1,4 +1,4 @@
-import { Add as AddIcon } from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { AddIcon } from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

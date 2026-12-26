@@ -1,7 +1,4 @@
-import {
-  Mail as MailIcon,
-  PersonAdd as PersonAddIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { MailIcon, PersonAddIcon } from "@/components/ui/icons"
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

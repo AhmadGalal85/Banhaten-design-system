@@ -1,8 +1,8 @@
 import {
-  ArrowOutward as ArrowOutwardIcon,
-  Link as LinkIcon,
-  PersonAdd as PersonAddIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+  ArrowOutwardIcon,
+  LinkIcon,
+  PersonAddIcon,
+} from "@/components/ui/icons"
 
 import { AttributeItem, AttributeList } from "@/components/ui/attribute"
 import { Avatar, AvatarGroup, AvatarGroupCount, AvatarImage } from "@/components/ui/avatar"

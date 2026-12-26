@@ -1,8 +1,4 @@
-import {
-  Call as CallIcon,
-  Chat as ChatIcon,
-  LocalShipping as LocalShippingIcon,
-} from "@nine-thirty-five/material-symbols-react/sharp/500"
+import { CallIcon, ChatIcon, LocalShippingIcon } from "@/components/ui/icons"
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
