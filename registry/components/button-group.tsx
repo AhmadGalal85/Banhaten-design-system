@@ -3,6 +3,7 @@ import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { useInteractionSound } from "@/hooks/use-interaction-sound"
+import { useSlidingIndicator } from "@/hooks/use-sliding-indicator"
 import { cn } from "@/lib/utils"
 
 type ButtonGroupSize = "sm" | "md" | "lg"
@@ -37,7 +38,7 @@ const toggleGroupContext = React.createContext<ToggleGroupContextValue | null>(n
 // reason, and the item fill is clipped inside it so every divider sits on the group background, not on a pressed
 // or hovered neighbour.
 const buttonGroupVariants = cva(
-  "inline-flex w-fit max-w-full items-center overflow-x-auto overflow-y-hidden rounded-[var(--bh-button-group-radius)] bg-[var(--bh-button-group-bg)] text-[var(--bh-button-group-content)] shadow-[var(--elevation-button-group)] outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-button-group-border)] focus-visible:shadow-[var(--elevation-button-group-focus)] [--elevation-button-group:var(--elevation-component-default)] [--elevation-button-group-focus:var(--elevation-component-default),var(--elevation-component-focus-ring)]",
+  "relative isolate inline-flex w-fit max-w-full items-center overflow-x-auto overflow-y-hidden rounded-[var(--bh-button-group-radius)] bg-[var(--bh-button-group-bg)] text-[var(--bh-button-group-content)] shadow-[var(--elevation-button-group)] outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-button-group-border)] focus-visible:shadow-[var(--elevation-button-group-focus)] [--elevation-button-group:var(--elevation-component-default)] [--elevation-button-group-focus:var(--elevation-component-default),var(--elevation-component-focus-ring)]",
   {
     variants: {
       size: {
@@ -209,6 +210,11 @@ const ButtonGroup = React.forwardRef<HTMLDivElement, ButtonGroupProps>(function 
   ...props
 }, ref) {
   const resolvedSize = resolveButtonGroupSize(density, size)
+  // Only the fill travels: an item's border is the divider, and its shadow is the focus ring.
+  const groupRef = useSlidingIndicator<HTMLDivElement>(ref, {
+    look: "fill",
+    selected: '[data-active="true"], [aria-pressed="true"]',
+  })
   const contextValue = React.useMemo(
     () => ({
       itemWidth,
@@ -226,7 +232,7 @@ const ButtonGroup = React.forwardRef<HTMLDivElement, ButtonGroupProps>(function 
         data-item-width={contextValue.itemWidth}
         data-size={contextValue.size}
         data-slot="button-group"
-        ref={ref}
+        ref={groupRef}
         role={role}
         tabIndex={tabIndex}
         className={cn(buttonGroupVariants({ size: contextValue.size }), className)}

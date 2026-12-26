@@ -18,6 +18,8 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - Tokens: `--bh-duration-fast` is 150ms (was 160ms), `--bh-duration-moderate` is 250ms (was 280ms), `--bh-duration-slower` is 500ms (was 560ms), and `--bh-duration-accordion` follows `--bh-duration-moderate` (was 200ms). `--bh-sidebar-motion-duration` and `--bh-sidebar-motion-easing` follow the shared scale.
 - **Button**: buttons shrink to 97% while pressed, icon buttons to 95%. Buttons that open a menu, list, popover or hover card, or that have a tooltip, keep their size.
 - **Tabs**: the selected tab slides to the new one.
+- **Segmented Control**: the selected background slides to the new item.
+- **Button Group**: the selected background slides to the new item.
 
 ### Fixed
 
