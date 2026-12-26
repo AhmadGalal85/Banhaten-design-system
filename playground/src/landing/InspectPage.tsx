@@ -1,5 +1,10 @@
 import * as React from "react"
-import { ArrowForward, DarkMode, LightMode } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import {
+  ArrowBackIcon,
+  ArrowForwardIcon,
+  DarkModeIcon,
+  LightModeIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
@@ -93,7 +98,7 @@ export default function InspectPage() {
               aria-label={dark ? (arabic ? "الوضع الفاتح" : "Light mode") : (arabic ? "الوضع الداكن" : "Dark mode")}
               onClick={() => setMode(dark ? "light" : "dark")}
             >
-              {dark ? <LightMode aria-hidden /> : <DarkMode aria-hidden />}
+              {dark ? <LightModeIcon aria-hidden /> : <DarkModeIcon aria-hidden />}
             </Button>
           </header>
 
@@ -128,11 +133,10 @@ export default function InspectPage() {
                     <button type="button" className="inspect-group inspect-bilingual" onClick={switchLanguage}
                       aria-label={arabic ? "العربية وEnglish، التبديل إلى الإنجليزية" : "English and العربية, switch to Arabic"}>
                       {arabic ? <ArabicWord usage="object" /> : <span>English</span>}
-                      <svg className="inspect-arrows" viewBox="0 0 40 32" fill="none" stroke="currentColor"
-                        strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                        <path d="M5 10h29m-7-7 7 7-7 7" />
-                        <path d="M35 22H6m7 7-7-7 7-7" />
-                      </svg>
+                      <span className="inspect-arrows" aria-hidden>
+                        <ArrowForwardIcon />
+                        <ArrowBackIcon />
+                      </span>
                       {arabic ? <span className="inspect-script" lang="en" dir="ltr">English</span> : <ArabicWord usage="label" />}
                     </button>
                   </span>
@@ -144,7 +148,7 @@ export default function InspectPage() {
               <div className="inspect-actions">
                 <Button asChild size="xl" shape="pill">
                   <a href="#bento/studio">
-                    {arabic ? "جرّب الاستوديو" : "Try the studio"} <ArrowForward aria-hidden data-icon="inline-end" data-rtl-flip="true" />
+                    {arabic ? "جرّب الاستوديو" : "Try the studio"} <ArrowForwardIcon aria-hidden data-icon="inline-end" data-rtl-flip="true" />
                   </a>
                 </Button>
                 <Button asChild size="xl" shape="pill" variant="secondary">

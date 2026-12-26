@@ -1,5 +1,10 @@
 import * as React from "react"
-import { Check, DarkMode, LightMode, SwapHoriz } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import {
+  CheckIcon,
+  DarkModeIcon,
+  LightModeIcon,
+  SwapHorizIcon,
+} from "@/components/ui/icons"
 
 import { arabicBrandNames, brandThemes } from "../../app/navigation"
 import type { BrandTheme } from "../../app/types"
@@ -35,7 +40,7 @@ export function Palette({ brand, setBrand }: Pick<BentoSettings, "brand" | "setB
                 value={id}
                 aria-label={name}
               />
-              {id === brand && <Check aria-hidden />}
+              {id === brand && <CheckIcon aria-hidden />}
             </label>
           )
         })}
@@ -53,8 +58,8 @@ export function Night({ dark, flipMode }: Pick<BentoSettings, "dark" | "flipMode
       role="switch" aria-checked={dark} aria-label={t("Dark mode", "الوضع الداكن")} onClick={flipMode}
     >
       <span className="bento-day-switch" dir="ltr">
-        <LightMode aria-hidden />
-        <DarkMode aria-hidden />
+        <LightModeIcon aria-hidden />
+        <DarkModeIcon aria-hidden />
       </span>
       <span className="bento-caption">{t("Light & dark", "فاتح وداكن")}</span>
     </button>
@@ -78,7 +83,7 @@ export function Language({ flipLanguage }: Pick<BentoSettings, "flipLanguage">) 
       </span>
       <span className="bento-caption">
         {t("Fluent in English and Arabic", "بالعربية والإنجليزية")}
-        <span className="bento-icon"><SwapHoriz aria-hidden /></span>
+        <span className="bento-icon"><SwapHorizIcon aria-hidden /></span>
       </span>
     </button>
   )

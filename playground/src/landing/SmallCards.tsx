@@ -1,9 +1,5 @@
 import * as React from "react"
-import {
-  Call as CallIcon,
-  Mail as MailIcon,
-  Search as SearchIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { CallIcon, MailIcon, SearchIcon } from "@/components/ui/icons"
 
 import { Alert } from "@/components/ui/alert"
 import { Avatar, AvatarFallback, AvatarImage, AvatarStatus } from "@/components/ui/avatar"

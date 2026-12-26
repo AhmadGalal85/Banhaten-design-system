@@ -125,13 +125,18 @@
 .inspect-script:lang(en) { letter-spacing: -.04em; }
 .inspect-bilingual .inspect-arabic { font-size: .98em; line-height: 1; }
 .inspect-bilingual { border-radius: .14em; }
+/* Two of our arrows share one cell, nudged apart so they read as a pair. */
 .inspect-arrows {
-  width: .92em;
+  display: inline-grid;
+  line-height: 0;
+  vertical-align: -.2em;
   color: var(--bh-content-brand-default);
 }
-.inspect-arrows path { transition: transform 200ms ease-out; }
-.inspect-bilingual:is(:hover, :focus-visible) path:first-child { transform: translateX(4px); }
-.inspect-bilingual:is(:hover, :focus-visible) path:last-child { transform: translateX(-4px); }
+.inspect-arrows svg { grid-area: 1 / 1; width: 1em; height: 1em; margin-inline: -.12em; transition: transform 200ms ease-out; }
+.inspect-arrows svg:first-child { margin-block: -.19em .19em; }
+.inspect-arrows svg:last-child { margin-block: .19em -.19em; }
+.inspect-bilingual:is(:hover, :focus-visible) .inspect-arrows svg:first-child { transform: translateX(4px); }
+.inspect-bilingual:is(:hover, :focus-visible) .inspect-arrows svg:last-child { transform: translateX(-4px); }
 
 /* Shape the whole word in both layers. Only the vowel marks peek past the ink. */
 .inspect-arabic {

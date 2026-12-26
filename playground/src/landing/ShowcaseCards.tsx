@@ -1,20 +1,19 @@
 import * as React from "react"
 import {
-  Bookmark as BookmarkIcon,
-  BookmarkAdded as BookmarkAddedIcon,
-  Call as CallIcon,
-  Check as CheckIcon,
-  Download as DownloadIcon,
-  Draw as DrawIcon,
-  Favorite as FavoriteIcon,
-  LocalShipping as LocalShippingIcon,
-  Map as MapIcon,
-  Pause as PauseIcon,
-  PlayArrow as PlayArrowIcon,
-  SkipNext as SkipNextIcon,
-  Tv as TvIcon,
-  Videocam as VideocamIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  BookmarkIcon,
+  CallIcon,
+  CheckIcon,
+  DownloadIcon,
+  DrawIcon,
+  FavoriteIcon,
+  LocalShippingIcon,
+  MapIcon,
+  PauseIcon,
+  PlayArrowIcon,
+  SkipNextIcon,
+  TvIcon,
+  VideocamIcon,
+} from "@/components/ui/icons"
 
 import { AttributeItem, AttributeList } from "@/components/ui/attribute"
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from "@/components/ui/avatar"
@@ -143,7 +142,7 @@ export function JobCard() {
       </ItemGroup>
       <CardActions
         primaryLabel={t("Apply now", "قدّم الآن")}
-        secondaryLabel={saved ? <><BookmarkAddedIcon aria-hidden="true" data-icon="inline-start" />{t("Saved", "محفوظة")}</> : <><BookmarkIcon aria-hidden="true" data-icon="inline-start" />{t("Save", "احفظ")}</>}
+        secondaryLabel={saved ? <><BookmarkIcon aria-hidden="true" data-icon="inline-start" />{t("Saved", "محفوظة")}</> : <><BookmarkIcon aria-hidden="true" data-icon="inline-start" />{t("Save", "احفظ")}</>}
         secondaryProps={{ "aria-pressed": saved, onClick: () => setSaved(!saved) }}
       />
     </ShowcaseCard>

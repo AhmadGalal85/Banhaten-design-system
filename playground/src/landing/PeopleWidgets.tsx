@@ -1,13 +1,13 @@
 import * as React from "react"
 import {
-  Add as AddIcon,
-  Celebration as CelebrationIcon,
-  Check as CheckIcon,
-  Group as GroupIcon,
-  Mail as MailIcon,
-  PersonAdd as PersonAddIcon,
-  PieChart as PieChartIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  CelebrationIcon,
+  CheckIcon,
+  GroupIcon,
+  MailIcon,
+  PersonAddIcon,
+  PieChartIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage, AvatarStatus } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

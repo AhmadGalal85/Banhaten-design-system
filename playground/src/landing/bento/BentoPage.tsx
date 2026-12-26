@@ -1,7 +1,5 @@
 import * as React from "react"
-import {
-  ArrowForward, GridView, Tune,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { ArrowForwardIcon, GridViewIcon, TuneIcon } from "@/components/ui/icons"
 
 import { DirectionProvider } from "@/hooks/use-direction"
 import { getInitialBrandTheme, getInitialDirection, getInitialRadiusMode, getInitialTheme, useDocumentMode } from "../../app/app-mode"
@@ -72,10 +70,10 @@ function Header({ studio, flipLanguage }: { studio: boolean; flipLanguage: () =>
       </a>
       <nav className="bento-views" aria-label={t("Bento views", "طرق العرض")}>
         <a href="#bento" aria-current={studio ? undefined : "page"}>
-          <GridView aria-hidden /> {t("Highlights", "أبرز المزايا")}
+          <GridViewIcon aria-hidden /> {t("Highlights", "أبرز المزايا")}
         </a>
         <a href="#bento/studio" aria-current={studio ? "page" : undefined}>
-          <Tune aria-hidden /> {t("Studio", "الاستوديو")}
+          <TuneIcon aria-hidden /> {t("Studio", "الاستوديو")}
         </a>
       </nav>
       <div className="bento-links">
@@ -84,7 +82,7 @@ function Header({ studio, flipLanguage }: { studio: boolean; flipLanguage: () =>
           {t("العربية", "English")}
         </button>
         <a href="#covers" className="bento-start">
-          {t("Covers", "الأغلفة")} <ArrowForward aria-hidden data-rtl-flip="true" />
+          {t("Covers", "الأغلفة")} <ArrowForwardIcon aria-hidden data-rtl-flip="true" />
         </a>
       </div>
     </header>

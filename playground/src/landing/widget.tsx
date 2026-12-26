@@ -1,5 +1,5 @@
 import * as React from "react"
-import type { Icon as MaterialIcon } from "@nine-thirty-five/material-symbols-react"
+import type { Icon } from "@/components/ui/icons"
 
 import { CardSurface } from "@/components/ui/card"
 import { Divider } from "@/components/ui/divider"
@@ -46,16 +46,16 @@ export const hueTile: Record<Hue, string> = {
   lime: "bg-[var(--bh-bg-accent-lime-subtle)] text-[var(--bh-content-accent-lime-default)]",
 }
 
-export function IconTile({ icon: Icon, hue, className }: { icon: MaterialIcon; hue: Hue; className?: string }) {
+export function IconTile({ icon: Glyph, hue, className }: { icon: Icon; hue: Hue; className?: string }) {
   return (
     <span aria-hidden="true" className={cn("grid size-[var(--bh-space-7xl-40)] shrink-0 place-items-center rounded-[var(--bh-radius-2xl-12)]", hueTile[hue], className)}>
-      <Icon className="size-[var(--bh-space-4xl-20)]" />
+      <Glyph className="size-[var(--bh-space-4xl-20)]" />
     </span>
   )
 }
 
 type WidgetProps = Omit<React.ComponentPropsWithoutRef<"article">, "title"> & {
-  icon?: MaterialIcon
+  icon?: Icon
   hue?: Hue
   title: React.ReactNode
   description?: React.ReactNode

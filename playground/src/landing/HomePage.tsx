@@ -1,12 +1,12 @@
 import * as React from "react"
 import {
-  ArrowForward as ArrowForwardIcon,
-  Check as CheckIcon,
-  ContentCopy as ContentCopyIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
-  Pause as PauseIcon,
-  PlayArrow as PlayArrowIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  ArrowForwardIcon,
+  CheckIcon,
+  ContentCopyIcon,
+  KeyboardArrowDownIcon,
+  PauseIcon,
+  PlayArrowIcon,
+} from "@/components/ui/icons"
 
 import { AppHeader, AppHeaderEnd, AppHeaderStart } from "@/components/ui/app-header"
 import { Button } from "@/components/ui/button"

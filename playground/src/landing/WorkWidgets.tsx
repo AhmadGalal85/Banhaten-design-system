@@ -1,12 +1,12 @@
 import * as React from "react"
 import {
-  BeachAccess as BeachAccessIcon,
-  Bolt as BoltIcon,
-  CalendarMonth as CalendarMonthIcon,
-  Check as CheckIcon,
-  Checklist as ChecklistIcon,
-  EventAvailable as EventAvailableIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  BeachAccessIcon,
+  BoltIcon,
+  CalendarMonthIcon,
+  CheckIcon,
+  ChecklistIcon,
+  EventAvailableIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

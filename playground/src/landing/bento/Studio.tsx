@@ -1,7 +1,11 @@
 import * as React from "react"
 import {
-  ArrowForward, CalendarMonth, Check, LocationOn, Shuffle,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  ArrowForwardIcon,
+  CalendarMonthIcon,
+  CheckIcon,
+  LocationOnIcon,
+  ShuffleIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
@@ -32,7 +36,7 @@ export function Studio(settings: BentoSettings) {
         <p>{t("RSVP, then change the colors, corners or language. Your reply stays put.",
           "أكّد حضورك ثم غيّر الألوان أو الزوايا أو اللغة. سيبقى ردّك كما هو.")}</p>
         <button type="button" onClick={shuffle}>
-          <Shuffle aria-hidden /> {t("Shuffle styles", "جرّب نمطًا آخر")}
+          <ShuffleIcon aria-hidden /> {t("Shuffle styles", "جرّب نمطًا آخر")}
         </button>
       </div>
       <Invitation />
@@ -64,8 +68,8 @@ function Invitation() {
       <img className="bento-poster" src={nile} alt="" fetchPriority="high" />
       <div className="bento-rsvp">
         <h2>{t("Sunset on the Nile", "غروب على النيل")}</h2>
-        <p><CalendarMonth aria-hidden /> {t("Friday, 18 December · 4 pm", "الجمعة ١٨ ديسمبر · ٤ مساءً")}</p>
-        <p><LocationOn aria-hidden /> {t("Garden City, Cairo", "جاردن سيتي، القاهرة")}</p>
+        <p><CalendarMonthIcon aria-hidden /> {t("Friday, 18 December · 4 pm", "الجمعة ١٨ ديسمبر · ٤ مساءً")}</p>
+        <p><LocationOnIcon aria-hidden /> {t("Garden City, Cairo", "جاردن سيتي، القاهرة")}</p>
         <div className="bento-attendees">
           <AvatarGroup aria-hidden>
             {cast.slice(0, 3).map((person) => (
@@ -79,9 +83,9 @@ function Invitation() {
         </div>
         <Button className="w-full" size="lg" aria-pressed={going} onClick={() => setGoing(!going)}>
           {going ? (
-            <><Check aria-hidden data-icon="inline-start" /> {t("You’re going", "ستشارك")}</>
+            <><CheckIcon aria-hidden data-icon="inline-start" /> {t("You’re going", "ستشارك")}</>
           ) : (
-            <>{t("Count me in", "سأشارك")} <ArrowForward aria-hidden data-icon="inline-end" data-rtl-flip="true" /></>
+            <>{t("Count me in", "سأشارك")} <ArrowForwardIcon aria-hidden data-icon="inline-end" data-rtl-flip="true" /></>
           )}
         </Button>
       </div>

@@ -1,5 +1,10 @@
 import * as React from "react"
-import { Add, Autorenew, Check, ContentCopy } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import {
+  AddIcon,
+  CheckIcon,
+  ContentCopyIcon,
+  SyncIcon,
+} from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { ModalBody, ModalClose, ModalCloseButton, ModalContent, ModalDescription, ModalHeader, ModalRoot, ModalTitle, ModalTrigger } from "@/components/ui/modal"
@@ -39,7 +44,7 @@ function Keyboard() {
         <button type="button" className="bento-tile bento-keys">
           <span className="bento-caption">
             {t("Keyboard ready", "بلوحة المفاتيح")}
-            <span className="bento-icon"><Add aria-hidden /></span>
+            <span className="bento-icon"><AddIcon aria-hidden /></span>
           </span>
         </button>
       </ModalTrigger>
@@ -80,7 +85,7 @@ function TypePair({ geist, flipType }: Pick<BentoSettings, "geist" | "flipType">
       <span id="bento-font-pair" dir="ltr" aria-live="polite">{pair}</span>
       <span className="bento-caption">
         {t("Paired type", "خطوط متناسقة")}
-        <span className="bento-icon"><Autorenew aria-hidden /></span>
+        <span className="bento-icon"><SyncIcon aria-hidden /></span>
       </span>
     </button>
   )
@@ -114,7 +119,7 @@ function Source() {
         <span aria-hidden>$</span>
         <code ref={command}>{install}</code>
         <button type="button" onClick={copy} aria-label={t("Copy install command", "نسخ أمر التثبيت")}>
-          {result === "copied" ? <Check aria-hidden /> : <ContentCopy aria-hidden />}
+          {result === "copied" ? <CheckIcon aria-hidden /> : <ContentCopyIcon aria-hidden />}
         </button>
       </div>
       <span className="bento-feedback" role="status">

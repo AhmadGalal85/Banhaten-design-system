@@ -1,11 +1,11 @@
 import * as React from "react"
 import {
-  AccountBalanceWallet as AccountBalanceWalletIcon,
-  ArrowOutward as ArrowOutwardIcon,
-  Check as CheckIcon,
-  Crown as CrownIcon,
-  Receipt as ReceiptIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AccountBalanceWalletIcon,
+  ArrowOutwardIcon,
+  CheckIcon,
+  CrownIcon,
+  ReceiptIcon,
+} from "@/components/ui/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

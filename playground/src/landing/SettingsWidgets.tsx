@@ -1,12 +1,12 @@
 import * as React from "react"
 import {
-  Forum as ForumIcon,
-  HardDrive as HardDriveIcon,
-  Notifications as NotificationsIcon,
-  Send as SendIcon,
-  StarsTwo as StarsTwoIcon,
-  Title as TitleIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  DatabaseIcon,
+  ForumIcon,
+  NotificationsIcon,
+  SendIcon,
+  Stars2Icon,
+  TitleIcon,
+} from "@/components/ui/icons"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
@@ -162,7 +162,7 @@ export function StorageWidget() {
   const used = Math.round(rows.reduce((sum, row) => sum + row.value, 0) * 10) / 10
 
   return (
-    <Widget icon={HardDriveIcon} hue="sky" title={t("Storage", "التخزين")} description={t(`${gb(used)} of ${gb(50)} used`, `${gb(used)} مستخدمة من ${gb(50)}`)}>
+    <Widget icon={DatabaseIcon} hue="sky" title={t("Storage", "التخزين")} description={t(`${gb(used)} of ${gb(50)} used`, `${gb(used)} مستخدمة من ${gb(50)}`)}>
       <div className="grid gap-[var(--bh-space-3xl-16)]">
         {rows.map((row) => (
           <div key={row.label} className="grid gap-[var(--bh-space-sm-6)]">
@@ -176,7 +176,7 @@ export function StorageWidget() {
       </div>
       <div className="mt-auto grid gap-[var(--bh-space-md-8)]">
         <Button variant="outline" disabled={cleared} onClick={() => setCleared(true)}>
-          <StarsTwoIcon aria-hidden="true" />
+          <Stars2Icon aria-hidden="true" />
           {cleared ? t("Cache cleared", "تم مسح الذاكرة المؤقتة") : t("Clear cache", "مسح الذاكرة المؤقتة")}
         </Button>
         <DemoStatus className="text-center">{cleared ? t(`${gb(2.5)} freed in this preview`, `تحرير ${gb(2.5)} في هذه المعاينة`) : t("Illustrative storage", "مساحة توضيحية")}</DemoStatus>

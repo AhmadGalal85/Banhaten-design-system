@@ -1,11 +1,11 @@
 import * as React from "react"
 import {
-  Add as AddIcon,
-  FormatAlignCenter as FormatAlignCenterIcon,
-  FormatAlignLeft as FormatAlignLeftIcon,
-  FormatAlignRight as FormatAlignRightIcon,
-  Share as ShareIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  FormatAlignCenterIcon,
+  FormatAlignLeftIcon,
+  FormatAlignRightIcon,
+  ShareIcon,
+} from "@/components/ui/icons"
 
 import { Alert } from "@/components/ui/alert"
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage, AvatarStatus } from "@/components/ui/avatar"
