@@ -37,7 +37,7 @@ Design-system components use semantic props and tokens. Appearance presets may c
 - [Featured Icon](./featured-icon.md): an icon on a tinted circle or square tile in six colors and three sizes, for cards, steps, notices, and empty states.
 - [Field](./field.md): accessible form-row composition for labels, controls, descriptions, errors, grouped fields, and validation state.
 - [Hover Card](./hover-card.md): Radix HoverCard-backed preview surface for rich hover and focus context.
-- [Icons](./icons.md): expanded icon explorer for pack review, semantic mapping, shortlist comparison, and Iconify inspection.
+- [Icons](../icons.md): the 432 Banhaten icons, their names, sizes, and styles.
 - [Input](./input.md): text-entry field with labels, helper and error text, add-ons, tags, shortcuts, adornments, and RTL states.
 - [Input Group](./input-group.md): grouped input shell for protocol add-ons, inline actions, prefixes, suffixes, and compact rows.
 - [Input OTP](./input-otp.md): one-time-code field with grouped slots, paste distribution, masked values, hidden form value, and RTL keyboard behavior.

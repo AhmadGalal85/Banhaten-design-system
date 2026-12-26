@@ -521,7 +521,7 @@ function useLazyFoundationCounts() {
 
   React.useEffect(() => {
     let cancelled = false
-    Promise.all([import("./icons-page"), import("./changelog-page")])
+    Promise.all([import("./icon-catalog"), import("./changelog-page")])
       .then(([icons, changelog]) => {
         if (cancelled) return
         setCounts({
