@@ -53,7 +53,7 @@ const nativeSelectControlVariants = cva(
     // Focus: --bh-select-trigger-focus-line (set only by Error), else the current border colour.
     "outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-select-trigger-line,var(--bh-select-trigger-border-current))]",
     "[--bh-select-trigger-border-current:var(--bh-select-trigger-border)] [--elevation-select-trigger:var(--elevation-component-default)]",
-    "bg-[var(--bh-select-trigger-bg)] shadow-[var(--elevation-select-trigger)] transition-[background-color,box-shadow,outline-color]",
+    "bg-[var(--bh-select-trigger-bg)] shadow-[var(--elevation-select-trigger)] transition-[background-color]",
     "focus-within:[--bh-select-trigger-border-current:var(--bh-select-trigger-border-focus)] focus-within:outline-[color:var(--bh-select-trigger-focus-line,var(--bh-select-trigger-border-current))] focus-within:shadow-[var(--elevation-component-focus-ring)]",
   ],
   {

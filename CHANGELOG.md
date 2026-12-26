@@ -13,6 +13,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 - **Icons**: every component now draws Banhaten icons instead of Google Material Symbols, and no component needs `@nine-thirty-five/material-symbols-react` any more. If your own code does not import that package, you can remove it.
 - Motion is retuned across every component, with one set of timings: hover colors arrive in 120ms and leave in 200ms, menus, popovers and dialogs open in 250ms and close in 150ms, side panels and toasts open in 350ms and close in 200ms or less, and accordions and chevrons take 250ms. The rules are in `docs/design-system/motion.md`.
+- Focus rings now show at once. They used to fade in over 160 to 200ms, and the Input halo used to grow.
 - Tokens: `--bh-duration-fast` is 150ms (was 160ms), `--bh-duration-moderate` is 250ms (was 280ms), `--bh-duration-slower` is 500ms (was 560ms), and `--bh-duration-accordion` follows `--bh-duration-moderate` (was 200ms). `--bh-sidebar-motion-duration` and `--bh-sidebar-motion-easing` follow the shared scale.
 - **Button**: buttons shrink to 97% while pressed, icon buttons to 95%. Buttons that open a menu, list, popover or hover card, or that have a tooltip, keep their size.
 

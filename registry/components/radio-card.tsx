@@ -37,7 +37,8 @@ const radioCardVariants = cva(
     "group/radio-card relative inline-block w-[var(--bh-radio-card-width)] max-w-full shrink-0 cursor-pointer",
     "rounded-[var(--bh-radius-xl-10)] p-[var(--bh-space-3xl-16)]",
     "bg-[var(--bh-radio-card-bg)] text-start shadow-[var(--elevation-radio-card-current)]",
-    "transition-[background-color,box-shadow,outline-color]",
+    // The selected line fades with the fill; the keyboard focus line does not.
+    "transition-[background-color,outline-color] has-[>input:focus-visible]:transition-[background-color]",
     // The card line is an inset outline, not an inset box-shadow: browsers snap outlines to whole device pixels,
     // so the line is even all round at 125–175% screen scaling. The shadow keeps the surface and the focus halo.
     "outline-solid outline-[length:var(--bh-radio-card-border-width,var(--bh-border-width-default))] outline-offset-[calc(var(--bh-radio-card-border-width,var(--bh-border-width-default))*-1)] outline-[color:var(--bh-radio-card-border,var(--bh-border-default))]",

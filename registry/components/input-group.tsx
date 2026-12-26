@@ -11,7 +11,7 @@ const inputGroupVariants = cva(
   [
     "group/input-group relative flex min-w-0 max-w-full [contain:inline-size] [contain-intrinsic-inline-size:var(--bh-input-width)] items-stretch overflow-hidden rounded-[var(--bh-input-radius)]",
     "[--bh-input-border:var(--bh-border-input)] [--elevation-input:var(--elevation-component-default)]",
-    "bg-[var(--bh-interactive-input-default)] shadow-[var(--elevation-input)] transition-[background-color,box-shadow]",
+    "bg-[var(--bh-interactive-input-default)] shadow-[var(--elevation-input)] transition-[background-color]",
     "focus-within:shadow-[var(--elevation-component-focus-ring)] data-[disabled=true]:bg-[var(--bh-interactive-input-disabled)] data-[disabled=true]:shadow-none data-[disabled=true]:[--bh-input-border:var(--bh-border-disabled)]",
     // The 1px line is a real border on a layer above the addons, so a filled addon or button cannot hide it.
     // A border, not an inset box-shadow: browsers snap borders to whole device pixels, so the line is one

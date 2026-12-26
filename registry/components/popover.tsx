@@ -195,7 +195,7 @@ const PopoverTrigger = React.forwardRef<
     <PopoverPrimitive.Trigger
       className={cn(
         "inline-flex min-w-0 items-center justify-center gap-[var(--bh-popover-trigger-gap)]",
-        "rounded-[var(--bh-control-default)] text-start outline-none transition-[background-color,border-color,box-shadow]",
+        "rounded-[var(--bh-control-default)] text-start outline-none",
         "focus-visible:shadow-[var(--elevation-button-focus)] disabled:pointer-events-none disabled:text-[var(--bh-content-disabled)]",
         className
       )}

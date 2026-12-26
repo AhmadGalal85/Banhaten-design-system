@@ -57,7 +57,7 @@ const textareaSurface = cva(
   [
     "relative flex w-full rounded-[var(--bh-textarea-radius)]",
     "min-h-[var(--bh-textarea-min-height)] p-[var(--bh-textarea-padding)]",
-    "transition-[background-color,box-shadow,outline-color]",
+    "transition-[background-color]",
     "[--bh-textarea-focus-halo:color-mix(in_srgb,var(--bh-border-focus)_40%,transparent)]",
     // The 1px line is an inset outline, not an inset box-shadow: browsers snap outlines to whole device pixels,
     // so the line is one even pixel all round at 125–175% screen scaling.
@@ -65,9 +65,8 @@ const textareaSurface = cva(
     "outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)]",
     "outline-[color:var(--bh-textarea-disabled-line,var(--bh-textarea-line,var(--bh-textarea-border,var(--bh-border-input))))]",
     "focus-within:outline-[color:var(--bh-textarea-focus-line,var(--bh-border-focus))]",
-    // The resting list starts with a zero-size halo so focus only grows that halo (0 → ring width).
-    // Without it the drop shadow morphed into the halo and flashed a thick blurry edge mid-transition.
-    "[--bh-textarea-border:var(--bh-border-input)] [--elevation-textarea:0px_0px_0px_0px_var(--bh-textarea-focus-halo),var(--elevation-component-default)]",
+    // The halo and the focus line appear at once: focus tells you where typing goes, so it is not a transition.
+    "[--bh-textarea-border:var(--bh-border-input)] [--elevation-textarea:var(--elevation-component-default)]",
     // Focus = the 1px focus line (outline) + 40% halo, an outset shadow so it follows the rounded corners.
     "[--elevation-textarea-focus:0px_0px_0px_var(--bh-textarea-focus-ring-width)_var(--bh-textarea-focus-halo)]",
     "focus-within:[box-shadow:var(--elevation-textarea-focus)]",

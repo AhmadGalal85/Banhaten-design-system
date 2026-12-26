@@ -35,7 +35,7 @@ const selectTrigger = cva(
   [
     "group/select-trigger relative flex w-full items-center gap-[var(--bh-select-trigger-gap)] rounded-[var(--bh-select-trigger-radius)]",
     "select-none px-[var(--bh-select-trigger-padding-x)] text-start",
-    "transition-[background-color,box-shadow,outline-color]",
+    "transition-[background-color]",
     // The 1px line is an inset outline, not an inset box-shadow: browsers snap outlines to whole device pixels,
     // so the line is one even pixel all round at 125–175% screen scaling. The shadow keeps the drop and the halo.
     // Line colour: --bh-select-trigger-line (set only by Soft), else the current border colour.

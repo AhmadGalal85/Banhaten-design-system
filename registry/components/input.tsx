@@ -124,19 +124,18 @@ const inputRoot = cva("grid min-w-0 max-w-full [contain:inline-size] [contain-in
 const inputSurface = cva(
   [
     "group/input-surface relative flex w-full overflow-hidden rounded-[var(--bh-input-radius)]",
-    "transition-[background-color,box-shadow]",
+    "transition-[background-color]",
     "[--bh-input-border:var(--bh-border-input)] [--elevation-input:var(--elevation-component-default)]",
     "[--bh-input-focus-halo:color-mix(in_srgb,var(--bh-border-focus)_40%,transparent)]",
-    // The resting list starts with a zero-size halo so focus only grows that halo (0 → ring width).
-    // With mismatched lists the browser could not animate between them and the ring jumped in.
-    "[--elevation-input-surface:0px_0px_0px_0px_var(--bh-input-focus-halo),var(--elevation-component-default)]",
+    // The halo and the focus line appear at once: focus tells you where typing goes, so it is not a transition.
+    "[--elevation-input-surface:var(--elevation-component-default)]",
     // Halo only: the focus line lives on the overlay, above the content, so a filled addon cannot hide it.
     "[--elevation-input-focus-surface:0px_0px_0px_var(--bh-focus-ring-width)_var(--bh-input-focus-halo)]",
     // The 1px line is a real border on the overlay, not an inset box-shadow. Browsers snap borders to whole
     // device pixels, so at 125–175% screen scaling the line is one even pixel all round. An inset shadow drew
     // 1.5 device pixels there: a dark and a grey pixel on the sides that thinned out on the rounded corners.
     "[--bh-input-rest-line:var(--bh-input-border,var(--bh-border-input))] [--bh-input-focus-line:var(--bh-border-focus)]",
-    "after:pointer-events-none after:absolute after:inset-0 after:z-[var(--bh-z-raised)] after:rounded-[inherit] after:border-[length:var(--bh-border-width-default)] after:border-solid after:border-[color:var(--bh-input-rest-line)] after:transition-[border-color] after:content-['']",
+    "after:pointer-events-none after:absolute after:inset-0 after:z-[var(--bh-z-raised)] after:rounded-[inherit] after:border-[length:var(--bh-border-width-default)] after:border-solid after:border-[color:var(--bh-input-rest-line)] after:content-['']",
     "focus-within:shadow-[var(--elevation-input-focus-surface)] focus-within:after:border-[color:var(--bh-input-focus-line)]",
   ],
   {

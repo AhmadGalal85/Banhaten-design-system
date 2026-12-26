@@ -39,7 +39,7 @@ const itemVariants = cva(
   [
     "group/item relative flex min-w-0 items-center gap-[var(--bh-item-gap)] rounded-[var(--bh-item-radius-current)]",
     "px-[var(--bh-item-padding-x-current)] py-[var(--bh-item-padding-y-current)] text-start text-[var(--bh-content-default)]",
-    "outline-none transition-[background-color,box-shadow] focus-visible:outline-solid focus-visible:outline-[length:var(--bh-border-width-default)] focus-visible:outline-offset-[calc(var(--bh-border-width-default)*-1)] focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring)]",
+    "outline-none focus-visible:outline-solid focus-visible:outline-[length:var(--bh-border-width-default)] focus-visible:outline-offset-[calc(var(--bh-border-width-default)*-1)] focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring)]",
     "data-[selected=true]:bg-[var(--bh-bg-brand-subtle)] data-[selected=true]:hover:bg-[var(--bh-bg-brand-subtle)] data-[selected=true]:outline-solid data-[selected=true]:outline-[length:var(--bh-border-width-default)] data-[selected=true]:outline-offset-[calc(var(--bh-border-width-default)*-1)] data-[selected=true]:outline-[color:var(--bh-border-brand-strong)]",
     "aria-disabled:pointer-events-none aria-disabled:text-[var(--bh-content-disabled)]",
   ],

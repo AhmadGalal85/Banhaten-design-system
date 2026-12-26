@@ -188,7 +188,7 @@ const AppHeaderNavItem = React.forwardRef<
       data-slot="app-header-nav-item"
       ref={ref}
       className={cn(
-        "inline-flex shrink-0 cursor-pointer items-center gap-[var(--bh-app-header-nav-item-gap)] whitespace-nowrap rounded-[var(--bh-app-header-nav-item-radius)] border-0 bg-transparent px-[var(--bh-app-header-nav-item-padding-x)] py-[var(--bh-app-header-nav-item-padding-y)] text-[var(--bh-app-header-nav-item-content)] no-underline outline-none transition-[background-color,box-shadow,color]",
+        "inline-flex shrink-0 cursor-pointer items-center gap-[var(--bh-app-header-nav-item-gap)] whitespace-nowrap rounded-[var(--bh-app-header-nav-item-radius)] border-0 bg-transparent px-[var(--bh-app-header-nav-item-padding-x)] py-[var(--bh-app-header-nav-item-padding-y)] text-[var(--bh-app-header-nav-item-content)] no-underline outline-none transition-[background-color,color]",
         textClassName,
         "hover:bg-[var(--bh-app-header-nav-item-bg-hover)] focus-visible:outline-solid focus-visible:outline-[length:var(--bh-border-width-default)] focus-visible:outline-offset-[calc(var(--bh-border-width-default)*-1)] focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring)]",
         "aria-[current=page]:bg-[var(--bh-app-header-nav-item-bg-current)] aria-[current=page]:text-[var(--bh-app-header-nav-item-content-current)]",
@@ -294,7 +294,7 @@ const AppHeaderAction = React.forwardRef<
       ref={ref}
       type={asChild ? undefined : type}
       className={cn(
-        "relative inline-flex shrink-0 cursor-pointer items-center gap-[var(--bh-space-xs-4)] whitespace-nowrap rounded-[var(--bh-app-header-action-radius)] border-0 bg-transparent p-[var(--bh-app-header-action-hit-inset)] no-underline outline-none transition-[background-color,box-shadow]",
+        "relative inline-flex shrink-0 cursor-pointer items-center gap-[var(--bh-space-xs-4)] whitespace-nowrap rounded-[var(--bh-app-header-action-radius)] border-0 bg-transparent p-[var(--bh-app-header-action-hit-inset)] no-underline outline-none transition-[background-color]",
         // At the very start or end of the bar the padding hangs outside, so the icon or label lines up with the content edge like the logo and the avatar do.
         "[[data-slot=app-header-start]>&:first-child]:ms-[calc(var(--bh-app-header-action-hit-inset)*-1)] [[data-slot=app-header-end]>&:last-child]:me-[calc(var(--bh-app-header-action-hit-inset)*-1)]",
         "hover:bg-[var(--bh-app-header-action-bg-hover)] focus-visible:outline-solid focus-visible:outline-[length:var(--bh-border-width-default)] focus-visible:outline-offset-[calc(var(--bh-border-width-default)*-1)] focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring)]",

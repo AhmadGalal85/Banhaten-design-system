@@ -12,7 +12,7 @@ type ToggleFieldControlPosition = "start" | "end"
 
 const toggleVariants = cva(
   [
-    "peer group/toggle inline-flex shrink-0 items-center rounded-[var(--bh-radius-full)] bg-[var(--bh-interactive-switch-default)] p-[var(--bh-menu-switch-padding)] outline-none transition-[background-color,box-shadow]",
+    "peer group/toggle inline-flex shrink-0 items-center rounded-[var(--bh-radius-full)] bg-[var(--bh-interactive-switch-default)] p-[var(--bh-menu-switch-padding)] outline-none transition-[background-color]",
     "focus-visible:shadow-[var(--elevation-component-focus-ring-md)]",
     "disabled:pointer-events-none data-[disabled]:cursor-not-allowed",
     "data-[state=unchecked]:hover:bg-[var(--bh-interactive-switch-hover)]",

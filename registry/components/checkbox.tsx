@@ -16,7 +16,7 @@ type CheckboxCardControlPosition = "start" | "end"
 // 1px lines are inset outlines, not inset box-shadows: browsers snap outlines to whole device pixels,
 // so each line is one even pixel all round at 125–175% screen scaling.
 const checkboxVariants = cva(
-  "peer group/checkbox relative size-[var(--bh-checkbox-root-size)] shrink-0 rounded-[var(--bh-checkbox-control-radius)] outline-none transition-[box-shadow] focus-visible:[&>[data-slot=checkbox-control]]:outline-[color:var(--bh-border-focus)] focus-visible:[&>[data-slot=checkbox-control]]:shadow-[var(--elevation-component-default),var(--elevation-component-focus-ring-sm)] disabled:pointer-events-none data-[disabled]:pointer-events-none data-[state=checked]:hover:[&>[data-slot=checkbox-control]]:bg-[var(--bh-interactive-checkbox-hover)] data-[state=indeterminate]:hover:[&>[data-slot=checkbox-control]]:bg-[var(--bh-interactive-checkbox-hover)]"
+  "peer group/checkbox relative size-[var(--bh-checkbox-root-size)] shrink-0 rounded-[var(--bh-checkbox-control-radius)] outline-none focus-visible:[&>[data-slot=checkbox-control]]:outline-[color:var(--bh-border-focus)] focus-visible:[&>[data-slot=checkbox-control]]:shadow-[var(--elevation-component-default),var(--elevation-component-focus-ring-sm)] disabled:pointer-events-none data-[disabled]:pointer-events-none data-[state=checked]:hover:[&>[data-slot=checkbox-control]]:bg-[var(--bh-interactive-checkbox-hover)] data-[state=indeterminate]:hover:[&>[data-slot=checkbox-control]]:bg-[var(--bh-interactive-checkbox-hover)]"
 )
 
 const checkboxCardVariants = cva(
