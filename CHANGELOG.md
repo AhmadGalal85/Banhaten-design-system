@@ -36,6 +36,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - Pressing Escape on an open Select or Menu inside a Modal, Alert Dialog or Slideout closes only the list. It used to close the window too and could leave the page unable to take clicks. The overlay components asked for Radix packages whose releases did not match, so they could not see each other. They now ask for matching releases; if your app has older ones, update all of its `@radix-ui` overlay packages together.
 - **Select** and **Menu** inside a Modal, Alert Dialog or Slideout are no longer cut off at its edge. There, the list now opens above the window and scrolls when it is taller than the space it has. On a page it still opens in place.
 - **Popover**, **Date Picker**, **Autocomplete**, **Hover Card**, **Context Menu** and **Menubar** no longer open behind a Modal, Alert Dialog or Slideout. To get these fixes, update the window components and the components you use inside them together.
+- **Toast**: the closing motion plays to the end. The toast used to be removed halfway through.
 - Hover styles no longer stick after a tap on touch screens.
 
 ### Removed

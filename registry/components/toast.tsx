@@ -400,6 +400,9 @@ function Toaster({
               // (its mobile rule still makes it full width on small screens).
               toast: cn(
                 "w-[var(--width)] rounded-[var(--bh-radius-2xl-12)] outline-none focus-visible:shadow-[var(--elevation-component-focus-ring-md)]",
+                // Our timing instead of sonner's 400ms. A toast leaves faster than it arrives, and sonner unmounts it
+                // 200ms after dismissal, which used to cut the exit off halfway. A swipe follows the finger.
+                "transition-[transform,opacity,height]! duration-[var(--bh-duration-slow)]! ease-[var(--bh-easing-emphasized)]! data-[removed=true]:duration-[var(--bh-duration-fast)]! data-[swiping=true]:transition-none! motion-reduce:transition-none!",
                 toastOptions?.classNames?.toast
               ),
             },
