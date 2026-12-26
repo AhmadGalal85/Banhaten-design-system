@@ -67,8 +67,14 @@
   min-width: 0;
 }
 
-.ds-page-header__breadcrumbs a:hover {
-  color: var(--page-header-content-default);
+.ds-page-header__breadcrumbs a {
+  transition: color var(--bh-duration-state, var(--bh-duration-default)) var(--bh-easing-standard);
+}
+
+@media (hover: hover) {
+  .ds-page-header__breadcrumbs a:hover {
+    color: var(--page-header-content-default);
+  }
 }
 
 .ds-page-header__breadcrumbs .is-current {

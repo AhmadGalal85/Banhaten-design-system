@@ -33,9 +33,11 @@
   vertical-align: text-top;
 }
 
-a[data-slot="citation-mark"]:hover {
-  background-color: var(--bh-interactive-soft-hover);
-  color: var(--bh-content-default);
+@media (hover: hover) {
+  a[data-slot="citation-mark"]:hover {
+    background-color: var(--bh-interactive-soft-hover);
+    color: var(--bh-content-default);
+  }
 }
 
 a[data-slot="citation-mark"]:focus-visible {
@@ -99,8 +101,10 @@ a[data-slot="citation-mark"]:focus-visible {
 }
 
 /* Only rows that link react to hover; a source without a web address is text. */
-[data-slot="citation-item"][href]:hover [data-slot="citation-item-host"] {
-  color: var(--bh-content-default);
+@media (hover: hover) {
+  [data-slot="citation-item"][href]:hover [data-slot="citation-item-host"] {
+    color: var(--bh-content-default);
+  }
 }
 
 /* The external arrow only appears on hover and settles into place. */
@@ -124,8 +128,14 @@ a[data-slot="citation-mark"]:focus-visible {
   --citation-item-arrow-scale: -1;
 }
 
-[data-slot="citation-item"][href]:hover [data-slot="citation-item-arrow"],
 [data-slot="citation-item"][href]:focus-visible [data-slot="citation-item-arrow"] {
   opacity: var(--bh-opacity-100);
   transform: translateY(0) scaleX(var(--citation-item-arrow-scale));
+}
+
+@media (hover: hover) {
+  [data-slot="citation-item"][href]:hover [data-slot="citation-item-arrow"] {
+    opacity: var(--bh-opacity-100);
+    transform: translateY(0) scaleX(var(--citation-item-arrow-scale));
+  }
 }

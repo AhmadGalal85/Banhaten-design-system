@@ -76,8 +76,11 @@
   cursor: pointer;
   outline: none;
 }
-.bh-chart-block-stat-button { padding: var(--bh-space-md-8); border-radius: var(--bh-radius-lg-8); }
-.bh-chart-block-stat-button:hover, button.bh-chart-block-list-row:hover { background: var(--bh-interactive-ghost-hover); }
+.bh-chart-block-stat-button { padding: var(--bh-space-md-8); border-radius: var(--bh-radius-lg-8); transition: background-color var(--bh-duration-state, var(--bh-duration-default)) var(--bh-easing-standard); }
+@media (hover: hover) {
+  .bh-chart-block-stat-button:hover,
+  button.bh-chart-block-list-row:hover { background: var(--bh-interactive-ghost-hover); }
+}
 .bh-chart-block-stat-button[aria-pressed="true"] { background: var(--bh-bg-neutral-subtle); }
 .bh-chart-block [data-muted="true"] { opacity: var(--bh-opacity-muted); }
 .bh-chart-block-stat-button:focus-visible, button.bh-chart-block-list-row:focus-visible, .bh-chart-block-flow-viewport:focus-visible {

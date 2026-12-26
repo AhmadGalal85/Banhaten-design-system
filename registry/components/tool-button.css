@@ -46,9 +46,14 @@
   padding-inline: var(--bh-space-sm-6) var(--bh-space-xs-4);
 }
 
-[data-slot="tool-button"]:hover,
 [data-slot="tool-button"][data-state="open"] {
   background-color: var(--bh-interactive-ghost-hover);
+}
+
+@media (hover: hover) {
+  [data-slot="tool-button"]:hover {
+    background-color: var(--bh-interactive-ghost-hover);
+  }
 }
 
 [data-slot="tool-button"]:active {

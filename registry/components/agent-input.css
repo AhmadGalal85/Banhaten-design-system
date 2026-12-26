@@ -75,8 +75,10 @@
   white-space: nowrap;
 }
 
-[data-slot="agent-input-notice-link"]:hover {
-  color: var(--bh-content-subtle);
+@media (hover: hover) {
+  [data-slot="agent-input-notice-link"]:hover {
+    color: var(--bh-content-subtle);
+  }
 }
 
 [data-slot="agent-input-notice-link"]:focus-visible {
@@ -291,9 +293,11 @@
   background-color: var(--bh-menu-item-hover-bg);
 }
 
-[data-slot="agent-input-palette"][data-keyboard="false"]
-  [data-slot="agent-input-palette-item"]:hover {
-  background-color: var(--bh-menu-item-hover-bg);
+@media (hover: hover) {
+  [data-slot="agent-input-palette"][data-keyboard="false"]
+    [data-slot="agent-input-palette-item"]:hover {
+    background-color: var(--bh-menu-item-hover-bg);
+  }
 }
 
 [data-slot="agent-input-palette-icon"] {

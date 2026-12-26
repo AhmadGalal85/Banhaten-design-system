@@ -78,14 +78,24 @@ button[data-slot="task-list-header"]:focus-visible {
   opacity: var(--bh-opacity-0);
 }
 
-button[data-slot="task-list-header"]:hover [data-icon="list"],
 button[data-slot="task-list-header"]:focus-visible [data-icon="list"] {
   opacity: var(--bh-opacity-0);
 }
 
-button[data-slot="task-list-header"]:hover [data-icon="chevron"],
+@media (hover: hover) {
+  button[data-slot="task-list-header"]:hover [data-icon="list"] {
+    opacity: var(--bh-opacity-0);
+  }
+}
+
 button[data-slot="task-list-header"]:focus-visible [data-icon="chevron"] {
   opacity: var(--bh-opacity-100);
+}
+
+@media (hover: hover) {
+  button[data-slot="task-list-header"]:hover [data-icon="chevron"] {
+    opacity: var(--bh-opacity-100);
+  }
 }
 
 [data-slot="task-list-header"][aria-expanded="false"] [data-icon="chevron"] {
@@ -241,8 +251,10 @@ button[data-slot="task-list-header"]:focus-visible [data-icon="chevron"] {
   transition: color var(--bh-duration-fast) var(--bh-easing-standard);
 }
 
-[data-slot="task-list-more"]:hover {
-  color: var(--task-list-strong);
+@media (hover: hover) {
+  [data-slot="task-list-more"]:hover {
+    color: var(--task-list-strong);
+  }
 }
 
 [data-slot="task-list-more"]:focus-visible {
@@ -263,8 +275,10 @@ button[data-slot="task-list-header"]:focus-visible [data-icon="chevron"] {
   transition: color var(--bh-duration-fast) var(--bh-easing-standard);
 }
 
-[data-slot="task-list-more"]:hover [data-slot="task-list-more-icon"] {
-  color: var(--bh-content-subtle);
+@media (hover: hover) {
+  [data-slot="task-list-more"]:hover [data-slot="task-list-more-icon"] {
+    color: var(--bh-content-subtle);
+  }
 }
 
 [data-slot="task-list-more-icon"] > svg {

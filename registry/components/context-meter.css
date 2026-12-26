@@ -42,9 +42,14 @@ button[data-slot="context-meter"] {
   cursor: pointer;
 }
 
-button[data-slot="context-meter"]:hover,
 button[data-slot="context-meter"][aria-expanded="true"] {
   background-color: var(--bh-interactive-ghost-hover);
+}
+
+@media (hover: hover) {
+  button[data-slot="context-meter"]:hover {
+    background-color: var(--bh-interactive-ghost-hover);
+  }
 }
 
 button[data-slot="context-meter"]:active {

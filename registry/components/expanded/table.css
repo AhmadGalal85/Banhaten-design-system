@@ -274,8 +274,10 @@
   text-align: end;
 }
 
-.ds-table__row:hover:not(.ds-table__row--disabled) {
-  background: var(--bh-interactive-ghost-hover);
+@media (hover: hover) {
+  .ds-table__row:hover:not(.ds-table__row--disabled) {
+    background: var(--bh-interactive-ghost-hover);
+  }
 }
 
 /* Figma Table Example: Selected rows share the Hover fill (interactive/ghost/hover); the checked checkbox carries the state. */
@@ -577,8 +579,10 @@
   cursor: pointer;
 }
 
-.ds-table-icon-button:hover {
-  background: var(--bh-interactive-ghost-hover);
+@media (hover: hover) {
+  .ds-table-icon-button:hover {
+    background: var(--bh-interactive-ghost-hover);
+  }
 }
 
 .ds-table-icon-button svg,

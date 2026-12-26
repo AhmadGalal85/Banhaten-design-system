@@ -72,9 +72,11 @@
   transform: rotate(180deg);
 }
 
-[data-slot="thinking-reasoning-trigger"]:enabled:hover
-  [data-slot="thinking-reasoning-chevron"] {
-  color: var(--bh-content-subtle);
+@media (hover: hover) {
+  [data-slot="thinking-reasoning-trigger"]:enabled:hover
+    [data-slot="thinking-reasoning-chevron"] {
+    color: var(--bh-content-subtle);
+  }
 }
 
 /* The body is a Collapsible panel; this tunes its fold motion. */

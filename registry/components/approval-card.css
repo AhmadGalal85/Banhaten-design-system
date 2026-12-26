@@ -154,8 +154,10 @@
     box-shadow var(--bh-duration-fast) var(--bh-easing-standard);
 }
 
-[data-slot="approval-card-option"]:hover {
-  background-color: var(--bh-bg-subtle);
+@media (hover: hover) {
+  [data-slot="approval-card-option"]:hover {
+    background-color: var(--bh-bg-subtle);
+  }
 }
 
 /* The radio itself is visually hidden, so its row carries the focus ring. */
@@ -383,16 +385,26 @@
   inline-size: var(--bh-space-md-8);
 }
 
-[data-slot="approval-card-countdown"]:hover [data-slot="approval-card-countdown-pie"],
 [data-slot="approval-card-countdown"]:focus-visible
   [data-slot="approval-card-countdown-pie"] {
   opacity: var(--bh-opacity-0);
 }
 
-[data-slot="approval-card-countdown"]:hover [data-slot="approval-card-countdown-cancel"],
+@media (hover: hover) {
+  [data-slot="approval-card-countdown"]:hover [data-slot="approval-card-countdown-pie"] {
+    opacity: var(--bh-opacity-0);
+  }
+}
+
 [data-slot="approval-card-countdown"]:focus-visible
   [data-slot="approval-card-countdown-cancel"] {
   opacity: var(--bh-opacity-100);
+}
+
+@media (hover: hover) {
+  [data-slot="approval-card-countdown"]:hover [data-slot="approval-card-countdown-cancel"] {
+    opacity: var(--bh-opacity-100);
+  }
 }
 
 [data-slot="approval-card-auto-approve-label"] {
