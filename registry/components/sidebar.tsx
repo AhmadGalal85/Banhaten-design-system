@@ -1274,14 +1274,13 @@ const SidebarMenuTreeItem = React.forwardRef<
           data-slot="sidebar-tree-chevron"
           className={cn(
             "inline-flex size-[var(--bh-space-3xl-16)] shrink-0 items-center justify-center [&_svg]:size-full",
+            // One chevron that turns down as the branch opens; it points left in Arabic, so it turns the other way.
+            "transition-transform duration-[var(--bh-sidebar-motion-duration)] ease-[var(--bh-sidebar-motion-easing)] motion-reduce:transition-none",
+            expanded && "rotate-90 rtl:-rotate-90",
             treeIconColor
           )}
         >
-          {expanded ? (
-            <KeyboardArrowDownIcon />
-          ) : (
-            <ChevronRightIcon data-rtl-flip="true" />
-          )}
+          <ChevronRightIcon data-rtl-flip="true" />
         </span>
       ) : null}
       <span
