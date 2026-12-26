@@ -277,7 +277,7 @@ function TooltipShortcut({
       )}
       {...props}
     >
-      {children}
+      <ShortcutKeys>{children}</ShortcutKeys>
     </span>
   )
 }

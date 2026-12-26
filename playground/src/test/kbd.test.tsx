@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react"
 import { expect, it } from "vitest"
 
-import { Kbd, KbdGroup, KbdShortcut, Shortcut } from "@/components/ui/kbd"
+import { Kbd, KbdGroup, KbdShortcut, Shortcut, ShortcutKeys } from "@/components/ui/kbd"
 
 it("keeps bare physical shortcuts left-to-right inside RTL content", () => {
   const { container, rerender } = render(
@@ -12,8 +12,8 @@ it("keeps bare physical shortcuts left-to-right inside RTL content", () => {
 
   const chord = container.querySelector('[data-slot="kbd"]')
   expect(chord).toHaveAttribute("dir", "ltr")
-  // Keys are plain text, ⌘ included, as in shadcn/ui.
-  expect(chord?.querySelector("svg")).toBeNull()
+  // The symbol is drawn as an icon and stays as hidden text.
+  expect(chord?.querySelectorAll("svg")).toHaveLength(1)
   expect(chord).toHaveTextContent("⌘K")
 
   rerender(
@@ -78,7 +78,7 @@ it("reads a labelled key from hidden text, not a prohibited aria-label", () => {
   expect(container.querySelectorAll("kbd[aria-label]")).toHaveLength(0)
   const [labelled, , plain] = container.querySelectorAll("kbd")
   expect(labelled.querySelector('[aria-hidden="true"]')).toHaveTextContent("⌘K")
-  expect(labelled.querySelector(".sr-only")).toHaveTextContent("Command plus K")
+  expect(labelled.querySelector(":scope > .sr-only")).toHaveTextContent("Command plus K")
   // A key without a label keeps its text as is.
   expect(plain.children).toHaveLength(0)
   expect(plain).toHaveTextContent("Esc")
@@ -121,4 +121,20 @@ it("groups keys with KbdGroup, separators included", () => {
   expect(group).toHaveAttribute("dir", "ltr")
   expect(group?.querySelectorAll('[data-slot="kbd"]')).toHaveLength(2)
   expect(group).toHaveTextContent("Ctrl+B")
+})
+
+it("draws key symbols as icons and leaves other content alone", () => {
+  const { container, rerender } = render(<ShortcutKeys>⌃⌥⇧⌘⌫</ShortcutKeys>)
+  expect(container.querySelectorAll("svg")).toHaveLength(5)
+  expect(container).toHaveTextContent("⌃⌥⇧⌘⌫")
+
+  const key = "Enter"
+  rerender(<ShortcutKeys>⌘{key}</ShortcutKeys>)
+  expect(container.querySelectorAll("svg")).toHaveLength(1)
+  expect(screen.getByText("Enter")).toBeVisible()
+
+  for (const plain of ["Ctrl K", "146 files", <b key="b">⌘</b>]) {
+    rerender(<ShortcutKeys>{plain}</ShortcutKeys>)
+    expect(container.querySelector("svg")).toBeNull()
+  }
 })

@@ -642,6 +642,7 @@ function MenuItemDescription({
 }
 
 function MenuItemMeta({
+  children,
   className,
   dir = "auto",
   ...props
@@ -655,7 +656,9 @@ function MenuItemMeta({
         className
       )}
       {...props}
-    />
+    >
+      <ShortcutKeys>{children}</ShortcutKeys>
+    </span>
   )
 }
 

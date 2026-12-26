@@ -209,13 +209,15 @@ const ContextMenuSubContent = React.forwardRef<
   )
 })
 
-function ContextMenuShortcut({ className, ...props }: ContextMenuShortcutProps) {
+function ContextMenuShortcut({ children, className, ...props }: ContextMenuShortcutProps) {
   return (
     <span
       data-slot="context-menu-shortcut"
       className={cn("ms-auto text-[length:var(--bh-text-body-xs-medium-font-size)] font-[var(--bh-text-body-xs-medium-font-weight)] text-[var(--bh-content-muted)]", className)}
       {...props}
-    />
+    >
+      <ShortcutKeys>{children}</ShortcutKeys>
+    </span>
   )
 }
 

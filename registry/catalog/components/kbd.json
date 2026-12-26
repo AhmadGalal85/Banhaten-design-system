@@ -9,7 +9,8 @@
     "Kbd",
     "KbdGroup",
     "KbdShortcut",
-    "Shortcut"
+    "Shortcut",
+    "ShortcutKeys"
   ],
   "supportedExports": [
     {
@@ -19,6 +20,7 @@
         "KbdGroup",
         "KbdShortcut",
         "Shortcut",
+        "ShortcutKeys",
         "kbdVariants",
         "shortcutVariants"
       ]
@@ -53,7 +55,7 @@
     }
   },
   "recommendedFor": [
-    "Single keyboard keys, modifiers written as text (⌘ ⇧ ⌥ ⌃)",
+    "Single keyboard keys, modifiers included (⌘ ⇧ ⌥ ⌃), drawn as icons",
     "Key combinations as a KbdGroup of separate keys, with or without a + separator",
     "Platform-aware shortcuts from a keys list with Shortcut (one chip) or KbdShortcut (one chip per key)"
   ],
@@ -83,6 +85,7 @@
     "--bh-space-4xl-20",
     "--bh-space-xl-12",
     "--bh-space-xs-4",
+    "--bh-space-xxs-2",
     "--bh-text-body-2xs-medium-font-size",
     "--bh-text-body-2xs-medium-font-weight",
     "--bh-text-body-2xs-medium-letter-spacing",

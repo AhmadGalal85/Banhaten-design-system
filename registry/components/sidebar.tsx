@@ -1087,7 +1087,7 @@ const SidebarMenuButton = React.forwardRef<
               "pointer-events-none max-w-0 opacity-[var(--bh-opacity-0)] [transition-delay:var(--bh-sidebar-motion-duration-content),0ms]"
           )}
         >
-          {supportText}
+          <ShortcutKeys>{supportText}</ShortcutKeys>
         </span>
       ) : null}
 

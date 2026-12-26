@@ -5,6 +5,9 @@
   "dependencies": {
     "@radix-ui/react-context-menu": "^2.3.3"
   },
+  "registryDependencies": [
+    "kbd"
+  ],
   "parts": [
     "ContextMenu",
     "ContextMenuTrigger",

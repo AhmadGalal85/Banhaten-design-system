@@ -3,11 +3,21 @@
 import * as React from "react"
 import { cva } from "class-variance-authority"
 
+import {
+  type Icon,
+  KeyboardArrowUpIcon,
+  KeyboardCommandKeyIcon,
+  KeyboardDeleteIcon,
+  KeyboardOptionKeyIcon,
+  KeyboardReturnIcon,
+  ShiftIcon,
+} from "@/components/ui/icons"
+
 import { cn } from "@/lib/utils"
 
 /**
  * One keycap, built like shadcn/ui's Kbd: a 20px muted chip with 12px medium
- * text, no border or shadow. Keys are plain text, modifiers included (⌘ ⇧ ⌥ ⌃).
+ * text, no border or shadow. Write keys as text: ⌘ ⇧ ⌥ ⌃ ↵ ⌫ are drawn as icons.
  * An icon inside without its own size class is drawn at 12px. Inside a
  * Tooltip the chip takes a see-through fill of the tooltip's text color.
  */
@@ -29,13 +39,58 @@ type KbdProps = React.ComponentProps<"kbd"> & {
   size?: "sm" | "md" | null
 }
 
+const keyIcons: Record<string, Icon> = {
+  "⌘": KeyboardCommandKeyIcon,
+  "⇧": ShiftIcon,
+  "⌥": KeyboardOptionKeyIcon,
+  "⌃": KeyboardArrowUpIcon,
+  "↵": KeyboardReturnIcon,
+  "⌫": KeyboardDeleteIcon,
+}
+
+/**
+ * Draws the key symbols in a shortcut with Banhaten icons. Most web fonts have
+ * no ⌘ or ⇧, so as text they come from whichever font the system falls back to.
+ * The symbol stays as hidden text, and content without symbols is untouched.
+ */
+function ShortcutKeys({ children }: { children?: React.ReactNode }) {
+  const parts = React.Children.toArray(children)
+  if (!parts.every((part) => typeof part === "string" || typeof part === "number")) {
+    return children
+  }
+
+  const keys = parts.join("").split(/([⌘⇧⌥⌃↵⌫])/).filter((key) => key.trim())
+  if (!keys.some((key) => key in keyIcons)) return children
+
+  return (
+    <span
+      className="relative inline-flex items-center gap-[var(--bh-space-xxs-2)] align-top"
+      data-slot="shortcut-keys"
+      dir="ltr"
+    >
+      {keys.map((key, index) => {
+        const KeyIcon = keyIcons[key]
+
+        return KeyIcon ? (
+          <React.Fragment key={index}>
+            <KeyIcon className="size-[1em] shrink-0" />
+            <span className="sr-only">{key}</span>
+          </React.Fragment>
+        ) : (
+          <span key={index}>{key}</span>
+        )
+      })}
+    </span>
+  )
+}
+
 /**
  * A plain <kbd> may not carry aria-label, and screen readers skip it there, so
  * a label is given as hidden text and the visible key (often a symbol such as
  * ⌘, or an icon) is hidden from screen readers instead.
  */
 function labelledKeyContent(label: string | undefined, children: React.ReactNode) {
-  if (!label) return children
+  if (!label) return <ShortcutKeys>{children}</ShortcutKeys>
 
   return (
     <>
@@ -43,7 +98,7 @@ function labelledKeyContent(label: string | undefined, children: React.ReactNode
         aria-hidden="true"
         className="inline-flex items-center gap-[var(--bh-space-xs-4)]"
       >
-        {children}
+        <ShortcutKeys>{children}</ShortcutKeys>
       </span>
       <span className="sr-only">{label}</span>
     </>
@@ -283,6 +338,7 @@ export {
   KbdGroup,
   KbdShortcut,
   Shortcut,
+  ShortcutKeys,
   kbdVariants,
   shortcutVariants,
 }

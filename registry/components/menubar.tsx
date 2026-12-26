@@ -297,13 +297,15 @@ const MenubarSubContent = React.forwardRef<
   )
 })
 
-function MenubarShortcut({ className, ...props }: MenubarShortcutProps) {
+function MenubarShortcut({ children, className, ...props }: MenubarShortcutProps) {
   return (
     <span
       data-slot="menubar-shortcut"
       className={cn("ms-auto shrink-0 whitespace-nowrap text-[length:var(--bh-text-body-2xs-regular-font-size)] font-[var(--bh-text-body-2xs-regular-font-weight)] leading-[var(--bh-text-body-2xs-regular-line-height)] tracking-[var(--bh-text-body-2xs-regular-letter-spacing)] text-[var(--bh-content-subtle)]", className)}
       {...props}
-    />
+    >
+      <ShortcutKeys>{children}</ShortcutKeys>
+    </span>
   )
 }
 

@@ -49,7 +49,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 | Part | Purpose |
 | --- | --- |
 | `Command` | cmdk root, up to 672px wide (`--bh-width-2xl-672`) |
-| `CommandInput` | 48px search row with an 18px search icon and 16px side padding; optional `shortcut` renders a key chip at the end; ⌘ is a plain text character |
+| `CommandInput` | 48px search row with an 18px search icon and 16px side padding; optional `shortcut` renders a key chip at the end; ⌘ and the other key symbols are drawn as icons |
 | `CommandList` | result list |
 | `CommandEmpty` | empty state, at least 260px tall with 80/20 padding (Figma empty section); optional `icon` (`true` for the search glyph in a 40px round tile), `title` (body-lg medium), and `description` (body-sm subtle) |
 | `CommandGroup` | grouped results |

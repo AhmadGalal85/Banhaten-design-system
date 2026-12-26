@@ -14,6 +14,9 @@
   "dependencies": {
     "cmdk": "^1.1.1"
   },
+  "registryDependencies": [
+    "kbd"
+  ],
   "parts": [
     "Command",
     "CommandInput",

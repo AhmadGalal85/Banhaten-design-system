@@ -135,7 +135,7 @@ const CommandInput = React.forwardRef<HTMLInputElement, CommandInputProps>(
             data-slot="command-input-shortcut"
             className={commandShortcutChipClassName}
           >
-            {shortcut}
+            <ShortcutKeys>{shortcut}</ShortcutKeys>
           </kbd>
         ) : null}
       </div>
@@ -356,7 +356,7 @@ function CommandShortcut({ children, className, ...props }: CommandShortcutProps
       className={cn("ms-auto", commandShortcutChipClassName, className)}
       {...props}
     >
-      {children}
+      <ShortcutKeys>{children}</ShortcutKeys>
     </span>
   )
 }

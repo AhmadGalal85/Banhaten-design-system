@@ -13,7 +13,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 ### Use it for
 
-- Single keyboard keys, modifiers written as text (⌘ ⇧ ⌥ ⌃)
+- Single keyboard keys, modifiers included (⌘ ⇧ ⌥ ⌃), drawn as icons
 - Key combinations as a KbdGroup of separate keys, with or without a + separator
 - Platform-aware shortcuts from a keys list with Shortcut (one chip) or KbdShortcut (one chip per key)
 
@@ -71,7 +71,7 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 
 ## Accessibility
 
-Keys are text, so a screen reader reads a modifier symbol as the symbol. Shortcut and KbdShortcut add a spoken label such as "Command plus K"; give a bare Kbd or KbdGroup holding a modifier an `aria-label`.
+Write ⌘ ⇧ ⌥ ⌃ ↵ ⌫ as text and they are drawn as Banhaten icons; use `ShortcutKeys` to get the same in your own element. A screen reader still reads the symbol. Shortcut and KbdShortcut add a spoken label such as "Command plus K"; give a bare Kbd or KbdGroup holding a modifier an `aria-label`.
 
 Use Kbd as supporting text, not as the only label for an action.
 

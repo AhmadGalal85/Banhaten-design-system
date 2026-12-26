@@ -20,16 +20,15 @@ test("keeps a tooltip shortcut in physical order inside RTL content", async ({
   await expect(shortcut).toHaveText("⌘B")
 
   const positions = await shortcut.evaluate((element) => {
-    const text = element.firstChild
-    if (!(text instanceof Text)) {
-      throw new Error("Expected the tooltip shortcut to contain one text node")
+    const keys = element.querySelectorAll(
+      '[data-slot="shortcut-keys"] > :not(.sr-only)'
+    )
+    if (keys.length !== 2) {
+      throw new Error("Expected the tooltip shortcut to show two keys")
     }
 
-    const characterCenter = (index: number) => {
-      const range = document.createRange()
-      range.setStart(text, index)
-      range.setEnd(text, index + 1)
-      const rect = range.getBoundingClientRect()
+    const keyCenter = (index: number) => {
+      const rect = keys[index].getBoundingClientRect()
       return rect.left + rect.width / 2
     }
 
@@ -37,8 +36,8 @@ test("keeps a tooltip shortcut in physical order inside RTL content", async ({
       contentDirection: getComputedStyle(
         element.closest('[data-slot="tooltip-content"]') as Element
       ).direction,
-      key: characterCenter(1),
-      modifier: characterCenter(0),
+      key: keyCenter(1),
+      modifier: keyCenter(0),
       shortcutDirection: getComputedStyle(element).direction,
     }
   })

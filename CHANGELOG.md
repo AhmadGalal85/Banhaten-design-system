@@ -39,6 +39,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - **Toast**: the closing motion plays to the end. The toast used to be removed halfway through.
 - Hover styles no longer stick after a tap on touch screens.
 - **Menu**, **Context Menu** and **Menubar** dividers have 6px above and below instead of 2px, so a highlighted row keeps the same space on every side.
+- **Kbd**, **Shortcut**, **Command**, **Menu**, **Context Menu**, **Menubar**, **Tooltip** and **Sidebar** draw ⌘ ⇧ ⌥ ⌃ ↵ ⌫ with Banhaten icons. As text they came from whichever font the system fell back to. Keep writing them as text; the new `ShortcutKeys` from `kbd` does the same in your own elements.
 
 ### Removed
 
