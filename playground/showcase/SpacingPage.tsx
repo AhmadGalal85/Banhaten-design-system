@@ -1,33 +1,42 @@
 import * as React from "react"
 import {
-  Close, CropFree, GridView, History, Image, PhotoLibrary, Search, Sell,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+  CloseIcon,
+  FullscreenIcon,
+  GridViewIcon,
+  HistoryIcon,
+  ImageIcon,
+  SearchIcon,
+  SellIcon,
+} from "@/components/ui/icons"
 
 import { getInitialDirection, useDocumentMode } from "@/app/app-mode"
+import { Button } from "@/components/ui/button"
 import { InputGroup, InputGroupInput } from "@/components/ui/input-group"
+import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
+import { Tag, TagCloseButton } from "@/components/ui/tag"
 import { Toggle } from "@/components/ui/toggle"
 import { DirectionProvider } from "@/hooks/use-direction"
 import { colors, Gallery, searchSaves } from "./spacing-gallery"
 import { Guides, InspectorPanel, nearestGroup, useSpacing } from "./spacing-inspector"
 import "./spacing.css"
 
-const contexts = [["Isolated", CropFree], ["Wireframe", GridView], ["Gallery", PhotoLibrary]] as const
-const presets = [["Idle", Search], ["Recent", History], ["Tagged", Sell], ["Results", Image]] as const
+const contexts = [["Isolated", FullscreenIcon], ["Wireframe", GridViewIcon], ["Gallery", ImageIcon]] as const
+const presets = [["Idle", SearchIcon], ["Recent", HistoryIcon], ["Tagged", SellIcon], ["Results", ImageIcon]] as const
 type Context = typeof contexts[number][0]
 type Preset = typeof presets[number][0]
 const samples = [["Architecture", "عمارة"], ["Flowers", "زهور"], ["Landscape", "طبيعة"]]
 
 function Choices<T extends string>({ label, options, value, choose }: {
-  label: string; options: readonly (readonly [T, typeof Search])[]; value: T; choose: (next: T) => void
+  label: string; options: readonly (readonly [T, typeof SearchIcon])[]; value: T; choose: (next: T) => void
 }) {
   return (
-    <div className="ss-choices" role="group" aria-label={label}>
+    <SegmentedControl className="ss-choices" aria-label={label} value={value} onValueChange={next => { if (next) choose(next as T) }}>
       {options.map(([name, Icon]) => (
-        <button type="button" key={name} aria-pressed={value === name} onClick={() => choose(name)}>
-          <Icon aria-hidden />{name}
-        </button>
+        <SegmentedControlItem key={name} value={name}>
+          <Icon aria-hidden /><span data-slot="button-group-item-label">{name}</span>
+        </SegmentedControlItem>
       ))}
-    </div>
+    </SegmentedControl>
   )
 }
 
@@ -104,7 +113,7 @@ export default function SpacingPage() {
         </div>
         <Choices label="Context" options={contexts} value={context} choose={switchContext} />
         <div className="ss-options">
-          <button type="button" lang={rtl ? "en" : "ar"} onClick={changeLanguage}>{copy("العربية", "English")}</button>
+          <Button variant="ghost" size="sm" lang={rtl ? "en" : "ar"} onClick={changeLanguage}>{copy("العربية", "English")}</Button>
           <label>Guides<Toggle aria-label="Guides" checked={guides}
             onCheckedChange={on => { setGuides(on); hover(null) }} /></label>
         </div>
@@ -140,22 +149,22 @@ export default function SpacingPage() {
                       <div className="ss-surface ss-recent" {...layout("recent")}>
                         <div {...layout("heading")}>
                           <h2 data-part="Title">{copy("Recent searches", "عمليات البحث الأخيرة")}</h2>
-                          <button type="button" data-part={recent.length ? "Clear all" : "Restore"}
+                          <Button variant="link" inline linkStyle="neutral" data-part={recent.length ? "Clear all" : "Restore"}
                             onClick={() => { setRecent(recent.length ? [] : terms); select("recent") }}>
                             {recent.length ? copy("Clear all", "مسح الكل") : copy("Restore", "استعادة")}
-                          </button>
+                          </Button>
                         </div>
                         {recent.length ? <div {...layout("list")}>
                           {recent.map(term => (
                             <div {...layout("row")} key={term}>
-                              <button type="button" {...layout("label")} onClick={() => search(term)}>
-                                <span data-part="History icon"><History aria-hidden /></span>
+                              <Button variant="ghost" {...layout("label")} onClick={() => search(term)}>
+                                <span data-part="History icon"><HistoryIcon aria-hidden /></span>
                                 <span data-part="Term" dir="auto">{term}</span>
-                              </button>
-                              <button type="button" className="ss-icon" data-part="Remove"
+                              </Button>
+                              <Button variant="ghost" size="icon-xs" shape="pill" className="ss-icon" data-part="Remove"
                                 aria-label={copy("Remove ", "حذف ") + term} onClick={() => setRecent(recent.filter(item => item !== term))}>
-                                <Close aria-hidden />
-                              </button>
+                                <CloseIcon aria-hidden />
+                              </Button>
                             </div>
                           ))}
                         </div> : <p data-part="Empty message">{copy("No recent searches", "لا توجد عمليات بحث حديثة")}</p>}
@@ -164,24 +173,25 @@ export default function SpacingPage() {
                     {panel === "palette" && (
                       <div className="ss-surface ss-palette" {...layout("palette")} role="group" aria-label="Color filters">
                         {colors.map(([en, ar, token]) => (
-                          <button key={en} data-part={en} title={copy(en, ar)} aria-label={copy(en, ar)}
+                          <Button variant="ghost" size="icon-sm" shape="pill" key={en} data-part={en} title={copy(en, ar)} aria-label={copy(en, ar)}
                             style={{ background: "var(--bh-" + token + ")" }} aria-pressed={color === en}
                             onClick={() => { setColor(color === en ? "" : en); setPanel(null); select("tools") }} />
                         ))}
-                        <button className="ss-icon" aria-label={copy("Clear color", "مسح اللون")} data-part="Clear"
-                          onClick={() => { setColor(""); setPanel(null); select("tools") }}><Close aria-hidden /></button>
+                        <Button variant="ghost" size="icon-sm" shape="pill" className="ss-icon" aria-label={copy("Clear color", "مسح اللون")} data-part="Clear"
+                          onClick={() => { setColor(""); setPanel(null); select("tools") }}><CloseIcon aria-hidden /></Button>
                       </div>
                     )}
                     <InputGroup className="ss-surface ss-bar" {...layout("bar")}>
                       <div {...layout("field")}>
-                        <button type="button" className="ss-icon" data-part="Search"
+                        <Button variant="ghost" size="icon-sm" shape="pill" className="ss-icon" data-part="Search"
                           aria-label={copy("Search", "بحث")} onClick={() => query ? search(searchText) : input.current?.focus()}>
-                          <Search aria-hidden />
-                        </button>
-                        {tag && <button type="button" {...layout("tag")} aria-label={copy("Remove tag ", "حذف الوسم ") + tag}
-                          onClick={() => { setTag(""); select("field"); input.current?.focus() }}>
-                          <span data-part="Term" dir="auto">{tag}</span><span data-part="Remove"><Close aria-hidden /></span>
-                        </button>}
+                          <SearchIcon aria-hidden />
+                        </Button>
+                        {tag && <Tag size="lg" {...layout("tag")}>
+                          <span data-part="Term" dir="auto">{tag}</span>
+                          <TagCloseButton data-part="Remove" label={copy("Remove tag ", "حذف الوسم ") + tag}
+                            onClick={() => { setTag(""); select("field"); input.current?.focus() }} />
+                        </Tag>}
                         <InputGroupInput data-part="Input" ref={input} type="text" role="searchbox" autoComplete="off"
                           aria-label={copy("Search your saves", "ابحث في المحفوظات")}
                           placeholder={tag ? copy("Search", "بحث") : copy("Search your saves", "ابحث في المحفوظات")}
@@ -194,19 +204,19 @@ export default function SpacingPage() {
                             if (event.key === "Enter") search(searchText)
                             if (event.key === "Backspace" && !query) setTag("")
                           }} />
-                        {query && <button type="button" data-part="Clear" className="ss-icon" aria-label={copy("Clear text", "مسح النص")}
-                          onClick={() => { setQuery(""); setPanel("recent"); input.current?.focus() }}><Close aria-hidden /></button>}
+                        {query && <Button variant="ghost" size="icon-sm" shape="pill" data-part="Clear" className="ss-icon" aria-label={copy("Clear text", "مسح النص")}
+                          onClick={() => { setQuery(""); setPanel("recent"); input.current?.focus() }}><CloseIcon aria-hidden /></Button>}
                       </div>
                       <div {...layout("tools")}>
-                        <button type="button" className="ss-icon" data-part="Illustrations"
+                        <Button variant="ghost" size="icon-sm" shape="pill" className="ss-icon" data-part="Illustrations"
                           aria-pressed={artOnly} title={copy("Illustrations only", "الرسوم فقط")}
                           aria-label={copy("Illustrations only", "الرسوم فقط")}
-                          onClick={() => { setArtOnly(!artOnly); setPanel(null) }}><Image aria-hidden /></button>
-                        <button type="button" className="ss-icon" data-part="Color"
+                          onClick={() => { setArtOnly(!artOnly); setPanel(null) }}><ImageIcon aria-hidden /></Button>
+                        <Button variant="ghost" size="icon-sm" shape="pill" className="ss-icon" data-part="Color"
                           aria-label={copy("Filter by color", "تصفية حسب اللون")} title={copy("Filter by color", "تصفية حسب اللون")}
                           aria-expanded={panel === "palette"} onClick={() => { setPanel(panel === "palette" ? null : "palette"); select("palette") }}>
                           <span className="ss-wheel" style={color ? { background: "var(--bh-" + colors.find(item => item[0] === color)![2] + ")" } : undefined} />
-                        </button>
+                        </Button>
                       </div>
                     </InputGroup>
                   </div>
@@ -215,7 +225,7 @@ export default function SpacingPage() {
               {guides && <Guides inspector={inspector} />}
               {filtered && <div className="ss-count" role="status">
                 {matches.length ? matches.length + copy(matches.length === 1 ? " save" : " saves", " من المحفوظات") : copy("No matches", "لا توجد نتائج")}
-                <button type="button" onClick={() => preset("Idle")}>{copy("Clear filters", "مسح الفلاتر")}</button>
+                <Button variant="link" inline linkStyle="neutral" underline onClick={() => preset("Idle")}>{copy("Clear filters", "مسح الفلاتر")}</Button>
               </div>}
             </div>
           </div>

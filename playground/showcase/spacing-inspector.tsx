@@ -1,7 +1,12 @@
 import * as React from "react"
 import {
-  ArrowDownward, ArrowForward, KeyboardArrowDown, Layers, RestartAlt,
-} from "@nine-thirty-five/material-symbols-react/rounded"
+  ArrowDownwardIcon,
+  ArrowForwardIcon,
+  LayersIcon,
+  RestartAltIcon,
+} from "@/components/ui/icons"
+import { Button } from "@/components/ui/button"
+import { Select, SelectMenuItem } from "@/components/ui/select"
 
 import { measureSpacing, type XrayMark } from "@/craft/xray"
 import { values } from "../../tokens/source/foundations/numbers.json"
@@ -138,12 +143,12 @@ export function Guides({ inspector: { frames, active, hovered, select } }: { ins
   return (
     <div className="ss-guides" dir="ltr">
       {frames.filter(({ id }) => id === "recent" || id === "bar" || id === "palette").map(({ id, boxes: [box] }) => (
-        <button key={id} type="button" className="ss-size" data-panel={id}
+        <Button key={id} variant="link" inline linkStyle="neutral" className="ss-size" data-panel={id}
           aria-pressed={active?.id === id} onClick={() => select(id)}
           style={{ top: box.top + box.height / 2 }}>
           {defaults[id].name}
           <span>{Math.round(box.width)} × {Math.round(box.height)}</span>
-        </button>
+        </Button>
       ))}
       {/* Label the shared rule once so adjacent row labels never collide. */}
       {active?.marks.map((marks, row) => marks.map((mark, i) => (
@@ -163,7 +168,7 @@ export function Guides({ inspector: { frames, active, hovered, select } }: { ins
 }
 
 function Flow({ id }: { id: Group }) {
-  return defaults[id].direction === "column" ? <ArrowDownward aria-hidden /> : <ArrowForward aria-hidden />
+  return defaults[id].direction === "column" ? <ArrowDownwardIcon aria-hidden /> : <ArrowForwardIcon aria-hidden />
 }
 
 const fields = [
@@ -181,29 +186,30 @@ export function InspectorPanel({ inspector, rtl }: { inspector: Inspector; rtl: 
     <aside className="ss-inspector" aria-label="Spacing inspector">
       <section>
         <div className="ss-section-title">
-          <Layers aria-hidden /><h2>Groups</h2>
-          <select className="ss-picker" aria-label="Inspect group" value={id}
-            onChange={e => select(e.target.value as Group)}>
-            {frames.map(frame => (
-              <option key={frame.id} value={frame.id}>
-                {"– ".repeat(frame.depth)}{defaults[frame.id].name}{frame.boxes.length > 1 && " ×" + frame.boxes.length}
-              </option>
-            ))}
-          </select>
-          <button className="ss-reset" title="Reset all spacing" aria-label="Reset all spacing"
+          <LayersIcon aria-hidden /><h2>Groups</h2>
+          <div className="ss-picker">
+            <Select aria-label="Inspect group" size="sm" hasLabel={false} hasHelperText={false} selectValue={id}
+              onValueChange={next => select(next as Group)}>
+              {frames.map(frame => (
+                <SelectMenuItem key={frame.id} value={frame.id}
+                  label={"– ".repeat(frame.depth) + defaults[frame.id].name + (frame.boxes.length > 1 ? " ×" + frame.boxes.length : "")} />
+              ))}
+            </Select>
+          </div>
+          <Button variant="ghost" size="icon-xs" className="ss-reset" title="Reset all spacing" aria-label="Reset all spacing"
             onClick={() => setSpacing(defaults)} disabled={spacing === defaults}>
-            <RestartAlt aria-hidden />
-          </button>
+            <RestartAltIcon aria-hidden />
+          </Button>
         </div>
         <div className="ss-tree" onPointerLeave={() => hover(null)}>
           {frames.map(frame => (
-            <button type="button" key={frame.id} aria-pressed={frame === active}
+            <Button variant="ghost" size="sm" key={frame.id} aria-pressed={frame === active}
               data-hover={hovered === frame.id} onPointerEnter={() => hover(frame.id)}
               onClick={() => select(frame.id)} style={{ paddingLeft: 10 + frame.depth * 17 }}>
               {frame.depth > 0 && <span className="ss-branch" aria-hidden />}
               <Flow id={frame.id} />{defaults[frame.id].name}
               {frame.boxes.length > 1 && <small>×{frame.boxes.length}</small>}
-            </button>
+            </Button>
           ))}
         </div>
       </section>
@@ -227,31 +233,30 @@ export function InspectorPanel({ inspector, rtl }: { inspector: Inspector; rtl: 
             // Inner controls use the smaller steps on the spacing scale.
             const max = ["tools", "tag", "field", "row", "heading", "label", "list"].includes(id) ? 12 : 24
             return (
-              <label key={key} data-kind={key === "gap" ? "gap" : "padding"}>
+              <div key={key} className="ss-field" data-kind={key === "gap" ? "gap" : "padding"}>
                 <i aria-hidden />{title}
-                <span className="ss-value">
-                  <select aria-label={title} disabled={single} value={single ? "" : size}
-                    onChange={e => setSpacing({ ...spacing, [id]: { ...spacing[id], [key]: Number(e.target.value) } })}>
-                    {single && <option value="">No gap</option>}
+                <div className="ss-value">
+                  <Select aria-label={title} size="sm" hasLabel={false} hasHelperText={false} placeholder="No gap"
+                    triggerProps={{ disabled: single }} selectValue={single ? "" : String(size)}
+                    onValueChange={next => setSpacing({ ...spacing, [id]: { ...spacing[id], [key]: Number(next) } })}>
                     {steps.filter(step => step.size <= max).map(step =>
-                      <option key={step.name} value={step.size}>{step.size} px · {step.name.split("-")[0]}</option>
+                      <SelectMenuItem key={step.name} value={String(step.size)} label={step.size + " px · " + step.name.split("-")[0]} />
                     )}
-                  </select>
-                  <KeyboardArrowDown aria-hidden />
-                </span>
-              </label>
+                  </Select>
+                </div>
+              </div>
             )
           })}
         </div>
         {members.length < 2 && <p>A gap needs at least two items.</p>}
         {boxes.length > 1 && <p>Changes apply to all {boxes.length} rows.</p>}
         {parent && parent.members.length > 1 && (
-          <button className="ss-parent" onClick={() => select(parent.id)}
+          <div className="ss-parent"><Button variant="ghost" size="sm" onClick={() => select(parent.id)}
             onPointerEnter={() => hover(parent.id)} onPointerLeave={() => hover(null)}
             onFocus={() => hover(parent.id)} onBlur={() => hover(null)}>
             <span>Parent gap</span><span>{defaults[parent.id].name} · {spacing[parent.id].gap} px</span>
-            <ArrowForward aria-hidden />
-          </button>
+            <ArrowForwardIcon aria-hidden />
+          </Button></div>
         )}
       </section>
     </aside>
