@@ -450,7 +450,9 @@ function RadioCardIndicator() {
       <span
         data-slot="radio-card-control"
         className={cn(
-          "flex size-[var(--bh-space-3xl-16)] items-center justify-center rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-raised)] shadow-[var(--elevation-radio-control)] transition-[background-color,box-shadow,outline-color]",
+          "flex size-[var(--bh-space-3xl-16)] items-center justify-center rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-raised)] shadow-[var(--elevation-radio-control)] transition-[background-color,box-shadow,outline-color] duration-[var(--bh-duration-press)]",
+          // The dot closes in when it is chosen and leaves faster.
+          "group-has-[>input:checked]/radio-card:duration-[var(--bh-duration-default)] group-has-[>input:checked]/radio-card:ease-[var(--bh-easing-emphasized)] group-data-[state=active]/radio-card:duration-[var(--bh-duration-default)] group-data-[state=active]/radio-card:ease-[var(--bh-easing-emphasized)]",
           // 1px circle as an inset outline (snapped to whole device pixels); the dot stays a box-shadow ring.
           "outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-radio-control-border,var(--bh-border-input))]",
           "[--bh-radio-control-border:var(--bh-border-input)] [--bh-radio-control-fill:transparent] [--bh-radio-control-fill-width:0px]",

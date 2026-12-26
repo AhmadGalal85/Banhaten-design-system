@@ -23,8 +23,11 @@ const radioRoot = cva(
  * concentric at every scale. The disabled dot works the same way in reverse.
  */
 const radioControl = cva([
-  "pointer-events-none flex size-[var(--bh-space-3xl-16)] items-center justify-center rounded-[var(--bh-radius-full)]",
-  "bg-[var(--bh-bg-default)] shadow-[var(--elevation-radio-control)] transition-[background-color,box-shadow,outline-color]",
+  "pointer-events-none relative flex size-[var(--bh-space-3xl-16)] items-center justify-center rounded-[var(--bh-radius-full)]",
+  "bg-[var(--bh-bg-default)] shadow-[var(--elevation-radio-control)] transition-[background-color,box-shadow,outline-color] duration-[var(--bh-duration-press)]",
+  // The dot closes in when it is chosen and leaves faster. Keyboard focus is its own layer, so it appears at once.
+  "peer-checked:duration-[var(--bh-duration-default)] peer-checked:ease-[var(--bh-easing-emphasized)] peer-focus-visible:transition-[background-color,box-shadow]",
+  "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:content-['']",
   // The 1px line is an inset outline, not an inset box-shadow: browsers snap outlines to whole device pixels,
   // so the circle is one even pixel all round at 125–175% screen scaling. The dot stays a box-shadow ring.
   "outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-radio-control-border,var(--bh-border-input))]",
@@ -34,11 +37,11 @@ const radioControl = cva([
   // The fill ring is listed last so the component edge shadows paint over it,
   // as they painted over the old solid brand background.
   "[--elevation-radio-control:var(--elevation-component-default),inset_0px_0px_0px_var(--bh-radio-control-fill-width)_var(--bh-radio-control-fill)]",
-  "[--elevation-radio-focus:0px_0px_0px_var(--bh-focus-ring-width)_color-mix(in_srgb,var(--bh-border-focus)_40%,transparent),var(--elevation-component-default),inset_0px_0px_0px_var(--bh-radio-control-fill-width)_var(--bh-radio-control-fill)]",
+  "[--elevation-radio-focus:0px_0px_0px_var(--bh-focus-ring-width)_color-mix(in_srgb,var(--bh-border-focus)_40%,transparent)]",
   "group-data-[invalid=true]/radio:[--bh-radio-control-border:var(--bh-border-danger-strong)]",
   "peer-checked:[--bh-radio-control-border:transparent] peer-checked:[--bh-radio-control-fill:var(--bh-interactive-radiobutton-default)] peer-checked:[--bh-radio-control-fill-width:calc((var(--bh-space-3xl-16)_-_var(--bh-space-sm-6))/2)]",
   "peer-checked:peer-enabled:peer-hover:[--bh-radio-control-fill:var(--bh-interactive-radiobutton-hover)] group-hover/radio-field:peer-checked:peer-enabled:[--bh-radio-control-fill:var(--bh-interactive-radiobutton-hover)]",
-  "peer-focus-visible:outline-[color:var(--bh-border-brand-strong)] peer-focus-visible:shadow-[var(--elevation-radio-focus)]",
+  "peer-focus-visible:outline-[color:var(--bh-border-brand-strong)] peer-focus-visible:after:shadow-[var(--elevation-radio-focus)]",
   "peer-disabled:bg-[var(--bh-bg-disabled)] peer-disabled:outline-[color:var(--bh-border-disabled)] peer-disabled:shadow-[inset_0px_0px_0px_var(--bh-radio-control-fill-width)_var(--bh-bg-disabled)]",
   "peer-checked:peer-disabled:bg-[var(--bh-content-disabled)]",
 ])
