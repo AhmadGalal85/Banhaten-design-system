@@ -168,7 +168,7 @@ const NavigationMenuTrigger = React.forwardRef<
       {children}
       <KeyboardArrowDownIcon
         aria-hidden="true"
-        className="size-[var(--bh-space-3xl-16)] transition-transform group-data-[state=open]/navigation-menu-trigger:rotate-180 motion-reduce:transition-none"
+        className="size-[var(--bh-space-3xl-16)] transition-transform duration-[var(--bh-duration-moderate)] ease-[var(--bh-easing-emphasized)] group-data-[state=open]/navigation-menu-trigger:rotate-180 motion-reduce:transition-none"
       />
     </NavigationMenuPrimitive.Trigger>
   )
@@ -187,7 +187,7 @@ const NavigationMenuContent = React.forwardRef<
         // draws the surface; the content repeats its background so text sits
         // on an opaque fill inside the clipped viewport. It sizes to its rows,
         // from Menu's 224px up to 384px, where longer text wraps.
-        "start-0 top-0 flex w-full flex-col gap-[var(--bh-menu-gap)] bg-[var(--bh-menu-bg)] p-[var(--bh-menu-padding-y)] text-start text-[var(--bh-content-default)] md:absolute md:w-max md:min-w-[var(--bh-menu-width)] md:max-w-[var(--bh-menu-item-multiline-width)]",
+        "bh-page-motion start-0 top-0 flex w-full flex-col gap-[var(--bh-menu-gap)] bg-[var(--bh-menu-bg)] p-[var(--bh-menu-padding-y)] text-start text-[var(--bh-content-default)] md:absolute md:w-max md:min-w-[var(--bh-menu-width)] md:max-w-[var(--bh-menu-item-multiline-width)]",
         className
       )}
       {...props}
@@ -284,7 +284,7 @@ function useViewportPlacement(
 }
 
 const viewportClassName =
-  "relative h-[var(--radix-navigation-menu-viewport-height)] w-full max-w-full overflow-hidden rounded-[var(--bh-menu-radius)] bg-[var(--bh-menu-bg)] text-[var(--bh-content-default)] transition-[width,height] duration-[var(--bh-duration-default)] ease-[var(--bh-easing-out)] motion-reduce:transition-none md:w-[var(--radix-navigation-menu-viewport-width)]"
+  "relative h-[var(--radix-navigation-menu-viewport-height)] w-full max-w-full overflow-hidden rounded-[var(--bh-menu-radius)] bg-[var(--bh-menu-bg)] text-[var(--bh-content-default)] transition-[width,height] duration-[var(--bh-duration-moderate)] ease-[var(--bh-easing-emphasized)] motion-reduce:transition-none md:w-[var(--radix-navigation-menu-viewport-width)]"
 
 const NavigationMenuViewport = React.forwardRef<
   React.ElementRef<typeof NavigationMenuPrimitive.Viewport>,
@@ -337,7 +337,7 @@ const NavigationMenuViewport = React.forwardRef<
       <NavigationMenuPrimitive.Viewport
         data-slot="navigation-menu-viewport"
         ref={viewportRef}
-        className={cn(viewportClassName, "bh-popup-motion", className)}
+        className={cn(viewportClassName, "bh-popup-motion origin-top-left rtl:origin-top-right", className)}
         {...props}
       />
       {/* The shadow sits on its own layer above the clipped viewport, so the
@@ -345,7 +345,7 @@ const NavigationMenuViewport = React.forwardRef<
       <span
         aria-hidden="true"
         data-state={menu.open ? "open" : "closed"}
-        className="bh-popup-motion pointer-events-none absolute inset-x-0 top-[var(--bh-space-xs-4)] bottom-0 rounded-[var(--bh-menu-radius)] shadow-[var(--elevation-menu-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-menu-ring)]"
+        className="bh-popup-motion origin-top-left rtl:origin-top-right pointer-events-none absolute inset-x-0 top-[var(--bh-space-xs-4)] bottom-0 rounded-[var(--bh-menu-radius)] shadow-[var(--elevation-menu-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-menu-ring)]"
       />
     </div>,
     portalNode

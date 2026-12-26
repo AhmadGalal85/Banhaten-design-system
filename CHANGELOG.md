@@ -24,6 +24,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - **Checkbox**: the check mark draws in, and unchecking is quicker.
 - **Toggle**: the handle goes just past the end when it turns on, then settles.
 - **Date Picker**: a new month slides in from the side you moved to, the chevron in the title turns when the month list opens, and days highlight without a fade.
+- **Navigation Menu**: moving between menus slides the panel content toward the menu you moved to.
 
 ### Fixed
 
