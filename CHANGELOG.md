@@ -34,6 +34,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - **Tooltip**: opens in 150ms and closes in 80ms. Moving along a row of triggers shows the next one at once.
 - **Sidebar**: tree items use one chevron that turns, instead of swapping two icons.
 - **Scroll Area**: the scrollbar fades in and out.
+- **Slider**: `Scrubber` has a new feel. Pressing grabs the handle without moving the value, and the drag moves it by the distance you drag; a click still goes to the pointer. The fill glides to each step in 200ms and grows 2px while pressed. The handle now shows at rest, just inside the end of the fill, and fades behind the label and value instead of splitting in two. Ticks ahead of the fill always show, and passed ticks show while pressed. Pulling past an end lengthens the whole bar by up to 12px, and the value moves with it (was 8px, and only the background). The side padding is 16px (was 10px).
 - **Slider**: `Slider` and `SteppedSlider` glide on clicks, arrow keys and wide steps, and stretch when pulled past an end. New tokens: `--bh-slider-glide-duration` and `--bh-slider-glide-easing`.
 
 ### Fixed
@@ -51,6 +52,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 ### Removed
 
 - The icon pack explorer on the playground's Icons page, which compared outside icon packs. The page now shows only Banhaten icons.
+- **Slider**: the `--bh-scrubber-handle-dodge-opacity`, `--bh-scrubber-handle-height-hover`, `--bh-scrubber-handle-height-active` and `--bh-scrubber-handle-width-active` tokens. The handle is 3×14px in every state; set `--bh-scrubber-handle-height` and `--bh-scrubber-handle-width` to change it.
 
 ## 0.15.1 - 2026-12-22
 

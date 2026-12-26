@@ -1,5 +1,6 @@
+import * as React from "react"
 import { fireEvent, render, screen } from "@testing-library/react"
-import { describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { Scrubber, SteppedSlider } from "@/components/ui/slider"
 
@@ -184,14 +185,14 @@ describe("Scrubber", () => {
     )
     const positions = () =>
       [...container.querySelectorAll<HTMLElement>('[data-slot="scrubber-tick"]')].map(
-        (tick) => tick.style.insetInlineStart
+        (tick) => Number(/\* ([\d.]+)/.exec(tick.style.insetInlineStart)?.[1])
       )
 
-    expect(positions()).toEqual(["25%", "50%", "75%"])
+    expect(positions()).toEqual([0.25, 0.5, 0.75])
 
     rerender(<Scrubber defaultValue={2} label="Rating" max={100} />)
     expect(positions()).toHaveLength(9)
-    expect(positions()[0]).toBe("10%")
+    expect(positions()[0]).toBe(0.1)
 
     rerender(<Scrubber defaultValue={2} label="Rating" max={100} showTicks={false} />)
     expect(container.querySelector('[data-slot="scrubber-ticks"]')).toBeNull()
@@ -254,5 +255,134 @@ describe("Scrubber", () => {
 
     expect(root).toHaveAttribute("data-size", "sm")
     expect(root).toHaveAttribute("data-tone", "brand")
+  })
+})
+
+describe("Scrubber dragging", () => {
+  // jsdom has no layout: a 230px bar with a 30px minimum fill leaves 200px of travel,
+  // and the handle sits 20px in at the minimum.
+  const geometry = {
+    "--bh-scrubber-fill-min": "30px",
+    "--bh-scrubber-handle-gap": "8px",
+    "--bh-scrubber-handle-width": "4px",
+  } as React.CSSProperties
+  const pointer = (type: string, node: Element, clientX: number) =>
+    fireEvent(node, new MouseEvent(type, { bubbles: true, button: 0, cancelable: true, clientX }))
+  const setup = (props: Partial<React.ComponentProps<typeof Scrubber>> = {}) => {
+    const onValueChange = vi.fn()
+    const onValueCommit = vi.fn()
+    const { container } = render(
+      <Scrubber
+        defaultValue={50}
+        onValueChange={onValueChange}
+        onValueCommit={onValueCommit}
+        step={10}
+        style={geometry}
+        {...props}
+      />
+    )
+    return {
+      onValueChange,
+      onValueCommit,
+      root: container.querySelector('[data-slot="scrubber"]') as HTMLElement,
+    }
+  }
+
+  beforeEach(() => {
+    vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(230)
+    HTMLElement.prototype.setPointerCapture = vi.fn()
+  })
+  afterEach(() => {
+    vi.restoreAllMocks()
+    Reflect.deleteProperty(HTMLElement.prototype, "setPointerCapture")
+  })
+
+  it("keeps the value on press and moves it by the distance dragged", () => {
+    const { onValueChange, onValueCommit, root } = setup()
+
+    pointer("pointerdown", root, 10)
+    expect(root).toHaveAttribute("data-pressed")
+    expect(onValueChange).not.toHaveBeenCalled()
+
+    pointer("pointermove", root, 18)
+    expect(onValueChange).not.toHaveBeenCalled()
+    pointer("pointermove", root, 22)
+    expect(onValueChange).toHaveBeenLastCalledWith(60)
+    pointer("pointermove", root, 50)
+    expect(onValueChange).toHaveBeenLastCalledWith(70)
+    expect(onValueCommit).not.toHaveBeenCalled()
+
+    pointer("pointerup", root, 50)
+    expect(onValueCommit).toHaveBeenCalledExactlyOnceWith(70)
+    expect(root).not.toHaveAttribute("data-pressed")
+  })
+
+  it("moves to the pointer on a click", () => {
+    const { onValueCommit, root } = setup()
+
+    pointer("pointerdown", root, 180)
+    pointer("pointerup", root, 180)
+
+    expect(onValueCommit).toHaveBeenCalledExactlyOnceWith(80)
+  })
+
+  it("stretches past an end and settles on release", () => {
+    const { onValueChange, root } = setup()
+
+    pointer("pointerdown", root, 100)
+    pointer("pointermove", root, 236)
+    expect(onValueChange).toHaveBeenLastCalledWith(100)
+    expect(root).toHaveAttribute("data-stretch")
+    // 36px past the end gives half of the 12px maximum.
+    expect(root.style.getPropertyValue("--bh-slider-stretch-end")).toBe("6px")
+    expect(root.style.getPropertyValue("--bh-slider-stretch-start")).toBe("0px")
+
+    pointer("pointerup", root, 236)
+    expect(root).not.toHaveAttribute("data-stretch")
+    expect(root.style.getPropertyValue("--bh-slider-stretch-end")).toBe("0px")
+  })
+
+  it("gives up keyboard focus styles when a drag starts", () => {
+    const { root } = setup()
+    const thumb = screen.getByRole("slider")
+    thumb.focus()
+    const matches = vi.spyOn(thumb, "matches").mockImplementation((selector) => selector === ":focus-visible")
+    const blur = vi.spyOn(thumb, "blur")
+
+    pointer("pointerdown", root, 100)
+
+    expect(blur).toHaveBeenCalledOnce()
+    expect(thumb).toHaveFocus()
+    matches.mockRestore()
+  })
+
+  it("raises the value when dragged left in RTL", () => {
+    const { onValueChange, root } = setup({ dir: "rtl" })
+
+    pointer("pointerdown", root, 100)
+    pointer("pointermove", root, 60)
+
+    expect(onValueChange).toHaveBeenLastCalledWith(70)
+  })
+
+  it("glides between wide steps but tracks the pointer on fine ones", () => {
+    const wide = setup()
+    pointer("pointerdown", wide.root, 100)
+    pointer("pointermove", wide.root, 140)
+    expect(wide.root).toHaveAttribute("data-glide")
+
+    const fine = setup({ step: 1 })
+    pointer("pointerdown", fine.root, 100)
+    pointer("pointermove", fine.root, 140)
+    expect(fine.root).not.toHaveAttribute("data-glide")
+    pointer("pointerup", fine.root, 140)
+    expect(fine.root).toHaveAttribute("data-glide")
+  })
+
+  it("marks the ticks behind the fill", () => {
+    const { root } = setup()
+
+    expect(root.querySelectorAll('[data-slot="scrubber-tick"][data-passed]')).toHaveLength(5)
+    expect(root.querySelectorAll('[data-slot="scrubber-tick"]:not([data-passed])')).toHaveLength(4)
   })
 })

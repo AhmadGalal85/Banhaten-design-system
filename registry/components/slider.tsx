@@ -694,18 +694,17 @@ function clampStep(step: number, steps: number) {
 
 const scrubberVariants = cva(
   [
-    "group/scrubber relative flex w-[var(--bh-scrubber-width)] max-w-full touch-none select-none items-center text-[var(--bh-scrubber-content)] outline-none",
+    "group/scrubber relative flex w-[var(--bh-scrubber-width)] max-w-full cursor-ew-resize touch-none select-none items-center text-[var(--bh-scrubber-content)] outline-none",
     "hover:text-[var(--bh-scrubber-content-hover)] data-[pressed]:text-[var(--bh-scrubber-content-hover)]",
     "has-[[data-slot=scrubber-thumb]:focus-visible]:shadow-[var(--elevation-component-focus-ring)] has-[[data-slot=scrubber-thumb]:focus-visible]:text-[var(--bh-scrubber-content-hover)]",
     "data-[disabled]:pointer-events-none data-[disabled]:opacity-[var(--bh-scrubber-disabled-opacity)]",
-    // Clicks and keyboard steps glide the fill and handle; dragging follows the pointer exactly.
-    "data-[animate]:[&>span:has(>[data-slot=scrubber-thumb])]:transition-[left,right] data-[animate]:[&>span:has(>[data-slot=scrubber-thumb])]:duration-[var(--bh-scrubber-glide-duration)] data-[animate]:[&>span:has(>[data-slot=scrubber-thumb])]:ease-[var(--bh-scrubber-glide-easing)] motion-reduce:[&>span:has(>[data-slot=scrubber-thumb])]:transition-none",
+    "transition-[color] duration-[var(--bh-scrubber-glide-duration)] ease-[var(--bh-scrubber-glide-easing)] motion-reduce:transition-none",
   ],
   {
     variants: {
       size: {
-        sm: "h-[var(--bh-scrubber-height-sm)] rounded-[var(--bh-scrubber-radius-sm)]",
-        md: "h-[var(--bh-scrubber-height-md)] rounded-[var(--bh-scrubber-radius-md)]",
+        sm: "h-[var(--bh-scrubber-height-sm)] rounded-[var(--bh-scrubber-radius-sm)] [--bh-scrubber-radius-current:var(--bh-scrubber-radius-sm)]",
+        md: "h-[var(--bh-scrubber-height-md)] rounded-[var(--bh-scrubber-radius-md)] [--bh-scrubber-radius-current:var(--bh-scrubber-radius-md)]",
       },
       tone: {
         neutral: [
@@ -719,7 +718,7 @@ const scrubberVariants = cva(
           "[--bh-scrubber-indicator-current:var(--bh-scrubber-brand-indicator-bg)]",
           "[--bh-scrubber-indicator-hover-current:var(--bh-scrubber-brand-indicator-bg-hover)]",
           "[--bh-scrubber-handle-current:var(--bh-scrubber-brand-handle-bg)]",
-          "[--bh-scrubber-handle-hover-current:var(--bh-scrubber-brand-handle-bg)]",
+          "[--bh-scrubber-handle-hover-current:var(--bh-scrubber-brand-handle-bg-hover)]",
           "[--bh-scrubber-handle-active-current:var(--bh-scrubber-brand-handle-bg-active)]",
         ],
       },
@@ -731,16 +730,62 @@ const scrubberVariants = cva(
   }
 )
 
-/** Pointer travel (px) before a press counts as a drag rather than a click. */
-const SCRUBBER_CLICK_THRESHOLD = 3
-/** How far past an end the pointer goes before the bar starts to stretch. */
-const SCRUBBER_STRETCH_DEAD_ZONE = 32
-const SCRUBBER_STRETCH_RANGE = 200
-const SCRUBBER_STRETCH_MAX = 8
-/** Start opening the handle just before it touches the text. */
-const SCRUBBER_TEXT_BUFFER = 4
+/** Behind the label or value the handle fades to this, over this distance (px). */
+const SCRUBBER_HANDLE_FADE = 0.15
+const SCRUBBER_HANDLE_FADE_RANGE = 20
+/** Ticks are gone this close (px) to the text, and full strength this much farther out. */
+const SCRUBBER_TICK_CLEARANCE = 4
+const SCRUBBER_TICK_FADE_RANGE = 24
 /** Hover time on the value before it can be clicked to type. */
 const SCRUBBER_EDIT_DELAY = 800
+
+/** Fill width at a fraction. It never gets too short to hold the handle. */
+const scrubberFill = (fraction: number) =>
+  `var(--bh-scrubber-fill-min) + (100% - var(--bh-scrubber-fill-min)) * ${Number(fraction.toFixed(5))}`
+/** Start edge of the handle at a fraction, just inside the end of the fill. */
+const scrubberHandleStart = (fraction: number) =>
+  `${scrubberFill(fraction)} - var(--bh-scrubber-handle-gap) - var(--bh-scrubber-handle-width)`
+
+type ScrubberLayout = {
+  /** Center of the handle at the minimum, from the start edge. */
+  origin: number
+  /** Start and end of the label and the value, from the start edge. */
+  text: [start: number, end: number][]
+  /** Distance the handle covers from the minimum to the maximum. */
+  travel: number
+}
+
+function measureScrubber(
+  root: HTMLElement,
+  texts: (HTMLElement | null)[],
+  direction: Direction
+): ScrubberLayout {
+  const styles = getComputedStyle(root)
+  const px = (name: string) => Number.parseFloat(styles.getPropertyValue(name)) || 0
+  const width = root.offsetWidth
+  const fillMin = px("--bh-scrubber-fill-min")
+
+  return {
+    origin: fillMin - px("--bh-scrubber-handle-gap") - px("--bh-scrubber-handle-width") / 2,
+    text: texts.flatMap((node): [number, number][] => {
+      if (!node?.offsetWidth) return []
+      const start =
+        direction === "rtl" ? width - node.offsetLeft - node.offsetWidth : node.offsetLeft
+      return [[start, start + node.offsetWidth]]
+    }),
+    travel: Math.max(0, width - fillMin),
+  }
+}
+
+/** Distance from the handle's place at a fraction to the nearest text; 0 behind it. */
+function distanceToText(layout: ScrubberLayout | null, fraction: number) {
+  if (!layout) return Number.POSITIVE_INFINITY
+  const at = layout.origin + layout.travel * fraction
+  return Math.min(
+    ...layout.text.map(([start, end]) => Math.max(0, start - at, at - end)),
+    Number.POSITIVE_INFINITY
+  )
+}
 
 type ScrubberProps = Omit<
   React.ComponentPropsWithoutRef<typeof SliderPrimitive.Root>,
@@ -770,14 +815,14 @@ type ScrubberProps = Omit<
     onValueChange?: (value: number) => void
     onValueCommit?: (value: number) => void
     /**
-     * Shows the handle while the bar is hovered, focused, or dragged. It stays
-     * hidden at rest and splits above and below the label or value.
+     * Shows the handle just inside the end of the fill. It gets stronger on
+     * hover and press, and fades behind the label or value.
      */
     showHandle?: boolean
     /**
-     * Shows tick marks while the bar is hovered, focused, or dragged: one per
-     * step when there are 10 steps or fewer, otherwise one every 10%. A click
-     * snaps to the nearest one. Defaults to true.
+     * Shows tick marks ahead of the fill, and behind it too while the bar is
+     * pressed or focused: one per step when there are 10 steps or fewer,
+     * otherwise one every 10%. A click snaps to the nearest one. Defaults to true.
      */
     showTicks?: boolean
     showValue?: boolean
@@ -799,10 +844,10 @@ function Scrubber({
   label,
   max = 100,
   min = 0,
+  onLostPointerCapture,
   onPointerDown,
   onPointerMove,
   onPointerUp,
-  onPointerCancel,
   onValueChange,
   onValueCommit,
   showHandle = true,
@@ -810,6 +855,7 @@ function Scrubber({
   showValue = true,
   size,
   step = 1,
+  style,
   tone,
   value,
   valueInputLabel,
@@ -820,7 +866,15 @@ function Scrubber({
   const valueRef = React.useRef<HTMLSpanElement>(null)
   const thumbRef = React.useRef<HTMLSpanElement>(null)
   const inputRef = React.useRef<HTMLInputElement>(null)
-  const gestureRef = React.useRef<{ x: number; y: number; dragged: boolean } | null>(null)
+  const gestureRef = React.useRef<{
+    dragged: boolean
+    /** Where the value sat, from 0 to 1, when the bar was pressed. */
+    fraction: number
+    layout: ScrubberLayout
+    startValue: number
+    value: number
+    x: number
+  } | null>(null)
   const direction = useResolvedDirection(dir, rootRef)
   const play = useInteractionSound()
   const [currentValue, setCurrentValue] = useControllableState({
@@ -831,17 +885,17 @@ function Scrubber({
     },
     value,
   })
+  const [layout, setLayout] = React.useState<ScrubberLayout | null>(null)
   const [pressed, setPressed] = React.useState(false)
-  const [dragging, setDragging] = React.useState(false)
-  const [stretch, setStretch] = React.useState(0)
-  const [dodge, setDodge] = React.useState(false)
+  const [tracking, setTracking] = React.useState(false)
+  const { pull, stretchProps } = useSliderStretch(style)
   const [valueHovered, setValueHovered] = React.useState(false)
   const [valueEditable, setValueEditable] = React.useState(false)
   const [editing, setEditing] = React.useState(false)
   const [draft, setDraft] = React.useState("")
 
   const span = max - min
-  const fraction = span > 0 ? (currentValue - min) / span : 0
+  const fraction = span > 0 ? Math.min(1, Math.max(0, (currentValue - min) / span)) : 0
   const stepCount = step > 0 && span > 0 ? Math.round(span / step) : 0
   const ticks = React.useMemo(() => {
     if (!showTicks || stepCount < 2) return []
@@ -850,6 +904,10 @@ function Scrubber({
     }
     return Array.from({ length: 9 }, (_, index) => (index + 1) / 10)
   }, [showTicks, span, step, stepCount])
+  const handleFade =
+    SCRUBBER_HANDLE_FADE +
+    (1 - SCRUBBER_HANDLE_FADE) *
+      Math.min(1, distanceToText(layout, fraction) / SCRUBBER_HANDLE_FADE_RANGE)
   const decimals = decimalsForStep(step)
   const canEdit = editableValue && showValue && !disabled
 
@@ -862,47 +920,20 @@ function Scrubber({
   const inputName =
     valueInputLabel ?? (accessibleName ? `${accessibleName} value` : undefined)
 
-  // Compare the actual boxes so the handle rejoins in the outer padding too.
-  const measureOverlap = React.useCallback(() => {
-    const handle = thumbRef.current?.getBoundingClientRect()
-    if (!handle?.width) return
-    const overlaps = (node: HTMLElement | null) => {
-      const text = node?.getBoundingClientRect()
-      if (!text?.width) return false
-      return handle.right + SCRUBBER_TEXT_BUFFER > text.left &&
-        handle.left - SCRUBBER_TEXT_BUFFER < text.right
-    }
-    setDodge(overlaps(labelRef.current) || overlaps(inputRef.current ?? valueRef.current))
-  }, [])
-
+  // The handle and ticks fade near the text, so follow the size of the bar and its text.
   React.useLayoutEffect(() => {
-    if (showHandle && !disabled) measureOverlap()
-  }, [direction, disabled, dragging, editing, fraction, measureOverlap, showHandle, showValue])
-
-  React.useLayoutEffect(() => {
-    const wrapper = thumbRef.current?.parentElement
-    if (!showHandle || disabled || !wrapper) return
-    // Radix positions the wrapper after mount and glides it on keyboard
-    // steps and clicks. Follow its rendered position only while it moves.
-    let frame = 0
-    const followGlide = () => {
-      measureOverlap()
-      frame = wrapper.getAnimations().length ? requestAnimationFrame(followGlide) : 0
+    const root = rootRef.current
+    if (!root) return
+    const measure = () =>
+      setLayout(measureScrubber(root, [labelRef.current, valueRef.current], direction))
+    measure()
+    if (typeof ResizeObserver === "undefined") return
+    const observer = new ResizeObserver(measure)
+    for (const node of [root, labelRef.current, valueRef.current]) {
+      if (node) observer.observe(node)
     }
-    const onTransition = (event: TransitionEvent) => {
-      if (event.target === wrapper && !frame) followGlide()
-    }
-    wrapper.addEventListener("transitionrun", onTransition)
-    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measureOverlap) : null
-    for (const node of [rootRef.current, labelRef.current, valueRef.current, inputRef.current, thumbRef.current]) {
-      if (node) observer?.observe(node)
-    }
-    return () => {
-      wrapper.removeEventListener("transitionrun", onTransition)
-      if (frame) cancelAnimationFrame(frame)
-      observer?.disconnect()
-    }
-  }, [disabled, editing, measureOverlap, showHandle, showValue])
+    return () => observer.disconnect()
+  }, [direction, showValue, size])
 
   React.useEffect(() => {
     if (!valueHovered || editing || !canEdit) {
@@ -941,29 +972,17 @@ function Scrubber({
     requestAnimationFrame(() => thumbRef.current?.focus({ preventScroll: true }))
   }
 
-  const stretchFor = (clientX: number) => {
-    const rect = rootRef.current?.getBoundingClientRect()
-    if (!rect) return 0
-    const past = clientX < rect.left ? rect.left - clientX : clientX > rect.right ? clientX - rect.right : 0
-    if (!past) return 0
-    const overflow = Math.max(0, past - SCRUBBER_STRETCH_DEAD_ZONE)
-    const amount = SCRUBBER_STRETCH_MAX * Math.sqrt(Math.min(overflow / SCRUBBER_STRETCH_RANGE, 1))
-    return clientX < rect.left ? -amount : amount
-  }
-
   const endGesture = () => {
     gestureRef.current = null
     setPressed(false)
-    setDragging(false)
-    setStretch(0)
+    setTracking(false)
+    pull(0)
   }
 
   return (
     <SliderPrimitive.Root
       ref={rootRef}
-      data-animate={dragging ? undefined : ""}
-      data-dodge={dodge ? "" : undefined}
-      data-dragging={dragging ? "" : undefined}
+      data-glide={tracking ? undefined : ""}
       data-pressed={pressed ? "" : undefined}
       data-size={size ?? "md"}
       data-slot="scrubber"
@@ -972,135 +991,86 @@ function Scrubber({
       disabled={disabled}
       max={max}
       min={min}
+      // Radix jumps the value to the pointer on press. Here a press only grabs the
+      // handle and the drag moves it by the pointer's travel, so preventing the
+      // default keeps Radix to the keyboard, focus and form value.
       onPointerDown={(event) => {
         onPointerDown?.(event)
-        if (event.defaultPrevented || event.button !== 0) return
-        gestureRef.current = { x: event.clientX, y: event.clientY, dragged: false }
+        if (event.defaultPrevented) return
+        event.preventDefault()
+        if (disabled || event.button !== 0) return
+        event.currentTarget.setPointerCapture(event.pointerId)
+        focusForDrag(thumbRef.current)
+        gestureRef.current = {
+          dragged: false,
+          fraction,
+          layout: measureScrubber(
+            event.currentTarget,
+            [labelRef.current, valueRef.current],
+            direction
+          ),
+          startValue: currentValue,
+          value: currentValue,
+          x: event.clientX,
+        }
         setPressed(true)
       }}
       onPointerMove={(event) => {
         onPointerMove?.(event)
+        if (event.defaultPrevented) return
+        event.preventDefault()
         const gesture = gestureRef.current
         if (!gesture) return
-        if (
-          !gesture.dragged &&
-          Math.hypot(event.clientX - gesture.x, event.clientY - gesture.y) > SCRUBBER_CLICK_THRESHOLD
-        ) {
+        const { travel } = gesture.layout
+        const moved = event.clientX - gesture.x
+        if (!gesture.dragged && Math.abs(moved) > SLIDER_CLICK_THRESHOLD) {
           gesture.dragged = true
-          setDragging(true)
+          setTracking(travel / Math.max(1, stepCount) < SLIDER_GLIDE_MIN_STEP)
         }
-        if (gesture.dragged) setStretch(stretchFor(event.clientX))
+        if (!gesture.dragged || !travel) return
+        const sign = direction === "rtl" ? -1 : 1
+        const target = gesture.fraction + (moved * sign) / travel
+        const reached = Math.min(1, Math.max(0, target))
+        const next = roundToStep(min + reached * span, step, min, max)
+        if (next !== gesture.value) {
+          gesture.value = next
+          setCurrentValue(next)
+        }
+        pull((target - reached) * travel * sign)
       }}
       onPointerUp={(event) => {
         onPointerUp?.(event)
-        // Radix commits after this handler, so the gesture is read there first.
-        requestAnimationFrame(endGesture)
-      }}
-      onPointerCancel={(event) => {
-        onPointerCancel?.(event)
+        if (event.defaultPrevented) return
+        event.preventDefault()
+        const gesture = gestureRef.current
+        if (!gesture) return
+        const { origin, travel } = gesture.layout
+        if (!gesture.dragged && travel) {
+          // A click moves to the pointer: to the nearest step, or the nearest 10%
+          // on a bar with too many steps to tell apart.
+          const rect = event.currentTarget.getBoundingClientRect()
+          const at = direction === "rtl" ? rect.right - event.clientX : event.clientX - rect.left
+          const clicked = Math.min(1, Math.max(0, (at - origin) / travel))
+          const snapped = stepCount > 10 ? Math.round(clicked * 10) / 10 : clicked
+          gesture.value = roundToStep(min + snapped * span, step, min, max)
+          if (gesture.value !== gesture.startValue) setCurrentValue(gesture.value)
+        }
+        if (gesture.value !== gesture.startValue) onValueCommit?.(gesture.value)
         endGesture()
       }}
-      onValueChange={([next]) => setCurrentValue(next)}
-      onValueCommit={([next]) => {
-        const gesture = gestureRef.current
-        // A click (not a drag) on a fine-grained bar snaps to the nearest 10%.
-        if (gesture && !gesture.dragged && stepCount > 10 && span > 0) {
-          const snapped = roundToStep(min + Math.round(((next - min) / span) * 10) * (span / 10), step, min, max)
-          setCurrentValue(snapped)
-          onValueCommit?.(snapped)
-          return
-        }
-        onValueCommit?.(next)
+      onLostPointerCapture={(event) => {
+        onLostPointerCapture?.(event)
+        if (gestureRef.current) endGesture()
       }}
+      onValueChange={([next]) => setCurrentValue(next)}
+      onValueCommit={([next]) => onValueCommit?.(next)}
       step={step}
       value={[currentValue]}
       className={cn(scrubberVariants({ size, tone }), className)}
+      {...stretchProps}
       {...props}
     >
-      <SliderPrimitive.Track
-        data-slot="scrubber-track"
-        className="absolute inset-y-0 overflow-hidden rounded-[inherit] bg-[var(--bh-scrubber-bg)] transition-[left,right] duration-[var(--bh-scrubber-glide-duration)] ease-[var(--bh-scrubber-glide-easing)] group-data-[dragging]/scrubber:transition-none motion-reduce:transition-none"
-        style={{
-          left: stretch < 0 ? stretch : 0,
-          right: stretch > 0 ? -stretch : 0,
-        }}
-      >
-        <SliderPrimitive.Range
-          data-slot="scrubber-indicator"
-          className="absolute inset-y-0 bg-[var(--bh-scrubber-indicator-current)] group-hover/scrubber:bg-[var(--bh-scrubber-indicator-hover-current)] group-data-[pressed]/scrubber:bg-[var(--bh-scrubber-indicator-hover-current)] group-has-[[data-slot=scrubber-thumb]:focus-visible]/scrubber:bg-[var(--bh-scrubber-indicator-hover-current)] group-data-[animate]/scrubber:transition-[left,right,background-color] group-data-[animate]/scrubber:duration-[var(--bh-scrubber-glide-duration)] group-data-[animate]/scrubber:ease-[var(--bh-scrubber-glide-easing)] motion-reduce:transition-none"
-        />
-      </SliderPrimitive.Track>
-      {ticks.length ? (
-        <span
-          aria-hidden="true"
-          data-slot="scrubber-ticks"
-          className="pointer-events-none absolute inset-0 opacity-[var(--bh-opacity-0)] transition-opacity duration-[var(--bh-duration-default)] group-hover/scrubber:opacity-[var(--bh-opacity-100)] group-data-[pressed]/scrubber:opacity-[var(--bh-opacity-100)] group-has-[[data-slot=scrubber-thumb]:focus-visible]/scrubber:opacity-[var(--bh-opacity-100)] motion-reduce:transition-none"
-        >
-          {ticks.map((position) => (
-            <span
-              data-slot="scrubber-tick"
-              key={position}
-              className="absolute top-1/2 h-[var(--bh-scrubber-tick-height)] w-[var(--bh-scrubber-tick-width)] -translate-x-1/2 -translate-y-1/2 rounded-[var(--bh-radius-full)] bg-[var(--bh-scrubber-tick-bg)] rtl:translate-x-1/2"
-              style={{ insetInlineStart: `${position * 100}%` }}
-            />
-          ))}
-        </span>
-      ) : null}
-      <span
-        aria-hidden="true"
-        data-slot="scrubber-content"
-        className="pointer-events-none absolute inset-0 flex items-center justify-between gap-[var(--bh-space-md-8)] px-[var(--bh-scrubber-padding-x)] text-[length:var(--bh-text-body-sm-regular-font-size)] leading-[var(--bh-text-body-sm-regular-line-height)] font-[var(--bh-text-body-sm-regular-font-weight)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)]"
-      >
-        <span ref={labelRef} data-slot="scrubber-label" className="min-w-0 truncate">
-          {label}
-        </span>
-        {showValue ? (
-          <span
-            ref={valueRef}
-            data-editable={valueEditable ? "" : undefined}
-            data-slot="scrubber-value"
-            className="pointer-events-auto shrink-0 border-b border-transparent tabular-nums transition-[border-color] duration-[var(--bh-duration-fast)] data-[editable]:cursor-text data-[editable]:border-current motion-reduce:transition-none"
-            style={editing ? { visibility: "hidden" } : undefined}
-            onClick={(event) => {
-              if (!valueEditable) return
-              event.preventDefault()
-              event.stopPropagation()
-              startEditing()
-            }}
-            onPointerDown={(event) => {
-              if (valueEditable) event.stopPropagation()
-            }}
-            onPointerEnter={() => setValueHovered(true)}
-            onPointerLeave={() => setValueHovered(false)}
-          >
-            {formatValue(currentValue, min, max)}
-          </span>
-        ) : null}
-      </span>
-      {editing ? (
-        <input
-          ref={inputRef}
-          aria-label={inputName}
-          data-slot="scrubber-input"
-          inputMode="decimal"
-          type="text"
-          value={draft}
-          className="absolute inset-y-0 end-[var(--bh-scrubber-padding-x)] my-auto h-fit w-[6ch] border-0 border-b border-current bg-transparent p-0 text-end text-[length:var(--bh-text-body-sm-regular-font-size)] leading-[var(--bh-text-body-sm-regular-line-height)] text-[var(--bh-scrubber-content-hover)] tabular-nums outline-none"
-          onBlur={() => finishEditing(true)}
-          onChange={(event) => setDraft(event.target.value)}
-          onKeyDown={(event) => {
-            event.stopPropagation()
-            if (event.key === "Enter") {
-              event.preventDefault()
-              finishEditing(true)
-            } else if (event.key === "Escape") {
-              event.preventDefault()
-              finishEditing(false)
-            }
-          }}
-          onPointerDown={(event) => event.stopPropagation()}
-        />
-      ) : null}
+      {/* Keyboard and screen reader target. The handle above draws the position. */}
       <SliderPrimitive.Thumb
         ref={thumbRef}
         aria-label={accessibleName}
@@ -1115,24 +1085,121 @@ function Scrubber({
             startEditing()
           }
         }}
-        className={cn(
-          "relative block h-[var(--bh-scrubber-handle-height)] w-[var(--bh-scrubber-handle-width)] text-[var(--bh-scrubber-handle-current)] outline-none",
-          // Hidden at rest; shows on hover, focus, and press; solid while dragging.
-          "scale-x-25 opacity-[var(--bh-opacity-0)] transition-[height,width,color,opacity,scale] duration-[var(--bh-duration-default)] motion-reduce:transition-none",
-          "group-hover/scrubber:scale-x-100 group-hover/scrubber:opacity-[var(--bh-opacity-100)] group-hover/scrubber:h-[var(--bh-scrubber-handle-height-hover)] group-hover/scrubber:text-[var(--bh-scrubber-handle-hover-current)]",
-          "focus-visible:scale-x-100 focus-visible:opacity-[var(--bh-opacity-100)] focus-visible:h-[var(--bh-scrubber-handle-height-hover)] focus-visible:text-[var(--bh-scrubber-handle-hover-current)]",
-          "group-data-[pressed]/scrubber:scale-x-100 group-data-[pressed]/scrubber:opacity-[var(--bh-opacity-100)] group-data-[pressed]/scrubber:h-[var(--bh-scrubber-handle-height-active)] group-data-[pressed]/scrubber:w-[var(--bh-scrubber-handle-width-active)] group-data-[pressed]/scrubber:text-[var(--bh-scrubber-handle-active-current)]",
-          // Touch screens have no hover, so the handle stays visible there.
-          "pointer-coarse:scale-x-100 pointer-coarse:opacity-[var(--bh-opacity-100)]",
-          "data-[handle=hidden]:opacity-[var(--bh-opacity-0)] data-[handle=hidden]:group-hover/scrubber:opacity-[var(--bh-opacity-0)] data-[handle=hidden]:focus-visible:opacity-[var(--bh-opacity-0)] data-[handle=hidden]:group-data-[pressed]/scrubber:opacity-[var(--bh-opacity-0)] data-[handle=hidden]:pointer-coarse:opacity-[var(--bh-opacity-0)] data-[disabled]:opacity-[var(--bh-opacity-0)]",
-          // The rounded halves overlap at the center until text passes between them.
-          "*:pointer-events-none *:absolute *:inset-x-0 *:rounded-[var(--bh-radius-full)] *:bg-current *:transition-[height,top,bottom] *:duration-[calc(var(--bh-duration-fast)/2)] motion-reduce:*:transition-none",
-          dodge ? "*:h-[var(--bh-space-xs-4)]" : "*:h-[calc(50%+var(--bh-scrubber-handle-width))]"
-        )}
+        className="pointer-events-none block h-[var(--bh-scrubber-handle-height)] w-[var(--bh-scrubber-handle-width)] outline-none"
+      />
+      {/* The body holds everything drawn, so a pull lengthens it all together. */}
+      <span
+        data-slot="scrubber-body"
+        className="absolute inset-y-0 left-[calc(var(--bh-slider-stretch-start)*-1)] right-[calc(var(--bh-slider-stretch-end)*-1)] rounded-[inherit] transition-[left,right] duration-[var(--bh-scrubber-glide-duration)] ease-[var(--bh-scrubber-glide-easing)] group-data-[stretch]/scrubber:transition-none motion-reduce:inset-x-0! motion-reduce:transition-none"
       >
-        <span className={dodge ? "top-[calc(50%-var(--bh-space-xl-12))]" : "top-0"} />
-        <span className={dodge ? "bottom-[calc(50%-var(--bh-space-xl-12))]" : "bottom-0"} />
-      </SliderPrimitive.Thumb>
+        <SliderPrimitive.Track
+          data-slot="scrubber-track"
+          className="absolute inset-0 rounded-[inherit] bg-[var(--bh-scrubber-bg)] shadow-[0_0_0_var(--bh-border-width-strong)_transparent]"
+        >
+          {/* Pressing grows the fill past the bar by the same amount on every side. The
+              clear shadow widens what the browser repaints as its edges move. */}
+          <span
+            data-slot="scrubber-indicator"
+            className="absolute inset-y-[calc(var(--grow)*-1)] start-[calc(var(--grow)*-1)] w-[calc(var(--fill)+var(--grow)*2)] rounded-[calc(var(--bh-scrubber-radius-current)+var(--grow))] bg-[var(--bh-scrubber-indicator-current)] shadow-[0_0_0_var(--bh-border-width-strong)_transparent] [--grow:calc(var(--bh-scrubber-press-grow)*0)] transition-[top,bottom,left,right,border-radius,background-color] duration-[var(--bh-scrubber-glide-duration)] ease-[var(--bh-scrubber-glide-easing)] group-hover/scrubber:bg-[var(--bh-scrubber-indicator-hover-current)] group-data-[pressed]/scrubber:bg-[var(--bh-scrubber-indicator-hover-current)] group-data-[pressed]/scrubber:[--grow:var(--bh-scrubber-press-grow)] group-has-[[data-slot=scrubber-thumb]:focus-visible]/scrubber:bg-[var(--bh-scrubber-indicator-hover-current)] group-data-[glide]/scrubber:transition-[top,bottom,left,right,width,border-radius,background-color] motion-reduce:transition-none!"
+            style={{ "--fill": `calc(${scrubberFill(fraction)})` } as React.CSSProperties}
+          />
+        </SliderPrimitive.Track>
+        {ticks.length ? (
+          <span
+            aria-hidden="true"
+            data-slot="scrubber-ticks"
+            className="pointer-events-none absolute inset-0"
+          >
+            {ticks.map((position) => {
+              const clear = distanceToText(layout, position) - SCRUBBER_TICK_CLEARANCE
+              const fade = Math.min(1, Math.max(0, clear / SCRUBBER_TICK_FADE_RANGE))
+              return (
+                <span
+                  data-passed={position <= fraction ? "" : undefined}
+                  data-slot="scrubber-tick"
+                  key={position}
+                  className="absolute inset-y-0 flex w-[var(--bh-scrubber-handle-width)] items-center justify-center [--shown:1] data-[passed]:[--shown:0] group-data-[pressed]/scrubber:data-[passed]:[--shown:1] group-has-[[data-slot=scrubber-thumb]:focus-visible]/scrubber:data-[passed]:[--shown:1]"
+                  style={{ insetInlineStart: `calc(${scrubberHandleStart(position)})` }}
+                >
+                  {/* Fades by color: animating opacity would change how the text above is smoothed. */}
+                  <span
+                    className="block h-[var(--bh-scrubber-tick-height)] w-[var(--bh-scrubber-tick-width)] rounded-[var(--bh-radius-full)] bg-[color-mix(in_srgb,var(--bh-scrubber-tick-bg)_calc(var(--fade)*var(--shown)),transparent)] transition-[background-color] duration-[var(--bh-scrubber-glide-duration)] ease-[var(--bh-scrubber-glide-easing)] motion-reduce:transition-none"
+                    style={{ "--fade": `${(fade * 100).toFixed(1)}%` } as React.CSSProperties}
+                  />
+                </span>
+              )
+            })}
+          </span>
+        ) : null}
+        {showHandle ? (
+          <span
+            aria-hidden="true"
+            data-slot="scrubber-handle"
+            className="pointer-events-none absolute inset-y-0 my-auto h-[var(--bh-scrubber-handle-height)] w-[var(--bh-scrubber-handle-width)] rounded-[var(--bh-radius-full)] bg-[color-mix(in_srgb,var(--handle)_var(--fade),transparent)] [--handle:var(--bh-scrubber-handle-current)] transition-[background-color] duration-[var(--bh-scrubber-glide-duration)] ease-[var(--bh-scrubber-glide-easing)] group-hover/scrubber:[--handle:var(--bh-scrubber-handle-hover-current)] group-has-[[data-slot=scrubber-thumb]:focus-visible]/scrubber:[--handle:var(--bh-scrubber-handle-hover-current)] group-data-[pressed]/scrubber:[--handle:var(--bh-scrubber-handle-active-current)] group-data-[glide]/scrubber:transition-[inset-inline-start,background-color] motion-reduce:transition-none!"
+            style={
+              {
+                "--fade": `${(handleFade * 100).toFixed(1)}%`,
+                insetInlineStart: `calc(${scrubberHandleStart(fraction)})`,
+              } as React.CSSProperties
+            }
+          />
+        ) : null}
+        <span
+          aria-hidden="true"
+          data-slot="scrubber-content"
+          className="pointer-events-none absolute inset-0 flex items-center justify-between gap-[var(--bh-space-md-8)] px-[var(--bh-scrubber-padding-x)] text-[length:var(--bh-text-body-sm-regular-font-size)] leading-[var(--bh-text-body-sm-regular-line-height)] font-[var(--bh-text-body-sm-regular-font-weight)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)]"
+        >
+          <span ref={labelRef} data-slot="scrubber-label" className="min-w-0 truncate">
+            {label}
+          </span>
+          {showValue ? (
+            <span
+              ref={valueRef}
+              data-editable={valueEditable ? "" : undefined}
+              data-slot="scrubber-value"
+              className="pointer-events-auto shrink-0 border-b border-transparent tabular-nums transition-[border-color] duration-[var(--bh-duration-fast)] data-[editable]:cursor-text data-[editable]:border-current motion-reduce:transition-none"
+              style={editing ? { visibility: "hidden" } : undefined}
+              onClick={(event) => {
+                if (!valueEditable) return
+                event.preventDefault()
+                event.stopPropagation()
+                startEditing()
+              }}
+              onPointerDown={(event) => {
+                if (valueEditable) event.stopPropagation()
+              }}
+              onPointerEnter={() => setValueHovered(true)}
+              onPointerLeave={() => setValueHovered(false)}
+            >
+              {formatValue(currentValue, min, max)}
+            </span>
+          ) : null}
+        </span>
+        {editing ? (
+          <input
+            ref={inputRef}
+            aria-label={inputName}
+            data-slot="scrubber-input"
+            inputMode="decimal"
+            type="text"
+            value={draft}
+            className="absolute inset-y-0 end-[var(--bh-scrubber-padding-x)] my-auto h-fit w-[6ch] cursor-text border-0 border-b border-current bg-transparent p-0 text-end text-[length:var(--bh-text-body-sm-regular-font-size)] leading-[var(--bh-text-body-sm-regular-line-height)] text-[var(--bh-scrubber-content-hover)] tabular-nums outline-none"
+            onBlur={() => finishEditing(true)}
+            onChange={(event) => setDraft(event.target.value)}
+            onKeyDown={(event) => {
+              event.stopPropagation()
+              if (event.key === "Enter") {
+                event.preventDefault()
+                finishEditing(true)
+              } else if (event.key === "Escape") {
+                event.preventDefault()
+                finishEditing(false)
+              }
+            }}
+            onPointerDown={(event) => event.stopPropagation()}
+          />
+        ) : null}
+      </span>
     </SliderPrimitive.Root>
   )
 }

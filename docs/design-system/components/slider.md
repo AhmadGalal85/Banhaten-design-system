@@ -85,12 +85,14 @@ The fill runs from the start of the track to the far edge of the thumb, so the f
 
 ## Scrubber
 
-`Scrubber` adjusts one value in place, such as brightness or volume. The label and the value sit inside the bar, the fill grows from the start, and a thin handle marks the value. It works like the sliders in Josh Puckett's DialKit:
+`Scrubber` adjusts one value in place, such as brightness or volume. The label and the value sit inside the bar, the fill grows from the start, and a thin handle sits just inside the end of the fill:
 
-- The handle appears on hover, focus or press and stays visible on touch screens. As it crosses the label or value, it splits into two short marks above and below the text. The marks rejoin once the handle clears the text.
-- Ticks show while the bar is hovered, focused or pressed: one per step when there are 10 steps or fewer, otherwise one every 10%. A click (not a drag) on a bar with more than 10 steps snaps to the nearest 10%.
+- The handle is faint at rest and gets stronger on hover and press. It passes behind the label and value, fading as it gets close, so the text stays readable. The fill never gets shorter than the handle needs, so the handle shows at the minimum too.
+- Pressing grabs the handle where it is: the value does not move until you drag, and then it moves by the distance you drag. A click (not a drag) moves to the pointer, to the nearest step or, with more than 10 steps, the nearest 10%.
+- Ticks mark the values ahead of the fill: one per step when there are 10 steps or fewer, otherwise one every 10%. The ones already passed show while the bar is pressed or focused. Ticks fade near the text.
+- While pressed, the fill grows 2px past the bar on every side.
 - The value can be typed. Hover it until it underlines and click it, or press Enter on the focused bar. Enter or leaving the field commits the number, rounded to the step and kept in range; Escape cancels.
-- Clicks and arrow keys glide the fill to the new value, and dragging past an end stretches the bar by up to 8px. Both are off with reduced motion.
+- The fill glides to each new value in 200ms. When steps are narrower than 8px, a drag follows the pointer instead. Dragging past an end stretches the bar by up to 12px. Both are off with reduced motion.
 
 It replaces Progress Slider, which is deprecated.
 
@@ -108,12 +110,12 @@ It replaces Progress Slider, which is deprecated.
 | `value`, `defaultValue`, `min`, `max`, `step` | A single number. The range defaults to 0–100. |
 | `formatValue` | `(value, min, max) => ReactNode` for the text at the end. Defaults to a whole percentage of the range. |
 | `showValue`, `showHandle` | Hide the value text or the handle. Both default to `true`. |
-| `showTicks` | Show ticks while the bar is hovered, focused or pressed. Defaults to `true`. |
+| `showTicks` | Show the ticks. Defaults to `true`. |
 | `editableValue` | Let people type the value. Defaults to `true`; it is off when `showValue` is `false` or the bar is disabled. |
 | `valueInputLabel` | Accessible name of the value field. Defaults to the bar's name plus " value"; pass a translated name in other languages. |
 | `onValueChange`, `onValueCommit`, `ariaValueText`, `disabled` | As on `Slider`, with a single number. |
 
-States follow the Figma set. On hover the fill gets stronger, the text moves from `content/subtle` to `content/default`, and the handle grows from 16px to 18px. While pressed the handle grows to 20px tall and 3px wide. Disabled dims the bar to 50% and hides the handle. Keyboard focus draws the component focus ring around the bar. Clicking anywhere on the bar moves the value there.
+States follow the Figma set. On hover the fill gets stronger, the text moves from `content/subtle` to `content/default`, and the handle gets darker. The handle stays 3×14px in every state. Disabled dims the bar to 50%. Keyboard focus draws the component focus ring around the bar. The pointer is a left-right resize cursor.
 
 Both components resolve direction from `dir`, a `DirectionProvider`, or the nearest `dir` attribute, so in RTL the fill, the marks and the labels start on the right and the arrow keys follow the reading direction.
 

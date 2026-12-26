@@ -7,11 +7,15 @@
     },
     "--bh-scrubber-brand-handle-bg": {
       "type": "alias",
-      "value": "var(--bh-border-brand-strong)"
+      "value": "var(--bh-border-brand-subtle)"
     },
     "--bh-scrubber-brand-handle-bg-active": {
       "type": "alias",
       "value": "var(--bh-content-brand-default)"
+    },
+    "--bh-scrubber-brand-handle-bg-hover": {
+      "type": "alias",
+      "value": "var(--bh-border-brand-strong)"
     },
     "--bh-scrubber-brand-indicator-bg": {
       "type": "alias",
@@ -33,17 +37,21 @@
       "type": "alias",
       "value": "var(--bh-opacity-50)"
     },
+    "--bh-scrubber-fill-min": {
+      "type": "dimension",
+      "value": "30px"
+    },
     "--bh-scrubber-glide-duration": {
       "type": "alias",
-      "value": "var(--bh-duration-moderate)"
+      "value": "var(--bh-slider-glide-duration)"
     },
     "--bh-scrubber-glide-easing": {
-      "type": "string",
-      "value": "cubic-bezier(0.22, 1.2, 0.36, 1)"
+      "type": "alias",
+      "value": "var(--bh-slider-glide-easing)"
     },
     "--bh-scrubber-handle-bg": {
       "type": "alias",
-      "value": "var(--bh-content-muted)"
+      "value": "var(--bh-content-disabled)"
     },
     "--bh-scrubber-handle-bg-active": {
       "type": "alias",
@@ -53,27 +61,15 @@
       "type": "alias",
       "value": "var(--bh-content-subtle)"
     },
-    "--bh-scrubber-handle-dodge-opacity": {
+    "--bh-scrubber-handle-gap": {
       "type": "alias",
-      "value": "var(--bh-opacity-10)"
+      "value": "var(--bh-space-md-8)"
     },
     "--bh-scrubber-handle-height": {
-      "type": "alias",
-      "value": "var(--bh-space-3xl-16)"
-    },
-    "--bh-scrubber-handle-height-active": {
-      "type": "alias",
-      "value": "var(--bh-space-4xl-20)"
-    },
-    "--bh-scrubber-handle-height-hover": {
       "type": "dimension",
-      "value": "18px"
+      "value": "14px"
     },
     "--bh-scrubber-handle-width": {
-      "type": "alias",
-      "value": "var(--bh-border-width-strong)"
-    },
-    "--bh-scrubber-handle-width-active": {
       "type": "dimension",
       "value": "3px"
     },
@@ -95,7 +91,11 @@
     },
     "--bh-scrubber-padding-x": {
       "type": "alias",
-      "value": "var(--bh-space-lg-10)"
+      "value": "var(--bh-space-3xl-16)"
+    },
+    "--bh-scrubber-press-grow": {
+      "type": "alias",
+      "value": "var(--bh-border-width-strong)"
     },
     "--bh-scrubber-radius-md": {
       "type": "alias",
@@ -115,7 +115,7 @@
     },
     "--bh-scrubber-tick-width": {
       "type": "alias",
-      "value": "var(--bh-border-width-default)"
+      "value": "var(--bh-border-width-strong)"
     },
     "--bh-scrubber-width": {
       "type": "alias",

@@ -65,7 +65,7 @@ assert.deepEqual(
   [
     { from: "effects", to: "darkEffects", count: 76 },
     { from: "overrides", to: "darkEffects", count: 25 },
-    { from: "components", to: "scopedAliases", count: 101 },
+    { from: "components", to: "scopedAliases", count: 104 },
     { from: "effects", to: "scopedAliases", count: 7 },
   ],
   "derived CSS-variable maps must retain their reviewed projection boundaries",
@@ -88,8 +88,8 @@ for (const [mapName, tokenMap] of Object.entries({
 }
 assert.equal(
   sharedEntries(components, scopedAliases).length,
-  101,
-  "scoped aliases must project 101 component variables",
+  104,
+  "scoped aliases must project 104 component variables",
 )
 assert.deepEqual(
   partitionSharedEntries(effects, darkEffects),
