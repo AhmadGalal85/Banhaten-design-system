@@ -1,7 +1,16 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
-import { DarkMode, LightMode } from "@nine-thirty-five/material-symbols-react/rounded"
-import { ArrowDownward, ArrowUpward, Pause, PlayArrow } from "@nine-thirty-five/material-symbols-react/rounded/filled"
+import {
+  ArrowDownwardFilledIcon,
+  ArrowUpwardFilledIcon,
+  DarkModeIcon,
+  LightModeIcon,
+  PauseFilledIcon,
+  PlayArrowFilledIcon,
+} from "@/components/ui/icons"
 
+import { Button } from "@/components/ui/button"
+import { ButtonGroup, ButtonGroupItem } from "@/components/ui/button-group"
+import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { DirectionProvider } from "@/hooks/use-direction"
 import { brandThemes } from "@/app/navigation"
 import { getInitialBrandTheme, useDocumentMode } from "@/app/app-mode"
@@ -118,39 +127,37 @@ export default function FocusPage() {
         </div>
         <div className="focus-accents" role="group" aria-label="Brand theme">
           {brandThemes.map(({ id, label }) => (
-            <button key={id} aria-label={label} title={label} aria-pressed={id === brand}
+            <Button key={id} variant="ghost" size="icon-sm" shape="pill" aria-label={label} title={label} aria-pressed={id === brand}
               onClick={() => setBrand(id)}>
               <span data-theme={id} />
-            </button>
+            </Button>
           ))}
         </div>
-        <div className="focus-modes" role="group" aria-label="Appearance">
-          <button aria-label="Light" aria-pressed={theme === "light"} onClick={() => setTheme("light")}>
-            <LightMode /><span>Light</span>
-          </button>
-          <button aria-label="Dark" aria-pressed={theme === "dark"} onClick={() => setTheme("dark")}>
-            <DarkMode /><span>Dark</span>
-          </button>
-        </div>
+        <SegmentedControl className="focus-modes" aria-label="Appearance" density="compact" value={theme}
+          onValueChange={next => { if (next) setTheme(next as typeof theme) }}>
+          <SegmentedControlItem value="light" aria-label="Light"><LightModeIcon aria-hidden /><span data-slot="button-group-item-label">Light</span></SegmentedControlItem>
+          <SegmentedControlItem value="dark" aria-label="Dark"><DarkModeIcon aria-hidden /><span data-slot="button-group-item-label">Dark</span></SegmentedControlItem>
+        </SegmentedControl>
       </header>
-      <main className="focus-wall" aria-label="In focus — components and charts" ref={wall}>
+      <main className="focus-wall" aria-label="In focus — components" ref={wall}>
         {gallery.map((item, index) => <GalleryTile key={item.id} item={item} index={index} />)}
       </main>
-      <div className="focus-dock" data-position={position} onPointerDown={e => e.stopPropagation()}>
+      <ButtonGroup className="focus-dock" aria-label="Scroll the page" size="lg" tabIndex={-1} data-position={position} onPointerDown={e => e.stopPropagation()}>
         {position !== "middle" && !playing && (
-          <button onClick={() => window.scrollTo({
+          <ButtonGroupItem className="focus-jump" onClick={() => window.scrollTo({
             top: position === "end" ? 0 : wall.current!.firstElementChild!.clientHeight,
             behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
           })}>
-            {position === "end" ? <><ArrowUpward />Back to top</> : <><ArrowDownward />Scroll to reveal</>}
-          </button>
+            {position === "end" ? <ArrowUpwardFilledIcon aria-hidden /> : <ArrowDownwardFilledIcon aria-hidden />}
+            {position === "end" ? "Back to top" : "Scroll to reveal"}
+          </ButtonGroupItem>
         )}
         {position !== "end" && (
-          <button aria-label={playing ? "Pause scroll" : "Play scroll"} onClick={() => setPlaying(!playing)}>
-            {playing ? <Pause /> : <PlayArrow />}
-          </button>
+          <ButtonGroupItem mode="iconOnly" aria-label={playing ? "Pause scroll" : "Play scroll"} onClick={() => setPlaying(!playing)}>
+            {playing ? <PauseFilledIcon aria-hidden /> : <PlayArrowFilledIcon aria-hidden />}
+          </ButtonGroupItem>
         )}
-      </div>
+      </ButtonGroup>
     </DirectionProvider>
   )
 }
