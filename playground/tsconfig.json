@@ -52,6 +52,7 @@
       "@/hooks/use-controllable-state": ["../registry/hooks/use-controllable-state"],
       "@/hooks/use-interaction-sound": ["../registry/hooks/use-interaction-sound"],
       "@/hooks/use-reduced-motion": ["../registry/hooks/use-reduced-motion"],
+      "@/hooks/use-sliding-indicator": ["../registry/hooks/use-sliding-indicator"],
       "@/hooks/use-window-portal": ["../registry/hooks/use-window-portal"],
       "@/hooks/use-listbox-navigation": ["../registry/hooks/use-listbox-navigation"],
       "@/*": ["./src/*"]

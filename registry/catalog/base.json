@@ -40,6 +40,10 @@
       "target": "{{hooks}}/use-reduced-motion.ts"
     },
     {
+      "source": "hooks/use-sliding-indicator.ts",
+      "target": "{{hooks}}/use-sliding-indicator.ts"
+    },
+    {
       "source": "hooks/use-window-portal.ts",
       "target": "{{hooks}}/use-window-portal.ts"
     },
