@@ -1,0 +1,268 @@
+.gu {
+  /* Ink until the page has chosen a color, then the brand. */
+  --gu-mark: var(--bh-content-default);
+  --gu-fill: var(--bh-content-default);
+  --gu-on-fill: var(--bh-bg-default);
+  background: var(--bh-bg-default);
+  color: var(--bh-content-default);
+}
+.gu[data-colored] {
+  --gu-mark: var(--bh-content-brand-default);
+  --gu-fill: var(--bh-interactive-brand-default);
+  --gu-on-fill: var(--bh-content-on-brand);
+}
+.gu-screen {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: 22.5rem minmax(0, 1fr);
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* --- Panel ------------------------------------------------------------------ */
+
+.gu-panel {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: var(--bh-space-6xl-32);
+  padding: var(--bh-space-3xl-16) var(--bh-space-5xl-24) var(--bh-space-5xl-24);
+  border-inline-end: 1px solid var(--bh-border-subtle);
+  background: var(--bh-bg-default);
+  overflow: hidden auto;
+}
+.gu-top {
+  display: flex;
+  align-items: center;
+  gap: var(--bh-space-md-8);
+  margin-inline: calc(var(--bh-space-md-8) * -1);
+}
+.gu-top h1 { flex: 1; margin: 0; }
+.gu-caption {
+  display: grid;
+  gap: var(--bh-space-xl-12);
+  animation: gu-caption 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.gu-caption h2, .gu-caption p { margin: 0; }
+.gu-caption p { color: var(--bh-content-subtle); text-wrap: pretty; }
+.gu-count, .gu-tokens { color: var(--bh-content-muted); }
+.gu-tokens { display: flex; flex-wrap: wrap; column-gap: var(--bh-space-xl-12); }
+@keyframes gu-caption { from { opacity: 0; transform: translateY(10px); } }
+
+.gu-sum {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bh-space-md-8);
+  padding-block: var(--bh-space-xs-4);
+  font-variant-numeric: tabular-nums;
+}
+.gu-sum > span { display: grid; justify-items: center; }
+.gu-sum small { color: var(--bh-content-muted); }
+.gu-sum i { color: var(--bh-content-muted); font-style: normal; }
+
+.gu-choices { display: grid; gap: var(--bh-space-xl-12); padding-top: var(--bh-space-xs-4); }
+.gu-swatches { display: flex; justify-content: space-between; }
+.gu-swatches button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  outline: none;
+}
+.gu-swatches button::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--swatch);
+  transition: transform 0.2s;
+}
+.gu-swatches button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--bh-content-default); }
+.gu-swatches button:hover::before { transform: scale(1.12); }
+.gu-swatches button:focus-visible { box-shadow: 0 0 0 1px var(--bh-border-focus), var(--elevation-component-focus-outline-halo); }
+
+/* The tower fills from the bottom. A brick that has not been laid yet is an outline. */
+.gu-tower {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  margin: auto 0 0;
+  padding: 0 0 var(--bh-space-xs-4);
+  border-bottom: 2px solid var(--bh-content-default);
+  list-style: none;
+}
+.gu-tower button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: clamp(15px, (100dvh - 29rem) / 16 - 2px, 28px);
+  padding: 0 var(--bh-space-lg-10);
+  border: 0;
+  border-radius: var(--bh-radius-sm-4);
+  background: none;
+  color: var(--bh-content-muted);
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+}
+.gu-tower button > span { opacity: 0.75; transition: opacity 0.3s; }
+.gu-tower button > span:last-child { opacity: 0; font-variant-numeric: tabular-nums; }
+.gu-tower button:hover > span:first-child { opacity: 1; }
+.gu-tower button:focus-visible { box-shadow: 0 0 0 1px var(--bh-border-focus), var(--elevation-component-focus-outline-halo); }
+.gu-tower button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--bh-bg-muted);
+  opacity: 0;
+  transform: translateY(-22px);
+  transition: transform 0.5s cubic-bezier(0.3, 1.35, 0.5, 1), opacity 0.25s, background-color 0.3s;
+}
+.gu-tower li { position: relative; isolation: isolate; border-radius: var(--bh-radius-sm-4); }
+.gu-tower [data-laid]::before { opacity: 1; transform: none; }
+.gu-tower [data-laid] { color: var(--bh-content-subtle); }
+.gu-tower [data-laid] > span, .gu-tower [data-laid] > span:last-child { opacity: 1; }
+.gu-tower [data-used] { color: var(--bh-content-default); }
+.gu-tower [data-used]::before { background: color-mix(in srgb, var(--gu-fill) 20%, var(--bh-bg-default)); }
+.gu-tower [aria-current]::before { background: var(--gu-fill); }
+.gu-tower [aria-current] { color: var(--gu-on-fill); }
+
+/* --- Stage ------------------------------------------------------------------ */
+
+.gu-stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.gu-world { position: absolute; top: 0; left: 0; width: 80rem; transform-origin: 0 0; user-select: none; }
+/* Scrolling moves these. A transition would also make them measure at a size they are leaving. */
+.gu-world, .gu-world :is([data-at], [data-gu]), .gu-world[data-measuring] * { transition: none !important; }
+.gu-world[data-measuring] :is([data-at], [data-slot$="-label"]) { transform: none !important; }
+.gu-drawing { position: absolute; inset: 0; display: block; }
+.gu-bar {
+  position: absolute;
+  inset: auto var(--bh-space-4xl-20) var(--bh-space-4xl-20);
+  display: flex;
+  align-items: center;
+  gap: var(--bh-space-md-8);
+}
+.gu-zoom {
+  margin-inline-start: auto;
+  padding: var(--bh-space-xs-4) var(--bh-space-lg-10);
+  border-radius: var(--bh-control-default);
+  background: var(--bh-bg-default);
+  color: var(--bh-content-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The world: one finished page with finished screens around it. */
+.gu-page { position: relative; border-radius: var(--bh-radius-3xl-16); }
+.gu-backdrop {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--bh-bg-subtle);
+  box-shadow: 0 0 0 1px var(--bh-border-default);
+}
+.gu-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--bh-layout-gutter-expanded);
+  padding: var(--bh-layout-margin-expanded);
+}
+.gu-columns {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--bh-layout-gutter-expanded);
+  padding: 0 var(--bh-layout-margin-expanded);
+  visibility: hidden;
+}
+.gu-story { grid-column: span 8; display: grid; align-content: start; gap: var(--bh-space-5xl-24); }
+.gu-photos { display: grid; grid-template: repeat(2, 11.5rem) / 2fr 1fr; gap: var(--bh-space-xl-12); }
+.gu-photos > :first-child { grid-row: span 2; }
+.gu-booking { grid-column: span 4; display: grid; align-content: start; gap: var(--bh-space-5xl-24); }
+.gu-card { position: relative; }
+.gu-book { display: inline-flex; }
+.gu-loose > * {
+  position: absolute;
+  color: var(--bh-content-default);
+  line-height: 1;
+  white-space: pre;
+  transform-origin: 0 0;
+}
+
+.gu-tiles { position: absolute; display: grid; gap: 4rem; width: max-content; }
+.gu-tile { overflow: hidden; border-radius: var(--bh-radius-3xl-16); box-shadow: 0 0 0 1px var(--bh-border-default); }
+.gu-tile[data-frame="card"] { overflow: visible; box-shadow: none; }
+.gu-above { bottom: calc(100% + 4rem); left: -5rem; }
+.gu-below { top: calc(100% + 4rem); left: -5rem; }
+.gu-cards { top: -62rem; right: calc(100% + 9rem); }
+.gu-left { top: -66rem; right: calc(100% + 41rem); }
+.gu-phones { top: -64rem; left: calc(100% + 9rem); }
+.gu-right { top: -61rem; left: calc(100% + 38.125rem); }
+
+/* --- Drawing ---------------------------------------------------------------- */
+
+.gu-grid { fill: none; stroke: var(--bh-content-default); stroke-opacity: 0.09; }
+.gu-guide { stroke: var(--gu-mark); stroke-opacity: 0.45; stroke-dasharray: 5 4; }
+.gu-dim { fill: none; stroke: var(--gu-mark); stroke-width: 1.25; }
+.gu-edge { fill: none; stroke: var(--gu-mark); stroke-width: 1.75; }
+.gu-square { fill: none; stroke: var(--gu-mark); stroke-opacity: 0.7; stroke-width: 1.25; }
+.gu-picked { fill: color-mix(in srgb, var(--gu-mark) 12%, transparent); stroke-opacity: 1; stroke-width: 2; }
+.gu-tint { fill: color-mix(in srgb, var(--gu-mark) 7%, transparent); }
+.gu-hatch { stroke: var(--gu-mark); stroke-opacity: 0.3; }
+.gu-dot { fill: var(--gu-mark); }
+.gu-specimen { fill: var(--bh-content-muted); }
+.gu-num {
+  fill: var(--bh-content-subtle);
+  stroke: var(--bh-bg-default);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.gu-strong { fill: var(--gu-mark); font-size: 14px; font-weight: 600; }
+.gu-spot { fill: none; stroke: var(--gu-mark); stroke-width: 2.5; }
+
+/* --- Small screens: the stage on top, one short caption under it. ------------ */
+
+@media (max-width: 1023px) {
+  .gu-screen { grid-template: minmax(0, 1fr) 23.5rem / minmax(0, 1fr); }
+  .gu-panel {
+    order: 1;
+    gap: var(--bh-space-xl-12);
+    padding: var(--bh-space-xl-12) var(--bh-space-3xl-16) var(--bh-space-3xl-16);
+    border-inline-end: 0;
+    border-top: 1px solid var(--bh-border-subtle);
+  }
+  .gu-tower { flex-direction: row; margin-top: auto; border: 0; }
+  .gu-tower li { flex: 1; background: var(--bh-bg-muted); }
+  .gu-tower button { height: 8px; padding: 0; }
+  .gu-tower button::before { transform: none; }
+  .gu-tower [data-laid]::before { background: var(--gu-fill); }
+  .gu-tower button > span { display: none; }
+  .gu-tokens { display: none; }
+  .gu-bar { inset: auto var(--bh-space-3xl-16) var(--bh-space-xl-12); }
+}
+
+@media (min-width: 1024px) and (max-height: 780px) {
+  .gu-panel { gap: var(--bh-space-3xl-16); }
+  .gu-tokens { display: none; }
+  .gu-tower button { height: clamp(15px, (100dvh - 27rem) / 16 - 2px, 28px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gu-caption { animation: none; }
+  .gu-tower button::before, .gu-tower button > span, .gu-swatches button::before { transition: none; }
+}

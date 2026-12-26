@@ -12,6 +12,7 @@ const MorphLibrary = lazy(() => import("@/morph/MorphPage"))
 export const fullScreenPages: Record<string, ComponentType<{ hash: string }>> = {
   "#breakpoint-ruler": lazy(() => import("./BreakpointsPage")),
   "#brand": lazy(() => import("./BrandPage")),
+  "#ground-up": lazy(() => import("./GroundUpPage")),
   "#inspect-spacing": lazy(() => import("./SpacingPage")),
   "#pulse": lazy(() => import("./PulsePage")),
   "#style-board": lazy(() => import("./StyleBoardPage")),
