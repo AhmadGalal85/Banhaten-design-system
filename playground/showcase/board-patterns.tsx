@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowOutward, SouthEast } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { ArrowOutwardIcon, SouthEastIcon } from "@/components/ui/icons"
 
 import { Table, type TableColumn, type TableRowBase } from "@/banban-components/Table"
 import { Badge } from "@/components/ui/badge"
@@ -94,7 +94,7 @@ function Stats() {
             <strong className="bh-text-heading-lg-semibold whitespace-nowrap text-[var(--bh-content-default)] tabular-nums">{stat.value}</strong>
             <span className="bh-text-body-xs-regular flex items-center gap-2 text-[var(--bh-content-muted)]">
               <Badge size="xs" type="leading-icon" color={stat.good ? "green" : "danger"}>
-                {stat.good ? <ArrowOutward aria-hidden data-rtl-flip="true" /> : <SouthEast aria-hidden data-rtl-flip="true" />}{`${n(stat.change)}%`}
+                {stat.good ? <ArrowOutwardIcon aria-hidden data-rtl-flip="true" /> : <SouthEastIcon aria-hidden data-rtl-flip="true" />}{`${n(stat.change)}%`}
               </Badge>
               {t("this week", "هذا الأسبوع")}
             </span>

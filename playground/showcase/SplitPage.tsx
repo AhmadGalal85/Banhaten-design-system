@@ -7,7 +7,12 @@ import { Progress } from "@/components/ui/progress"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { ToggleField } from "@/components/ui/toggle"
 import { useEffect, useState } from "react"
-import { Pause, PlayArrow, Replay, ArrowBack } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import {
+  ArrowBackIcon,
+  PauseIcon,
+  PlayArrowIcon,
+  ReplayIcon,
+} from "@/components/ui/icons"
 import { useDocumentMode } from "@/app/app-mode"
 import { portraits } from "@/landing/portraits"
 import "./split.css"
@@ -57,11 +62,11 @@ export default function SplitPage() {
   const day = String(date.getDate()).padStart(2, "0")
   return <main className="split-demo bh-text-body-sm-medium" dir="ltr" lang="en">
     <header>
-      <Button variant="outline" size="icon" aria-label="Back to showcase" onClick={() => { location.hash = "showcase-motion" }}><ArrowBack /></Button>
+      <Button variant="outline" size="icon" aria-label="Back to showcase" onClick={() => { location.hash = "showcase-all" }}><ArrowBackIcon /></Button>
       Dinner club
-      <Button variant="outline" size="icon" aria-label="Replay" onClick={restart}><Replay /></Button>
+      <Button variant="outline" size="icon" aria-label="Replay" onClick={restart}><ReplayIcon /></Button>
       <Button variant="outline" size="icon" aria-label={playing ? "Pause" : "Play"} onClick={() => { edit(undefined); play(!playing) }}>
-        {playing ? <Pause /> : <PlayArrow />}
+        {playing ? <PauseIcon /> : <PlayArrowIcon />}
       </Button>
     </header>
     <div className="split-grid">

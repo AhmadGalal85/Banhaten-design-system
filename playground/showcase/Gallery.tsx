@@ -1,5 +1,5 @@
 import * as React from "react"
-import { DarkMode, LightMode } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { DarkModeIcon, LightModeIcon } from "@/components/ui/icons"
 
 import { useDocumentMode } from "@/app/app-mode"
 import { useAppearanceSettings } from "@/app/appearance"
@@ -42,7 +42,7 @@ export default function Gallery({ hash }: { hash: string }) {
             </Button>
             <Button variant="ghost" size="icon-sm" onClick={() => update({ theme: dark ? "light" : "dark" })}
               aria-label={arabic ? (dark ? "الوضع الفاتح" : "الوضع الداكن") : (dark ? "Light mode" : "Dark mode")}>
-              {dark ? <LightMode aria-hidden /> : <DarkMode aria-hidden />}
+              {dark ? <LightModeIcon aria-hidden /> : <DarkModeIcon aria-hidden />}
             </Button>
           </nav>
         </header>

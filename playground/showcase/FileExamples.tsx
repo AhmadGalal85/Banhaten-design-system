@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Download, Replay } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { DownloadIcon, ReplayIcon } from "@/components/ui/icons"
 
 import { EmptyState } from "@/banban-components/EmptyState"
 import { FileUpload } from "@/banban-components/FileUpload"
@@ -62,12 +62,12 @@ function FileExample({ initial, lang, green, dark, saveSvg }: Props & { initial:
         {kind !== initial && (
           <Button variant="ghost" size="icon-sm" title={reset} aria-label={reset}
             onClick={() => { setName(""); setKind(initial) }}>
-            <Replay aria-hidden />
+            <ReplayIcon aria-hidden />
           </Button>
         )}
         <Button variant="ghost" size="sm" title={download} aria-label={download}
           onClick={e => saveSvg(e.currentTarget.closest("article")!, filename)}>
-          <Download aria-hidden data-icon="inline-start" /> SVG
+          <DownloadIcon aria-hidden data-icon="inline-start" /> SVG
         </Button>
       </div>
       <div aria-live="polite" className="w-full min-w-0">

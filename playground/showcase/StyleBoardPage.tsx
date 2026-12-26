@@ -1,5 +1,10 @@
 import * as React from "react"
-import { ArrowBack, Check, ContentCopy, Tune as TuneIcon } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import {
+  ArrowBackIcon,
+  CheckIcon,
+  ContentCopyIcon,
+  TuneIcon,
+} from "@/components/ui/icons"
 
 import { useDocumentMode } from "@/app/app-mode"
 import { useAppearanceSettings } from "@/app/appearance"
@@ -76,7 +81,7 @@ export default function StyleBoardPage({ hash }: { hash: string }) {
     <div className="min-h-screen bg-[var(--bh-bg-muted)] text-[var(--bh-content-default)]" lang="en" dir="ltr">
       <header className="sticky top-0 z-40 border-b border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)]">
         <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-3 px-4 max-sm:gap-1 lg:px-6">
-          <Button asChild variant="ghost" size="icon-sm"><a href="#showcase" aria-label="Back to Showcase"><ArrowBack aria-hidden /></a></Button>
+          <Button asChild variant="ghost" size="icon-sm"><a href="#showcase" aria-label="Back to Showcase"><ArrowBackIcon aria-hidden /></a></Button>
           <img src={logo} alt="" width={28} height={28} className="rounded-[var(--bh-radius-md-6)] max-sm:hidden" />
           <span className="bh-text-body-sm-semibold whitespace-nowrap">Style board</span>
           <nav aria-label="Sections" className="ms-4 flex min-w-0 flex-1 gap-1 overflow-x-auto max-xl:hidden">
@@ -105,7 +110,7 @@ export default function StyleBoardPage({ hash }: { hash: string }) {
               </SlideoutContent>
             </Slideout>
             <Button size="sm" onClick={() => copy(code)}>
-              {copied === code ? <Check aria-hidden data-icon="inline-start" /> : <ContentCopy aria-hidden data-icon="inline-start" />}
+              {copied === code ? <CheckIcon aria-hidden data-icon="inline-start" /> : <ContentCopyIcon aria-hidden data-icon="inline-start" />}
               {copied === code ? "Copied" : "Copy theme"}
             </Button>
           </div>

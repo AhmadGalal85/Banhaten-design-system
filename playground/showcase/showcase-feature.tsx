@@ -1,10 +1,10 @@
 import * as React from "react"
 import {
-  Download as DownloadIcon,
-  Fullscreen as FullscreenIcon,
-  PlayArrow as PlayIcon,
-  VolumeUp as VolumeIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  DownloadIcon,
+  FullscreenIcon,
+  PlayArrowIcon,
+  VolumeUpIcon,
+} from "@/components/ui/icons"
 
 import { Button } from "@/components/ui/button"
 import { CardSurface } from "@/components/ui/card"
@@ -95,7 +95,7 @@ export function ShowcaseFeature({ arabic, movie = `${film}.mp4`, poster = `${fil
       >
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <TabsList aria-label={arabic ? "الفيلم والتجارب التفاعلية" : "Film and live demonstrations"} size="md" variant="rounded">
-            <TabsTrigger value="film"><PlayIcon aria-hidden="true" />{arabic ? "الفيلم" : "Film"}</TabsTrigger>
+            <TabsTrigger value="film"><PlayArrowIcon aria-hidden="true" />{arabic ? "الفيلم" : "Film"}</TabsTrigger>
             <TabsTrigger value="direction">{arabic ? "الاتجاه" : "Direction"}</TabsTrigger>
             <TabsTrigger value="sizing">{arabic ? "المقاسات" : "Sizing"}</TabsTrigger>
             <TabsTrigger value="themes">{arabic ? "السمات" : "Themes"}</TabsTrigger>
@@ -194,7 +194,7 @@ function DirectionDemo({ arabic }: Language) {
           return (
             <CardSurface key={dir} dir={dir} lang={arabic ? "ar" : "en"} className="w-full max-w-none gap-6 p-6">
               <h3 className="flex items-center gap-2 bh-text-body-md-medium">
-                <VolumeIcon className="size-5" aria-hidden="true" />{label}
+                <VolumeUpIcon className="size-5" aria-hidden="true" />{label}
               </h3>
               <span className="bh-text-heading-xl-bold tabular-nums">{percent}</span>
               <Slider

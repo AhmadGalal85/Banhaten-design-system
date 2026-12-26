@@ -1,5 +1,9 @@
 import * as React from "react"
-import { DarkMode, LightMode, RestartAlt } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import {
+  DarkModeIcon,
+  LightModeIcon,
+  RestartAltIcon,
+} from "@/components/ui/icons"
 
 import type { Appearance } from "@/app/appearance"
 import { arabicFontOptions, englishFontOptions } from "@/app/font-options"
@@ -127,8 +131,8 @@ export function BoardControls({ settings, tune, onSettings, onTune }: BoardContr
         <Choice
           label="Color mode" value={settings.theme} onChange={(theme) => onSettings({ theme })}
           options={[
-            { value: "light", label: <><LightMode aria-hidden /> Light</> },
-            { value: "dark", label: <><DarkMode aria-hidden /> Dark</> },
+            { value: "light", label: <><LightModeIcon aria-hidden /> Light</> },
+            { value: "dark", label: <><DarkModeIcon aria-hidden /> Dark</> },
           ]}
         />
         <Choice
@@ -230,7 +234,7 @@ export function ResetButton({ settings, tune, onSettings, onTune }: BoardControl
       variant="ghost" size="sm" disabled={isDefaultLook(settings, tune)}
       onClick={() => { onSettings(defaultLook); onTune(defaultTune) }}
     >
-      <RestartAlt aria-hidden data-icon="inline-start" /> Reset
+      <RestartAltIcon aria-hidden data-icon="inline-start" /> Reset
     </Button>
   )
 }

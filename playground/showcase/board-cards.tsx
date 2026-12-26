@@ -1,10 +1,31 @@
 import * as React from "react"
 import {
-  Add, Bedtime, Check, Cloud, ContentCopy, DirectionsRun, EmojiFoodBeverage, Lightbulb, LocalDrink, Movie, MusicNote,
-  PartlyCloudyDay, Pause, Photo, PlayArrow, Rainy, Remove, RestartAlt, Send, SentimentDissatisfied, SentimentNeutral,
-  SentimentSad, SentimentSatisfied, SentimentVerySatisfied, ShoppingBasket, Sunny, WaterDrop,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
-import { WaterDrop as FullDrop } from "@nine-thirty-five/material-symbols-react/rounded/filled"
+  AddIcon,
+  BasketIcon,
+  CheckIcon,
+  CloudIcon,
+  CoffeeIcon,
+  ContentCopyIcon,
+  DarkModeIcon,
+  ImageIcon,
+  LightModeIcon,
+  LightbulbIcon,
+  MovieIcon,
+  MusicNoteIcon,
+  PartlyCloudyDayIcon,
+  PauseIcon,
+  PlayArrowIcon,
+  RemoveIcon,
+  RestartAltIcon,
+  RunningIcon,
+  SendIcon,
+  SentimentDissatisfiedIcon,
+  SentimentNeutralIcon,
+  SentimentSatisfiedIcon,
+  SentimentVerySatisfiedIcon,
+  WaterDropFilledIcon,
+  WaterDropIcon,
+} from "@/components/ui/icons"
 
 import { ActivityHeatmap, type ActivityHeatmapLevel } from "@/banban-components/ActivityHeatmap"
 import gardenArt from "@/assets/images/art-18.jpg"
@@ -89,9 +110,9 @@ function JamCard() {
       <div className="flex items-center justify-between gap-3">
         <span className="bh-text-body-sm-medium">{t("Jars", "برطمانات")}</span>
         <div className="flex items-center gap-2">
-          <Button size="icon-sm" variant="soft" disabled={jars === 1} aria-label={t("One jar less", "برطمان أقل")} onClick={() => setJars(jars - 1)}><Remove aria-hidden /></Button>
+          <Button size="icon-sm" variant="soft" disabled={jars === 1} aria-label={t("One jar less", "برطمان أقل")} onClick={() => setJars(jars - 1)}><RemoveIcon aria-hidden /></Button>
           <output className="bh-text-body-md-semibold w-6 text-center tabular-nums">{n(jars)}</output>
-          <Button size="icon-sm" variant="soft" disabled={jars === 9} aria-label={t("One jar more", "برطمان إضافي")} onClick={() => setJars(jars + 1)}><Add aria-hidden /></Button>
+          <Button size="icon-sm" variant="soft" disabled={jars === 9} aria-label={t("One jar more", "برطمان إضافي")} onClick={() => setJars(jars + 1)}><AddIcon aria-hidden /></Button>
         </div>
       </div>
       <dl className="grid gap-[var(--bh-space-md-8)]">
@@ -106,10 +127,10 @@ function JamCard() {
 }
 
 const forecast = [
-  { id: "wed", day: ["Wed", "أربعاء"], high: 21, low: 11, sky: ["Clear all day", "صافٍ طوال اليوم"], icon: Sunny, hue: "golden" },
-  { id: "thu", day: ["Thu", "خميس"], high: 20, low: 10, sky: ["Sun and clouds", "شمس وغيوم"], icon: PartlyCloudyDay, hue: "sky" },
-  { id: "fri", day: ["Fri", "جمعة"], high: 17, low: 9, sky: ["Rain after three", "مطر بعد الثالثة"], icon: Rainy, hue: "blue" },
-  { id: "sat", day: ["Sat", "سبت"], high: 18, low: 9, sky: ["Cloudy", "غائم"], icon: Cloud, hue: "purple" },
+  { id: "wed", day: ["Wed", "أربعاء"], high: 21, low: 11, sky: ["Clear all day", "صافٍ طوال اليوم"], icon: LightModeIcon, hue: "golden" },
+  { id: "thu", day: ["Thu", "خميس"], high: 20, low: 10, sky: ["Sun and clouds", "شمس وغيوم"], icon: PartlyCloudyDayIcon, hue: "sky" },
+  { id: "fri", day: ["Fri", "جمعة"], high: 17, low: 9, sky: ["Rain after three", "مطر بعد الثالثة"], icon: CloudIcon, hue: "blue" },
+  { id: "sat", day: ["Sat", "سبت"], high: 18, low: 9, sky: ["Cloudy", "غائم"], icon: CloudIcon, hue: "purple" },
 ] as const
 
 function WeatherCard() {
@@ -139,7 +160,7 @@ function WaterCard() {
   return (
     <WidgetCard title={title}>
       <Heading
-        icon={LocalDrink} hue="sky" title={title} note={t("Tap a glass as you finish it", "انقر على الكوب بعد شربه")}
+        icon={WaterDropIcon} hue="sky" title={title} note={t("Tap a glass as you finish it", "انقر على الكوب بعد شربه")}
         aside={<RollingCount className="bh-text-body-md-semibold" aria-label={t(`${glasses} of ${goal} glasses`, `${n(glasses)} من ${n(goal)} أكواب`)} value={`${n(glasses)}/${n(goal)}`} />}
       />
       <div className="flex justify-between">
@@ -150,7 +171,7 @@ function WaterCard() {
               key={index} size="icon-sm" variant="ghost" aria-pressed={full} aria-label={t(`Glass ${index + 1}`, `الكوب ${n(index + 1)}`)}
               onClick={() => setGlasses(full && index === glasses - 1 ? index : index + 1)}
             >
-              {full ? <FullDrop aria-hidden className="text-[var(--bh-content-accent-sky-default)]" /> : <WaterDrop aria-hidden className="text-[var(--bh-content-disabled)]" />}
+              {full ? <WaterDropFilledIcon aria-hidden className="text-[var(--bh-content-accent-sky-default)]" /> : <WaterDropIcon aria-hidden className="text-[var(--bh-content-disabled)]" />}
             </Button>
           )
         })}
@@ -205,7 +226,7 @@ function PickupCard() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <strong dir="ltr" className="bh-text-heading-3xl-medium tracking-[0.12em] tabular-nums">{code.map(n).join("")}</strong>
         <Button size="sm" variant="white" onClick={() => copy(code.join(""))}>
-          {copied ? <Check aria-hidden data-icon="inline-start" /> : <ContentCopy aria-hidden data-icon="inline-start" />}
+          {copied ? <CheckIcon aria-hidden data-icon="inline-start" /> : <ContentCopyIcon aria-hidden data-icon="inline-start" />}
           {copied ? t("Copied", "تم النسخ") : t("Copy code", "انسخ الرمز")}
         </Button>
       </div>
@@ -223,7 +244,7 @@ function PlantCard() {
       <Heading title={title} aside={<Badge type="dot" color={watered ? "green" : "amber"}>{watered ? t("Happy", "منتعش") : t("Thirsty", "عطشان")}</Badge>} />
       <Progress value={level} tone={watered ? "sky" : "amber"} label={t("Soil moisture", "رطوبة التربة")} indicator={`${n(level)}%`} getValueLabel={(value) => `${n(value)}%`} />
       <Button variant={watered ? "outline" : "default"} onClick={() => setWatered(!watered)}>
-        {watered ? <RestartAlt aria-hidden data-icon="inline-start" /> : <WaterDrop aria-hidden data-icon="inline-start" />}
+        {watered ? <RestartAltIcon aria-hidden data-icon="inline-start" /> : <WaterDropIcon aria-hidden data-icon="inline-start" />}
         {watered ? t("Undo", "تراجع") : t("I watered it", "سقيته")}
       </Button>
     </WidgetCard>
@@ -238,7 +259,7 @@ function LampCard() {
   return (
     <WidgetCard title={title}>
       <Heading
-        icon={Lightbulb} hue="golden" title={title} note={on ? t("On since sunset", "مضاء منذ الغروب") : t("Off", "مطفأ")}
+        icon={LightbulbIcon} hue="golden" title={title} note={on ? t("On since sunset", "مضاء منذ الغروب") : t("Off", "مطفأ")}
         aside={<Toggle checked={on} onCheckedChange={setOn} aria-label={title} />}
       />
       <Scrubber
@@ -255,11 +276,11 @@ function LampCard() {
 }
 
 const moods = [
-  { id: "sad", icon: SentimentSad, name: ["Rough", "صعب"], reply: ["Be kind to yourself tonight.", "كن لطيفًا مع نفسك الليلة."] },
-  { id: "low", icon: SentimentDissatisfied, name: ["Low", "متعب"], reply: ["A short walk might help.", "قد تفيدك نزهة قصيرة."] },
-  { id: "ok", icon: SentimentNeutral, name: ["Okay", "عادي"], reply: ["Okay is fine too.", "العادي جيد أيضًا."] },
-  { id: "good", icon: SentimentSatisfied, name: ["Good", "جيد"], reply: ["That’s three good days in a row.", "هذا ثالث يوم جيد على التوالي."] },
-  { id: "great", icon: SentimentVerySatisfied, name: ["Great", "رائع"], reply: ["Write down what made it great.", "اكتب ما جعله رائعًا."] },
+  { id: "sad", icon: SentimentDissatisfiedIcon, name: ["Rough", "صعب"], reply: ["Be kind to yourself tonight.", "كن لطيفًا مع نفسك الليلة."] },
+  { id: "low", icon: SentimentDissatisfiedIcon, name: ["Low", "متعب"], reply: ["A short walk might help.", "قد تفيدك نزهة قصيرة."] },
+  { id: "ok", icon: SentimentNeutralIcon, name: ["Okay", "عادي"], reply: ["Okay is fine too.", "العادي جيد أيضًا."] },
+  { id: "good", icon: SentimentSatisfiedIcon, name: ["Good", "جيد"], reply: ["That’s three good days in a row.", "هذا ثالث يوم جيد على التوالي."] },
+  { id: "great", icon: SentimentVerySatisfiedIcon, name: ["Great", "رائع"], reply: ["Write down what made it great.", "اكتب ما جعله رائعًا."] },
 ] as const
 
 function MoodCard() {
@@ -291,10 +312,10 @@ function CalendarCard() {
   )
 }
 
-const storage: { icon: typeof Photo; name: [string, string]; size: number; tone: ProgressTone }[] = [
-  { icon: Photo, name: ["Photos", "الصور"], size: 38, tone: "purple" },
-  { icon: Movie, name: ["Videos", "الفيديو"], size: 24, tone: "amber" },
-  { icon: MusicNote, name: ["Music", "الموسيقى"], size: 9, tone: "sky" },
+const storage: { icon: typeof ImageIcon; name: [string, string]; size: number; tone: ProgressTone }[] = [
+  { icon: ImageIcon, name: ["Photos", "الصور"], size: 38, tone: "purple" },
+  { icon: MovieIcon, name: ["Videos", "الفيديو"], size: 24, tone: "amber" },
+  { icon: MusicNoteIcon, name: ["Music", "الموسيقى"], size: 9, tone: "sky" },
 ]
 
 function StorageCard() {
@@ -343,7 +364,7 @@ function ChatCard() {
         setDraft("")
       }}>
         <Input className="min-w-0 flex-1" hasLabel={false} aria-label={t("Reply", "الرد")} placeholder={t("Always", "طبعًا")} value={draft} onChange={(event) => setDraft(event.target.value)} />
-        <Button type="submit" size="icon-md" aria-label={t("Send", "إرسال")}><Send aria-hidden data-rtl-flip="true" /></Button>
+        <Button type="submit" size="icon-md" aria-label={t("Send", "إرسال")}><SendIcon aria-hidden data-rtl-flip="true" /></Button>
       </form>
     </WidgetCard>
   )
@@ -416,13 +437,13 @@ function TeaCard() {
   const digits = (value: number) => n(value).padStart(2, n(0))
   return (
     <WidgetCard title={title}>
-      <Heading icon={EmojiFoodBeverage} hue="green" title={title} note={ready ? t("Ready to pour", "جاهز للصب") : t("Steep for three minutes", "انقعه ثلاث دقائق")} />
+      <Heading icon={CoffeeIcon} hue="green" title={title} note={ready ? t("Ready to pour", "جاهز للصب") : t("Steep for three minutes", "انقعه ثلاث دقائق")} />
       <div className="flex items-center justify-between gap-3">
         <span dir="ltr" role="timer" className="bh-text-heading-2xl-medium text-[var(--bh-content-default)] tabular-nums">{digits(Math.floor(left / 60))}:{digits(left % 60)}</span>
         <div className="flex gap-2">
-          <Button size="icon-md" variant="ghost" disabled={left === brew} aria-label={t("Start over", "ابدأ من جديد")} onClick={() => { setLeft(brew); setRunning(false) }}><RestartAlt aria-hidden /></Button>
+          <Button size="icon-md" variant="ghost" disabled={left === brew} aria-label={t("Start over", "ابدأ من جديد")} onClick={() => { setLeft(brew); setRunning(false) }}><RestartAltIcon aria-hidden /></Button>
           <Button size="icon-md" disabled={ready} aria-label={active ? t("Pause", "إيقاف مؤقت") : t("Start", "ابدأ")} onClick={() => setRunning(!running)}>
-            {active ? <Pause aria-hidden /> : <PlayArrow aria-hidden />}
+            {active ? <PauseIcon aria-hidden /> : <PlayArrowIcon aria-hidden />}
           </Button>
         </div>
       </div>
@@ -439,7 +460,7 @@ function MarketCard() {
     <WidgetCard title={title} media={<Picture src={gardenArt}><Badge color="neutral" badgeStyle="solid">{t("Free entry", "دخول مجاني")}</Badge></Picture>}>
       <Heading title={title} note={t("On the corniche, from 8 until the last bunch", "على الكورنيش، من الثامنة حتى آخر باقة")} />
       <Button variant={reminded ? "soft" : "secondary"} aria-pressed={reminded} onClick={() => setReminded(!reminded)}>
-        {reminded && <Check aria-hidden data-icon="inline-start" />}
+        {reminded && <CheckIcon aria-hidden data-icon="inline-start" />}
         {reminded ? t("Reminder set", "تم ضبط التذكير") : t("Remind me", "ذكّرني")}
       </Button>
     </WidgetCard>
@@ -453,7 +474,7 @@ function SleepCard() {
   const title = t("Sleep", "النوم")
   return (
     <WidgetCard title={title}>
-      <Heading icon={Bedtime} hue="aqua" title={title} note={t("Last night", "الليلة الماضية")} />
+      <Heading icon={DarkModeIcon} hue="aqua" title={title} note={t("Last night", "الليلة الماضية")} />
       <div className="flex items-end justify-between gap-4">
         <div className="grid gap-[var(--bh-space-xs-4)]">
           <BigNumber>{t("7h 24m", `${n(7)}س ${n(24)}د`)}</BigNumber>
@@ -474,7 +495,7 @@ function BasketCard() {
   const title = t("Shopping list", "قائمة التسوق")
   return (
     <WidgetCard title={title}>
-      <Heading icon={ShoppingBasket} hue="green" title={title} note={<span aria-live="polite">{left ? t(`${left} left to buy`, `تبقّى ${n(left)}`) : t("All done", "اكتملت")}</span>} />
+      <Heading icon={BasketIcon} hue="green" title={title} note={<span aria-live="polite">{left ? t(`${left} left to buy`, `تبقّى ${n(left)}`) : t("All done", "اكتملت")}</span>} />
       <div className="grid gap-[var(--bh-space-xl-12)]">
         {basket.map(([en, ar]) => (
           <CheckboxField
@@ -499,7 +520,7 @@ function RunningCard() {
   const title = t("Morning runs", "جري الصباح")
   return (
     <WidgetCard title={title}>
-      <Heading icon={DirectionsRun} hue="purple" title={title} note={t("Last 16 weeks", `آخر ${n(16)} أسبوعًا`)} />
+      <Heading icon={RunningIcon} hue="purple" title={title} note={t("Last 16 weeks", `آخر ${n(16)} أسبوعًا`)} />
       <ActivityHeatmap
         dir={dir} items={runs} ariaLabel={t("Runs over the last 16 weeks, more often in recent weeks", "الجري خلال آخر ١٦ أسبوعًا، وتزداد مراته في الأسابيع الأخيرة")}
         style={{ "--activity-heatmap-cell-size": "14px", "--activity-heatmap-gap": "3px", "--activity-heatmap-level-0": "var(--bh-bg-neutral-subtle)" } as React.CSSProperties}

@@ -1,7 +1,17 @@
 import * as React from "react"
 import {
-  Add, ArrowForward, ContentCopy, Delete, Edit, KeyboardArrowDown, Mail, MoreHoriz, Notifications, Search, Share,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  AddIcon,
+  ArrowForwardIcon,
+  ContentCopyIcon,
+  DeleteIcon,
+  EditIcon,
+  KeyboardArrowDownIcon,
+  MailIcon,
+  MoreHorizIcon,
+  NotificationsIcon,
+  SearchIcon,
+  ShareIcon,
+} from "@/components/ui/icons"
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Alert } from "@/components/ui/alert"
@@ -60,15 +70,15 @@ function Buttons() {
         <Button variant="danger">{t("Delete", "حذف")}</Button>
         <Button variant="soft-danger">{t("Remove", "إزالة")}</Button>
         <Button disabled>{t("Disabled", "معطّل")}</Button>
-        <Button shape="pill" variant="secondary">{t("Pill", "دائري")}<ArrowForward aria-hidden data-icon="inline-end" data-rtl-flip="true" /></Button>
+        <Button shape="pill" variant="secondary">{t("Pill", "دائري")}<ArrowForwardIcon aria-hidden data-icon="inline-end" data-rtl-flip="true" /></Button>
       </div>
       <div className={row}>
         <Button size="sm">{book}</Button>
         <Button size="md">{book}</Button>
         <Button size="lg">{book}</Button>
         <Button size="xl">{book}</Button>
-        <Button size="icon-md" variant="outline" aria-label={t("Share", "مشاركة")}><Share aria-hidden /></Button>
-        <Button size="icon-md" variant="ghost" aria-label={t("Edit", "تعديل")}><Edit aria-hidden /></Button>
+        <Button size="icon-md" variant="outline" aria-label={t("Share", "مشاركة")}><ShareIcon aria-hidden /></Button>
+        <Button size="icon-md" variant="ghost" aria-label={t("Edit", "تعديل")}><EditIcon aria-hidden /></Button>
       </div>
     </Sample>
   )
@@ -78,7 +88,7 @@ function Fields() {
   const { t } = useLanguage()
   return (
     <Sample title={t("Fields", "الحقول")} className="items-start sm:grid-cols-2">
-      <Input className="w-full" label={t("Email", "البريد الإلكتروني")} placeholder="name@example.com" leadingIcon={<Mail aria-hidden />} />
+      <Input className="w-full" label={t("Email", "البريد الإلكتروني")} placeholder="name@example.com" leadingIcon={<MailIcon aria-hidden />} />
       <Select label={t("City", "المدينة")} defaultSelectValue="banha">
         <SelectMenuItem value="banha" label={t("Banha", "بنها")} />
         <SelectMenuItem value="cairo" label={t("Cairo", "القاهرة")} />
@@ -88,7 +98,7 @@ function Fields() {
         className="w-full" label={t("Phone", "الهاتف")} defaultValue="0100 23" state="error" hasHelperText dir="ltr"
         errorMessage={t("Add the missing digits.", "أكمل الأرقام الناقصة.")}
       />
-      <Input className="w-full" kind="shortcut" label={t("Search", "بحث")} placeholder={t("Shops and streets", "محلات وشوارع")} leadingIcon={<Search aria-hidden />} shortcutKeys={["Mod", "K"]} />
+      <Input className="w-full" kind="shortcut" label={t("Search", "بحث")} placeholder={t("Shops and streets", "محلات وشوارع")} leadingIcon={<SearchIcon aria-hidden />} shortcutKeys={["Mod", "K"]} />
       <div className="sm:col-span-2">
         <Textarea label={t("Note for the driver", "ملاحظة للسائق")} placeholder={t("Ring twice, the bell is shy", "رنّ مرتين، الجرس خجول")} />
       </div>
@@ -218,19 +228,19 @@ function Overlays() {
       <div className={row}>
         <MenuRoot dir={dir}>
           <MenuTrigger asChild>
-            <Button variant="outline"><MoreHoriz aria-hidden data-icon="inline-start" />{t("Actions", "إجراءات")}<KeyboardArrowDown aria-hidden data-icon="inline-end" /></Button>
+            <Button variant="outline"><MoreHorizIcon aria-hidden data-icon="inline-start" />{t("Actions", "إجراءات")}<KeyboardArrowDownIcon aria-hidden data-icon="inline-end" /></Button>
           </MenuTrigger>
           <MenuPortal>
             <MenuContent align="start" sideOffset={6} aria-label={t("Actions", "إجراءات")}>
-              <MenuItem><MenuItemIcon><Edit aria-hidden /></MenuItemIcon><MenuItemText><MenuItemTitle>{t("Rename", "إعادة تسمية")}</MenuItemTitle></MenuItemText></MenuItem>
-              <MenuItem><MenuItemIcon><ContentCopy aria-hidden /></MenuItemIcon><MenuItemText><MenuItemTitle>{t("Duplicate", "تكرار")}</MenuItemTitle></MenuItemText></MenuItem>
+              <MenuItem><MenuItemIcon><EditIcon aria-hidden /></MenuItemIcon><MenuItemText><MenuItemTitle>{t("Rename", "إعادة تسمية")}</MenuItemTitle></MenuItemText></MenuItem>
+              <MenuItem><MenuItemIcon><ContentCopyIcon aria-hidden /></MenuItemIcon><MenuItemText><MenuItemTitle>{t("Duplicate", "تكرار")}</MenuItemTitle></MenuItemText></MenuItem>
               <MenuSeparator />
-              <MenuItem><MenuItemIcon><Delete aria-hidden /></MenuItemIcon><MenuItemText><MenuItemTitle>{t("Delete", "حذف")}</MenuItemTitle></MenuItemText></MenuItem>
+              <MenuItem><MenuItemIcon><DeleteIcon aria-hidden /></MenuItemIcon><MenuItemText><MenuItemTitle>{t("Delete", "حذف")}</MenuItemTitle></MenuItemText></MenuItem>
             </MenuContent>
           </MenuPortal>
         </MenuRoot>
         <ModalRoot>
-          <ModalTrigger asChild><Button variant="secondary"><Add aria-hidden data-icon="inline-start" />{t("New album", "ألبوم جديد")}</Button></ModalTrigger>
+          <ModalTrigger asChild><Button variant="secondary"><AddIcon aria-hidden data-icon="inline-start" />{t("New album", "ألبوم جديد")}</Button></ModalTrigger>
           <ModalContent size="sm" dir={dir}>
             <ModalHeader><ModalTitle>{t("Name your album", "سمِّ الألبوم")}</ModalTitle><ModalCloseButton /></ModalHeader>
             <ModalBody>
@@ -249,7 +259,7 @@ function Overlays() {
         </ModalRoot>
         <TooltipProvider delayDuration={100}>
           <Tooltip>
-            <TooltipTrigger asChild><Button size="icon-md" variant="ghost" aria-label={t("Notifications", "الإشعارات")}><Notifications aria-hidden /></Button></TooltipTrigger>
+            <TooltipTrigger asChild><Button size="icon-md" variant="ghost" aria-label={t("Notifications", "الإشعارات")}><NotificationsIcon aria-hidden /></Button></TooltipTrigger>
             <TooltipContent>{t("3 new", "٣ جديدة")}</TooltipContent>
           </Tooltip>
         </TooltipProvider>

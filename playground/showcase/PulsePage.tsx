@@ -1,7 +1,15 @@
 import { useEffect, useRef, useState } from "react"
 import {
-  ArrowBack, Download, Fullscreen, FullscreenExit, Pause, PlayArrow, Replay, VolumeOff, VolumeUp,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  ArrowBackIcon,
+  DownloadIcon,
+  FullscreenExitIcon,
+  FullscreenIcon,
+  PauseIcon,
+  PlayArrowIcon,
+  ReplayIcon,
+  VolumeOffIcon,
+  VolumeUpIcon,
+} from "@/components/ui/icons"
 
 import { useDocumentMode } from "@/app/app-mode"
 import { useAppearanceSettings } from "@/app/appearance"
@@ -77,14 +85,14 @@ export default function PulsePage() {
       <AppHeader className={full ? "hidden" : undefined}>
         <AppHeaderStart className="min-w-0 gap-[var(--bh-space-md-8)]">
           <Button asChild size="icon-sm" variant="ghost">
-            <a href="#showcase-motion" aria-label={back} title={back}><ArrowBack aria-hidden data-rtl-flip="true" /></a>
+            <a href="#showcase-all" aria-label={back} title={back}><ArrowBackIcon aria-hidden data-rtl-flip="true" /></a>
           </Button>
           <h1 className="bh-text-body-sm-semibold truncate">{title}</h1>
         </AppHeaderStart>
         <AppHeaderEnd>
           <Button asChild size="sm" variant="secondary">
             <a href={reel + ".mp4"} download="Banhaten Pulse.mp4" aria-label={arabic ? "تنزيل MP4" : "Download MP4"}>
-              <Download data-icon="inline-start" aria-hidden />
+              <DownloadIcon data-icon="inline-start" aria-hidden />
               <span className="hidden sm:inline">{arabic ? "تنزيل MP4" : "Download MP4"}</span>
             </a>
           </Button>
@@ -108,10 +116,10 @@ export default function PulsePage() {
           ) : (
             <>
               <Button size="icon-sm" onClick={() => toggle()} aria-label={playing ? (arabic ? "إيقاف مؤقت" : "Pause") : (arabic ? "تشغيل" : "Play")}>
-                {playing ? <Pause aria-hidden /> : <PlayArrow aria-hidden />}
+                {playing ? <PauseIcon aria-hidden /> : <PlayArrowIcon aria-hidden />}
               </Button>
               <Button variant="ghost" size="icon-sm" onClick={() => toggle(true)} aria-label={arabic ? "إعادة العرض" : "Replay"}>
-                <Replay aria-hidden />
+                <ReplayIcon aria-hidden />
               </Button>
               <Slider
                 className="min-w-0 flex-1" dir={direction} size="sm" min={0} max={duration} step={0.1}
@@ -124,7 +132,7 @@ export default function PulsePage() {
               />
               <span dir="ltr" className="bh-text-code-2xs-regular tabular-nums">{stamp(time)}<span className="hidden sm:inline"> / {stamp(Math.round(duration))}</span></span>
               <Button size="sm" variant="secondary" onClick={() => setMuted(!muted)} aria-label={sound}>
-                {muted ? <VolumeOff aria-hidden data-icon="inline-start" /> : <VolumeUp aria-hidden data-icon="inline-start" />}
+                {muted ? <VolumeOffIcon aria-hidden data-icon="inline-start" /> : <VolumeUpIcon aria-hidden data-icon="inline-start" />}
                 <span className="hidden sm:inline">{sound}</span>
               </Button>
             </>
@@ -133,7 +141,7 @@ export default function PulsePage() {
             variant="ghost" size="icon-sm" onClick={toggleFullscreen}
             aria-label={full ? (arabic ? "الخروج من ملء الشاشة" : "Exit full screen") : (arabic ? "ملء الشاشة" : "Full screen")}
           >
-            {full ? <FullscreenExit aria-hidden /> : <Fullscreen aria-hidden />}
+            {full ? <FullscreenExitIcon aria-hidden /> : <FullscreenIcon aria-hidden />}
           </Button>
         </div>
       </div>

@@ -1,5 +1,12 @@
 import { useEffect, useState } from "react"
-import { ArrowBack, DarkMode, Download, LightMode, Pause, PlayArrow } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import {
+  ArrowBackIcon,
+  DarkModeIcon,
+  DownloadIcon,
+  LightModeIcon,
+  PauseIcon,
+  PlayArrowIcon,
+} from "@/components/ui/icons"
 
 import { useDocumentMode } from "@/app/app-mode"
 import { useAppearanceSettings } from "@/app/appearance"
@@ -80,7 +87,7 @@ export default function IllustrationsPage({ hash }: { hash: string }) {
       <header className="flex items-center gap-2 border-b border-border px-3 py-3 sm:px-6">
         <Button asChild size="icon-sm" variant="ghost">
           <a href="#explorations" aria-label={ar ? "العودة إلى التجارب" : "Back to explorations"}>
-            <ArrowBack aria-hidden data-rtl-flip="true" />
+            <ArrowBackIcon aria-hidden data-rtl-flip="true" />
           </a>
         </Button>
         <h1 className="flex-1 text-sm font-semibold">{title}</h1>
@@ -90,7 +97,7 @@ export default function IllustrationsPage({ hash }: { hash: string }) {
         </Button>
         <Button size="icon-sm" variant="ghost" aria-label={themeLabel} title={themeLabel}
           onClick={() => update({ theme: dark ? "light" : "dark" })}>
-          {dark ? <LightMode aria-hidden /> : <DarkMode aria-hidden />}
+          {dark ? <LightModeIcon aria-hidden /> : <DarkModeIcon aria-hidden />}
         </Button>
       </header>
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-8">
@@ -132,7 +139,7 @@ export default function IllustrationsPage({ hash }: { hash: string }) {
           {!reduced && (
             <Button size="icon-sm" variant="ghost" aria-label={motionLabel} title={motionLabel}
               onClick={() => setPaused(!paused)}>
-              {paused ? <PlayArrow aria-hidden /> : <Pause aria-hidden />}
+              {paused ? <PlayArrowIcon aria-hidden /> : <PauseIcon aria-hidden />}
             </Button>
           )}
         </div>
@@ -154,7 +161,7 @@ export default function IllustrationsPage({ hash }: { hash: string }) {
                     </h2>
                     <Button size="sm" variant="ghost" aria-label={ar ? `تنزيل ${label} SVG` : `Download ${label} SVG`}
                       onClick={event => saveSvg(event.currentTarget.closest("article")!, kind + (green ? "-green" : ""))}>
-                      <Download aria-hidden data-icon="inline-start" /> SVG
+                      <DownloadIcon aria-hidden data-icon="inline-start" /> SVG
                     </Button>
                   </div>
                 </article>
@@ -173,7 +180,7 @@ export default function IllustrationsPage({ hash }: { hash: string }) {
                     </h2>
                     <Button size="sm" variant="ghost" aria-label={ar ? `تنزيل ${label} SVG` : `Download ${label} SVG`}
                       onClick={event => saveSvg(event.currentTarget.closest("article")!, kind + (dark ? "-dark" : ""))}>
-                      <Download aria-hidden data-icon="inline-start" /> SVG
+                      <DownloadIcon aria-hidden data-icon="inline-start" /> SVG
                     </Button>
                   </div>
                   <EmptyState

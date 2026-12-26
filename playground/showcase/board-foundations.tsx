@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Check, ContentCopy } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { CheckIcon, ContentCopyIcon } from "@/components/ui/icons"
 
 import { useCopy } from "@/app/foundation-kit"
 import { CardSurface } from "@/components/ui/card"
@@ -111,7 +111,7 @@ function SwatchButton({ label, token, value, text, copy }: {
           "absolute end-1.5 top-1.5 grid size-6 place-items-center rounded-[var(--bh-radius-md-6)] bg-[var(--bh-bg-raised)] text-[var(--bh-content-default)] opacity-0 shadow-[var(--elevation-02)] transition-opacity group-hover/swatch:opacity-100 group-focus-visible/swatch:opacity-100 [&>svg]:size-4",
           copied && "opacity-100"
         )}>
-          {copied ? <Check /> : <ContentCopy />}
+          {copied ? <CheckIcon /> : <ContentCopyIcon />}
         </span>
       </span>
       <span className="grid min-w-0">
@@ -134,7 +134,7 @@ function Ramp({ name, tokens, copy }: { name: string; tokens: Swatch[]; copy: Co
             style={{ backgroundColor: `var(${token})` }}
           >
             {copy.copied === copyName(token) && (
-              <span className="grid size-5 place-items-center rounded-full bg-[var(--bh-bg-raised)] text-[var(--bh-content-default)] [&>svg]:size-3.5"><Check aria-hidden /></span>
+              <span className="grid size-5 place-items-center rounded-full bg-[var(--bh-bg-raised)] text-[var(--bh-content-default)] [&>svg]:size-3.5"><CheckIcon aria-hidden /></span>
             )}
           </button>
         ))}

@@ -1,5 +1,5 @@
 import { useEffect } from "react"
-import { ArrowBack, Download } from "@nine-thirty-five/material-symbols-react/rounded/500"
+import { ArrowBackIcon, DownloadIcon } from "@/components/ui/icons"
 
 import { useDocumentMode } from "@/app/app-mode"
 import { useAppearanceSettings } from "@/app/appearance"
@@ -65,8 +65,8 @@ export default function ReelPage({ name }: { name: keyof typeof films }) {
     <main className="fixed inset-0 grid grid-rows-[auto_minmax(0,1fr)] bg-black">
       <header className="flex items-center gap-2 bg-background px-3 py-3 text-foreground sm:px-6">
         <Button asChild size="icon-sm" variant="ghost">
-          <a href="#showcase-motion" aria-label={back} title={back}>
-            <ArrowBack aria-hidden="true" data-rtl-flip="true" />
+          <a href="#showcase-all" aria-label={back} title={back}>
+            <ArrowBackIcon aria-hidden="true" data-rtl-flip="true" />
           </a>
         </Button>
         <h1
@@ -92,7 +92,7 @@ export default function ReelPage({ name }: { name: keyof typeof films }) {
         )}
         <Button asChild size="sm" variant="secondary">
           <a href={`${reel}.mp4`} download={`${film.title}.mp4`} aria-label={arabic ? "تنزيل MP4" : "Download MP4"}>
-            <Download aria-hidden="true" data-icon="inline-start" />
+            <DownloadIcon aria-hidden="true" data-icon="inline-start" />
             <span className={study ? "hidden sm:inline" : undefined}>{arabic ? "تنزيل MP4" : "Download MP4"}</span>
           </a>
         </Button>
