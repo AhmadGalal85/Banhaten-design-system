@@ -1,4 +1,6 @@
 import { useState, type CSSProperties } from "react"
+import { CheckIcon } from "@/components/ui/icons"
+
 import "./morphing-control.css"
 
 export type MorphState =
@@ -52,14 +54,6 @@ export function controlLayout({ shape, value }: MorphState) {
   return { width, chipWidths, chips, x, w, h, fill, percent, selected, radius: shape === "radio" ? 18 : 8 }
 }
 
-function Check() {
-  return (
-    <svg className="mc-check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <path d="M3 10.6 8 15.4 17 4.8" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" />
-    </svg>
-  )
-}
-
 /** Keep this component mounted when changing state so transitions retarget from the current frame. */
 export function MorphingControl({
   state, onChange, label, segments = ["Day", "Week", "Month"], chips = ["Design", "Motion", "Code"],
@@ -89,7 +83,7 @@ export function MorphingControl({
             <i key={tick} data-passed={tick < percent || undefined} />
           ))}
         </div>
-        <span className="mc-mark"><Check /></span>
+        <span className="mc-mark"><CheckIcon className="mc-check" aria-hidden="true" /></span>
         <span className="mc-minus" />
         <span className="mc-thumb" />
       </div>
@@ -134,7 +128,7 @@ export function MorphingControl({
             onClick={() => {
               if (shape === "chips") onChange({ shape, value: active ? value.filter(n => n !== i) : [...value, i] })
             }}>
-            <Check /><span>{text}</span>
+            <CheckIcon className="mc-check" aria-hidden="true" /><span>{text}</span>
           </button>
         )
       })}

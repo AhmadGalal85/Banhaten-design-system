@@ -1,10 +1,10 @@
 import * as React from "react"
 import { inertProps } from "@/lib/inert-props"
 import {
-  ArrowForward as ArrowForwardIcon,
-  Pause as PauseIcon,
-  PlayArrow as PlayArrowIcon,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  ArrowForwardIcon,
+  PauseIcon,
+  PlayArrowIcon,
+} from "@/components/ui/icons"
 
 import { AppHeader, AppHeaderEnd, AppHeaderStart } from "@/components/ui/app-header"
 import { Badge } from "@/components/ui/badge"

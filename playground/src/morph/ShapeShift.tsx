@@ -1,7 +1,22 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react"
 import {
-  ArrowBack, ArrowOutward, DarkMode, LightMode, Pause, PlayArrow, Straighten,
-} from "@nine-thirty-five/material-symbols-react/rounded/500"
+  ArrowBackIcon,
+  ArrowOutwardIcon,
+  CheckBoxIcon,
+  DarkModeIcon,
+  GraphicEqIcon,
+  LightModeIcon,
+  PauseIcon,
+  PlayArrowIcon,
+  PlusSquareIcon,
+  RadioButtonCheckedIcon,
+  SellIcon,
+  StraightenIcon,
+  ToggleOnIcon,
+  TuneIcon,
+  ViewColumnIcon,
+  type Icon,
+} from "@/components/ui/icons"
 
 import { useDocumentMode } from "@/app/app-mode"
 import { useAppearanceSettings } from "@/app/appearance"
@@ -113,23 +128,21 @@ function Hand({ aim, tap }: { aim: number; tap: number }) {
   )
 }
 
-/** Small silhouettes keep the targets still while the full-sized control changes width. */
+/** Icons keep the targets still while the full-sized control changes width. */
+const shapeIcons: Record<Shape, Icon> = {
+  checkbox: CheckBoxIcon,
+  switch: ToggleOnIcon,
+  stepper: PlusSquareIcon,
+  segments: ViewColumnIcon,
+  slider: TuneIcon,
+  scrubber: GraphicEqIcon,
+  radio: RadioButtonCheckedIcon,
+  chips: SellIcon,
+}
+
 function ShapeIcon({ shape }: { shape: Shape }) {
-  const paths = {
-    checkbox: "M6 4h12q2 0 2 2v12q0 2-2 2H6q-2 0-2-2V6q0-2 2-2ZM8 12l3 3 5-6",
-    switch: "M8 6h8a6 6 0 0 1 0 12H8A6 6 0 0 1 8 6ZM16 10a2 2 0 1 0 0 4 2 2 0 1 0 0-4",
-    stepper: "M2 12h6m6 0h8m-4-4v8",
-    segments: "M4 6h16q2 0 2 2v8q0 2-2 2H4q-2 0-2-2V8q0-2 2-2ZM8.5 6v12m7-12v12",
-    slider: "M2 12h8m4 0h8M10 8q0-1 1-1h2q1 0 1 1v8q0 1-1 1h-2q-1 0-1-1Z",
-    scrubber: "M4 7h16q2 0 2 2v6q0 2-2 2H4q-2 0-2-2V9q0-2 2-2ZM6 10v4m3-4v4m3-4v4",
-    radio: "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6",
-    chips: "M3 6h7v5H3zM14 6h7v5h-7zM3 15h11v4H3z",
-  }
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d={paths[shape]} stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
+  const Glyph = shapeIcons[shape]
+  return <Glyph size={22} aria-hidden="true" />
 }
 
 export default function ShapeShift() {
@@ -191,19 +204,19 @@ export default function ShapeShift() {
       <main className="shift-page" dir={direction} lang={ar ? "ar" : "en"}>
         <header className="shift-header">
           <Button asChild size="icon-sm" variant="ghost">
-            <a href="#showcase-motion" aria-label={back} title={back}><ArrowBack aria-hidden data-rtl-flip="true" /></a>
+            <a href="#showcase-all" aria-label={back} title={back}><ArrowBackIcon aria-hidden data-rtl-flip="true" /></a>
           </Button>
           <h1>{title}</h1>
           <Button variant="ghost" size="sm" asChild>
-            <a href="#morph/library">{ar ? "المكتبة" : "Library"} <ArrowOutward aria-hidden data-icon="inline-end" /></a>
+            <a href="#morph/library">{ar ? "المكتبة" : "Library"} <ArrowOutwardIcon aria-hidden data-icon="inline-end" /></a>
           </Button>
           <Button variant={guides ? "secondary" : "ghost"} size="sm" aria-pressed={guides}
             aria-label={guideLabel} title={guideLabel} onClick={() => setGuides(!guides)}>
-            <Straighten aria-hidden data-icon="inline-start" /><span className="max-sm:sr-only">{guideLabel}</span>
+            <StraightenIcon aria-hidden data-icon="inline-start" /><span className="max-sm:sr-only">{guideLabel}</span>
           </Button>
           <Button size="icon-sm" variant="ghost" title={themeLabel} aria-label={themeLabel}
             onClick={() => update({ theme: dark ? "light" : "dark" })}>
-            {dark ? <LightMode aria-hidden /> : <DarkMode aria-hidden />}
+            {dark ? <LightModeIcon aria-hidden /> : <DarkModeIcon aria-hidden />}
           </Button>
         </header>
         <div className="shift-stage" data-scene={shape} data-guides={guides || undefined} data-playing={playing || undefined}>
@@ -223,7 +236,7 @@ export default function ShapeShift() {
           </div>
           <div className="shift-dock">
             <button className="shift-play" type="button" onClick={() => setPlaying(!playing)} aria-label={playLabel} title={playLabel}>
-              {playing ? <Pause aria-hidden /> : <PlayArrow aria-hidden />}
+              {playing ? <PauseIcon aria-hidden /> : <PlayArrowIcon aria-hidden />}
             </button>
             <div role="group" aria-label={ar ? "اختر شكلًا" : "Choose a shape"}>
               {shapes.map(id => (

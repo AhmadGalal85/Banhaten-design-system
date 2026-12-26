@@ -107,7 +107,8 @@
 }
 
 .mc-mark:dir(rtl) { translate: 100% 0; }
-.mc-check { width: 100%; display: block; }
+.mc-check { width: 100%; height: auto; display: block; }
+.mc-check path { stroke-width: 2.6; }
 .morph-control:is([data-shape="switch"], [data-shape="checkbox"])[data-selected] .mc-mark {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
